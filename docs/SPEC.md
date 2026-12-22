@@ -23,6 +23,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-22 | This repository | "I added a reop cashed war chest" |
 | 2026-12-22 | Taken on recommendation, the author's to change: the chess-war hybrid (direction B): a 10×10 board, terrain and hidden setup first, command limits only if they earn a place; no dice | (recommended; no answer yet) |
 | 2026-12-22 | Shoot-then-step stays; the kill gate decides | "keep shoot then step, let the numbers decide." |
+| 2026-12-22 | Push to `ccr-f40d1648-y3j59x`; build quivers for horse archers (kill gate rounds 2-3: Mongols won 93-100% because they choose when to engage) | "Push it to ccr-f40d1648-y3j59x, then build quivers" |
 | 2026-12-22 | Art: intricate and detailed. Each army drawn in its own period's art (England: Gothic manuscript and heraldry; Mongols: Ilkhanid Persian painting; samurai: the Mongol Invasion Scrolls), pieces as enamelled badges | "Also begin making it how you want the at to look. I think rather intricate and detailed should be fun" |
 
 ## Rules v0.1
@@ -72,6 +73,12 @@ England gets pits instead. Pits at Crécy are from memory, not yet checked.
 | Horse archers (cavalry) | 6 | Up to 3 in a straight line, to empty squares | Shoot up to 2, then may step 1 square | 3.5 |
 | Heavy lancers (cavalry) | 2 | Knight's move | Knight's move, or **charge**: up to 4 in a straight line through empty squares, capturing at the end | 4.5 |
 | Levied infantry | 4 | 1 forward | 1 diagonally forward | 1 |
+
+**Quivers (under test, round 4).** Each horse archer carries a set number of shots
+(2 or 3 being measured). A shot spends one. It refills to full by ending a plain move in
+its own back two rows or beside its own Commander. Empty, it still moves but can't shoot.
+History note: Mongol armies resupplied arrows from the baggage and remount herds; from
+memory, to be checked.
 
 **Doctrine: Tumen.** Once every 4 Mongol turns, after a cavalry move, move a second,
 different cavalry piece.

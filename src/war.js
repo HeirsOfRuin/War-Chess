@@ -25,8 +25,11 @@ const DEFAULT_RULES = {
   tumenEvery: 4,
   routAt: 0.6,
   fireOverFriends: false,
+  quiver: 0,        // horse-archer shots before refilling; 0 = unlimited (v0.1)
+  refillRows: 2,    // a horse archer refills in its own back rows ...
   maxPlies: 300,
 };
+// ... or on a square beside its own Commander, by ending a plain move there.
 
 function armyValue(b, side) {
   let v = 0;
@@ -35,7 +38,10 @@ function armyValue(b, side) {
 }
 
 function newState(board, terrain, firstSide, rules) {
+  const a = new Int8Array(SQ);
+  if (rules.quiver > 0) for (let q = 0; q < SQ; q++) if (typeOf(board[q]) === T.HA) a[q] = rules.quiver;
   return {
+    a,                              // arrows left, by square, for horse archers (moves with the piece)
     b: board, t: terrain, side: firstSide, ply: 0,
     digs: [rules.digs, 0],
     tumenCd: [0, rules.tumenEvery], // own turns until Tumen is ready (Mongols start with it ready after tumenEvery turns)
@@ -47,8 +53,20 @@ function newState(board, terrain, firstSide, rules) {
 }
 
 function cloneState(s) {
-  return { b: s.b.slice(), t: s.t.slice(), side: s.side, ply: s.ply, digs: s.digs.slice(), tumenCd: s.tumenCd.slice(),
+  return { a: s.a.slice(), b: s.b.slice(), t: s.t.slice(), side: s.side, ply: s.ply, digs: s.digs.slice(), tumenCd: s.tumenCd.slice(),
     bonus: s.bonus, start: s.start, quiet: s.quiet, winner: s.winner, reason: s.reason };
+}
+
+// Where a horse archer refills: its own back rows, or beside its own Commander.
+function refillSquare(s, q, side, rules) {
+  const r = rowOf(q);
+  if (side === 0 ? r < rules.refillRows : r >= W - rules.refillRows) return true;
+  const c = colOf(q);
+  for (const [dr, dc] of DIR8) {
+    const rr = r + dr, cc = c + dc;
+    if (onBoard(rr, cc) && s.b[sq(rr, cc)] === T.C + 16 * side) return true;
+  }
+  return false;
 }
 
 function cavalryMayEnter(t) { return t !== TER.MARSH && t !== TER.PIT; }
@@ -134,7 +152,7 @@ function genMoves(s, rules) {
         add({ k: 'm', f, to: q }, cav);
         if (s.t[q] === TER.WOODS) break; // cavalry stop on entering woods
       }
-      if (ty === T.HA && !engaged(s, f, side)) {
+      if (ty === T.HA && !engaged(s, f, side) && (!(rules.quiver > 0) || s.a[f] > 0)) {
         const tg = []; shotTargets(s, f, side, rules.haRange + (s.t[f] === TER.HILL ? rules.hillBonus : 0), tg, rules.fireOverFriends);
         for (const q of tg) {
           add({ k: 's', f, to: q, st: -1 }, cav);
@@ -172,8 +190,14 @@ function play(s, m, rules) {
   const n = cloneState(s), side = s.side;
   let captured = 0;
   if (m.k === 'd') { n.t[m.to] = TER.PIT; n.digs[0]--; }
-  else if (m.k === 's') { captured = n.b[m.to]; n.b[m.to] = 0; if (m.st >= 0) { n.b[m.st] = n.b[m.f]; n.b[m.f] = 0; } }
-  else { captured = n.b[m.to]; n.b[m.to] = n.b[m.f]; n.b[m.f] = 0; }
+  else if (m.k === 's') {
+    captured = n.b[m.to]; n.b[m.to] = 0; n.a[m.to] = 0;
+    if (rules.quiver > 0 && typeOf(n.b[m.f]) === T.HA) n.a[m.f]--;
+    if (m.st >= 0) { n.b[m.st] = n.b[m.f]; n.b[m.f] = 0; n.a[m.st] = n.a[m.f]; n.a[m.f] = 0; }
+  } else {
+    captured = n.b[m.to]; n.b[m.to] = n.b[m.f]; n.b[m.f] = 0; n.a[m.to] = n.a[m.f]; n.a[m.f] = 0;
+    if (rules.quiver > 0 && typeOf(n.b[m.to]) === T.HA && refillSquare(n, m.to, side, rules)) n.a[m.to] = rules.quiver;
+  }
   n.quiet = captured ? 0 : n.quiet + 1;
   if (captured && typeOf(captured) === T.C) { n.winner = side; n.reason = 'commander'; n.side = 1 - side; return n; }
   if (captured) {
@@ -193,4 +217,4 @@ function play(s, m, rules) {
   return n;
 }
 
-module.exports = { W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play };
+module.exports = { W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play, refillSquare };

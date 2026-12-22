@@ -8,7 +8,7 @@ function mulberry32(a) {
 }
 
 function pass(s) {
-  const n = Object.assign({}, s, { b: s.b.slice(), t: s.t.slice(), digs: s.digs.slice(), tumenCd: s.tumenCd.slice() });
+  const n = Object.assign({}, s, { a: s.a.slice(), b: s.b.slice(), t: s.t.slice(), digs: s.digs.slice(), tumenCd: s.tumenCd.slice() });
   n.bonus = -1; n.side = 1 - s.side; n.ply++;
   return n;
 }
@@ -42,6 +42,13 @@ function evaluate(s, rules) {
   const left0 = v0 / (s.start[0] * 100), left1 = v1 / (s.start[1] * 100);
   e += (v0 - v1) + 300 * (left0 - left1);
   if (s.digs[0] > 0) e += 15 * s.digs[0];
+  // Quivers: an empty horse archer is worth less, and wants to ride back toward its Commander to refill.
+  if (rules.quiver > 0) for (let q = 0; q < R.SQ; q++) {
+    const p = s.b[q]; if (typeOf(p) !== T.HA) continue;
+    const sd = sideOf(p), sign = sd === 0 ? 1 : -1;
+    e += sign * 12 * s.a[q];
+    if (s.a[q] === 0 && cmd[sd] >= 0) e -= sign * (60 + 10 * Math.max(Math.abs(rowOf(q) - rowOf(cmd[sd])), Math.abs(colOf(q) - colOf(cmd[sd]))));
+  }
   // Hunt the Commander: the side ahead pushes the enemy Commander to the edge and closes in with every piece.
   for (const sd of [0, 1]) {
     const mine = sd === 0 ? v0 : v1, theirs = sd === 0 ? v1 : v0, ec = cmd[1 - sd];
