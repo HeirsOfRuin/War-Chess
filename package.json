@@ -4,6 +4,7 @@
   "private": true,
   "description": "Chess as the base for a strategy game with historical armies.",
   "scripts": {
-    "gate": "node sim/run.js 60 2 v0.1 {}"
+    "gate": "node sim/run.js 60 2 v0.1 {}",
+    "play": "node play/build.mjs"
   }
 }

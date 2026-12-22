@@ -51,3 +51,20 @@ Keshig 2.2, longbow shots 1.3, everything English else under 1. England loses bi
    at, not reach: the Mongols choose when to engage.
 3. Next: quivers for horse archers (forces them to close or pull back), measured alone
    and with range 4.
+
+## Round 4 (2026-12-22): quivers, first half
+
+| Variant | Games | England | Mongols | Ends (rout / Commander) | Value left E / M | Shots E / M |
+|---|---|---|---|---|---|---|
+| Quiver 3 | 60 | 0% ±0 | 100% ±0 | 36 / 24 | 19.0/42 · 31.9/41 | 0.9 / 4.7 |
+| Quiver 2 | 60 | 0% ±0 | 100% ±0 | 33 / 27 | 19.4/42 · 31.1/41 | 0.9 / 4.3 |
+
+### Findings
+1. **Quivers change nothing, and the reason is in the shot count.** Six horse archers fire
+   about 4 to 5 shots a game between them; a quiver of 2 or 3 almost never runs dry. The
+   diagnosis behind quivers was wrong.
+2. **What wins for the Mongols is shock cavalry, not arrows.** Per game in v0.1 (24 games):
+   heavy lancers 3.6 captures and the Keshig 2.2, against horse-archer shots 5.3. The
+   lancer charge (up to 4 squares, any straight line) and the Keshig (a queen of reach 4)
+   meet no answer: England has no piece that punishes a cavalry charge.
+3. Quiver 3 and quiver 2 with longbow range 4 are still running.

@@ -14,7 +14,12 @@
   with their run counts and ± error, in the commit message and in `docs/KILLGATE.md`.
 - A part that changes nothing is redesigned or removed, never excused.
 - History is from memory until checked; say so beside the claim.
-- Art direction is `art/direction.html`: each army in its own period's art.
+- Art direction is `art/direction.html`: each army in its own period's art. The badge and
+  terrain drawings sit between `// <pieces>` markers there; `npm run play` builds the
+  playtest page (`play/page.html` -> `dist/war-chess.html`) with them and with the real
+  `src/` rules and `sim/bot.js`. Never copy rules or art into the page by hand.
+- `src/setup.js` holds the formations and terrain placement for both the page and the
+  sim. Moving it out of `sim/sim.js` replayed ten recorded games byte for byte.
 - Decisions go in the SPEC's dated table with the author's words quoted.
 - Scratch files are `tools/_*` or `*.tmp.*` and are never committed.
 - Do not open a pull request unless the author asks.

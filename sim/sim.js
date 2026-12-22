@@ -3,63 +3,15 @@
 'use strict';
 const R = require('../src/war.js');
 const { makeSearch, mulberry32, pass } = require('./bot.js');
-const { T, TER, sq } = R;
 
-// Deployment templates, written from each army's own back row (row 0 = rear), front row = 2.
-const E = { C: T.C, L: T.LB, M: T.MA, K: T.HK, B: T.BM, _: 0 };
-const ENG = [
-  ['__K_C__K__', 'LMM____MML', 'LLBBBBBBLL'], // archers on the flanks, as at Crécy
-  ['_K__C___K_', 'MLLL__LLLM', 'BB_BMMB_BB'], // archers in the second line, shooting through gaps
-];
-const MON = [
-  ['____C_____', 'HA__S__AH_', 'II_AAAA_II'],
-  ['___SC_____', 'AH______HA', 'AA_IIII_AA'],
-];
-const MONMAP = { C: T.C, S: T.KS, A: T.HA, H: T.HL, I: T.LI, _: 0 };
-
-function deploy(board, side, template, mirror) {
-  const map = side === 0 ? E : MONMAP;
-  template.forEach((rowStr, back) => {
-    const r = side === 0 ? back : 9 - back;
-    for (let c = 0; c < 10; c++) {
-      const ch = rowStr[mirror ? 9 - c : c];
-      const ty = map[ch] || 0;
-      if (ty) board[sq(r, c)] = ty + 16 * side;
-    }
-  });
-}
-
-const ARMY = {
-  0: { [T.C]: 1, [T.LB]: 6, [T.MA]: 4, [T.HK]: 2, [T.BM]: 6 },
-  1: { [T.C]: 1, [T.KS]: 1, [T.HA]: 6, [T.HL]: 2, [T.LI]: 4 },
-};
-function checkArmy(board, side) {
-  const got = {};
-  for (let q = 0; q < 100; q++) if (board[q] && (board[q] >> 4) === side) { const t = board[q] & 15; got[t] = (got[t] || 0) + 1; }
-  for (const t of Object.keys(ARMY[side])) if ((got[t] || 0) !== ARMY[side][t]) throw new Error('army ' + side + ' type ' + R.NAME[t] + ' has ' + (got[t] || 0));
-}
-
-function placeTerrain(t, rng) {
-  // Each side places 2 tiles in the middle rows (3-6), alternating. v0.1 policy: England wants woods or marsh
-  // on a flank; the Mongols want a hill near the centre. Both are simple stand-ins for a player's choice.
-  const order = [0, 1, 0, 1];
-  for (const side of order) {
-    for (let tries = 0; tries < 50; tries++) {
-      const r = 3 + Math.floor(rng() * 4);
-      let c, kind;
-      if (side === 0) { kind = rng() < 0.5 ? TER.WOODS : TER.MARSH; c = rng() < 0.5 ? Math.floor(rng() * 3) : 7 + Math.floor(rng() * 3); }
-      else { kind = rng() < 0.6 ? TER.HILL : TER.WOODS; c = 3 + Math.floor(rng() * 4); }
-      if (!t[sq(r, c)]) { t[sq(r, c)] = kind; break; }
-    }
-  }
-}
+const { FORMATIONS, deploy, checkArmy, placeTerrain } = require('../src/setup.js');
 
 function playGame(seed, depth, rules) {
   const rng = mulberry32(seed * 7919 + 13);
   const b = new Int8Array(100), t = new Int8Array(100);
   placeTerrain(t, rng);
-  deploy(b, 0, ENG[Math.floor(rng() * ENG.length)], rng() < 0.5);
-  deploy(b, 1, MON[Math.floor(rng() * MON.length)], rng() < 0.5);
+  deploy(b, 0, FORMATIONS[0][Math.floor(rng() * FORMATIONS[0].length)], rng() < 0.5);
+  deploy(b, 1, FORMATIONS[1][Math.floor(rng() * FORMATIONS[1].length)], rng() < 0.5);
   checkArmy(b, 0); checkArmy(b, 1);
   const first = seed % 2; // alternate who moves first
   let s = R.newState(b, t, first, rules);
