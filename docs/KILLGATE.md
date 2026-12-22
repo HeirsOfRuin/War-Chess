@@ -67,4 +67,8 @@ Keshig 2.2, longbow shots 1.3, everything English else under 1. England loses bi
    heavy lancers 3.6 captures and the Keshig 2.2, against horse-archer shots 5.3. The
    lancer charge (up to 4 squares, any straight line) and the Keshig (a queen of reach 4)
    meet no answer: England has no piece that punishes a cavalry charge.
-3. Quiver 3 and quiver 2 with longbow range 4 are still running.
+3. The two rows with longbow range 4 were not finished: the run hit its 30-minute limit
+   while the playtest page was being tested on the same machine. They are not re-run.
+   Quivers never run dry, so adding range 4 to them measures range 4 again (7% ±6,
+   round 3). Quivers stay in the code as a playtest switch until a cavalry fix is
+   measured; if they still change nothing then, they are removed.
