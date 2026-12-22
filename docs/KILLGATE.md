@@ -106,3 +106,32 @@ Who kills, per game (24 games each, seeds 5000-5023):
    charge exposed it.
 4. Billmen movement alone changes little (0% ±0); it helps a little with set bills (7% ±6).
    The strongest combination reaches 12% ±8: better, nowhere near even.
+
+## Round 6 (2026-12-22): the shooting tests, all with set bills (billmen, on capture), depth 2, 60 games per row
+
+| Variant | England | Mongols | Ends (rout / Commander) | Value left E / M | Shots E / M | HA steps |
+|---|---|---|---|---|---|---|
+| Set bills alone (round 5, for comparison) | 0% ±0 | 100% ±0 | 42 / 18 | 17.6/42 · 27.7/41 | 1.3 / 6.7 | 5.2 |
+| + shooting over friends + longbow range 4 | **35% ±12** | 65% ±12 | 53 / 7 | 20.1/42 · 19.6/41 | **5.1 / 5.8** | 4.4 |
+| + volley | 8% ±7 | 92% ±7 | 43 / 17 | 17.9/42 · 26.6/41 | 1.7 / 6.7 | 5.6 |
+| + volley + shooting over friends | 5% ±6 | 95% ±6 | 42 / 18 | 17.8/42 · 26.1/41 | 2.6 / 6.7 | 5.3 |
+| + horse bow range 1 | 37% ±12 | 63% ±12 | 42 / 18 | 23.2/42 · 20.0/41 | 2.4 / **0.2** | 0.2 |
+| + own-half tiles | 0% ±0 | 100% ±0 | 42 / 18 | 17.1/42 · 27.6/41 | 1.2 / 7.0 | 5.4 |
+| + over friends + range 4 + own-half tiles | 23% ±11 | 77% ±11 | 51 / 9 | 18.9/42 · 22.6/41 | 4.0 / 6.2 | 4.5 |
+
+### Findings
+1. **Shooting over friends with range 4 is the first fix that works:** England 35% ±12,
+   and the exchange of shots is nearly even (5.1 English to 5.8 Mongol kills a game, from
+   1.3 to 6.7). Each half alone did little (5% and 7%, rounds 2 and 3); together, with set
+   bills stopping the charge, the longbow finally covers its own front. Candidate for v0.2.
+2. **Horse bow range 1 reaches the same win rate by deleting the horse archer as an archer:**
+   0.2 shots a game. That makes the Mongols' defining unit inert. Rejected.
+3. **The volley does almost nothing** (8% ±7; 5% ±6 with shooting over friends). Pairs of
+   longbowmen rarely stand side by side with a target 4 away. Remove it unless the author
+   wants it for feel.
+4. **Own-half tiles do not help England under the bot's placement policy** (0% ±0 alone;
+   23% ±11 with the v0.2 candidate against 35% ±12 without: a difference of 12 ±16, within
+   the noise). The Mongols place hills too. They stay a playtest option, not a balance tool;
+   a person may place them better than the policy does.
+5. 35% ±12 is at the bottom edge of an even game. The next round is the samurai (unmeasured)
+   on the v0.2 candidate rules.
