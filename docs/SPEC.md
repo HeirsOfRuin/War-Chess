@@ -24,6 +24,9 @@ Mongols. Digital, played against an engine.
 | 2026-12-22 | Taken on recommendation, the author's to change: the chess-war hybrid (direction B): a 10×10 board, terrain and hidden setup first, command limits only if they earn a place; no dice | (recommended; no answer yet) |
 | 2026-12-22 | Shoot-then-step stays; the kill gate decides | "keep shoot then step, let the numbers decide." |
 | 2026-12-22 | Push to `ccr-f40d1648-y3j59x`; build quivers for horse archers (kill gate rounds 2-3: Mongols won 93-100% because they choose when to engage) | "Push it to ccr-f40d1648-y3j59x, then build quivers" |
+| 2026-12-22 | Build and test set bills: Mongol cavalry that takes a piece and ends beside an English billman (variants: also men-at-arms; any move, not only a capture) is struck down | "Build the billmen counter-charge rule and test it" |
+| 2026-12-22 | Test billmen that move 1 square along a row or column; men-at-arms stay slow | "I think billmen should be more maneuverable, where as the men at arms are slower, so that is good" |
+| 2026-12-22 | Playtest page: warn when a Commander can be taken; shade an archer's field of fire | "Didn't show when in check. archer range was confusing and odd." |
 | 2026-12-22 | Art: intricate and detailed. Each army drawn in its own period's art (England: Gothic manuscript and heraldry; Mongols: Ilkhanid Persian painting; samurai: the Mongol Invasion Scrolls), pieces as enamelled badges | "Also begin making it how you want the at to look. I think rather intricate and detailed should be fun" |
 
 ## Rules v0.1
@@ -79,6 +82,11 @@ England gets pits instead. Pits at Crécy are from memory, not yet checked.
 its own back two rows or beside its own Commander. Empty, it still moves but can't shoot.
 History note: Mongol armies resupplied arrows from the baggage and remount herds; from
 memory, to be checked.
+
+**Set bills (under test, round 5).** Mongol cavalry that takes a piece and ends its move
+beside an English billman is struck down; the capture stands. Variants measured: men-at-arms
+count too; any cavalry move (and a horse archer's step) triggers it, not only a capture.
+**Billmen movement (under test, round 5):** 1 square along a row or column instead of 1 forward.
 
 **Doctrine: Tumen.** Once every 4 Mongol turns, after a cavalry move, move a second,
 different cavalry piece.

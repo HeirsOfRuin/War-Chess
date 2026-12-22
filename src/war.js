@@ -27,6 +27,10 @@ const DEFAULT_RULES = {
   fireOverFriends: false,
   quiver: 0,        // horse-archer shots before refilling; 0 = unlimited (v0.1)
   refillRows: 2,    // a horse archer refills in its own back rows ...
+  // Set bills (under test): enemy cavalry that ends a move beside these English foot is struck down.
+  counter: '',          // '' off; 'BM' billmen; 'BMMA' billmen and men-at-arms
+  counterOn: 'capture', // 'capture': only a move that took a piece; 'any': any move, and a horse archer's step
+  bmMove: 'pawn',       // billmen move: 'pawn' (1 forward); 'line' (1 square along a row or column)
   maxPlies: 300,
 };
 // ... or on a square beside its own Commander, by ending a plain move there.
@@ -54,7 +58,7 @@ function newState(board, terrain, firstSide, rules) {
 
 function cloneState(s) {
   return { a: s.a.slice(), b: s.b.slice(), t: s.t.slice(), side: s.side, ply: s.ply, digs: s.digs.slice(), tumenCd: s.tumenCd.slice(),
-    bonus: s.bonus, start: s.start, quiet: s.quiet, winner: s.winner, reason: s.reason };
+    bonus: s.bonus, start: s.start, struck: 0, quiet: s.quiet, winner: s.winner, reason: s.reason };
 }
 
 // Where a horse archer refills: its own back rows, or beside its own Commander.
@@ -65,6 +69,18 @@ function refillSquare(s, q, side, rules) {
   for (const [dr, dc] of DIR8) {
     const rr = r + dr, cc = c + dc;
     if (onBoard(rr, cc) && s.b[sq(rr, cc)] === T.C + 16 * side) return true;
+  }
+  return false;
+}
+
+// Set bills: is enemy foot of the counter types beside square q, for a cavalry piece of `side`?
+function billsBeside(s, q, side, rules) {
+  const by = rules.counter === 'BMMA' ? [T.BM, T.MA] : [T.BM];
+  const r = rowOf(q), c = colOf(q);
+  for (const [dr, dc] of DIR8) {
+    const rr = r + dr, cc = c + dc; if (!onBoard(rr, cc)) continue;
+    const p = s.b[sq(rr, cc)];
+    if (p && sideOf(p) !== side && by.includes(typeOf(p))) return true;
   }
   return false;
 }
@@ -165,7 +181,9 @@ function genMoves(s, rules) {
       }
     } else if (ty === T.BM || ty === T.LI) {
       const rr = r + fwd;
-      if (onBoard(rr, c) && !b[sq(rr, c)]) add({ k: 'm', f, to: sq(rr, c) }, false);
+      if (ty === T.BM && rules.bmMove === 'line') {
+        for (const [dr, dc] of DIR4) { const r2 = r + dr, c2 = c + dc; if (onBoard(r2, c2) && !b[sq(r2, c2)]) add({ k: 'm', f, to: sq(r2, c2) }, false); }
+      } else if (onBoard(rr, c) && !b[sq(rr, c)]) add({ k: 'm', f, to: sq(rr, c) }, false);
       for (const dc of [-1, 1]) if (onBoard(rr, c + dc) && isEnemy(b[sq(rr, c + dc)])) add({ k: 'm', f, to: sq(rr, c + dc) }, false);
     }
   }
@@ -200,10 +218,21 @@ function play(s, m, rules) {
   }
   n.quiet = captured ? 0 : n.quiet + 1;
   if (captured && typeOf(captured) === T.C) { n.winner = side; n.reason = 'commander'; n.side = 1 - side; return n; }
+  // Set bills: the mover is struck down where it ends, if that is beside the counter foot.
+  let struck = 0;
+  if (rules.counter && m.k !== 'd') {
+    const end = m.k === 's' ? m.st : m.to;
+    const mover = end >= 0 ? n.b[end] : 0;
+    if (mover && CAVALRY.has(typeOf(mover)) && (captured ? true : rules.counterOn === 'any') && billsBeside(n, end, side, rules)) {
+      struck = mover; n.b[end] = 0; n.a[end] = 0; n.quiet = 0;
+    }
+  }
+  n.struck = struck;
   if (captured) {
     const foe = 1 - side;
     if (armyValue(n.b, foe) <= n.start[foe] * (1 - rules.routAt)) { n.winner = side; n.reason = 'rout'; n.side = 1 - side; return n; }
   }
+  if (struck && armyValue(n.b, side) <= n.start[side] * (1 - rules.routAt)) { n.winner = 1 - side; n.reason = 'rout'; n.side = 1 - side; return n; }
   if (m.tu) {
     n.bonus = m.k === 's' && m.st >= 0 ? m.st : (m.k === 's' ? m.f : m.to);
     n.tumenCd[1] = rules.tumenEvery;
