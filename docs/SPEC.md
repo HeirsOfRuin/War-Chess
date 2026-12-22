@@ -27,6 +27,8 @@ Mongols. Digital, played against an engine.
 | 2026-12-22 | Build and test set bills: Mongol cavalry that takes a piece and ends beside an English billman (variants: also men-at-arms; any move, not only a capture) is struck down | "Build the billmen counter-charge rule and test it" |
 | 2026-12-22 | Test billmen that move 1 square along a row or column; men-at-arms stay slow | "I think billmen should be more maneuverable, where as the men at arms are slower, so that is good" |
 | 2026-12-22 | Playtest page: warn when a Commander can be taken; shade an archer's field of fire | "Didn't show when in check. archer range was confusing and odd." |
+| 2026-12-22 | Test the shooting fixes with set bills on: shooting over friends plus range 4; a volley (a longbowman with another beside it on a row or column shoots 1 further); a horse bow of range 1 | "Run the shooting tests with set bills on" |
+| 2026-12-22 | Each side also places 2 terrain tiles in its own half, after the middle ones, taking turns; marsh not in its own three deployment rows (assumed, so it can't trap its own cavalry); measured as a rule | "I think a pair landscape tiles on your side of the board as well would be handy" |
 | 2026-12-22 | Art: intricate and detailed. Each army drawn in its own period's art (England: Gothic manuscript and heraldry; Mongols: Ilkhanid Persian painting; samurai: the Mongol Invasion Scrolls), pieces as enamelled badges | "Also begin making it how you want the at to look. I think rather intricate and detailed should be fun" |
 
 ## Rules v0.1
@@ -87,6 +89,11 @@ memory, to be checked.
 beside an English billman is struck down; the capture stands. Variants measured: men-at-arms
 count too; any cavalry move (and a horse archer's step) triggers it, not only a capture.
 **Billmen movement (under test, round 5):** 1 square along a row or column instead of 1 forward.
+
+**Volley (under test, round 6).** A longbowman with another longbowman beside it, along a
+row or column, shoots 1 square further.
+**Own-half tiles (under test, round 6).** After the middle tiles, each side places 2 more in
+its own half, taking turns, England first. Marsh can't go in a side's own three deployment rows.
 
 **Doctrine: Tumen.** Once every 4 Mongol turns, after a cavalry move, move a second,
 different cavalry piece.

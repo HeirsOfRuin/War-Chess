@@ -164,7 +164,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   // Everything is replayed from the setup and the list of moves, so undo and reload are exact.
   const STORE = 'war-chess-play-v1';
   const fresh = () => ({
-    phase: 'muster', player: 0, depth: 2, first: 'toss', lb: 3, quiver: 0, over: false, counter: '', bm: 'pawn',
+    phase: 'muster', player: 0, depth: 2, first: 'toss', lb: 3, quiver: 0, over: false, counter: '', bm: 'pawn', volley: false, ha: 2, own: 0,
     seed: (Math.random() * 1e9) | 0, t: Array(100).fill(0), tstep: 0, kind: TER.WOODS,
     form: 0, mirror: false, eform: 0, emirror: false, firstSide: 0, b0: null, moves: [], notes: '',
   });
@@ -174,7 +174,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   window.claude?.hot?.snapshot?.(() => ({ g }));
   const save = () => { try { localStorage.setItem(STORE, JSON.stringify(g)); } catch (e) {} };
 
-  const rules = () => Object.assign({}, R.DEFAULT_RULES, { lbRange: g.lb, quiver: g.quiver, fireOverFriends: g.over, counter: g.counter, bmMove: g.bm });
+  const rules = () => Object.assign({}, R.DEFAULT_RULES, { lbRange: g.lb, quiver: g.quiver, fireOverFriends: g.over, counter: g.counter, bmMove: g.bm, volley: g.volley, haRange: g.ha, ownTiles: g.own });
   function replay(n = g.moves.length) {
     const rl = rules();
     let st = R.newState(Int8Array.from(g.b0), Int8Array.from(g.t), g.firstSide, rl);
@@ -196,7 +196,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   // The squares an archer at q could shoot into: straight lines, stopped by woods and by pieces it can't shoot past.
   function reach(q) {
     const p = s.b[q], ty = typeOf(p), side = sideOf(p), rl = rules(), out = [];
-    const range = (ty === T.LB ? rl.lbRange : rl.haRange) + (s.t[q] === TER.HILL ? rl.hillBonus : 0);
+    const range = (ty === T.LB ? rl.lbRange : rl.haRange) + (s.t[q] === TER.HILL ? rl.hillBonus : 0) + (ty === T.LB && rl.volley && R.volleyAt(s, q, side) ? 1 : 0);
     for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
       for (let k = 1; k <= range; k++) {
         const rr = rowOf(q) + dr * k, cc = colOf(q) + dc * k; if (rr < 0 || rr > 9 || cc < 0 || cc > 9) break;
@@ -279,10 +279,11 @@ onmessage = (ev) => {
     g.phase = 'ground'; g.t = Array(100).fill(0); g.tstep = 0; save(); groundBots();
   }
   function groundBots() {
-    while (g.tstep < SETUP.TERRAIN_ORDER.length && SETUP.TERRAIN_ORDER[g.tstep] !== g.player) {
-      const t = Int8Array.from(g.t); SETUP.terrainPick(t, SETUP.TERRAIN_ORDER[g.tstep], rng(100 + g.tstep)); g.t = Array.from(t); g.tstep++;
+    const steps = SETUP.terrainSteps(rules());
+    while (g.tstep < steps.length && steps[g.tstep].side !== g.player) {
+      const t = Int8Array.from(g.t); SETUP.terrainPick(t, steps[g.tstep].side, rng(100 + g.tstep), steps[g.tstep].zone); g.t = Array.from(t); g.tstep++;
     }
-    if (g.tstep >= SETUP.TERRAIN_ORDER.length) { g.phase = 'array'; const r = rng(200); g.eform = Math.floor(r() * 2); g.emirror = r() < 0.5; }
+    if (g.tstep >= steps.length) { g.phase = 'array'; const r = rng(200); g.eform = Math.floor(r() * 2); g.emirror = r() < 0.5; }
     save(); render();
   }
   function begin() {
@@ -312,7 +313,7 @@ onmessage = (ev) => {
     let h = `<rect width="1000" height="1000" fill="#ece2c8"/>`;
     for (let q = 0; q < 100; q++) { const [x, y] = xy(q); if ((rowOf(q) + colOf(q)) % 2 === 0) h += `<rect x="${x}" y="${y}" width="100" height="100" fill="#e2d5b5"/>`; }
     // the four middle rows, where terrain goes, are marked while the ground is laid
-    if (g.phase === 'ground') {  h += `<rect x="0" y="300" width="1000" height="400" fill="#b8913a" opacity=".12"/>`; }
+    if (g.phase === 'ground') { const st = SETUP.terrainSteps(rules())[g.tstep]; const own = st && st.zone === 'own'; h += `<rect x="0" y="${own ? 500 : 300}" width="1000" height="${own ? 500 : 400}" fill="#b8913a" opacity=".12"/>`; }
     const terr = s && (g.phase === 'play' || g.phase === 'over') ? s.t : g.t;
     for (let q = 0; q < 100; q++) if (terr[q]) { const [x, y] = xy(q); h += ART.terrain[TKEY[terr[q]]](x, y); }
     for (let i = 0; i <= 10; i++) h += `<path d="M${i * 100} 0 V1000 M0 ${i * 100} H1000" stroke="#5b4a32" stroke-width="${i % 10 ? 1 : 3}" opacity="${i % 10 ? .35 : .8}"/>`;
@@ -353,7 +354,8 @@ onmessage = (ev) => {
       else if (s.b[m.to]) h += `<circle cx="${x + 50}" cy="${y + 50}" r="44" fill="none" stroke="#8f2a20" stroke-width="7"/>`;
       else h += `<circle cx="${x + 50}" cy="${y + 50}" r="13" fill="#2b2118" opacity=".45"/>`;
     }
-    if (g.phase === 'ground' && SETUP.TERRAIN_ORDER[g.tstep] === g.player) for (let q = 0; q < 100; q++) if (SETUP.terrainRow(rowOf(q)) && !g.t[q]) { const [x, y] = xy(q); h += `<circle cx="${x + 50}" cy="${y + 50}" r="9" fill="#6b5434" opacity=".35"/>`; }
+    const step = g.phase === 'ground' ? SETUP.terrainSteps(rules())[g.tstep] : null;
+    if (step && step.side === g.player) for (let q = 0; q < 100; q++) if (SETUP.terrainOk(g.t, q, g.player, step.zone, g.kind)) { const [x, y] = xy(q); h += `<circle cx="${x + 50}" cy="${y + 50}" r="9" fill="#6b5434" opacity=".35"/>`; }
     // hit areas
     for (let q = 0; q < 100; q++) { const [x, y] = xy(q); h += `<rect data-q="${q}" x="${x}" y="${y}" width="100" height="100" fill="transparent"/>`; }
     B.innerHTML = h;
@@ -363,7 +365,8 @@ onmessage = (ev) => {
     const el = ev.target.closest('[data-q]'); if (!el) return;
     const q = +el.dataset.q;
     if (g.phase === 'ground') {
-      if (SETUP.TERRAIN_ORDER[g.tstep] !== g.player || !SETUP.terrainRow(rowOf(q)) || g.t[q]) return;
+      const step = SETUP.terrainSteps(rules())[g.tstep];
+      if (!step || step.side !== g.player || !SETUP.terrainOk(g.t, q, g.player, step.zone, g.kind)) return;
       g.t[q] = g.kind; g.tstep++; groundBots(); return;
     }
     if (g.phase !== 'play' || !s || s.side !== g.player || thinking) return;
@@ -398,11 +401,14 @@ onmessage = (ev) => {
           <div class="choices">${radio('over', 'false', g.over, 'Archers blocked by own troops')}${radio('over', 'true', g.over, 'Shoot over own troops')}</div>
           <div class="choices">${radio('counter', '', g.counter, 'No set bills')}${radio('counter', 'BM', g.counter, 'Set bills: billmen')}${radio('counter', 'BMMA', g.counter, 'Billmen and men-at-arms')}</div>
           <div class="choices">${radio('bm', 'pawn', g.bm, 'Billmen: 1 forward')}${radio('bm', 'line', g.bm, 'Billmen: 1 along a row or column')}</div>
+          <div class="choices">${radio('volley', 'false', g.volley, 'No volley')}${radio('volley', 'true', g.volley, 'Volley: paired longbows shoot 1 further')}</div>
+          <div class="choices">${radio('ha', 2, g.ha, 'Horse bow range 2')}${radio('ha', 1, g.ha, 'Horse bow range 1')}</div>
+          <div class="choices">${radio('own', 0, g.own, 'Terrain in the middle only')}${radio('own', 2, g.own, 'Plus 2 tiles in your own half')}</div>
           <p class="sub">v0.1 is the first choice in every row. In bot tests the Mongols win almost every game on v0.1. Set bills: Mongol cavalry that takes a piece and ends beside the chosen English foot is struck down.</p></div>
         <button class="primary" id="go">To the field</button>`;
     } else if (g.phase === 'ground') {
-      const mine = SETUP.TERRAIN_ORDER.slice(g.tstep).filter((x) => x === g.player).length;
-      h += `<h2>The ground</h2><p>Each side places 2 tiles in the four middle ranks, taking turns, England first. Tap a marked square.</p>
+      const steps = SETUP.terrainSteps(rules()), mine = steps.slice(g.tstep).filter((x) => x.side === g.player).length, st = steps[g.tstep];
+      h += `<h2>The ground</h2><p>${st && st.zone === 'own' ? 'Now 2 tiles each in your own half. Marsh can\'t go in the three ranks where your army forms up.' : 'Each side places 2 tiles in the four middle ranks, taking turns, England first.'} Tap a marked square.</p>
         <div class="group"><div class="label">Tile to place (${mine} left)</div><div class="choices">${[TER.WOODS, TER.MARSH, TER.HILL].map((k) => radio('kind', k, g.kind, TNAME[k][0].toUpperCase() + TNAME[k].slice(1), `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#ece2c8"/>${ART.terrain[TKEY[k]](0, 0)}</svg>`)).join('')}</div></div>
         <p class="sub">Woods block shots and stop cavalry. Marsh keeps cavalry out. A hill adds 1 to an archer's range.</p>`;
     } else if (g.phase === 'array') {
@@ -450,7 +456,7 @@ onmessage = (ev) => {
         if (g.counter && (typeOf(p) === T.BM || (g.counter === 'BMMA' && typeOf(p) === T.MA))) x += ' Set bills: Mongol cavalry that takes a piece and ends beside it is struck down.';
         return x;
       };
-      if (sel) h += `<div class="unitcard">${badgeSvg(sel)}<div><h3>${R.NAME[typeOf(sel)]} at ${name(ui.sel)}</h3><p>Moves: ${moveText(sel)}. Attacks: ${INFO[typeOf(sel)][1]}.${extra(sel)}${typeOf(sel) === T.HA && g.quiver > 0 ? ` Arrows: ${s.a[ui.sel]} of ${g.quiver}; refill by ending a move in your back two ranks or beside your Commander.` : ''}</p></div></div>`;
+      if (sel) h += `<div class="unitcard">${badgeSvg(sel)}<div><h3>${R.NAME[typeOf(sel)]} at ${name(ui.sel)}</h3><p>Moves: ${moveText(sel)}. Attacks: ${typeOf(sel) === T.LB ? `Shoot up to ${g.lb}${g.volley ? ' (1 more with a longbowman beside it)' : ''}` : typeOf(sel) === T.HA ? `Shoot up to ${g.ha}, then may step 1 square` : INFO[typeOf(sel)][1]}.${extra(sel)}${typeOf(sel) === T.HA && g.quiver > 0 ? ` Arrows: ${s.a[ui.sel]} of ${g.quiver}; refill by ending a move in your back two ranks or beside your Commander.` : ''}</p></div></div>`;
       else if (g.phase === 'play' && s.side === g.player) h += `<p class="sub">Tap one of your pieces to see where it can go. Red crosshairs are shots.</p>`;
       const lines = logLines();
       h += `<div class="log" id="log">${lines.map(([n, sd, t], i) => `<div><span>${i && lines[i - 1][0] === n ? '' : n + '.'}</span><span class="${sd ? 'm' : 'e'}">${esc(t)}</span></div>`).join('') || '<p class="sub">No moves yet.</p>'}</div>`;
@@ -469,6 +475,7 @@ onmessage = (ev) => {
     else if (el.name === 'lb') g.lb = +v; else if (el.name === 'quiver') g.quiver = +v; else if (el.name === 'over') g.over = v === 'true';
     else if (el.name === 'kind') g.kind = +v;
     else if (el.name === 'counter') g.counter = v; else if (el.name === 'bm') g.bm = v;
+    else if (el.name === 'volley') g.volley = v === 'true'; else if (el.name === 'ha') g.ha = +v; else if (el.name === 'own') g.own = +v;
     save(); render();
   });
   P.addEventListener('input', (ev) => { if (ev.target.id === 'notes') { g.notes = ev.target.value; save(); } });
@@ -484,7 +491,7 @@ onmessage = (ev) => {
     else if (b.id === 'tumen') { ui.tumen = !ui.tumen; render(); }
     else if (b.id === 'undo') undo();
     else if (b.id === 'copy') copyRecord();
-    else if (b.id === 'new') { token++; thinking = false; const keep = { player: g.player, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm }; g = Object.assign(fresh(), keep); s = null; lastMove = null; ui = { sel: -1, mode: '', shotTo: -1, tumen: false }; save(); render(); }
+    else if (b.id === 'new') { token++; thinking = false; const keep = { player: g.player, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm, volley: g.volley, ha: g.ha, own: g.own }; g = Object.assign(fresh(), keep); s = null; lastMove = null; ui = { sel: -1, mode: '', shotTo: -1, tumen: false }; save(); render(); }
   });
 
   // Take back to the last time it was your move at the start of a turn.
@@ -504,7 +511,7 @@ onmessage = (ev) => {
     const lines = logLines(); let out = [];
     out.push('War Chess playtest record', `Date: ${date}`,
       `You: ${SIDECAP[g.player]}. Enemy: ${SIDECAP[1 - g.player]}, ${STRENGTH.find((x) => x[0] === g.depth)[1]} (depth ${g.depth}). First move: ${SIDECAP[g.firstSide]}.`,
-      `Rules: longbow range ${g.lb}; ${g.quiver ? 'quiver of ' + g.quiver : 'no quivers'}; archers ${g.over ? 'shoot over' : 'blocked by'} own troops; ${g.counter ? 'set bills (' + (g.counter === 'BMMA' ? 'billmen and men-at-arms' : 'billmen') + ')' : 'no set bills'}; billmen move ${g.bm === 'line' ? '1 along a row or column' : '1 forward'}.`,
+      `Rules: longbow range ${g.lb}; ${g.quiver ? 'quiver of ' + g.quiver : 'no quivers'}; archers ${g.over ? 'shoot over' : 'blocked by'} own troops; ${g.counter ? 'set bills (' + (g.counter === 'BMMA' ? 'billmen and men-at-arms' : 'billmen') + ')' : 'no set bills'}; billmen move ${g.bm === 'line' ? '1 along a row or column' : '1 forward'}; ${g.volley ? 'volley' : 'no volley'}; horse bow range ${g.ha}; ${g.own ? '2 own-half tiles each' : 'middle tiles only'}.`,
       `Terrain: ${terr.join(', ') || 'none'}.${pits.length ? ' Pits dug: ' + pits.join(', ') + '.' : ''}`,
       `Formations: England, ${fm(0)}; Mongols, ${fm(1)}.`, '', 'Moves:');
     for (const [n, sd, t] of lines) { out.push(`${n}. ${SIDECAP[sd]}: ${t}`); }

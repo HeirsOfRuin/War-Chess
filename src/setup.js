@@ -39,12 +39,22 @@ function checkArmy(board, side) {
   for (const t of Object.keys(ARMY[side])) if ((got[t] || 0) !== ARMY[side][t]) throw new Error('army ' + side + ' type ' + R.NAME[t] + ' has ' + (got[t] || 0));
 }
 
-// The squares terrain may go on: the four middle rows, empty of terrain.
+// The squares terrain may go on. 'mid': the four middle rows. 'own': the side's own half (rows 0-4 for
+// England, 5-9 for the Mongols); marsh not in its three deployment rows, where it would trap its own cavalry.
 const terrainRow = (r) => r >= 3 && r <= 6;
+const deployRow = (r, side) => (side === 0 ? r <= 2 : r >= 7);
+function terrainOk(t, q, side, zone, kind) {
+  if (t[q]) return false;
+  const r = R.rowOf(q);
+  if (zone === 'mid') return terrainRow(r);
+  if (side === 0 ? r > 4 : r < 5) return false;
+  return !(kind === TER.MARSH && deployRow(r, side));
+}
 
 // One tile for one side, by the test policy (a stand-in for a player's choice): England wants woods or marsh
 // on a flank; the Mongols want a hill near the centre.
-function terrainPick(t, side, rng) {
+function terrainPick(t, side, rng, zone = 'mid') {
+  if (zone === 'own') return ownPick(t, side, rng);
   for (let tries = 0; tries < 50; tries++) {
     const r = 3 + Math.floor(rng() * 4);
     let c, kind;
@@ -55,7 +65,28 @@ function terrainPick(t, side, rng) {
   return -1;
 }
 // Each side places 2 tiles, taking turns, England first.
+// Own-half tiles, by the test policy: England puts woods on a flank of its line or a hill under its
+// archers' rows; the Mongols put a hill or woods in front of their line.
+function ownPick(t, side, rng) {
+  for (let tries = 0; tries < 50; tries++) {
+    let r, c, kind;
+    if (side === 0) {
+      if (rng() < 0.5) { kind = TER.WOODS; r = 2 + Math.floor(rng() * 3); c = rng() < 0.5 ? Math.floor(rng() * 2) : 8 + Math.floor(rng() * 2); }
+      else { kind = TER.HILL; r = 1 + Math.floor(rng() * 2); c = Math.floor(rng() * 10); }
+    } else { kind = rng() < 0.6 ? TER.HILL : TER.WOODS; r = 5 + Math.floor(rng() * 3); c = 2 + Math.floor(rng() * 6); }
+    const q = sq(r, c);
+    if (terrainOk(t, q, side, 'own', kind)) { t[q] = kind; return q; }
+  }
+  return -1;
+}
+// Each side places 2 tiles in the middle, taking turns, England first; then, if the rules say so, its own
+// tiles in its own half, taking turns again.
 const TERRAIN_ORDER = [0, 1, 0, 1];
-function placeTerrain(t, rng) { for (const side of TERRAIN_ORDER) terrainPick(t, side, rng); }
+function terrainSteps(rules) {
+  const steps = TERRAIN_ORDER.map((side) => ({ side, zone: 'mid' }));
+  for (let i = 0; i < ((rules && rules.ownTiles) || 0); i++) steps.push({ side: 0, zone: 'own' }, { side: 1, zone: 'own' });
+  return steps;
+}
+function placeTerrain(t, rng, rules) { for (const st of terrainSteps(rules)) terrainPick(t, st.side, rng, st.zone); }
 
-module.exports = { FORMATIONS, deploy, checkArmy, terrainRow, terrainPick, TERRAIN_ORDER, placeTerrain };
+module.exports = { FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };

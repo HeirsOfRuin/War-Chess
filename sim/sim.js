@@ -9,7 +9,7 @@ const { FORMATIONS, deploy, checkArmy, placeTerrain } = require('../src/setup.js
 function playGame(seed, depth, rules) {
   const rng = mulberry32(seed * 7919 + 13);
   const b = new Int8Array(100), t = new Int8Array(100);
-  placeTerrain(t, rng);
+  placeTerrain(t, rng, rules);
   deploy(b, 0, FORMATIONS[0][Math.floor(rng() * FORMATIONS[0].length)], rng() < 0.5);
   deploy(b, 1, FORMATIONS[1][Math.floor(rng() * FORMATIONS[1].length)], rng() < 0.5);
   checkArmy(b, 0); checkArmy(b, 1);
