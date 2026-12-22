@@ -204,13 +204,30 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
       s += `<path d="M50 14 V9" stroke="${GOLD}" stroke-width="2.4"/><circle cx="50" cy="8" r="2" fill="${GOLD}"/>`;
       return s;
     },
-    HK: () => `<path d="M14 88 L84 12" stroke="${DK}" stroke-width="5"/><path d="M14 88 L84 12" stroke="${IV}" stroke-width="3"/>
-      <path d="M78 18 L94 12 L86 20 L95 22 L79 26 Z" fill="#27457e" stroke="${GOLD}" stroke-width="1"/>
-      <path d="M62 22 L58 30 C46 31 34 42 30 52 L27 62 C29 68 36 68 40 63 L48 57 C50 66 52 74 55 84 L73 84 C70 68 70 50 72 40 C72 32 68 25 62 22 Z" fill="${GOLD}" stroke="${DK}" stroke-width="2"/>
-      <path d="M58 24 L62 13 L66 25" fill="${GOLD}" stroke="${DK}" stroke-width="1.6"/>
-      <path d="M58 30 C50 36 40 48 32 60" fill="none" stroke="#27457e" stroke-width="6" opacity=".9"/>
-      <path d="M57 32 C50 38 41 49 34 59" fill="none" stroke="${HI}" stroke-width="1" stroke-dasharray="2 2"/>
-      <circle cx="54" cy="38" r="2.3" fill="${DK}"/><path d="M68 30 C66 46 66 64 70 82" fill="none" stroke="${DK}" stroke-width="1" opacity=".5"/>`,
+    HK: () => {
+      // A destrier's head in profile, facing the foe: a steel chanfron on the face, an azure crinet over the neck.
+      let s = `<path d="M10 92 L90 8" stroke="${DK}" stroke-width="5"/><path d="M10 92 L90 8" stroke="${IV}" stroke-width="3"/>`;
+      s += `<path d="M84 14 L97 6 L91 16 L99 18 L86 22 Z" fill="#a8301f" stroke="${GOLD}" stroke-width="1"/>`;
+      const head = 'M42 92 C44 80 47 70 49 62 C42 67 34 69 28 67 C21 66 16 62 16 56 C16 51 20 47 26 41 L47 22 C51 18 56 16 61 17 C72 20 79 34 79 50 C79 66 77 80 77 92 Z';
+      s += `<path d="${head}" fill="${GOLD}" stroke="${DK}" stroke-width="2"/>`;
+      s += `<path d="M54 19 L55 7 L62 17 Z" fill="${GOLD}" stroke="${DK}" stroke-width="1.6"/><path d="M56 16 L56 10" stroke="${DK}" stroke-width=".8" opacity=".6"/>`;
+      // crinet: the cloth over the neck, scalloped along its front edge
+      let crinet = 'M60 18 C72 21 79 34 79 50 C79 66 77 80 77 92 L46 92';
+      const dags = [[47, 84], [49, 74], [51, 64], [53, 54], [55, 44], [57, 34], [59, 25]];
+      for (let i = 0; i < dags.length; i++) { const [x, y] = dags[i]; crinet += ` Q${x - 5} ${y + 2} ${x} ${y - 4}` + (i < dags.length - 1 ? ` L${x + 1} ${y - 6}` : ''); }
+      crinet += ' Z';
+      s += `<path d="${crinet}" fill="#27457e" stroke="${DK}" stroke-width="1.6"/>`;
+      s += `<path d="M64 26 C72 34 75 46 75 58" fill="none" stroke="${HI}" stroke-width="1.2" stroke-dasharray="2 2.4"/>`;
+      s += fleur(66, 46, .7) + fleur(66, 64, .7) + fleur(70, 80, .6);
+      // chanfron: the plate down the face, with a ridge and an eye-guard
+      s += `<path d="M50 21 L27 42 C23 46 22 50 24 53 L31 52 L58 28 Z" fill="#d9d6cc" stroke="${DK}" stroke-width="1.6"/>`;
+      s += `<path d="M53 24 L27 49" stroke="${DK}" stroke-width=".9" opacity=".55"/><path d="M48 25 L52 17" stroke="${DK}" stroke-width="1.4"/>`;
+      s += `<circle cx="42" cy="38" r="4.2" fill="#d9d6cc" stroke="${DK}" stroke-width="1.3"/><circle cx="42" cy="38" r="2" fill="${DK}"/>`;
+      // nostril, mouth, bridle
+      s += `<path d="M20 55 C21 53 23 53 23 55" fill="none" stroke="${DK}" stroke-width="1.4"/><path d="M17 61 C21 63 25 63 28 62" fill="none" stroke="${DK}" stroke-width="1.2"/>`;
+      s += `<path d="M27 62 L49 60" stroke="#a8301f" stroke-width="2.2"/><circle cx="27" cy="62" r="2" fill="${GOLD}" stroke="${DK}" stroke-width=".8"/>`;
+      return s;
+    },
     BM: () => {
       const bill = `<path d="M50 90 V30" stroke="${DK}" stroke-width="5"/><path d="M50 90 V30" stroke="${IV}" stroke-width="3"/>
         <path d="M50 32 L50 10 L57 20 L57 30 C63 30 66 26 69 21 C69 31 64 38 57 39 L50 40 Z" fill="${GOLD}" stroke="${DK}" stroke-width="1.6"/>
@@ -300,7 +317,7 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
 
   const UNITS = {
     E: [['C', 'Commander', 'The crown over Edward III’s quartered arms.'], ['LB', 'Longbowmen', 'A tall self bow, arrow nocked, sheaf in reserve. Shoots 3.'],
-        ['MA', 'Men-at-arms', 'A bascinet with a pointed visor and mail aventail.'], ['HK', 'Household knights', 'A barded horse and a lance with a forked pennon.'],
+        ['MA', 'Men-at-arms', 'A bascinet with a pointed visor and mail aventail.'], ['HK', 'Household knights', 'A destrier in a steel chanfron and an azure crinet, behind a lance.'],
         ['BM', 'Billmen', 'Crossed bills: the hooked English polearm.']],
     M: [['C', 'Commander', 'The sülde, the horsetail standard, under a trident finial.'], ['KS', 'Keshig', 'A guardsman’s helmet with plume and lamellar neck guard.'],
         ['HA', 'Horse archers', 'The short, double-curved bow with turned-back tips. Shoots 2, then steps.'], ['HL', 'Heavy lancers', 'Crossed hooked lances with horsehair tassels.'],
@@ -351,9 +368,22 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
       return s;
     },
     pit: (x, y) => {
-      let s = `<path d="M${x + 22} ${y + 34} Q${x + 50} ${y + 22} ${x + 78} ${y + 34} Q${x + 84} ${y + 60} ${x + 74} ${y + 74} Q${x + 50} ${y + 84} ${x + 26} ${y + 74} Q${x + 16} ${y + 56} ${x + 22} ${y + 34}Z" fill="#3b2c1c" stroke="${INK}" stroke-width="2"/>`;
-      s += `<path d="M${x + 28} ${y + 40} Q${x + 50} ${y + 32} ${x + 72} ${y + 40}" stroke="#7a6243" stroke-width="2" fill="none"/>`;
-      for (const dx of [32, 42, 52, 62, 70]) s += `<path d="M${x + dx} ${y + 74} L${x + dx + 2} ${y + 52}" stroke="#c9a66a" stroke-width="2.2" stroke-linecap="round"/>`;
+      // A dug pit seen from above: thrown-up spoil around the rim, a dark hole with its far wall in light,
+      // stake points in the bottom, and brushwood laid over one side to hide it.
+      let s = '';
+      // the spoil bank: one ring of thrown earth, shaded with short ink strokes running outward, as the hill is
+      s += `<ellipse cx="${x + 50}" cy="${y + 54}" rx="42" ry="38" fill="#c9b07a" opacity=".55"/>`;
+      for (let i = 0; i < 44; i++) {
+        const a = (i / 44) * Math.PI * 2, w = 1 + .12 * Math.sin(i * 1.7);
+        const x1 = x + 50 + Math.cos(a) * 33 * w, y1 = y + 54 + Math.sin(a) * 30 * w, x2 = x + 50 + Math.cos(a) * 41, y2 = y + 54 + Math.sin(a) * 37;
+        s += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${INK}" stroke-width="1.1" opacity=".65"/>`;
+      }
+      const rim = `M${x + 24} ${y + 36} C${x + 34} ${y + 26} ${x + 64} ${y + 25} ${x + 76} ${y + 35} C${x + 84} ${y + 46} ${x + 82} ${y + 66} ${x + 72} ${y + 74} C${x + 58} ${y + 82} ${x + 38} ${y + 81} ${x + 28} ${y + 73} C${x + 18} ${y + 63} ${x + 17} ${y + 45} ${x + 24} ${y + 36} Z`;
+      s += `<path d="${rim}" fill="#2a1e12" stroke="${INK}" stroke-width="2.2"/>`;
+      s += `<path d="M${x + 27} ${y + 39} C${x + 38} ${y + 31} ${x + 62} ${y + 30} ${x + 73} ${y + 38} C${x + 66} ${y + 44} ${x + 36} ${y + 45} ${x + 27} ${y + 39} Z" fill="#8a6c45"/>`;
+      for (let i = 0; i < 9; i++) s += `<path d="M${x + 31 + i * 5} ${y + 35 + Math.abs(i - 4) * .4} l1 6" stroke="${INK}" stroke-width="1" opacity=".7"/>`;
+      for (const [dx, dy] of [[36, 60], [46, 66], [56, 58], [64, 66], [42, 54], [54, 70]]) s += `<path d="M${x + dx - 2.4} ${y + dy + 3} L${x + dx} ${y + dy - 4} L${x + dx + 2.4} ${y + dy + 3} Z" fill="#d8bd86" stroke="${INK}" stroke-width=".6"/>`;
+      for (const [x1, y1, x2, y2] of [[16, 58, 46, 84], [22, 54, 54, 82], [30, 56, 60, 80], [14, 66, 38, 88], [20, 72, 64, 72]]) s += `<path d="M${x + x1} ${y + y1} L${x + x2} ${y + y2}" stroke="#6b5434" stroke-width="2" stroke-linecap="round"/><path d="M${x + (x1 + x2) / 2} ${y + (y1 + y2) / 2} l3 -4" stroke="#6b5434" stroke-width="1.2" stroke-linecap="round"/>`;
       return s;
     },
   };
