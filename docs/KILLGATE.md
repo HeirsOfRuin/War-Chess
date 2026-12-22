@@ -135,3 +135,34 @@ Who kills, per game (24 games each, seeds 5000-5023):
    a person may place them better than the policy does.
 5. 35% ±12 is at the bottom edge of an even game. The next round is the samurai (unmeasured)
    on the v0.2 candidate rules.
+
+## Round 7 (2026-12-22): the samurai, depth 2, 60 games per row
+
+v0.2 candidate = set bills (billmen, on capture) + shooting over friends + longbow range 4.
+The samurai are side 0 against the Mongols and side 1 against England.
+
+| Matchup | Rules | Result | Kills a game | Value left |
+|---|---|---|---|---|
+| Samurai v Mongols | v0.1 | Samurai 33% ±12 | 1.4 / 4.7 | 20.7/42 · 22.4/41 |
+| Samurai v Mongols | v0.2 | Samurai 42% ±12 | 2.5 / 5.4 | 20.0/42 · 20.6/41 |
+| England v samurai | v0.1 | England 0% ±0, samurai 97% ±5, 2 draws | 3.2 / 8.1 | 16.6/42 · 29.3/42 |
+| England v samurai | v0.2 | England 70% ±12 | 8.9 / 6.0 | 24.1/42 · 17.7/42 |
+
+### Findings
+1. **The samurai are not too strong.** Eight games at depth 1 had them winning 7 of 8; at depth
+   2 they lose to the Mongols under both rule sets (33% and 42%, the second within the noise of
+   even). Small samples against the weakest bot mislead; the earlier warning is withdrawn.
+2. **The v0.2 longbow swings England against the samurai from 0% to 70%.** A 4-square longbow
+   outranges the mounted warrior's 3, and shooting over friends lets six longbows fire through
+   the bills. Against the Mongols the same change only brings England to 35%. The longbow is
+   now the strongest single lever in the game; any further change to it moves two matchups.
+3. **At v0.2 the triangle runs one way:** Mongols beat England (65%), England beats the samurai
+   (70%), the Mongols edge the samurai (58%, not significant). The Mongols are the strongest
+   army in both their matchups.
+4. The samurai built about 1.6 walls a game of their 2 (the "digs" counter counts both
+   doctrines). The wall is used, so it is not inert; whether it changes results is not yet
+   measured (an ablation with walls set to 0 is the next check).
+
+Fix in this round: `sim/run.js` now names the armies in its summary line; it printed side 0
+as "England" and side 1 as "Mongols" whatever the armies were. The raw lines above were read
+by side.

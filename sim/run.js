@@ -8,9 +8,10 @@ Promise.all(jobs).then(parts => {
   const pc = (k) => { const p = k / N, e = 1.96 * Math.sqrt(p * (1 - p) / N); return (100 * p).toFixed(0) + '% ±' + (100 * e).toFixed(0); };
   const cnt = (f) => g.filter(f).length;
   const reasons = {}; g.forEach(x => reasons[x.reason] = (reasons[x.reason] || 0) + 1);
+  const A = (JSON.parse(over).armies || ['ENG', 'MON']), W = { ENG: 42, MON: 41, JPN: 42 }, NM = { ENG: 'England', MON: 'Mongols', JPN: 'Samurai' };
   const avg = (f) => (g.reduce((a, x) => a + f(x), 0) / N).toFixed(1);
-  console.log(`${label} | n=${N} depth=${depth} | England ${pc(cnt(x => x.winner === 0))}  Mongols ${pc(cnt(x => x.winner === 1))}  draw ${pc(cnt(x => x.winner === 2))}` +
-    ` | ends ${JSON.stringify(reasons)} | plies ${avg(x => x.plies)} | value left E ${avg(x => x.left[0])}/42 M ${avg(x => x.left[1])}/41` +
-    ` | shots E ${avg(x => x.stats.shots[0])} M ${avg(x => x.stats.shots[1])} steps ${avg(x => x.stats.steps)} tumen ${avg(x => x.stats.tumen)} digs ${avg(x => x.stats.digs)}` +
+  console.log(`${label} | n=${N} depth=${depth} | ${NM[A[0]]} ${pc(cnt(x => x.winner === 0))}  ${NM[A[1]]} ${pc(cnt(x => x.winner === 1))}  draw ${pc(cnt(x => x.winner === 2))}` +
+    ` | ends ${JSON.stringify(reasons)} | plies ${avg(x => x.plies)} | value left ${A[0]} ${avg(x => x.left[0])}/${W[A[0]]} ${A[1]} ${avg(x => x.left[1])}/${W[A[1]]}` +
+    ` | shots ${A[0]} ${avg(x => x.stats.shots[0])} ${A[1]} ${avg(x => x.stats.shots[1])} steps ${avg(x => x.stats.steps)} tumen ${avg(x => x.stats.tumen)} digs ${avg(x => x.stats.digs)}` +
     ` | first-mover wins ${pc(cnt(x => x.winner === x.first))}`);
 });
