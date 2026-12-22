@@ -16,7 +16,7 @@ function playGame(seed, depth, rules) {
   const first = seed % 2; // alternate who moves first
   let s = R.newState(b, t, first, rules);
   const bots = [makeSearch(rules, { depth, seed: seed * 3 + 1, noise: 30 }), makeSearch(rules, { depth, seed: seed * 3 + 2, noise: 30 })];
-  const stats = { shots: [0, 0], digs: 0, tumen: 0, steps: 0, by: {}, lost: {} };
+  const stats = { shots: [0, 0], digs: 0, tumen: 0, steps: 0, by: {}, lost: {}, struck: 0 };
   while (s.winner < 0) {
     const pick = bots[s.side].choose(s);
     if (!pick) { if (s.bonus >= 0) { s = pass(s); continue; } s.winner = 2; s.reason = 'stalemate'; break; }
@@ -29,6 +29,7 @@ function playGame(seed, depth, rules) {
       stats.by[att] = (stats.by[att] || 0) + 1; stats.lost[vic] = (stats.lost[vic] || 0) + 1;
     }
     s = R.play(s, m, rules);
+    if (s.struck) stats.struck++;
   }
   return { seed, first, winner: s.winner, reason: s.reason, plies: s.ply, left: [R.armyValue(s.b, 0), R.armyValue(s.b, 1)], stats };
 }

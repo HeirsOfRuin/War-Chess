@@ -72,3 +72,37 @@ Keshig 2.2, longbow shots 1.3, everything English else under 1. England loses bi
    Quivers never run dry, so adding range 4 to them measures range 4 again (7% ±6,
    round 3). Quivers stay in the code as a playtest switch until a cavalry fix is
    measured; if they still change nothing then, they are removed.
+
+## Round 5 (2026-12-22): set bills and billmen movement, depth 2, 60 games per row
+
+| Variant | England | Mongols | Ends (rout / Commander) | Value left E / M | Shots E / M |
+|---|---|---|---|---|---|
+| v0.1 (round 2, for comparison) | 0% ±0 | 100% ±0 | 32 / 28 | 20.3/42 · 33.4/41 | 0.7 / 4.0 |
+| Set bills: billmen, on capture | 0% ±0 | 100% ±0 | 42 / 18 | 17.6/42 · 27.7/41 | 1.3 / 6.7 |
+| Set bills: billmen and men-at-arms, on capture | 5% ±6 | 95% ±6 | 48 / 12 | 17.6/42 · 25.7/41 | 1.4 / 6.9 |
+| Set bills: billmen, any move | 0% ±0 | 100% ±0 | 43 / 17 | 17.6/42 · 27.3/41 | 1.4 / 6.6 |
+| Billmen move along a row or column | 0% ±0 | 100% ±0 | 38 / 22 | 18.9/42 · 31.3/41 | 0.7 / 4.8 |
+| Set bills (billmen, on capture) + line move | 7% ±6 | 93% ±6 | 43 / 17 | 18.4/42 · 26.1/41 | 1.6 / 5.9 |
+| Set bills (both, any move) + line move | 12% ±8 | 88% ±8 | 45 / 15 | 18.0/42 · 22.9/41 | 2.2 / 6.5 |
+
+Who kills, per game (24 games each, seeds 5000-5023):
+
+| Rules | Riders struck down | Lancer captures | Keshig captures | Horse-archer shots that kill | Longbow shots that kill | Billmen lost |
+|---|---|---|---|---|---|---|
+| v0.1 | 0 | 3.6 | 2.2 | 5.3 | 1.3 | 4.4 |
+| Set bills (billmen, on capture) | 0.04 | 2.3 | 2.0 | 6.5 | 1.5 | 4.8 |
+| Strongest combination | 0.46 | 2.7 | 2.1 | 6.5 | 2.0 | 5.3 |
+
+### Findings
+1. **Set bills works as a threat, not as a weapon.** It strikes a rider down 0.04 times a
+   game: the Mongol bot simply stops charging next to bills. Lancer captures fall from 3.6
+   to 2.3 a game and the Mongols end 4 to 8 points weaker. The rule changes play; it is
+   not inert.
+2. **The Mongols replace the charge with the bow.** Horse-archer kills rise from 5.3 to 6.5
+   a game; billmen are still the first to die (4.8 a game), shot from 2 squares away.
+3. **The real fault is the exchange of shots: about 6.5 Mongol kills to 1.5 English.** The
+   longbow outranges the horse bow on paper (3 against 2), but longbowmen stand behind their
+   own front, and horse archers shoot that front from outside the longbow's reach. Fixing the
+   charge exposed it.
+4. Billmen movement alone changes little (0% ±0); it helps a little with set bills (7% ±6).
+   The strongest combination reaches 12% ±8: better, nowhere near even.
