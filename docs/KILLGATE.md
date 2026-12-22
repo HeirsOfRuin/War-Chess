@@ -166,3 +166,26 @@ The samurai are side 0 against the Mongols and side 1 against England.
 Fix in this round: `sim/run.js` now names the armies in its summary line; it printed side 0
 as "England" and side 1 as "Mongols" whatever the armies were. The raw lines above were read
 by side.
+
+## Round 8 (2026-12-22): mounted warriors at range 4, and the wall ablation
+
+v0.2 (set bills, longbow range 4, shooting over own troops) with the mounted warrior's bow
+at range 4 (was 3). Depth 2, 60 games per row.
+
+| Matchup | Range 3 (round 7) | Range 4 | Range 4, no walls |
+|---|---|---|---|
+| Samurai v Mongols | Samurai 42% ±12 | **Samurai 68% ±12** | Samurai 65% ±12 |
+| England v samurai | England 70% ±12 | **England 5% ±6** (samurai 90% ±8) | England 5% ±6 (samurai 93% ±6) |
+
+Kills a game at range 4: samurai 4.2 to the Mongols' 4.2; samurai 9.8 to England's 4.4.
+
+### Findings
+1. **Range 4 overshoots.** One square of range moves England v samurai from 70% to 5%:
+   the riders now match the longbow's reach, ride, and take. Rejected; the rider stays at 3.
+   The fix for England v samurai at v0.2 has to be smaller than a whole square.
+2. **The wall changes nothing measured.** Removing it moved the results by 3 points (within
+   ±12) in both matchups, while the bot built about 1.5 walls a game. Under the project's
+   rule, an inert part is redesigned or removed. Before deciding: this was measured where
+   the samurai already dominate; round 9 repeats the ablation at range 3, and the bot's
+   wall placement (anywhere next to its foot in its own half) may be the cause rather than
+   the rule.
