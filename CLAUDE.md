@@ -1,0 +1,20 @@
+# War Chess (working title): working rules
+
+- Read `docs/SPEC.md` first in every new session (the rules and every decision in the
+  author's words), then `docs/KILLGATE.md` (what the numbers showed). Do not re-derive
+  either from chat.
+- Built with the HeirsOfRuin game-building skills (`Game-Workshop/skills/`). Read
+  `game-building/SKILL.md` before writing game logic.
+- The rules are `src/war.js`, pure: no DOM, no `Math.random`. The bot and the batch
+  runner are `sim/`. `node sim/run.js <games> <depth> <label> '<rules JSON>'` runs a
+  variant on four cores.
+- When a result surprises, check the bot before the design. Round 1 read 160 draws out
+  of 160; the search was scoring every win as a loss.
+- After any change to the rules or their numbers, re-run the gate and put the numbers,
+  with their run counts and ± error, in the commit message and in `docs/KILLGATE.md`.
+- A part that changes nothing is redesigned or removed, never excused.
+- History is from memory until checked; say so beside the claim.
+- Art direction is `art/direction.html`: each army in its own period's art.
+- Decisions go in the SPEC's dated table with the author's words quoted.
+- Scratch files are `tools/_*` or `*.tmp.*` and are never committed.
+- Do not open a pull request unless the author asks.

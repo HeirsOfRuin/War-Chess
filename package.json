@@ -1,0 +1,9 @@
+{
+  "name": "war-chess",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chess as the base for a strategy game with historical armies.",
+  "scripts": {
+    "gate": "node sim/run.js 60 2 v0.1 {}"
+  }
+}

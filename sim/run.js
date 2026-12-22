@@ -1,0 +1,16 @@
+// node run.js <games> <depth> <label> <rulesJSON>  -> runs on 4 processes, prints a summary
+const { execFile } = require('child_process');
+const [n, depth, label, over = '{}'] = process.argv.slice(2);
+const per = Math.ceil(n / 4); const jobs = [];
+for (let k = 0; k < 4; k++) jobs.push(new Promise((ok, no) => execFile('node', [require('path').join(__dirname, 'sim.js'), per, 1000 + k * per, depth, over], { maxBuffer: 1e8 }, (e, out) => e ? no(e) : ok(JSON.parse(out)))));
+Promise.all(jobs).then(parts => {
+  const g = parts.flat(), N = g.length;
+  const pc = (k) => { const p = k / N, e = 1.96 * Math.sqrt(p * (1 - p) / N); return (100 * p).toFixed(0) + '% ±' + (100 * e).toFixed(0); };
+  const cnt = (f) => g.filter(f).length;
+  const reasons = {}; g.forEach(x => reasons[x.reason] = (reasons[x.reason] || 0) + 1);
+  const avg = (f) => (g.reduce((a, x) => a + f(x), 0) / N).toFixed(1);
+  console.log(`${label} | n=${N} depth=${depth} | England ${pc(cnt(x => x.winner === 0))}  Mongols ${pc(cnt(x => x.winner === 1))}  draw ${pc(cnt(x => x.winner === 2))}` +
+    ` | ends ${JSON.stringify(reasons)} | plies ${avg(x => x.plies)} | value left E ${avg(x => x.left[0])}/42 M ${avg(x => x.left[1])}/41` +
+    ` | shots E ${avg(x => x.stats.shots[0])} M ${avg(x => x.stats.shots[1])} steps ${avg(x => x.stats.steps)} tumen ${avg(x => x.stats.tumen)} digs ${avg(x => x.stats.digs)}` +
+    ` | first-mover wins ${pc(cnt(x => x.winner === x.first))}`);
+});

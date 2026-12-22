@@ -1,0 +1,389 @@
+<title>War Chess Art</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: one reading column; the board sample, then a unit sheet per army, then terrain. */
+:root {
+  --ground: #efe6d2;          /* vellum */
+  --ground-2: #e6dabf;
+  --ink: #2b2118;             /* iron-gall ink */
+  --ink-soft: #6a5a45;
+  --rule: #c9b893;
+  --gold: #b8913a;
+  --gold-hi: #e2c06a;
+  --ivory: #f3ead2;
+  --eng-field: #8f2a20;       /* gules */
+  --eng-band: #5a1712;
+  --eng-azure: #27457e;
+  --mon-field: #24497a;       /* lapis */
+  --mon-band: #122746;
+  --mon-verm: #c2482b;        /* vermilion */
+  --sq-a: #ece2c8;
+  --sq-b: #e2d5b5;
+  --font-display: "Alegreya SC", "Iowan Old Style", Georgia, serif;
+  --font-body: "Alegreya", "Iowan Old Style", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #1e1914; --ground-2: #26201a; --ink: #ecdfc4; --ink-soft: #b3a183; --rule: #4a3f31;
+    --sq-a: #d9ccae; --sq-b: #cbbb98;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #1e1914; --ground-2: #26201a; --ink: #ecdfc4; --ink-soft: #b3a183; --rule: #4a3f31;
+  --sq-a: #d9ccae; --sq-b: #cbbb98;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px;
+}
+main { max-width: 980px; margin: 0 auto; display: grid; gap: 48px; }
+header { display: grid; gap: 8px; max-width: 68ch; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 6vw, 52px); line-height: 1; margin: 0; letter-spacing: .02em; text-wrap: balance; }
+h1 span { color: var(--eng-field); }
+:root:not([data-theme="light"]) h1 span { color: var(--gold); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) h1 span { color: var(--eng-field); } }
+:root[data-theme="light"] h1 span { color: var(--eng-field); }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: 26px; margin: 0; letter-spacing: .02em; text-wrap: balance; }
+h3 { font-family: var(--font-display); font-weight: 500; font-size: 19px; margin: 0; }
+p { margin: 0; max-width: 68ch; text-wrap: pretty; }
+.eyebrow { font-family: var(--font-display); font-size: 14px; letter-spacing: .14em; color: var(--ink-soft); }
+.lede { font-size: 19px; }
+.note { font-size: 14px; color: var(--ink-soft); font-style: italic; }
+section { display: grid; gap: 18px; min-width: 0; }
+.rule { height: 1px; background: var(--rule); }
+
+.boardwrap { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px; align-items: start; }
+@media (max-width: 760px) { .boardwrap { grid-template-columns: minmax(0, 1fr); } }
+.board { width: 100%; max-width: 640px; aspect-ratio: 1; display: block; border-radius: 4px; box-shadow: 0 1px 0 var(--rule), 0 12px 30px rgba(40, 25, 10, .18); }
+.legend { display: grid; gap: 12px; font-size: 15px; }
+.legend div { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
+.legend svg { width: 28px; height: 28px; }
+
+.army { display: grid; gap: 16px; }
+.army-head { display: grid; gap: 6px; }
+.palette { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-soft); }
+.chip i { width: 18px; height: 18px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,.25); }
+.units { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.unit { display: grid; gap: 8px; justify-items: center; text-align: center; padding: 14px 10px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--ground-2); }
+.unit svg.big { width: 128px; height: 128px; }
+.unit .small { display: flex; gap: 6px; align-items: center; }
+.unit .small svg { width: 40px; height: 40px; }
+.unit .small span { font-size: 12px; color: var(--ink-soft); }
+.unit h3 { line-height: 1.15; }
+.unit p { font-size: 14px; color: var(--ink-soft); }
+.terrain { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.terrain figure { margin: 0; display: grid; gap: 6px; }
+.terrain svg { width: 100%; aspect-ratio: 1; border-radius: 4px; border: 1px solid var(--rule); }
+.terrain figcaption { font-size: 14px; }
+.terrain figcaption b { font-family: var(--font-display); font-weight: 500; }
+ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-width: 68ch; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="enamelE" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#b23a2c"/><stop offset=".7" stop-color="#8f2a20"/><stop offset="1" stop-color="#6e1d16"/></radialGradient>
+    <radialGradient id="enamelM" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3563a0"/><stop offset=".7" stop-color="#24497a"/><stop offset="1" stop-color="#18355c"/></radialGradient>
+    <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d68a"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8d6a24"/></linearGradient>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="6" stroke="#5b4a32" stroke-width="1" opacity=".35"/></pattern>
+  </defs>
+  <g id="symbols"></g>
+</svg>
+
+<main>
+  <header>
+    <div class="eyebrow">War Chess · art direction, draft 1</div>
+    <h1>Every army drawn <span>in its own hand</span></h1>
+    <p class="lede">Each army is drawn in the art of its own time and place. England looks like a page from a fourteenth-century English manuscript: heraldic red, blue and gold, and Gothic ornament. The Mongols look like a page of Ilkhanid Persian painting: lapis blue, vermilion and cloud-scroll borders. The board is a campaign map drawn in ink on vellum.</p>
+    <p class="note">Sources named on this page are from memory and will be checked before the art is final.</p>
+  </header>
+
+  <section>
+    <h2>The field</h2>
+    <div class="boardwrap">
+      <svg class="board" id="board" viewBox="0 0 1000 1000" role="img" aria-label="Sample battlefield: England at the bottom, the Mongols at the top, woods, marsh, a hill and a dug pit."></svg>
+      <div class="legend">
+        <div><svg viewBox="0 0 28 28"><line x1="3" y1="25" x2="25" y2="3" stroke="#c2482b" stroke-width="2.5" stroke-dasharray="4 3"/></svg><span>A shot: a dashed vermilion line from archer to target, drawn when you aim, so range and blocking are always visible.</span></div>
+        <div><svg viewBox="0 0 28 28"><rect x="3" y="3" width="22" height="22" fill="none" stroke="#b8913a" stroke-width="2.5"/></svg><span>Selection and reach: gilt frames, like the ruled borders of a manuscript page.</span></div>
+        <div><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="none" stroke="#2b2118" stroke-width="2"/><path d="M8 14h12M14 8v12" stroke="#2b2118" stroke-width="2"/></svg><span>Terrain is drawn in ink, as a mapmaker would draw it, so it reads as ground, not as a game piece.</span></div>
+        <p class="note">Sample position, mid-game. The English line holds behind a pit; Mongol horse archers probe the flank.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section class="army" id="england">
+    <div class="army-head">
+      <div class="eyebrow">England, about 1346</div>
+      <h2>Gothic manuscript and heraldry</h2>
+      <p>Red enamel with gilt borders, set with small four-lobed flowers like those in the margins of a Gothic manuscript. The Commander carries Edward III's arms: the French fleurs-de-lis quartered with the English lions, the arms he took up in 1340.</p>
+      <div class="palette">
+        <span class="chip"><i style="background:#8f2a20"></i>Gules</span>
+        <span class="chip"><i style="background:#27457e"></i>Azure</span>
+        <span class="chip"><i style="background:#c9a24a"></i>Or</span>
+        <span class="chip"><i style="background:#f3ead2"></i>Vellum</span>
+      </div>
+    </div>
+    <div class="units" id="unitsE"></div>
+  </section>
+
+  <section class="army" id="mongols">
+    <div class="army-head">
+      <div class="eyebrow">The Mongols, 13th century</div>
+      <h2>Ilkhanid painting</h2>
+      <p>Lapis enamel with a gilt border of cloud-collar lobes, a motif common across Mongol-era art from China to Persia. The Commander carries the sülde, the horsetail standard. Vermilion accents echo the reds of Ilkhanid illustrated histories.</p>
+      <div class="palette">
+        <span class="chip"><i style="background:#24497a"></i>Lapis</span>
+        <span class="chip"><i style="background:#c2482b"></i>Vermilion</span>
+        <span class="chip"><i style="background:#c9a24a"></i>Gold</span>
+        <span class="chip"><i style="background:#f3ead2"></i>Horsehair white</span>
+      </div>
+    </div>
+    <div class="units" id="unitsM"></div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section>
+    <h2>Terrain</h2>
+    <div class="terrain" id="terrain"></div>
+  </section>
+
+  <section>
+    <h2>Rules the art follows</h2>
+    <ul class="principles">
+      <li><b>Shape before detail.</b> Each unit has one bold emblem that reads at 40 pixels, the size of a square on a phone. The fine work (borders, mail, horsehair) rewards a closer look and never carries information.</li>
+      <li><b>Colour is the side.</b> Red and gold is always England; lapis and gold is always the Mongols. No unit within an army is told apart by colour alone.</li>
+      <li><b>Bows tell the story.</b> The English longbow is a single tall stave; the Mongol bow is a short double-curved bow with turned-back tips. The two shapes are the matchup.</li>
+      <li><b>The ground is ink, the armies are enamel.</b> Terrain never looks like a piece.</li>
+      <li><b>One quiet moment of motion.</b> A shot draws its line and the target fades. Nothing bounces.</li>
+    </ul>
+    <p class="note">Next: the samurai in the style of the Mongol Invasion Scrolls (c. 1293), which painted both sides of that war.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const GOLD = 'url(#goldG)', HI = '#e9cf82', IV = '#f3ead2', DK = '#2a160e';
+
+  // ---------- emblems, drawn in a 100x100 box ----------
+  const fleur = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -6 C2 -4 2 -1 0 1 C-2 -1 -2 -4 0 -6Z M0 1 C3 -2 6 -1 5 2 C4 0 2 1 0 3 M0 1 C-3 -2 -6 -1 -5 2 C-4 0 -2 1 0 3 M-3 3 H3 M0 3 V6" fill="${HI}" stroke="${HI}" stroke-width=".6"/></g>`;
+  const lion = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-7 1 C-6 -2 -2 -2 2 -1 L4 -4 L6 -3 L5 -1 C7 -1 7 1 6 2 L4 2 L4 4 L3 4 L2 2 L-3 2 L-3 4 L-4 4 L-5 2 C-7 3 -9 1 -10 -2 C-8 0 -7 0 -7 1Z" fill="${HI}"/></g>`;
+  const E = {
+    C: () => {
+      let s = `<path d="M30 33 L30 20 L37 27 L43 15 L50 25 L57 15 L63 27 L70 20 L70 33 Z" fill="${GOLD}" stroke="${DK}" stroke-width="1.5"/>`;
+      s += [30, 43, 50, 57, 70].map((x, i) => `<circle cx="${x}" cy="${[20, 15, 25, 15, 20][i]}" r="2.2" fill="${IV}" stroke="${DK}" stroke-width=".8"/>`).join('');
+      s += `<rect x="30" y="30" width="40" height="4" fill="${DK}" opacity=".35"/>`;
+      s += `<clipPath id="shq"><path d="M33 37 H67 V57 C67 70 59 78 50 83 C41 78 33 70 33 57 Z"/></clipPath>`;
+      s += `<g clip-path="url(#shq)"><rect x="33" y="37" width="17" height="23" fill="#27457e"/><rect x="50" y="37" width="17" height="23" fill="#a8301f"/><rect x="33" y="60" width="17" height="24" fill="#a8301f"/><rect x="50" y="60" width="17" height="24" fill="#27457e"/>`;
+      s += fleur(37, 43, .55) + fleur(45, 43, .55) + fleur(41, 52, .55) + fleur(55, 67, .55) + fleur(62, 67, .55) + fleur(58, 76, .5);
+      s += lion(59, 42, .62) + lion(59, 49, .62) + lion(59, 56, .62) + lion(42, 64, .55) + lion(42, 71, .55) + lion(43, 78, .45) + `</g>`;
+      s += `<path d="M33 37 H67 V57 C67 70 59 78 50 83 C41 78 33 70 33 57 Z" fill="none" stroke="${GOLD}" stroke-width="2.6"/><path d="M50 37 V83 M33 60 H67" stroke="${GOLD}" stroke-width="1.2"/>`;
+      return s;
+    },
+    LB: () => `<path d="M40 12 Q66 50 40 88" fill="none" stroke="${DK}" stroke-width="8" stroke-linecap="round"/><path d="M40 12 Q66 50 40 88" fill="none" stroke="${GOLD}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M40 13 L40 87" stroke="${IV}" stroke-width="1.4"/>
+      <path d="M33 50 H78" stroke="${IV}" stroke-width="3"/><path d="M82 50 L71 44 L73 50 L71 56 Z" fill="${GOLD}" stroke="${DK}" stroke-width="1"/>
+      <path d="M33 50 l6 -5 M37 50 l6 -5 M33 50 l6 5 M37 50 l6 5" stroke="${IV}" stroke-width="1.6"/>
+      <path d="M22 30 L30 70 M25 29 L33 69 M19 31 L27 71" stroke="${GOLD}" stroke-width="2"/><path d="M18 28 l4 -5 M21 27 l4 -5 M24 26 l4 -5" stroke="${IV}" stroke-width="1.6"/>`,
+    MA: () => {
+      let s = `<path d="M50 14 C64 26 68 44 67 60 L33 60 C32 44 36 26 50 14 Z" fill="${GOLD}" stroke="${DK}" stroke-width="2"/>`;
+      s += `<path d="M50 34 C60 36 70 42 76 48 C70 52 60 56 50 57 Z" fill="${HI}" stroke="${DK}" stroke-width="1.8"/>`; // hounskull visor
+      s += `<path d="M56 44 H70 M57 49 H72" stroke="${DK}" stroke-width="1.6"/>`;
+      for (let x = 58; x < 70; x += 3) s += `<circle cx="${x}" cy="53" r=".7" fill="${DK}"/>`;
+      s += `<path d="M33 60 C33 70 37 78 50 80 C63 78 67 70 67 60 Z" fill="#c9c4b4" stroke="${DK}" stroke-width="1.8"/>`; // aventail
+      for (let r = 0; r < 4; r++) for (let x = 36 + (r % 2) * 2; x < 66; x += 4) s += `<circle cx="${x}" cy="${63 + r * 4}" r="1.3" fill="none" stroke="${DK}" stroke-width=".7" opacity=".7"/>`;
+      s += `<path d="M50 14 V9" stroke="${GOLD}" stroke-width="2.4"/><circle cx="50" cy="8" r="2" fill="${GOLD}"/>`;
+      return s;
+    },
+    HK: () => `<path d="M14 88 L84 12" stroke="${DK}" stroke-width="5"/><path d="M14 88 L84 12" stroke="${IV}" stroke-width="3"/>
+      <path d="M78 18 L94 12 L86 20 L95 22 L79 26 Z" fill="#27457e" stroke="${GOLD}" stroke-width="1"/>
+      <path d="M62 22 L58 30 C46 31 34 42 30 52 L27 62 C29 68 36 68 40 63 L48 57 C50 66 52 74 55 84 L73 84 C70 68 70 50 72 40 C72 32 68 25 62 22 Z" fill="${GOLD}" stroke="${DK}" stroke-width="2"/>
+      <path d="M58 24 L62 13 L66 25" fill="${GOLD}" stroke="${DK}" stroke-width="1.6"/>
+      <path d="M58 30 C50 36 40 48 32 60" fill="none" stroke="#27457e" stroke-width="6" opacity=".9"/>
+      <path d="M57 32 C50 38 41 49 34 59" fill="none" stroke="${HI}" stroke-width="1" stroke-dasharray="2 2"/>
+      <circle cx="54" cy="38" r="2.3" fill="${DK}"/><path d="M68 30 C66 46 66 64 70 82" fill="none" stroke="${DK}" stroke-width="1" opacity=".5"/>`,
+    BM: () => {
+      const bill = `<path d="M50 90 V30" stroke="${DK}" stroke-width="5"/><path d="M50 90 V30" stroke="${IV}" stroke-width="3"/>
+        <path d="M50 32 L50 10 L57 20 L57 30 C63 30 66 26 69 21 C69 31 64 38 57 39 L50 40 Z" fill="${GOLD}" stroke="${DK}" stroke-width="1.6"/>
+        <path d="M50 30 L44 26 L44 33 Z" fill="${GOLD}" stroke="${DK}" stroke-width="1.2"/>`;
+      return `<g transform="rotate(-22 50 60)">${bill}</g><g transform="rotate(22 50 60) translate(100 0) scale(-1 1)">${bill}</g>`;
+    },
+  };
+  const M = {
+    C: () => {
+      let s = `<path d="M50 92 V26" stroke="${DK}" stroke-width="5"/><path d="M50 92 V26" stroke="${GOLD}" stroke-width="3"/>`;
+      s += `<path d="M42 24 Q42 14 50 8 Q58 14 58 24 M50 8 V26 M42 24 L40 18 M58 24 L60 18" fill="none" stroke="${GOLD}" stroke-width="2.6" stroke-linecap="round"/>`;
+      s += `<ellipse cx="50" cy="29" rx="9" ry="3.2" fill="${GOLD}" stroke="${DK}" stroke-width="1.2"/>`;
+      for (let i = 0; i < 11; i++) {
+        const x0 = 42 + i * 1.6, sw = (i - 5) * 2.2;
+        s += `<path d="M${x0} 31 Q${x0 + sw * .4} 44 ${x0 + sw} 60 Q${x0 + sw * 1.1} 64 ${x0 + sw * 1.25} 68" fill="none" stroke="${IV}" stroke-width="1.8" stroke-linecap="round"/>`;
+      }
+      s += `<path d="M44 36 Q50 40 56 36" stroke="#c2482b" stroke-width="2.4" fill="none"/>`;
+      return s;
+    },
+    KS: () => {
+      let s = `<path d="M50 6 V22" stroke="${GOLD}" stroke-width="2.6"/><circle cx="50" cy="20" r="3" fill="${GOLD}" stroke="${DK}" stroke-width="1"/>`;
+      s += `<path d="M50 8 C60 2 72 6 78 14 C70 12 62 12 56 16" fill="#c2482b" stroke="${DK}" stroke-width="1.2"/>`; // plume
+      s += `<path d="M28 52 C28 34 38 24 50 24 C62 24 72 34 72 52 Z" fill="${GOLD}" stroke="${DK}" stroke-width="2"/>`;
+      s += `<path d="M34 44 C38 34 44 30 50 30" fill="none" stroke="${HI}" stroke-width="1.4" opacity=".8"/>`;
+      s += `<path d="M50 24 V52 M39 28 L42 52 M61 28 L58 52" stroke="${DK}" stroke-width=".9" opacity=".55"/>`;
+      s += `<rect x="25" y="51" width="50" height="6" rx="2" fill="#c2482b" stroke="${DK}" stroke-width="1.4"/>`;
+      for (let r = 0; r < 4; r++) {
+        const w = 44 + r * 6, x = 50 - w / 2;
+        for (let k = 0; k < Math.round(w / 6); k++) s += `<rect x="${x + k * 6}" y="${58 + r * 6}" width="5" height="7" rx="1.5" fill="${r % 2 ? HI : GOLD}" stroke="${DK}" stroke-width=".8"/>`;
+      }
+      return s;
+    },
+    HA: () => {
+      const bow = 'M30 10 C48 6 62 18 55 33 C51 41 45 44 45 50 C45 56 51 59 55 67 C62 82 48 94 30 90';
+      return `<path d="${bow}" fill="none" stroke="${DK}" stroke-width="8" stroke-linecap="round"/>
+      <path d="${bow}" fill="none" stroke="${GOLD}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M30 10 L22 14 M30 90 L22 86" stroke="${GOLD}" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M41 43 H49 V57 H41 Z" fill="#c2482b" stroke="${DK}" stroke-width="1.2"/>
+      <path d="M23 14 L23 86" stroke="${IV}" stroke-width="1.4"/>
+      <path d="M20 50 H82" stroke="${IV}" stroke-width="3"/><path d="M86 50 L75 44 L77 50 L75 56 Z" fill="${GOLD}" stroke="${DK}" stroke-width="1"/>
+      <path d="M21 50 l6 -5 M25 50 l6 -5 M21 50 l6 5 M25 50 l6 5" stroke="#c2482b" stroke-width="1.8"/>
+      <path d="M52 22 C58 28 56 36 50 42 M50 58 C56 64 58 72 52 78" fill="none" stroke="${HI}" stroke-width="1" stroke-dasharray="1.5 2"/>`;
+    },
+    HL: () => {
+      const lance = `<path d="M22 90 L72 20" stroke="${DK}" stroke-width="5"/><path d="M22 90 L72 20" stroke="${IV}" stroke-width="3"/>
+        <path d="M72 20 L84 6 L78 24 Z" fill="${GOLD}" stroke="${DK}" stroke-width="1.4"/>
+        <path d="M70 26 C66 24 64 20 66 16" fill="none" stroke="${GOLD}" stroke-width="2.4" stroke-linecap="round"/>
+        ${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${67 + i * .6} ${28 + i * .4} q${-4 + i} 8 ${-7 + i * 1.6} 14" fill="none" stroke="#c2482b" stroke-width="1.6" stroke-linecap="round"/>`).join('')}`;
+      return `<g>${lance}</g><g transform="translate(100 0) scale(-1 1)">${lance}</g>`;
+    },
+    LI: () => {
+      let s = `<path d="M50 94 V14" stroke="${DK}" stroke-width="5"/><path d="M50 94 V14" stroke="${IV}" stroke-width="3"/><path d="M50 4 L56 18 L50 22 L44 18 Z" fill="${GOLD}" stroke="${DK}" stroke-width="1.4"/>`;
+      s += `<circle cx="50" cy="58" r="22" fill="${GOLD}" stroke="${DK}" stroke-width="2"/>`;
+      for (let r = 19; r > 4; r -= 3.5) s += `<circle cx="50" cy="58" r="${r}" fill="none" stroke="${DK}" stroke-width=".9" opacity=".55"/>`;
+      for (let a = 0; a < 360; a += 30) { const rad = a * Math.PI / 180; s += `<path d="M${50 + Math.cos(rad) * 5} ${58 + Math.sin(rad) * 5} L${50 + Math.cos(rad) * 20} ${58 + Math.sin(rad) * 20}" stroke="${DK}" stroke-width=".7" opacity=".4"/>`; }
+      s += `<circle cx="50" cy="58" r="5" fill="#c2482b" stroke="${DK}" stroke-width="1.2"/>`;
+      return s;
+    },
+  };
+
+  // ---------- the badge ----------
+  function ornamentRing(side) {
+    let s = '';
+    const n = side === 'E' ? 16 : 14, R = 41.5;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 - Math.PI / 2, x = 50 + Math.cos(a) * R, y = 50 + Math.sin(a) * R, deg = a * 180 / Math.PI + 90;
+      if (side === 'E') { // quatrefoil
+        s += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(1)})">` +
+          [[0, -1.6], [1.6, 0], [0, 1.6], [-1.6, 0]].map(([dx, dy]) => `<circle cx="${dx}" cy="${dy}" r="1.45" fill="${HI}"/>`).join('') + `<circle r=".8" fill="#5a1712"/></g>`;
+      } else { // cloud-collar lobe
+        s += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(1)})"><path d="M-3.4 1.6 C-3.6 -1 -1.8 -2.8 0 -1.4 C1.8 -2.8 3.6 -1 3.4 1.6 C2 .6 1 1.4 0 2.6 C-1 1.4 -2 .6 -3.4 1.6Z" fill="${HI}"/><circle cy=".1" r=".6" fill="#122746"/></g>`;
+      }
+    }
+    return s;
+  }
+  function badge(side, key) {
+    const field = side === 'E' ? 'url(#enamelE)' : 'url(#enamelM)', band = side === 'E' ? '#5a1712' : '#122746';
+    const em = (side === 'E' ? E : M)[key]();
+    return `<circle cx="50" cy="51.5" r="48" fill="#000" opacity=".22"/>
+      <circle cx="50" cy="50" r="48" fill="${GOLD}"/><circle cx="50" cy="50" r="46.2" fill="${band}"/>
+      ${ornamentRing(side)}
+      <circle cx="50" cy="50" r="36.5" fill="${GOLD}"/><circle cx="50" cy="50" r="35" fill="${field}"/>
+      <circle cx="50" cy="50" r="33" fill="none" stroke="${IV}" stroke-width=".5" opacity=".45"/>
+      <g transform="translate(50 50) scale(.66) translate(-50 -50)">${em}</g>
+      <path d="M22 28 A34 34 0 0 1 60 16" fill="none" stroke="#fff" stroke-width="2.2" opacity=".18" stroke-linecap="round"/>`;
+  }
+
+  const UNITS = {
+    E: [['C', 'Commander', 'The crown over Edward III’s quartered arms.'], ['LB', 'Longbowmen', 'A tall self bow, arrow nocked, sheaf in reserve. Shoots 3.'],
+        ['MA', 'Men-at-arms', 'A bascinet with a pointed visor and mail aventail.'], ['HK', 'Household knights', 'A barded horse and a lance with a forked pennon.'],
+        ['BM', 'Billmen', 'Crossed bills: the hooked English polearm.']],
+    M: [['C', 'Commander', 'The sülde, the horsetail standard, under a trident finial.'], ['KS', 'Keshig', 'A guardsman’s helmet with plume and lamellar neck guard.'],
+        ['HA', 'Horse archers', 'The short, double-curved bow with turned-back tips. Shoots 2, then steps.'], ['HL', 'Heavy lancers', 'Crossed hooked lances with horsehair tassels.'],
+        ['LI', 'Levied infantry', 'A spear and a round woven shield.']],
+  };
+
+  // register badges as symbols, so the board and the sheet share one drawing
+  const defs = document.getElementById('symbols');
+  let sym = '';
+  for (const side of ['E', 'M']) for (const [k] of UNITS[side]) sym += `<symbol id="b-${side}-${k}" viewBox="0 0 100 100">${badge(side, k)}</symbol>`;
+  defs.innerHTML = sym;
+  const use = (side, k, cls, label) => `<svg class="${cls}" viewBox="0 0 100 100" role="img" aria-label="${label}"><use href="#b-${side}-${k}"/></svg>`;
+
+  for (const side of ['E', 'M']) {
+    document.getElementById('units' + side).innerHTML = UNITS[side].map(([k, name, note]) =>
+      `<div class="unit">${use(side, k, 'big', name)}<h3>${name}</h3><p>${note}</p><div class="small">${use(side, k, '', name + ' at board size')}<span>at board size</span></div></div>`).join('');
+  }
+
+  // ---------- terrain, in ink ----------
+  const INK = '#4a3a24';
+  const T = {
+    woods: (x, y) => {
+      let s = `<rect x="${x}" y="${y}" width="100" height="100" fill="url(#hatch)"/>`;
+      for (const [dx, dy, r] of [[30, 34, 15], [66, 30, 13], [48, 62, 17], [78, 70, 12], [22, 74, 11]]) {
+        const cx = x + dx, cy = y + dy;
+        s += `<path d="M${cx} ${cy + r} V${cy + r + 9}" stroke="${INK}" stroke-width="2.4"/>`;
+        let lobes = '';
+        for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2; lobes += `<circle cx="${(cx + Math.cos(a) * r * .72).toFixed(1)}" cy="${(cy + Math.sin(a) * r * .72).toFixed(1)}" r="${(r * .42).toFixed(1)}"/>`; }
+        s += `<g fill="#7b8a55" stroke="${INK}" stroke-width="1.4">${lobes}</g><circle cx="${cx}" cy="${cy}" r="${r * .62}" fill="#7b8a55"/>`;
+        s += `<path d="M${cx - r * .4} ${cy - r * .1} q${r * .3} ${-r * .35} ${r * .7} ${-r * .3}" stroke="#a9b47e" stroke-width="1.4" fill="none"/>`;
+      }
+      return s;
+    },
+    marsh: (x, y) => {
+      let s = '';
+      for (let i = 0; i < 6; i++) { const yy = y + 18 + i * 14; s += `<path d="M${x + 10} ${yy} q8 -4 16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="#5f7a86" stroke-width="1.5" opacity=".8"/>`; }
+      for (const [dx, dy] of [[24, 30], [64, 40], [40, 70], [78, 78], [16, 82]]) {
+        const cx = x + dx, cy = y + dy;
+        s += `<g stroke="${INK}" stroke-width="1.6" stroke-linecap="round"><path d="M${cx} ${cy} V${cy - 16}"/><path d="M${cx - 4} ${cy} Q${cx - 6} ${cy - 10} ${cx - 9} ${cy - 13}"/><path d="M${cx + 4} ${cy} Q${cx + 6} ${cy - 10} ${cx + 9} ${cy - 12}"/></g><ellipse cx="${cx}" cy="${cy - 18}" rx="1.8" ry="4" fill="${INK}"/>`;
+      }
+      return s;
+    },
+    hill: (x, y) => {
+      let s = '';
+      for (let r = 0; r < 3; r++) s += `<ellipse cx="${x + 50}" cy="${y + 54}" rx="${40 - r * 12}" ry="${32 - r * 10}" fill="none" stroke="${INK}" stroke-width="1.4" opacity="${.9 - r * .15}"/>`;
+      for (let i = 0; i < 36; i++) { const a = (i / 36) * Math.PI * 2, r1x = 40, r1y = 32; const x1 = x + 50 + Math.cos(a) * r1x, y1 = y + 54 + Math.sin(a) * r1y; const x2 = x + 50 + Math.cos(a) * (r1x - 9), y2 = y + 54 + Math.sin(a) * (r1y - 8); s += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${INK}" stroke-width="1.1" opacity=".7"/>`; }
+      s += `<ellipse cx="${x + 50}" cy="${y + 54}" rx="14" ry="10" fill="#c9b07a" opacity=".55"/>`;
+      return s;
+    },
+    pit: (x, y) => {
+      let s = `<path d="M${x + 22} ${y + 34} Q${x + 50} ${y + 22} ${x + 78} ${y + 34} Q${x + 84} ${y + 60} ${x + 74} ${y + 74} Q${x + 50} ${y + 84} ${x + 26} ${y + 74} Q${x + 16} ${y + 56} ${x + 22} ${y + 34}Z" fill="#3b2c1c" stroke="${INK}" stroke-width="2"/>`;
+      s += `<path d="M${x + 28} ${y + 40} Q${x + 50} ${y + 32} ${x + 72} ${y + 40}" stroke="#7a6243" stroke-width="2" fill="none"/>`;
+      for (const dx of [32, 42, 52, 62, 70]) s += `<path d="M${x + dx} ${y + 74} L${x + dx + 2} ${y + 52}" stroke="#c9a66a" stroke-width="2.2" stroke-linecap="round"/>`;
+      return s;
+    },
+  };
+
+  // ---------- the board ----------
+  const B = document.getElementById('board');
+  let g = `<rect width="1000" height="1000" fill="#ece2c8"/>`;
+  for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) if ((r + c) % 2) g += `<rect x="${c * 100}" y="${r * 100}" width="100" height="100" fill="#e2d5b5"/>`;
+  const terrain = { '3,1': 'woods', '4,1': 'woods', '5,8': 'marsh', '5,5': 'hill', '3,4': 'pit' };
+  for (const [k, kind] of Object.entries(terrain)) { const [row, c] = k.split(',').map(Number); g += T[kind](c * 100, (9 - row) * 100); }
+  for (let i = 0; i <= 10; i++) g += `<path d="M${i * 100} 0 V1000 M0 ${i * 100} H1000" stroke="#5b4a32" stroke-width="${i % 10 ? 1 : 3}" opacity="${i % 10 ? .35 : .8}"/>`;
+  g += `<rect x="6" y="6" width="988" height="988" fill="none" stroke="#b8913a" stroke-width="2" opacity=".8"/>`;
+  for (let c = 0; c < 10; c++) g += `<text x="${c * 100 + 90}" y="992" font-family="Alegreya SC, serif" font-size="20" fill="#6a5a45" text-anchor="end">${'abcdefghij'[c]}</text>`;
+  for (let r = 0; r < 10; r++) g += `<text x="10" y="${(9 - r) * 100 + 24}" font-family="Alegreya SC, serif" font-size="20" fill="#6a5a45">${r + 1}</text>`;
+  // sample position (row 0 = England's back rank)
+  const pos = [
+    ['E', 'C', 0, 4], ['E', 'HK', 1, 2], ['E', 'HK', 0, 7], ['E', 'MA', 1, 3], ['E', 'MA', 1, 5], ['E', 'MA', 2, 6], ['E', 'LB', 2, 1], ['E', 'LB', 2, 2], ['E', 'LB', 2, 8], ['E', 'LB', 1, 7], ['E', 'LB', 3, 3],
+    ['E', 'BM', 3, 5], ['E', 'BM', 3, 6], ['E', 'BM', 2, 4], ['E', 'BM', 3, 7],
+    ['M', 'C', 9, 5], ['M', 'KS', 8, 4], ['M', 'HL', 8, 2], ['M', 'HL', 6, 7], ['M', 'HA', 5, 2], ['M', 'HA', 6, 4], ['M', 'HA', 5, 6], ['M', 'HA', 7, 8], ['M', 'HA', 6, 0],
+    ['M', 'LI', 7, 3], ['M', 'LI', 7, 5], ['M', 'LI', 7, 6],
+  ];
+  // the shot being aimed: longbowman c3 at horse archer c6? -> c3 (row 2, col 2) to row 5 col 2
+  g += `<path d="M250 750 L250 450" stroke="#c2482b" stroke-width="7" stroke-dasharray="16 12" stroke-linecap="round" opacity=".9"/>`;
+  g += `<rect x="206" y="706" width="88" height="88" fill="none" stroke="#b8913a" stroke-width="6"/>`;
+  for (const [side, k, row, c] of pos) g += `<use href="#b-${side}-${k}" x="${c * 100 + 6}" y="${(9 - row) * 100 + 6}" width="88" height="88"/>`;
+  g += `<rect x="206" y="406" width="88" height="88" fill="none" stroke="#c2482b" stroke-width="5" stroke-dasharray="10 6"/>`;
+  B.innerHTML = g;
+
+  // terrain sheet
+  const TT = [['woods', 'Woods', 'Blocks shots; cavalry stop.'], ['marsh', 'Marsh', 'No cavalry.'], ['hill', 'Hill', 'Archers shoot one further.'], ['pit', 'Pit', 'Dug by England; no cavalry.']];
+  document.getElementById('terrain').innerHTML = TT.map(([k, n, d]) => `<figure><svg viewBox="0 0 100 100" role="img" aria-label="${n}"><rect width="100" height="100" fill="#ece2c8"/>${T[k](0, 0)}</svg><figcaption><b>${n}.</b> ${d}</figcaption></figure>`).join('');
+})();
+</script>

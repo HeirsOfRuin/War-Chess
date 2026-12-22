@@ -1,0 +1,128 @@
+// Alpha-beta bot for both armies. Same search for both sides, so a win-rate gap is the rules, not the bot.
+'use strict';
+const R = require('../src/war.js');
+const { T, VALUE, typeOf, sideOf, rowOf, colOf, SQ } = R;
+
+function mulberry32(a) {
+  return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+
+function pass(s) {
+  const n = Object.assign({}, s, { b: s.b.slice(), t: s.t.slice(), digs: s.digs.slice(), tumenCd: s.tumenCd.slice() });
+  n.bonus = -1; n.side = 1 - s.side; n.ply++;
+  return n;
+}
+function moves(s, rules) {
+  const ms = R.genMoves(s, rules);
+  return ms;
+}
+
+const WIN = 100000;
+// Evaluation from England's side, in hundredths of a point of army value.
+function evaluate(s, rules) {
+  let e = 0;
+  const cmd = [-1, -1];
+  for (let q = 0; q < SQ; q++) { const p = s.b[q]; if (p && typeOf(p) === T.C) cmd[sideOf(p)] = q; }
+  let v0 = 0, v1 = 0;
+  for (let q = 0; q < SQ; q++) {
+    const p = s.b[q]; if (!p) continue;
+    const ty = typeOf(p), sd = sideOf(p), sign = sd === 0 ? 1 : -1;
+    const val = VALUE[ty] * 100;
+    if (sd === 0) v0 += val; else v1 += val;
+    let pos = 0;
+    const r = rowOf(q), c = colOf(q), adv = sd === 0 ? r : 9 - r;
+    if (ty === T.BM || ty === T.LI) pos += adv * 4;
+    if (ty !== T.C) pos += (4.5 - Math.abs(4.5 - c)) * 2; // mild pull to the centre files
+    // pressure on the enemy commander
+    const ec = cmd[1 - sd];
+    if (ec >= 0 && ty !== T.C) { const d = Math.max(Math.abs(rowOf(ec) - r), Math.abs(colOf(ec) - c)); pos += Math.max(0, 6 - d) * 3; }
+    e += sign * pos;
+  }
+  // value relative to the rout line: losing value hurts more as you approach the break point
+  const left0 = v0 / (s.start[0] * 100), left1 = v1 / (s.start[1] * 100);
+  e += (v0 - v1) + 300 * (left0 - left1);
+  if (s.digs[0] > 0) e += 15 * s.digs[0];
+  // Hunt the Commander: the side ahead pushes the enemy Commander to the edge and closes in with every piece.
+  for (const sd of [0, 1]) {
+    const mine = sd === 0 ? v0 : v1, theirs = sd === 0 ? v1 : v0, ec = cmd[1 - sd];
+    if (ec < 0 || mine < theirs + 300) continue;
+    const er = rowOf(ec), ecc = colOf(ec);
+    const edge = Math.max(Math.abs(4.5 - er), Math.abs(4.5 - ecc));   // 0.5 centre .. 4.5 edge
+    let close = 0, ring = 0;
+    for (let q = 0; q < SQ; q++) {
+      const p = s.b[q]; if (!p || sideOf(p) !== sd || typeOf(p) === T.C) continue;
+      const d = Math.max(Math.abs(rowOf(q) - er), Math.abs(colOf(q) - ecc));
+      close += 10 - d; if (d <= 2) ring++;
+    }
+    const lead = Math.min(3, (mine - theirs) / 300);
+    e += (sd === 0 ? 1 : -1) * lead * (25 * edge + 4 * close + 30 * ring);
+  }
+  return e;
+}
+
+function makeSearch(rules, opts) {
+  const rng = mulberry32(opts.seed || 1);
+  let nodes = 0;
+  const noise = opts.noise || 0;
+  function score(s) { // from side-to-move view
+    if (s.winner === 2) return 0;
+    if (s.winner >= 0) return s.winner === s.side ? WIN : -WIN;
+    const e = evaluate(s, rules);
+    return s.side === 0 ? e : -e;
+  }
+  function isCapture(s, m) { return m.k !== 'd' && s.b[m.to] && sideOf(s.b[m.to]) !== s.side; }
+  function order(s, ms) {
+    return ms.map(m => [m, isCapture(s, m) ? 1000 + VALUE[typeOf(s.b[m.to])] * 10 + (typeOf(s.b[m.to]) === T.C ? 5000 : 0) : (m.tu ? 1 : 0)])
+      .sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  }
+  function child(s, m) { return R.play(s, m, rules); }
+  function qs(s, alpha, beta, d) {
+    nodes++;
+    if (s.winner >= 0) return score(s);
+    const stand = score(s);
+    if (d <= 0 || stand >= beta) return stand;
+    if (stand > alpha) alpha = stand;
+    const caps = order(s, moves(s, rules).filter(m => isCapture(s, m)));
+    for (const m of caps) {
+      const c = child(s, m);
+      const v = c.side === s.side && c.winner < 0 ? qs(c, alpha, beta, d - 1) : -qs(c, -beta, -alpha, d - 1);
+      if (v >= beta) return v;
+      if (v > alpha) alpha = v;
+    }
+    return alpha;
+  }
+  function search(s, depth, alpha, beta) {
+    nodes++;
+    if (s.winner >= 0) return score(s);
+    if (depth <= 0) return qs(s, alpha, beta, 4);
+    let ms = moves(s, rules);
+    if (!ms.length) { const c = pass(s); return s.bonus >= 0 ? -search(c, depth - 1, -beta, -alpha) : 0; }
+    ms = order(s, ms);
+    let best = -Infinity;
+    for (const m of ms) {
+      const c = child(s, m);
+      const v = c.side === s.side && c.winner < 0 ? search(c, depth - 1, alpha, beta) : -search(c, depth - 1, -beta, -alpha);
+      if (v > best) best = v;
+      if (v > alpha) alpha = v;
+      if (alpha >= beta) break;
+    }
+    return best;
+  }
+  function choose(s) {
+    nodes = 0;
+    let ms = moves(s, rules);
+    if (!ms.length) return null;
+    ms = order(s, ms);
+    let bestM = ms[0], best = -Infinity;
+    for (const m of ms) {
+      const c = child(s, m);
+      let v = c.side === s.side && c.winner < 0 ? search(c, opts.depth - 1, -Infinity, Infinity) : -search(c, opts.depth - 1, -Infinity, Infinity);
+      v += (rng() - 0.5) * noise;
+      if (v > best) { best = v; bestM = m; }
+    }
+    return { move: bestM, score: best, nodes };
+  }
+  return { choose, rng };
+}
+
+module.exports = { makeSearch, evaluate, mulberry32, pass };

@@ -1,0 +1,86 @@
+# War Chess (working title): spec
+
+Status: **draft v0.1** (2026-12-22). Stage 1 of the game-building workflow
+(`Game-Workshop/skills/game-building/SKILL.md`). Kill gate: **in progress**, round 1
+(`docs/KILLGATE.md`).
+
+## The premise
+
+Chess as the base for a strategy game in which each side is a historical army. Same
+board for everyone, chess's win condition, but armies that play differently: chess
+mixed with a war game. First matchup: 14th-century England against the 13th-century
+Mongols. Digital, played against an engine.
+
+## Decisions
+
+| Date | Decision | The author's words |
+|---|---|---|
+| 2026-12-22 | The premise: chess as the base, historical armies as the pieces | "Could we use chess as a basis to design our own strategy game? Using a variety of ancient civilizations as thenes for Gabe pieces? 14th century England, 2nd century Rome, Hannibal and his army, 12/13th century Mongolians, Japanese Samurai, 10th century Vikings, etc." |
+| 2026-12-22 | A chess-like goal, with more options; chess mixed with a war game | "The idea is an end have similar to cues, bit with more possibilities. Like chess mixed with a war game." |
+| 2026-12-22 | Digital; Kamakura-era samurai; England against the Mongols first | "Digital, Kamakura samurai, start with England vs Mongols." |
+| 2026-12-22 | One player against the engine for now; may grow later | "It's for me, but it could lead to more later. For now I am it" |
+| 2026-12-22 | Fixed armies; points-based army building later | "Fixed army to start, we will look at point buying in the future" |
+| 2026-12-22 | This repository | "I added a reop cashed war chest" |
+| 2026-12-22 | Taken on recommendation, the author's to change: the chess-war hybrid (direction B): a 10×10 board, terrain and hidden setup first, command limits only if they earn a place; no dice | (recommended; no answer yet) |
+| 2026-12-22 | Shoot-then-step stays; the kill gate decides | "keep shoot then step, let the numbers decide." |
+| 2026-12-22 | Art: intricate and detailed. Each army drawn in its own period's art (England: Gothic manuscript and heraldry; Mongols: Ilkhanid Persian painting; samurai: the Mongol Invasion Scrolls), pieces as enamelled badges | "Also begin making it how you want the at to look. I think rather intricate and detailed should be fun" |
+
+## Rules v0.1
+
+### The battlefield
+- A 10×10 board. Each side sets up in its own back three rows; the middle four rows start empty.
+- **Terrain.** Before setup, each side places 2 tiles in the middle rows, taking turns.
+  - Woods: blocks lines of fire (a target in woods can't be shot). Cavalry stop when they enter.
+  - Marsh: cavalry can't enter.
+  - Hill: an archer standing on it shoots 1 square further.
+- **Hidden setup.** Both sides arrange their armies at the same time, unseen; both are revealed together.
+
+### Winning
+- Capture the enemy Commander. Being shot counts as being captured.
+  - v0.1 plays capture-the-Commander: moving into danger is legal and simply loses. The
+    screen will warn of check. Chess's checkmate rule is a later choice.
+- **Rout:** an army that has lost 60% of its starting value breaks and loses.
+- **Draw:** no capture for 100 plies, or 300 plies in all (the test bots' limit), or no legal move.
+
+### Shooting (all archers)
+Capture an enemy within range along a straight, clear line (row, column or diagonal),
+without moving. It is the whole turn. An archer with an enemy on any of the 8 squares
+around it can't shoot.
+
+### England, about 1346 (army value 42)
+
+| Unit | Count | Move | Attack | Value |
+|---|---|---|---|---|
+| Commander | 1 | 1 square any direction | Same | — |
+| Longbowmen | 6 | 1 square along a row or column, to an empty square | Shoot up to 3 | 3 |
+| Dismounted men-at-arms | 4 | 1 square any direction | Same | 3 |
+| Household knights (cavalry) | 2 | Knight's move | Same | 3 |
+| Billmen | 6 | 1 forward | 1 diagonally forward | 1 |
+
+**Doctrine: Prepared ground.** Twice per game, as a whole turn, dig a pit on an empty
+square next to a longbowman. Cavalry can't enter or cross a pit.
+
+History note: the stakes in front of English archers are Agincourt (1415), so 14th-century
+England gets pits instead. Pits at Crécy are from memory, not yet checked.
+
+### Mongols, 13th century (army value 41)
+
+| Unit | Count | Move | Attack | Value |
+|---|---|---|---|---|
+| Commander | 1 | 1 square any direction | Same | — |
+| Keshig (cavalry) | 1 | Up to 4 in a straight line | Same | 7 |
+| Horse archers (cavalry) | 6 | Up to 3 in a straight line, to empty squares | Shoot up to 2, then may step 1 square | 3.5 |
+| Heavy lancers (cavalry) | 2 | Knight's move | Knight's move, or **charge**: up to 4 in a straight line through empty squares, capturing at the end | 4.5 |
+| Levied infantry | 4 | 1 forward | 1 diagonally forward | 1 |
+
+**Doctrine: Tumen.** Once every 4 Mongol turns, after a cavalry move, move a second,
+different cavalry piece.
+
+History note: England's longbow outranging the Mongol bow (3 against 2) is a game choice,
+not a claim. Both bows had long reach.
+
+## Open questions
+1. Does shoot-then-step stay? (The kill gate measures it.)
+2. Is 60% the right rout line?
+3. Checkmate or capture-the-Commander for the release rules?
+4. Which army is third? (Kamakura samurai is the natural pick: the Mongol invasions of 1274 and 1281.)
