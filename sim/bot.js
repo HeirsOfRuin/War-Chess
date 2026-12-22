@@ -31,7 +31,7 @@ function evaluate(s, rules) {
     if (sd === 0) v0 += val; else v1 += val;
     let pos = 0;
     const r = rowOf(q), c = colOf(q), adv = sd === 0 ? r : 9 - r;
-    if (ty === T.BM || ty === T.LI) pos += adv * 4;
+    if (ty === T.BM || ty === T.LI || ty === T.GN) pos += adv * 4;
     if (ty !== T.C) pos += (4.5 - Math.abs(4.5 - c)) * 2; // mild pull to the centre files
     // pressure on the enemy commander
     const ec = cmd[1 - sd];
@@ -41,7 +41,7 @@ function evaluate(s, rules) {
   // value relative to the rout line: losing value hurts more as you approach the break point
   const left0 = v0 / (s.start[0] * 100), left1 = v1 / (s.start[1] * 100);
   e += (v0 - v1) + 300 * (left0 - left1);
-  if (s.digs[0] > 0) e += 15 * s.digs[0];
+  e += 15 * (s.digs[0] - s.digs[1]); // pits or walls still to use
   // Quivers: an empty horse archer is worth less, and wants to ride back toward its Commander to refill.
   if (rules.quiver > 0) for (let q = 0; q < R.SQ; q++) {
     const p = s.b[q]; if (typeOf(p) !== T.HA) continue;

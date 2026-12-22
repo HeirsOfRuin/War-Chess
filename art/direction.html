@@ -90,6 +90,7 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
   <!-- <pieces-defs> -->
   <defs>
     <radialGradient id="enamelE" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#b23a2c"/><stop offset=".7" stop-color="#8f2a20"/><stop offset="1" stop-color="#6e1d16"/></radialGradient>
+    <radialGradient id="enamelJ" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3a332d"/><stop offset=".7" stop-color="#221d19"/><stop offset="1" stop-color="#14110e"/></radialGradient>
     <radialGradient id="enamelM" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3563a0"/><stop offset=".7" stop-color="#24497a"/><stop offset="1" stop-color="#18355c"/></radialGradient>
     <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d68a"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8d6a24"/></linearGradient>
     <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="6" stroke="#5b4a32" stroke-width="1" opacity=".35"/></pattern>
@@ -151,6 +152,21 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
     <div class="units" id="unitsM"></div>
   </section>
 
+  <section class="army" id="samurai">
+    <div class="army-head">
+      <div class="eyebrow">The samurai, Kamakura Japan, 1274–1281</div>
+      <h2>The Mongol Invasion Scrolls</h2>
+      <p>Black lacquer with a dark bronze band of small gold tomoe, the comma crest of Hachiman, the god of war. Vermilion lacing and mineral green after the illustrated scrolls made for Takezaki Suenaga around 1293, which painted both sides of the invasions. The Commander is a Kamakura helmet with gilded kuwagata horns.</p>
+      <div class="palette">
+        <span class="chip"><i style="background:#221d19"></i>Black lacquer</span>
+        <span class="chip"><i style="background:#c2482b"></i>Vermilion lacing</span>
+        <span class="chip"><i style="background:#4f7a5a"></i>Mineral green</span>
+        <span class="chip"><i style="background:#c9a24a"></i>Gold</span>
+      </div>
+    </div>
+    <div class="units" id="unitsJ"></div>
+  </section>
+
   <div class="rule"></div>
 
   <section>
@@ -167,7 +183,7 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
       <li><b>The ground is ink, the armies are enamel.</b> Terrain never looks like a piece.</li>
       <li><b>One quiet moment of motion.</b> A shot draws its line and the target fades. Nothing bounces.</li>
     </ul>
-    <p class="note">Next: the samurai in the style of the Mongol Invasion Scrolls (c. 1293), which painted both sides of that war.</p>
+    <p class="note">The scrolls, Takezaki Suenaga, the tomoe as Hachiman's crest and the kuwagata on Kamakura helmets are from memory and will be checked.</p>
   </section>
 </main>
 
@@ -295,15 +311,66 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
     },
   };
 
+  // The samurai, after the Mongol Invasion Scrolls: black lacquer, vermilion lacing, gold, mineral green.
+  const VR = '#c2482b', GR = '#4f7a5a';
+  const J = {
+    C: () => { // a Kamakura helmet: black bowl, gold kuwagata horns, laced neck guard
+      let s = `<path d="M50 30 C36 22 30 10 32 2 C36 10 42 18 50 22 C58 18 64 10 68 2 C70 10 64 22 50 30 Z" fill="${GOLD}" stroke="${DK}" stroke-width="1.6"/>`;
+      s += `<path d="M50 16 L46 28 H54 Z" fill="${GOLD}" stroke="${DK}" stroke-width="1.2"/>`;
+      s += `<path d="M26 56 C26 38 36 28 50 28 C64 28 74 38 74 56 Z" fill="#1a1613" stroke="${GOLD}" stroke-width="2"/>`;
+      for (let i = 0; i < 7; i++) { const a = Math.PI * (0.15 + i * 0.117); s += `<path d="M50 30 Q${50 - Math.cos(a) * 22} ${40} ${50 - Math.cos(a) * 24} ${55}" fill="none" stroke="${GOLD}" stroke-width=".9" opacity=".7"/>`; }
+      for (let i = 0; i < 4; i++) { const y = 57 + i * 7, w = 54 + i * 8; s += `<rect x="${50 - w / 2}" y="${y}" width="${w}" height="6" rx="2" fill="${i % 2 ? '#2a231d' : '#1a1613'}" stroke="${GOLD}" stroke-width="1"/>`; for (let x = 50 - w / 2 + 4; x < 50 + w / 2 - 2; x += 5) s += `<path d="M${x} ${y} v6" stroke="${VR}" stroke-width="1.6"/>`; }
+      s += `<path d="M20 60 C14 58 12 50 16 44 C20 50 24 54 26 56 Z M80 60 C86 58 88 50 84 44 C80 50 76 54 74 56 Z" fill="${GR}" stroke="${GOLD}" stroke-width="1.4"/>`;
+      return s;
+    },
+    JM: () => { // the long, asymmetric yumi (grip below the middle), arrow nocked, and the rider's horse
+      const bow = 'M40 3 C62 22 64 48 54 66 C49 76 45 86 42 97';
+      let s = `<path d="M62 98 C62 88 64 82 70 78 L72 70 L76 77 C80 80 82 88 80 98 Z" fill="${GOLD}" stroke="${DK}" stroke-width="1.6"/><path d="M70 79 C71 84 72 90 72 96" stroke="${VR}" stroke-width="3" fill="none"/><circle cx="74" cy="82" r="1.3" fill="${DK}"/>`;
+      s += `<path d="${bow}" fill="none" stroke="${GOLD}" stroke-width="8" stroke-linecap="round"/><path d="${bow}" fill="none" stroke="#1a1613" stroke-width="4.6" stroke-linecap="round"/>`;
+      for (const t of [.12, .24, .36, .5, .74, .86]) { const y = 3 + t * 94; s += `<path d="M${40 + Math.sin(t * Math.PI) * 18 - 4} ${y} h8" stroke="${VR}" stroke-width="2"/>`; }
+      s += `<path d="M51 60 H57 V70 H50 Z" fill="${IV}" stroke="${DK}" stroke-width="1"/>`;
+      s += `<path d="M40 4 L42 96" stroke="${IV}" stroke-width="1.3"/>`;
+      s += `<path d="M38 64 H86" stroke="${IV}" stroke-width="3"/><path d="M90 64 L79 58 L81 64 L79 70 Z" fill="${GOLD}" stroke="${DK}" stroke-width="1"/>`;
+      s += `<path d="M39 64 l7 -6 M44 64 l7 -6 M39 64 l7 6 M44 64 l7 6" stroke="${IV}" stroke-width="2"/><path d="M41 61 l5 0 M41 67 l5 0" stroke="${DK}" stroke-width="1"/>`;
+      return s;
+    },
+    RT: () => { // the naginata
+      let s = `<path d="M50 98 V40" stroke="${GOLD}" stroke-width="8"/><path d="M50 98 V40" stroke="#1a1613" stroke-width="4.6"/>`;
+      for (let y = 46; y < 94; y += 9) s += `<path d="M47 ${y} l6 3" stroke="${VR}" stroke-width="1.6"/>`;
+      s += `<path d="M44 38 C44 20 54 8 70 1 C68 16 62 30 56 40 Z" fill="#d9d6cc" stroke="${DK}" stroke-width="2"/>`;
+      s += `<path d="M47 36 C48 22 56 12 66 5" fill="none" stroke="#fff" stroke-width="1.4" opacity=".85"/>`;
+      s += `<ellipse cx="50" cy="40" rx="11" ry="3.6" fill="${GOLD}" stroke="${DK}" stroke-width="1.4"/>`;
+      return s;
+    },
+    FA: () => { // an ebira quiver: arrows standing in an open frame, eagle-feather fletching up
+      let s = '';
+      for (let i = 0; i < 5; i++) { const x = 36 + i * 7, tilt = (i - 2) * 3; s += `<path d="M${x} 74 L${x + tilt} 18" stroke="${IV}" stroke-width="2.4"/>`;
+        s += `<path d="M${x + tilt - 4} 16 L${x + tilt} 6 L${x + tilt + 4} 16 L${x + tilt + 4} 30 L${x + tilt - 4} 30 Z" fill="${IV}" stroke="${DK}" stroke-width="1"/><path d="M${x + tilt - 4} 20 h8 M${x + tilt - 4} 26 h8" stroke="${DK}" stroke-width="2.2"/>`; }
+      s += `<path d="M28 60 H72 V92 H28 Z" fill="#1a1613" stroke="${GOLD}" stroke-width="2"/><path d="M28 70 H72 M28 82 H72" stroke="${GOLD}" stroke-width="1.2"/>`;
+      s += `<path d="M34 92 V100 M66 92 V100" stroke="${GOLD}" stroke-width="3"/><circle cx="50" cy="76" r="5" fill="${VR}" stroke="${GOLD}" stroke-width="1"/>`;
+      return s;
+    },
+    GN: () => { // a tate, the standing wooden shield, painted with a tomoe
+      let s = `<path d="M28 8 H72 V92 H28 Z" fill="${GOLD}" stroke="${DK}" stroke-width="2"/>`;
+      s += `<path d="M42.7 8 V92 M57.3 8 V92" stroke="${DK}" stroke-width="1.2" opacity=".6"/><path d="M28 22 H72 M28 78 H72" stroke="${DK}" stroke-width="2.4"/>`;
+      s += `<circle cx="50" cy="50" r="15" fill="${IV}" stroke="${DK}" stroke-width="1.2"/>`;
+      for (let i = 0; i < 3; i++) s += `<g transform="rotate(${i * 120} 50 50)"><circle cx="50" cy="42" r="4.6" fill="#1a1613"/><path d="M54.4 41 C56 47 54 54 47 58 C51 53 52 47 49.6 46.4 Z" fill="#1a1613"/></g>`;
+      s += `<path d="M36 92 L34 99 M64 92 L66 99" stroke="${DK}" stroke-width="3"/>`;
+      return s;
+    },
+  };
+
   // ---------- the badge ----------
   function ornamentRing(side) {
     let s = '';
-    const n = side === 'E' ? 16 : 14, R = 41.5;
+    const n = side === 'E' ? 16 : side === 'J' ? 12 : 14, R = 41.5;
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2 - Math.PI / 2, x = 50 + Math.cos(a) * R, y = 50 + Math.sin(a) * R, deg = a * 180 / Math.PI + 90;
       if (side === 'E') { // quatrefoil
         s += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(1)})">` +
           [[0, -1.6], [1.6, 0], [0, 1.6], [-1.6, 0]].map(([dx, dy]) => `<circle cx="${dx}" cy="${dy}" r="1.45" fill="${HI}"/>`).join('') + `<circle r=".8" fill="#5a1712"/></g>`;
+      } else if (side === 'J') { // a small tomoe, Hachiman's comma
+        s += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(1)})"><circle cy="-.6" r="1.6" fill="${HI}"/><path d="M1.5 -.2 C1.8 1.6 .6 2.8 -1.6 3 C-.2 2.2 .4 1.2 .2 .8 Z" fill="${HI}"/></g>`;
       } else { // cloud-collar lobe
         s += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(1)})"><path d="M-3.4 1.6 C-3.6 -1 -1.8 -2.8 0 -1.4 C1.8 -2.8 3.6 -1 3.4 1.6 C2 .6 1 1.4 0 2.6 C-1 1.4 -2 .6 -3.4 1.6Z" fill="${HI}"/><circle cy=".1" r=".6" fill="#122746"/></g>`;
       }
@@ -311,8 +378,8 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
     return s;
   }
   function badge(side, key) {
-    const field = side === 'E' ? 'url(#enamelE)' : 'url(#enamelM)', band = side === 'E' ? '#5a1712' : '#122746';
-    const em = (side === 'E' ? E : M)[key]();
+    const field = `url(#enamel${side})`, band = { E: '#5a1712', M: '#122746', J: '#3a2a1c' }[side];
+    const em = { E, M, J }[side][key]();
     return `<circle cx="50" cy="51.5" r="48" fill="#000" opacity=".22"/>
       <circle cx="50" cy="50" r="48" fill="${GOLD}"/><circle cx="50" cy="50" r="46.2" fill="${band}"/>
       ${ornamentRing(side)}
@@ -329,6 +396,9 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
     M: [['C', 'Commander', 'The sülde, the horsetail standard, under a trident finial.'], ['KS', 'Keshig', 'A guardsman’s helmet with plume and lamellar neck guard.'],
         ['HA', 'Horse archers', 'The short, double-curved bow with turned-back tips. Shoots 2, then steps.'], ['HL', 'Heavy lancers', 'Crossed hooked lances with horsehair tassels.'],
         ['LI', 'Levied infantry', 'A spear and a round woven shield.']],
+    J: [['C', 'Commander', 'A Kamakura helmet: black lacquer bowl, gold kuwagata horns, laced neck guard.'], ['JM', 'Mounted warriors', 'The long yumi, gripped below its middle, and the rider’s horse. Shoots 3, or rides 2 and fights.'],
+        ['RT', 'Retainers', 'The naginata: a curved blade on a lacquered shaft.'], ['FA', 'Foot archers', 'An ebira, the open quiver, eagle-feather fletching up. Shoots 2.'],
+        ['GN', 'Followers', 'A tate, the standing wooden shield, painted with a tomoe.']],
   };
 
   // ---------- terrain, in ink ----------
@@ -362,6 +432,14 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
       s += `<ellipse cx="${x + 50}" cy="${y + 54}" rx="14" ry="10" fill="#c9b07a" opacity=".55"/>`;
       return s;
     },
+    wall: (x, y) => {
+      // A stone wall seen from above, after the Hakata Bay wall: courses of fitted stones across the square.
+      let s = `<rect x="${x + 4}" y="${y + 30}" width="92" height="44" rx="4" fill="#9a8f7c" stroke="${INK}" stroke-width="2"/>`;
+      const rows = [[30, 11], [41, 11], [52, 11], [63, 11]];
+      rows.forEach(([yy, h], i) => { let xx = x + 4 + (i % 2 ? -8 : 0); while (xx < x + 96) { const w = 14 + ((xx * 7 + i * 13) % 9); const x0 = Math.max(x + 6, xx + 1), x1 = Math.min(x + 94, xx + w - 1); if (x1 - x0 > 3) s += `<rect x="${x0}" y="${y + yy + 1}" width="${x1 - x0}" height="${h - 2}" rx="3" fill="${(xx + i) % 3 ? '#b6ab95' : '#a89c85'}" stroke="${INK}" stroke-width="1"/>`; xx += w; } });
+      s += `<path d="M${x + 6} ${y + 76} H${x + 94}" stroke="${INK}" stroke-width="2" opacity=".4"/><path d="M${x + 6} ${y + 28} H${x + 94}" stroke="#fff" stroke-width="1.5" opacity=".35"/>`;
+      return s;
+    },
     pit: (x, y) => {
       // A dug pit seen from above: thrown-up spoil around the rim, a dark hole with its far wall in light,
       // stake points in the bottom, and brushwood laid over one side to hide it.
@@ -388,11 +466,11 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
   // register badges as symbols, so the board and the sheet share one drawing
   const defs = document.getElementById('symbols');
   let sym = '';
-  for (const side of ['E', 'M']) for (const [k] of UNITS[side]) sym += `<symbol id="b-${side}-${k}" viewBox="0 0 100 100">${badge(side, k)}</symbol>`;
+  for (const side of ['E', 'M', 'J']) for (const [k] of UNITS[side]) sym += `<symbol id="b-${side}-${k}" viewBox="0 0 100 100">${badge(side, k)}</symbol>`;
   defs.innerHTML = sym;
   const use = (side, k, cls, label) => `<svg class="${cls}" viewBox="0 0 100 100" role="img" aria-label="${label}"><use href="#b-${side}-${k}"/></svg>`;
 
-  for (const side of ['E', 'M']) {
+  for (const side of ['E', 'M', 'J']) {
     document.getElementById('units' + side).innerHTML = UNITS[side].map(([k, name, note]) =>
       `<div class="unit">${use(side, k, 'big', name)}<h3>${name}</h3><p>${note}</p><div class="small">${use(side, k, '', name + ' at board size')}<span>at board size</span></div></div>`).join('');
   }
@@ -422,7 +500,7 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
   B.innerHTML = g;
 
   // terrain sheet
-  const TT = [['woods', 'Woods', 'Blocks shots; cavalry stop.'], ['marsh', 'Marsh', 'No cavalry.'], ['hill', 'Hill', 'Archers shoot one further.'], ['pit', 'Pit', 'Dug by England; no cavalry.']];
+  const TT = [['woods', 'Woods', 'Blocks shots; cavalry stop.'], ['marsh', 'Marsh', 'No cavalry.'], ['hill', 'Hill', 'Archers shoot one further.'], ['pit', 'Pit', 'Dug by England; no cavalry.'], ['wall', 'Stone wall', 'Built by the samurai; no one passes, no shot crosses.']];
   document.getElementById('terrain').innerHTML = TT.map(([k, n, d]) => `<figure><svg viewBox="0 0 100 100" role="img" aria-label="${n}"><rect width="100" height="100" fill="#ece2c8"/>${T[k](0, 0)}</svg><figcaption><b>${n}.</b> ${d}</figcaption></figure>`).join('');
 })();
 </script>

@@ -10,9 +10,10 @@ function playGame(seed, depth, rules) {
   const rng = mulberry32(seed * 7919 + 13);
   const b = new Int8Array(100), t = new Int8Array(100);
   placeTerrain(t, rng, rules);
-  deploy(b, 0, FORMATIONS[0][Math.floor(rng() * FORMATIONS[0].length)], rng() < 0.5);
-  deploy(b, 1, FORMATIONS[1][Math.floor(rng() * FORMATIONS[1].length)], rng() < 0.5);
-  checkArmy(b, 0); checkArmy(b, 1);
+  const [A0, A1] = rules.armies;
+  deploy(b, 0, FORMATIONS[A0][Math.floor(rng() * FORMATIONS[A0].length)], rng() < 0.5);
+  deploy(b, 1, FORMATIONS[A1][Math.floor(rng() * FORMATIONS[A1].length)], rng() < 0.5);
+  checkArmy(b, 0, A0); checkArmy(b, 1, A1);
   const first = seed % 2; // alternate who moves first
   let s = R.newState(b, t, first, rules);
   const bots = [makeSearch(rules, { depth, seed: seed * 3 + 1, noise: 30 }), makeSearch(rules, { depth, seed: seed * 3 + 2, noise: 30 })];
