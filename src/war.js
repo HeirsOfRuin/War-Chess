@@ -32,7 +32,6 @@ const DEFAULT_RULES = {
   counter: '',          // '' off; 'BM' billmen; 'BMMA' billmen and men-at-arms
   counterOn: 'capture', // 'capture': only a move that took a piece; 'any': any move, and a horse archer's step
   bmMove: 'pawn',       // billmen move: 'pawn' (1 forward); 'line' (1 square along a row or column)
-  volley: false,        // a longbowman with another beside it (row or column) shoots 1 further
   ownTiles: 0,          // terrain tiles each side also places in its own half (setup.js)
   armies: ['ENG', 'MON'], // side 0, side 1: 'ENG' England, 'MON' the Mongols, 'JPN' the Kamakura samurai
   jmRange: 3, faRange: 2, // samurai mounted warriors' and foot archers' shooting range
@@ -95,12 +94,6 @@ function billsBeside(s, q, side, rules) {
   return false;
 }
 
-// Volley: another longbowman of the same side beside f along a row or column.
-function volleyAt(s, f, side) {
-  const r = rowOf(f), c = colOf(f);
-  for (const [dr, dc] of DIR4) { const rr = r + dr, cc = c + dc; if (onBoard(rr, cc) && s.b[sq(rr, cc)] === T.LB + 16 * side) return true; }
-  return false;
-}
 
 function cavalryMayEnter(t) { return t !== TER.MARSH && t !== TER.PIT && t !== TER.WALL; }
 // Nobody enters a wall; cavalry also keep out of marsh and pits.
@@ -161,7 +154,7 @@ function genMoves(s, rules) {
         const q = sq(rr, cc); if (!b[q] && canLand(q)) add({ k: 'm', f, to: q }, false);
       }
       if (!engaged(s, f, side)) {
-        const range = ty === T.FA ? rules.faRange : rules.lbRange + (rules.volley && volleyAt(s, f, side) ? 1 : 0);
+        const range = ty === T.FA ? rules.faRange : rules.lbRange;
         const tg = []; shotTargets(s, f, side, range + (s.t[f] === TER.HILL ? rules.hillBonus : 0), tg, rules.fireOverFriends);
         for (const q of tg) add({ k: 's', f, to: q, st: -1 }, false);
       }
@@ -273,4 +266,4 @@ function play(s, m, rules) {
   return n;
 }
 
-module.exports = { W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play, refillSquare, volleyAt, armyOf };
+module.exports = { W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play, refillSquare, armyOf };

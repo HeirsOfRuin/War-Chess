@@ -29,8 +29,21 @@ Mongols. Digital, played against an engine.
 | 2026-12-22 | Playtest page: warn when a Commander can be taken; shade an archer's field of fire | "Didn't show when in check. archer range was confusing and odd." |
 | 2026-12-22 | Test the shooting fixes with set bills on: shooting over friends plus range 4; a volley (a longbowman with another beside it on a row or column shoots 1 further); a horse bow of range 1 | "Run the shooting tests with set bills on" |
 | 2026-12-22 | Each side also places 2 terrain tiles in its own half, after the middle ones, taking turns; marsh not in its own three deployment rows (assumed, so it can't trap its own cavalry); measured as a rule | "I think a pair landscape tiles on your side of the board as well would be handy" |
+| 2026-12-22 | v0.2: set bills, longbow range 4 and shooting over own troops become the rules and the playtest defaults; the volley is removed; next round tests the mounted warrior at range 4 and the samurai with no walls | "1. Yes 2. Yes 3. Yes", to: make those the playtest defaults, remove the volley, run mounted warriors at range 4 and the wall ablation |
 | 2026-12-22 | The samurai as the third army: roster, the stone-wall doctrine and art after the Mongol Invasion Scrolls, taken on recommendation and the author's to change; any army may take either side; matchups England–Mongols, samurai–Mongols, England–samurai | "While the tests run, add the samurai as the third army" |
 | 2026-12-22 | Art: intricate and detailed. Each army drawn in its own period's art (England: Gothic manuscript and heraldry; Mongols: Ilkhanid Persian painting; samurai: the Mongol Invasion Scrolls), pieces as enamelled badges | "Also begin making it how you want the at to look. I think rather intricate and detailed should be fun" |
+
+## Rules v0.2 (2026-12-22)
+
+v0.1 below, with three changes, all measured in rounds 5 and 6 of `KILLGATE.md`:
+- **Set bills** (billmen, on capture) are always on.
+- **Longbow range 4** (was 3).
+- **Archers shoot over their own troops.** A friendly piece no longer blocks a shot; an
+  enemy piece, woods or a wall still does.
+
+The volley (round 6: 8% ±7, near inert) was removed. The playtest page offers the v0.1
+choices beside each of these for comparison. The engine's built-in defaults stay v0.1, so
+the ten recorded v0.1 games still replay byte for byte; the sims pass v0.2 explicitly.
 
 ## Rules v0.1
 
@@ -91,8 +104,6 @@ beside an English billman is struck down; the capture stands. Variants measured:
 count too; any cavalry move (and a horse archer's step) triggers it, not only a capture.
 **Billmen movement (under test, round 5):** 1 square along a row or column instead of 1 forward.
 
-**Volley (under test, round 6).** A longbowman with another longbowman beside it, along a
-row or column, shoots 1 square further.
 **Own-half tiles (under test, round 6).** After the middle tiles, each side places 2 more in
 its own half, taking turns, England first. Marsh can't go in a side's own three deployment rows.
 
