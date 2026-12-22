@@ -91,6 +91,7 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
   <defs>
     <radialGradient id="enamelE" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#b23a2c"/><stop offset=".7" stop-color="#8f2a20"/><stop offset="1" stop-color="#6e1d16"/></radialGradient>
     <radialGradient id="enamelJ" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3a332d"/><stop offset=".7" stop-color="#221d19"/><stop offset="1" stop-color="#14110e"/></radialGradient>
+    <radialGradient id="enamelV" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3f5a49"/><stop offset=".7" stop-color="#2b4234"/><stop offset="1" stop-color="#1c2d23"/></radialGradient>
     <radialGradient id="enamelM" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3563a0"/><stop offset=".7" stop-color="#24497a"/><stop offset="1" stop-color="#18355c"/></radialGradient>
     <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d68a"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8d6a24"/></linearGradient>
     <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="6" stroke="#5b4a32" stroke-width="1" opacity=".35"/></pattern>
@@ -165,6 +166,21 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
       </div>
     </div>
     <div class="units" id="unitsJ"></div>
+  </section>
+
+  <section class="army" id="vikings">
+    <div class="army-head">
+      <div class="eyebrow">The Vikings, 10th century</div>
+      <h2>Picture stones and carved wood</h2>
+      <p>A field of dark green, a band of small interlaced knots, and the colours of painted wood: red and yellow ochre and silver. The Commander carries the raven banner. No horned helmets: no Viking-age helmet with horns has been found.</p>
+      <div class="palette">
+        <span class="chip"><i style="background:#2b4234"></i>Forest</span>
+        <span class="chip"><i style="background:#a8452a"></i>Red ochre</span>
+        <span class="chip"><i style="background:#c99a3a"></i>Yellow ochre</span>
+        <span class="chip"><i style="background:#d4d7d8"></i>Silver</span>
+      </div>
+    </div>
+    <div class="units" id="unitsV"></div>
   </section>
 
   <div class="rule"></div>
@@ -360,15 +376,61 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
     },
   };
 
+  // The Vikings, 10th century: carved and painted wood, silver, red and yellow ochre, after the
+  // Gotland picture stones and the Mammen style.
+  const SV = '#d4d7d8', OC = '#a8452a', YO = '#c99a3a';
+  const V = {
+    C: () => { // the raven banner: a rounded war banner with a raven, fringed, on a spear
+      let s = `<path d="M30 98 V6" stroke="${DK}" stroke-width="6"/><path d="M30 98 V6" stroke="#6b4a2b" stroke-width="3.6"/><path d="M30 2 L26 10 H34 Z" fill="${SV}" stroke="${DK}" stroke-width="1"/>`;
+      s += `<path d="M32 12 C60 12 82 22 84 40 C80 52 60 58 32 58" fill="none" stroke="${OC}" stroke-width="10" stroke-dasharray="2 2.6"/>`;
+      s += `<path d="M32 12 C60 12 82 22 84 40 C80 52 60 58 32 58 Z" fill="${IV}" stroke="${DK}" stroke-width="2"/>`;
+      s += `<path d="M38 40 C42 30 52 26 60 28 C64 22 72 22 74 28 L80 30 L73 32 C72 38 66 42 60 42 L68 52 L60 48 L56 52 L54 44 C48 46 42 44 38 40 Z" fill="#141414"/><circle cx="70" cy="27" r="1.2" fill="${IV}"/>`;
+      return s;
+    },
+    VH: () => { // a broad bearded axe on a long haft
+      let s = `<path d="M42 98 L54 10" stroke="${DK}" stroke-width="7"/><path d="M42 98 L54 10" stroke="#7a5534" stroke-width="4.4"/>`;
+      s += `<path d="M53 16 C64 14 74 8 80 4 C84 18 84 36 78 48 C72 42 64 38 50 34 Z" fill="${SV}" stroke="${DK}" stroke-width="2"/>`;
+      s += `<path d="M58 20 C66 18 74 14 78 10" fill="none" stroke="#fff" stroke-width="1.2" opacity=".8"/><path d="M76 10 C80 22 80 34 76 44" fill="none" stroke="${DK}" stroke-width="1" opacity=".5"/>`;
+      s += `<path d="M50 14 h6 v22 h-8 Z" fill="${YO}" stroke="${DK}" stroke-width="1.2"/>`;
+      for (const y of [60, 66, 72]) s += `<path d="M${42 + (98 - y) * 0.136 - 4} ${y} l8 1.5" stroke="${OC}" stroke-width="1.8"/>`;
+      return s;
+    },
+    VC: () => { // a sword, point down: lobed pommel, short guard, fuller
+      let s = `<path d="M44 30 H56 L55 90 L50 99 L45 90 Z" fill="${SV}" stroke="${DK}" stroke-width="2"/><path d="M50 33 V86" stroke="#8d9396" stroke-width="3"/>`;
+      s += `<path d="M28 25 C38 30 62 30 72 25 L70 32 C60 35 40 35 30 32 Z" fill="${YO}" stroke="${DK}" stroke-width="1.6"/>`;
+      s += `<path d="M45 10 H55 V26 H45 Z" fill="#5a3b22" stroke="${DK}" stroke-width="1.4"/>`; for (const y of [13, 17, 21]) s += `<path d="M45 ${y} h10" stroke="${YO}" stroke-width="1.4"/>`;
+      s += `<path d="M38 10 C38 2 44 2 46 6 C47 1 53 1 54 6 C56 2 62 2 62 10 Z" fill="${YO}" stroke="${DK}" stroke-width="1.4"/><path d="M38 10 H62 L60 12 H40 Z" fill="${YO}" stroke="${DK}" stroke-width="1.2"/>`;
+      return s;
+    },
+    VA: () => { // a plain self bow, strung, with three arrows behind
+      let s = '';
+      for (const [x, tilt] of [[60, -4], [66, 0], [72, 4]]) s += `<path d="M${x} 92 L${x + tilt} 14" stroke="${IV}" stroke-width="2"/><path d="M${x + tilt - 3} 22 L${x + tilt} 10 L${x + tilt + 3} 22 Z" fill="${SV}" stroke="${DK}" stroke-width=".8"/><path d="M${x - 3} 92 l3 -10 l3 10" fill="${OC}"/>`;
+      s += `<path d="M34 6 C62 30 62 70 34 94" fill="none" stroke="${DK}" stroke-width="7" stroke-linecap="round"/><path d="M34 6 C62 30 62 70 34 94" fill="none" stroke="#8a6238" stroke-width="4.4" stroke-linecap="round"/>`;
+      s += `<path d="M34 6 V94" stroke="${IV}" stroke-width="1.3"/><path d="M51 44 h5 v12 h-5 Z" fill="${OC}" stroke="${DK}" stroke-width="1"/>`;
+      return s;
+    },
+    VB: () => { // a round shield, painted in quarters, iron boss, spear behind
+      let s = `<path d="M12 90 L88 10" stroke="${DK}" stroke-width="5"/><path d="M12 90 L88 10" stroke="#7a5534" stroke-width="3"/><path d="M80 12 L94 2 L90 18 Z" fill="${SV}" stroke="${DK}" stroke-width="1.2"/>`;
+      s += `<circle cx="50" cy="54" r="34" fill="${YO}" stroke="${DK}" stroke-width="2.4"/>`;
+      s += `<path d="M50 54 L50 20 A34 34 0 0 1 84 54 Z M50 54 L50 88 A34 34 0 0 1 16 54 Z" fill="${OC}"/>`;
+      s += `<circle cx="50" cy="54" r="34" fill="none" stroke="#6b4a2b" stroke-width="3"/>`;
+      for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; s += `<circle cx="${(50 + Math.cos(a) * 31).toFixed(1)}" cy="${(54 + Math.sin(a) * 31).toFixed(1)}" r="1" fill="${SV}"/>`; }
+      s += `<circle cx="50" cy="54" r="9" fill="${SV}" stroke="${DK}" stroke-width="1.6"/><circle cx="47" cy="51" r="3" fill="#fff" opacity=".6"/>`;
+      return s;
+    },
+  };
+
   // ---------- the badge ----------
   function ornamentRing(side) {
     let s = '';
-    const n = side === 'E' ? 16 : side === 'J' ? 12 : 14, R = 41.5;
+    const n = side === 'E' ? 16 : side === 'J' ? 12 : side === 'V' ? 10 : 14, R = 41.5;
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2 - Math.PI / 2, x = 50 + Math.cos(a) * R, y = 50 + Math.sin(a) * R, deg = a * 180 / Math.PI + 90;
       if (side === 'E') { // quatrefoil
         s += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(1)})">` +
           [[0, -1.6], [1.6, 0], [0, 1.6], [-1.6, 0]].map(([dx, dy]) => `<circle cx="${dx}" cy="${dy}" r="1.45" fill="${HI}"/>`).join('') + `<circle r=".8" fill="#5a1712"/></g>`;
+      } else if (side === 'V') { // a small interlaced knot, a ring through a loop
+        s += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(1)})"><path d="M-3 0 C-3 -3 3 -3 3 0 C3 3 -3 3 -3 0 Z M0 -3.2 C2.6 -3.2 2.6 3.2 0 3.2 C-2.6 3.2 -2.6 -3.2 0 -3.2 Z" fill="none" stroke="${HI}" stroke-width="1.1"/></g>`;
       } else if (side === 'J') { // a small tomoe, Hachiman's comma
         s += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(1)})"><circle cy="-.6" r="1.6" fill="${HI}"/><path d="M1.5 -.2 C1.8 1.6 .6 2.8 -1.6 3 C-.2 2.2 .4 1.2 .2 .8 Z" fill="${HI}"/></g>`;
       } else { // cloud-collar lobe
@@ -378,8 +440,8 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
     return s;
   }
   function badge(side, key) {
-    const field = `url(#enamel${side})`, band = { E: '#5a1712', M: '#122746', J: '#3a2a1c' }[side];
-    const em = { E, M, J }[side][key]();
+    const field = `url(#enamel${side})`, band = { E: '#5a1712', M: '#122746', J: '#3a2a1c', V: '#3b2a1a' }[side];
+    const em = { E, M, J, V }[side][key]();
     return `<circle cx="50" cy="51.5" r="48" fill="#000" opacity=".22"/>
       <circle cx="50" cy="50" r="48" fill="${GOLD}"/><circle cx="50" cy="50" r="46.2" fill="${band}"/>
       ${ornamentRing(side)}
@@ -399,6 +461,9 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
     J: [['C', 'Commander', 'A Kamakura helmet: black lacquer bowl, gold kuwagata horns, laced neck guard.'], ['JM', 'Mounted warriors', 'The long yumi, gripped below its middle, and the rider’s horse. Shoots 3, or rides 2 and fights.'],
         ['RT', 'Retainers', 'The naginata: a curved blade on a lacquered shaft.'], ['FA', 'Foot archers', 'An ebira, the open quiver, eagle-feather fletching up. Shoots 2.'],
         ['GN', 'Followers', 'A tate, the standing wooden shield, painted with a tomoe.']],
+    V: [['C', 'Commander', 'The raven banner: a rounded, fringed war banner on a spear.'], ['VH', 'Hirdmen', 'A broad, bearded axe on a long haft. The jarl’s household.'],
+        ['VC', 'Champions', 'A sword with a lobed pommel. Up to 2 squares on foot, any straight line.'], ['VA', 'Bowmen', 'A plain self bow and three arrows. Shoots 2.'],
+        ['VB', 'Bondi', 'A round shield in painted quarters, with an iron boss and a spear behind.']],
   };
 
   // ---------- terrain, in ink ----------
@@ -466,11 +531,11 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
   // register badges as symbols, so the board and the sheet share one drawing
   const defs = document.getElementById('symbols');
   let sym = '';
-  for (const side of ['E', 'M', 'J']) for (const [k] of UNITS[side]) sym += `<symbol id="b-${side}-${k}" viewBox="0 0 100 100">${badge(side, k)}</symbol>`;
+  for (const side of ['E', 'M', 'J', 'V']) for (const [k] of UNITS[side]) sym += `<symbol id="b-${side}-${k}" viewBox="0 0 100 100">${badge(side, k)}</symbol>`;
   defs.innerHTML = sym;
   const use = (side, k, cls, label) => `<svg class="${cls}" viewBox="0 0 100 100" role="img" aria-label="${label}"><use href="#b-${side}-${k}"/></svg>`;
 
-  for (const side of ['E', 'M', 'J']) {
+  for (const side of ['E', 'M', 'J', 'V']) {
     document.getElementById('units' + side).innerHTML = UNITS[side].map(([k, name, note]) =>
       `<div class="unit">${use(side, k, 'big', name)}<h3>${name}</h3><p>${note}</p><div class="small">${use(side, k, '', name + ' at board size')}<span>at board size</span></div></div>`).join('');
   }

@@ -25,8 +25,8 @@ function playGame(seed, depth, rules) {
     if (m.k === 's') { stats.shots[s.side]++; if (m.st >= 0) stats.steps++; }
     if (m.k === 'd') stats.digs++;
     if (m.tu) stats.tumen++;
-    if (m.k !== 'd' && s.b[m.to] && (s.b[m.to] >> 4) !== s.side) {
-      const att = R.NAME[s.b[m.f] & 15] + (m.k === 's' ? ' (shot)' : ''), vic = R.NAME[s.b[m.to] & 15];
+    if (m.k !== 'd' && s.b[m.to] && R.sideOf(s.b[m.to]) !== s.side) {
+      const att = R.NAME[R.typeOf(s.b[m.f])] + (m.k === 's' ? ' (shot)' : ''), vic = R.NAME[R.typeOf(s.b[m.to])];
       stats.by[att] = (stats.by[att] || 0) + 1; stats.lost[vic] = (stats.lost[vic] || 0) + 1;
     }
     s = R.play(s, m, rules);

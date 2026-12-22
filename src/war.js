@@ -1,12 +1,13 @@
 // Rules engine: two armies on a 10x10 board. Side 0 sets up at the bottom (rows 0-2), side 1 at the top.
 // Which army each side is: rules.armies, default England (side 0) against the Mongols (side 1).
+// Armies: 'ENG' England, 'MON' the Mongols, 'JPN' the Kamakura samurai, 'VIK' the Vikings.
 // Pure: no DOM, no Math.random. Every draw comes from the rng passed in.
 'use strict';
 
 const W = 10, SQ = 100;
-const T = { C: 1, LB: 2, MA: 3, HK: 4, BM: 5, KS: 6, HA: 7, HL: 8, LI: 9, JM: 10, RT: 11, FA: 12, GN: 13 };
-const NAME = ['', 'Commander', 'Longbowmen', 'Men-at-arms', 'Household knights', 'Billmen', 'Keshig', 'Horse archers', 'Heavy lancers', 'Levied infantry', 'Mounted warriors', 'Retainers', 'Foot archers', 'Followers'];
-const VALUE = [0, 0, 3, 3, 3, 1, 7, 3.5, 4.5, 1, 4, 2.5, 3, 1];
+const T = { C: 1, LB: 2, MA: 3, HK: 4, BM: 5, KS: 6, HA: 7, HL: 8, LI: 9, JM: 10, RT: 11, FA: 12, GN: 13, VH: 14, VC: 15, VA: 16, VB: 17 };
+const NAME = ['', 'Commander', 'Longbowmen', 'Men-at-arms', 'Household knights', 'Billmen', 'Keshig', 'Horse archers', 'Heavy lancers', 'Levied infantry', 'Mounted warriors', 'Retainers', 'Foot archers', 'Followers', 'Hirdmen', 'Champions', 'Bowmen', 'Bondi'];
+const VALUE = [0, 0, 3, 3, 3, 1, 7, 3.5, 4.5, 1, 4, 2.5, 3, 1, 3, 4, 3, 1];
 const CAVALRY = new Set([T.HK, T.KS, T.HA, T.HL, T.JM]);
 const TER = { NONE: 0, WOODS: 1, MARSH: 2, HILL: 3, PIT: 4, WALL: 5 };
 const DIR8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
@@ -16,8 +17,9 @@ const KNIGHT = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-
 const sq = (r, c) => r * W + c;
 const rowOf = (s) => (s / W) | 0, colOf = (s) => s % W;
 const onBoard = (r, c) => r >= 0 && r < W && c >= 0 && c < W;
-// piece code: 0 empty; type + 16*side
-const typeOf = (p) => p & 15, sideOf = (p) => p >> 4;
+// piece code: 0 empty; type + 32*side (32 since the Vikings: four armies need more than 15 types)
+const SIDE = 32;
+const typeOf = (p) => p & 31, sideOf = (p) => p >> 5;
 
 const DEFAULT_RULES = {
   lbRange: 3, haRange: 2, hillBonus: 1,
@@ -36,6 +38,8 @@ const DEFAULT_RULES = {
   armies: ['ENG', 'MON'], // side 0, side 1: 'ENG' England, 'MON' the Mongols, 'JPN' the Kamakura samurai
   jmRange: 3, faRange: 2, // samurai mounted warriors' and foot archers' shooting range
   walls: 2,             // stone walls the samurai may build
+  vaRange: 2,           // Viking bowmen's shooting range
+  shieldWall: 1,        // Vikings: hirdmen or bondi with this many of either beside them on their row can't be shot; 0 off
   maxPlies: 300,
 };
 // ... or on a square beside its own Commander, by ending a plain move there.
@@ -77,7 +81,7 @@ function refillSquare(s, q, side, rules) {
   const c = colOf(q);
   for (const [dr, dc] of DIR8) {
     const rr = r + dr, cc = c + dc;
-    if (onBoard(rr, cc) && s.b[sq(rr, cc)] === T.C + 16 * side) return true;
+    if (onBoard(rr, cc) && s.b[sq(rr, cc)] === T.C + SIDE * side) return true;
   }
   return false;
 }
@@ -110,8 +114,18 @@ function engaged(s, from, side) {
   return false;
 }
 
-// Squares an archer at `from` can shoot: straight line, clear path, no woods on the path or target.
-function shotTargets(s, from, side, range, out, overFriends) {
+// Shield wall: a Viking hirdman or bondi with `rules.shieldWall` of either beside it on its row.
+const WALLMEN = new Set([T.VH, T.VB]);
+function shielded(s, q, rules) {
+  const p = s.b[q];
+  if (!rules.shieldWall || !p || !WALLMEN.has(typeOf(p)) || armyOf(rules, sideOf(p)) !== 'VIK') return false;
+  const r = rowOf(q), c = colOf(q); let n = 0;
+  for (const dc of [-1, 1]) { const cc = c + dc; if (cc >= 0 && cc < W) { const o = s.b[sq(r, cc)]; if (o && sideOf(o) === sideOf(p) && WALLMEN.has(typeOf(o))) n++; } }
+  return n >= rules.shieldWall;
+}
+// Squares an archer at `from` can shoot: straight line, clear path, no woods or wall on the path or
+// target, not a man in a shield wall. With `field`, every square the line reaches goes in `out`.
+function shotTargets(s, from, side, range, out, rules, field) {
   const r = rowOf(from), c = colOf(from);
   for (const [dr, dc] of DIR8) {
     for (let k = 1; k <= range; k++) {
@@ -120,10 +134,19 @@ function shotTargets(s, from, side, range, out, overFriends) {
       const q = sq(rr, cc);
       if (s.t[q] === TER.WOODS || s.t[q] === TER.WALL) break;
       const p = s.b[q];
-      if (p) { if (sideOf(p) !== side) { out.push(q); break; } if (!overFriends) break; }
+      if (p) { if (sideOf(p) !== side) { if (!shielded(s, q, rules)) out.push(q); break; } if (!rules.fireOverFriends) break; }
+      else if (field) out.push(q);
     }
   }
 }
+// How far the piece at f shoots (0 if it doesn't), counting a hill under it.
+function rangeOf(s, f, rules) {
+  const ty = typeOf(s.b[f]);
+  const base = { [T.LB]: rules.lbRange, [T.FA]: rules.faRange, [T.VA]: rules.vaRange, [T.JM]: rules.jmRange, [T.HA]: rules.haRange }[ty] || 0;
+  return base ? base + (s.t[f] === TER.HILL ? rules.hillBonus : 0) : 0;
+}
+// For the screen: the squares the piece at f can shoot into, empty or not.
+function fieldOfFire(s, f, rules) { const out = []; const n = rangeOf(s, f, rules); if (n) shotTargets(s, f, sideOf(s.b[f]), n, out, rules, true); return out; }
 
 // Moves: {k:'m'|'s'|'d', f, to, st (step square after shot, -1 none), tu (1 = Tumen turn)}
 function genMoves(s, rules) {
@@ -143,19 +166,18 @@ function genMoves(s, rules) {
     if (bonus && (!cav || f === s.bonus)) continue;
     const r = rowOf(f), c = colOf(f);
     const canLand = (q) => passable(s.t[q], cav);
-    if (ty === T.C || ty === T.MA || ty === T.RT) {
+    if (ty === T.C || ty === T.MA || ty === T.RT || ty === T.VH) {
       for (const [dr, dc] of DIR8) {
         const rr = r + dr, cc = c + dc; if (!onBoard(rr, cc)) continue;
         const q = sq(rr, cc); if ((!b[q] || isEnemy(b[q])) && canLand(q)) add({ k: 'm', f, to: q }, cav);
       }
-    } else if (ty === T.LB || ty === T.FA) {
+    } else if (ty === T.LB || ty === T.FA || ty === T.VA) {
       for (const [dr, dc] of DIR4) {
         const rr = r + dr, cc = c + dc; if (!onBoard(rr, cc)) continue;
         const q = sq(rr, cc); if (!b[q] && canLand(q)) add({ k: 'm', f, to: q }, false);
       }
       if (!engaged(s, f, side)) {
-        const range = ty === T.FA ? rules.faRange : rules.lbRange;
-        const tg = []; shotTargets(s, f, side, range + (s.t[f] === TER.HILL ? rules.hillBonus : 0), tg, rules.fireOverFriends);
+        const tg = []; shotTargets(s, f, side, rangeOf(s, f, rules), tg, rules);
         for (const q of tg) add({ k: 's', f, to: q, st: -1 }, false);
       }
     } else if (ty === T.HK || ty === T.HL) {
@@ -183,11 +205,11 @@ function genMoves(s, rules) {
         if (s.t[q] === TER.WOODS) break; // cavalry stop on entering woods
       }
       if (ty === T.JM && !engaged(s, f, side)) { // the long yumi: shoot, no step
-        const tg = []; shotTargets(s, f, side, rules.jmRange + (s.t[f] === TER.HILL ? rules.hillBonus : 0), tg, rules.fireOverFriends);
+        const tg = []; shotTargets(s, f, side, rangeOf(s, f, rules), tg, rules);
         for (const q of tg) add({ k: 's', f, to: q, st: -1 }, cav);
       }
       if (ty === T.HA && !engaged(s, f, side) && (!(rules.quiver > 0) || s.a[f] > 0)) {
-        const tg = []; shotTargets(s, f, side, rules.haRange + (s.t[f] === TER.HILL ? rules.hillBonus : 0), tg, rules.fireOverFriends);
+        const tg = []; shotTargets(s, f, side, rangeOf(s, f, rules), tg, rules);
         for (const q of tg) {
           add({ k: 's', f, to: q, st: -1 }, cav);
           if (rules.haStepAfterShot) for (const [dr, dc] of DIR8) {
@@ -197,7 +219,14 @@ function genMoves(s, rules) {
           }
         }
       }
-    } else if (ty === T.BM || ty === T.LI || ty === T.GN) {
+    } else if (ty === T.VC) { // champions: up to 2 in a straight line on foot, taking at the end
+      for (const [dr, dc] of DIR8) for (let k = 1; k <= 2; k++) {
+        const rr = r + dr * k, cc = c + dc * k; if (!onBoard(rr, cc)) break;
+        const q = sq(rr, cc); if (!canLand(q)) break;
+        if (b[q]) { if (isEnemy(b[q])) add({ k: 'm', f, to: q }, false); break; }
+        add({ k: 'm', f, to: q }, false);
+      }
+    } else if (ty === T.BM || ty === T.LI || ty === T.GN || ty === T.VB) {
       const rr = r + fwd;
       if (ty === T.BM && rules.bmMove === 'line') {
         for (const [dr, dc] of DIR4) { const r2 = r + dr, c2 = c + dc; if (onBoard(r2, c2) && !b[sq(r2, c2)] && canLand(sq(r2, c2))) add({ k: 'm', f, to: sq(r2, c2) }, false); }
@@ -266,4 +295,4 @@ function play(s, m, rules) {
   return n;
 }
 
-module.exports = { W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play, refillSquare, armyOf };
+module.exports = { W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play, refillSquare, armyOf, SIDE, shielded, rangeOf, fieldOfFire };
