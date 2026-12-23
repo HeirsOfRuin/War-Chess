@@ -335,3 +335,38 @@ games per row. Compared with round 12, which had the formed Commander and bowmen
 3. Not adopted. The Vikings' trouble is that a shield wall which can't be shot and doesn't
    advance stalls the game; a longer bow adds to that. The next fix should give the wall a
    reason to move, or the other side a way to make it.
+
+## Round 14 (2026-12-23): Rome, first measurement
+
+v0.3 (no formed Commander), open field, depth 2, 60 games per row. Rome is side 0 in every row.
+The first three rows ran with the scorpion still taking the hill's +1; the fourth without.
+
+| Matchup | Rome | Enemy | Draws | Ends |
+|---|---|---|---|---|
+| Rome v England | 55% ±13 | 45% | 0% | all rout |
+| Rome v Mongols | 47% ±13 | 53% | 0% | 12 of 60 by the Commander |
+| Rome v samurai | **13% ±9** | **87%** | 0% | |
+| Rome v Vikings | 58% ±12 | 12% | **30% ±12** | 16 at the cap, 15 by the Commander |
+
+### Why the samurai crush Rome (24 and 12 games)
+
+Who takes whom, 24 games: mounted warriors take 11.1 a game (6.3 by shooting, 4.8 riding) of
+Rome's 13; scorpions 3.4, legionaries 2.3. Rome's losses: auxilia 5.0, legionaries 4.8.
+
+What the mounted warriors do, counted on real moves only (12 games against each army):
+
+| Against | Shots a game | From range 3 | Shooter could be shot back next turn | Rides a game |
+|---|---|---|---|---|
+| Rome | 16.4 | 67% | **9%** | 4.4 (43% on a wounded man) |
+| England | 10.3 | 77% | 8% | 4.0 |
+| Vikings | 6.6 | 58% | 5% | 4.7 |
+
+1. **Rome has almost nothing that reaches 3.** Two scorpions (5, but slow and silenced when an
+   enemy is beside them) and a pilum at 2, once. The mounted warriors stand at 3 and shoot
+   16 times a game; 91% of the time nothing can shoot back. England has six longbows at 4 and
+   is shot at less (10.3); the Mongols' horse archers shoot only 2, and Rome is even with them.
+2. **Then they ride down the wounded:** 43% of their rides against Rome end on a man already
+   wounded, mostly legionaries and auxilia.
+3. The same cause sits under Vikings v samurai (5%): range 2 bowmen against range 3 riders.
+4. Round 18 tests the samurai side of it, mounted warriors at range 2, against all four other
+   armies. A Rome-side fix (a third scorpion, or a longer pilum) comes after, if needed.
