@@ -457,3 +457,27 @@ clock, 5 by rout).
 2. **The samurai still do not attack**, against Rome or England: most games run to the clock.
    That is the computer, not the map. Their foot (followers, retainers) is what must climb the
    hill, and the attack term pulls every piece by the same amount; the riders stand off and shoot.
+
+## After round 19 (2026-12-23): why the samurai can't take the hill. Correction to round 19, finding 2
+
+Round 19 blamed the computer's attack term. Tested and wrong. Rome holding against the samurai,
+attacker +40%, depth 2, same seeds, small samples:
+
+| Setting | Games | Holder won |
+|---|---|---|
+| As it was | 8 | 8 |
+| Foot pulled 3 times as hard as riders | 8 | 8 |
+| Attacker's own losses count less as the clock runs | 8 | 8 |
+| Both | 8 | 8 |
+| Foot pulled 8 times, losses cheaper | 4 | 4 |
+| Both, and 100 turns each instead of 60 | 4 | 4 |
+
+The pull does move the foot (retainers and followers step toward the hill 6.6 times a game as it
+was, 20.3 with the 3x pull, 23.8 with 8x), but fewer survive (12.0, 9.8 and 9.3 of 17) and those
+left stand on row 7 or 8 on average. More turns did not help either.
+
+Likely cause, from the rules and not separately measured: one piece moves a turn, and two shots
+kill. A foot soldier needs 4 or 5 steps to reach the hill, so while one man crosses, the holder
+has time for 4 or 5 shots, enough for about two kills. Foot cannot cross shot-over ground one
+man at a time. Riders cross in 2 or 3 moves, which is why the Mongols can attack. The scoring
+changes were not kept.
