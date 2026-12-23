@@ -577,3 +577,26 @@ Without lines of 3, depth 2, 60 games per row: England v Mongols, England 78% ±
 field), 5% draws; England v samurai (5 riders), England 62% ±12, samurai 18%, 20% draws (37% to
 England on the open field). Stopped when lines of 3 became the default; the river is being run
 again under the current rules.
+
+## Round 22, open field without the Vikings (2026-12-23): lines of 3, four of six rows
+
+v0.3, depth 2, 60 games per row, samurai with 4 riders.
+
+| Matchup | Without lines | Lines of 3 |
+|---|---|---|
+| England v Mongols | England 40% ±12 | **England 22% ±10** |
+| England v samurai | England 53% ±13 | England 42% ±12 |
+| Samurai v Mongols | Samurai 48% ±13 | Samurai 33% ±12 |
+| Rome v England | Rome 55% ±13 | Rome 65% ±12 |
+
+(Rome v England without lines had the scorpion's old hill bonus; samurai rows without lines used the
+round 20 layouts.)
+
+### Findings
+1. **Lines end the stalemates and cost England.** With the Viking row (47% to 32%), England is lower
+   in all four of its matchups. The two foot armies that meet the Mongols here both lose ground.
+2. Not yet explained. England advances a line 7 times a game. The first suspect is the bot: it
+   scores each step forward by a billman, so three billmen stepping together score three times, and
+   it may be walking its line off good ground. Check that before touching the rule.
+3. Hill, England holding against the Mongols, +40%, lines of 3, partial, same starts: the old
+   attacker won 4 of 20, the committed one 1 of 18; with riders free and foot committed, 4 of 24.
