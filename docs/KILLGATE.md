@@ -615,8 +615,8 @@ Depth 2, v0.3, lines of 3.
   using lines badly, though the two are within the error of each other. The bot scores each step
   forward by each billman, so a line of 3 is paid three times. Taking 7 points
   off for each man past the first gave England 32% ±12 (60 games, same starts): inside
-  the error of 22%, so undecided. It is out of the bot until a larger test on fresh starts
-  (120 games each way) settles it. Why England fell is still open.
+  the error of 22%, so undecided. The larger
+  test below settled it.
 
 Round 22, the last open-field rows (60 games each):
 
@@ -648,3 +648,16 @@ v0.3, depth 2, 60 games per row, samurai with 4 riders.
 2. **The Vikings do not play on it.** Neither side crosses. The likely
    reason (not tested): the shield wall can't be shot, and nothing makes either side cross.
 3. The river needs an objective before its balance means anything.
+
+## The bot overused line advances (2026-12-23): settled and fixed
+
+England v Mongols, open field, v0.3, lines of 3, depth 2, 120 fresh starts, the same for both:
+
+| Bot | England wins | England's Commander taken |
+|---|---|---|
+| As in round 22 | 25 of 120: 21% ±7 | 40 |
+| 7 points off a line advance for each man past the first | **45 of 120: 38% ±9** | 31 |
+
+A gap of 17 points, about 2.9 standard errors. Without lines at all England won 40% ±12. So most of
+England's fall in this matchup was the bot, not the rule. Now the default. **Rounds 22 and 23 were
+played with the old bot** and overstate what lines cost an army; the open field is being run again.

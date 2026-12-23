@@ -113,6 +113,9 @@ function makeSearch(rules, opts) {
   const rng = mulberry32(opts.seed || 1);
   let nodes = 0, back = 0;
   const noise = opts.noise || 0;
+  // Taken off a line advance for each man past the first. The evaluation pays every man for his step forward,
+  // so a line of 3 was paid three times and walked off good ground: England won 21% v the Mongols, 38% with this.
+  const lineCost = rules.lineCost === undefined ? 7 : rules.lineCost;
   const cav = rules.hillCav === undefined ? 20 : rules.hillCav; // null: riders must commit too, kept only to compare against
   function score(s) { // from side-to-move view
     if (s.winner === 2) return 0;
@@ -177,6 +180,7 @@ function makeSearch(rules, opts) {
       let v = c.side === s.side && c.winner < 0 ? search(c, opts.depth - 1, -Infinity, Infinity) : -search(c, opts.depth - 1, -Infinity, Infinity);
       v += (rng() - 0.5) * noise;
       if (rate) v += (cav !== null && m.k !== 'l' && m.k !== 'd' && R.CAVALRY.has(typeOf(s.b[m.f])) ? cav : rate) * hillGain(m);
+      if (m.k === 'l') v -= lineCost * (m.n - 1);
       if (back && m.k !== 'd' && typeOf(s.b[m.f]) !== T.C) v += back * hillGain(m);
       if (v > best) { best = v; bestM = m; }
     }
