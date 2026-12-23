@@ -3,6 +3,31 @@
 Each record as the playtest page copied it, with the author's notes. These are the gate the
 numbers can't stand in for: a matchup can measure 50% and still be a sniping contest.
 
+## 6: Rome holds the hill against the samurai, 2026-12-22
+
+You: Rome. Enemy: the samurai, Captain (depth 2). Hold the hill, Rome holding. Rules: v0.3 with
+the formed Commander. Formations: Rome, Two lines; the samurai, Riders at the centre (mirrored).
+
+Rome won by holding the hill for 120 plies; value left Rome 39.5/42, samurai 30.5/42.
+
+- **The scorpions did nearly everything: 15 shots, 7 kills,** from the hill. A scorpion on the
+  hill shoots 6 (5 and 1 for the hill): from row 2 it reaches row 8, nearly the whole of the
+  attacker's half. Four followers, a mounted warrior and a retainer died without Rome moving
+  forward.
+- **The samurai never crossed the ditch.** Their mounted warriors can't enter it, and the bot
+  did not go round the open flanks (a4, j4). Its one attack was a mounted warrior shooting from
+  e6 (moves 18 to 22): it killed the legionary on h3 and wounded an auxiliary. The legionary's
+  pilum wounded it back.
+- **From move 65 to 113, both sides waited.** Rome walked its scorpions along row 2; the
+  samurai walked retainers back and forth. The scenario's clock did the rest.
+- Rome lost one legionary all game.
+
+What it shows: as built, the scenario rewards sitting still, and the attacking bot does not
+know it has to attack. The scorpion's range on a hill is the other question (round 16 measures
+the scenario).
+
+No notes.
+
 ## 5: England v Vikings on v0.3 with the formed Commander, 2026-12-22
 
 You: England. Enemy: the Vikings, Captain (depth 2), moving first. Rules: v0.3 with the formed

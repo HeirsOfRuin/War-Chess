@@ -23,7 +23,7 @@ const typeOf = (p) => p & 31, sideOf = (p) => p >> 5;
 
 // The rule sets the playtest page and the gate name. DEFAULT_RULES stays v0.1 so recorded games replay.
 const V02 = { counter: 'BM', fireOverFriends: true, lbRange: 4 };
-const V03 = { fireOverFriends: true, lbRange: 4, wounds: true, shootCommander: false, formedFoot: true }; // cmdFormed under test (round 12) // formed foot replaces set bills
+const V03 = { fireOverFriends: true, lbRange: 4, wounds: true, shootCommander: false, formedFoot: true }; // formed foot replaces set bills
 const DEFAULT_RULES = {
   lbRange: 3, haRange: 2, hillBonus: 1,
   haStepAfterShot: true,
@@ -51,7 +51,6 @@ const DEFAULT_RULES = {
   wounds: false,        // a shot wounds; a wounded piece shot again, or taken hand to hand, is removed
   shootCommander: true, // false: the Commander can't be shot, only taken hand to hand
   formedFoot: false,    // foot with friendly foot beside it on its row can't be taken by cavalry
-  cmdFormed: false,     // with formedFoot: a Commander with its own foot beside it on its row counts as formed
   brokenRanks: false,   // a wounded man is neither formed nor in a shield wall (shoot, then charge)
   arrowStorm: false,    // Mongol horse archers may shoot men in a shield wall
   spearWall: false,     // Vikings (under test): enemy cavalry that takes a piece and ends beside a man in the shield wall is struck down
@@ -171,7 +170,7 @@ function fieldOfFire(s, f, rules) { const out = []; const n = rangeOf(s, f, rule
 // Formed foot: a foot piece (not cavalry, not the Commander) with a friendly foot piece beside it on its row.
 const isFoot = (p) => p && !CAVALRY.has(typeOf(p)) && typeOf(p) !== T.C;
 function formed(s, q, rules) {
-  const p = s.b[q]; if (!isFoot(p) && !(rules && rules.cmdFormed && p && typeOf(p) === T.C)) return false;
+  const p = s.b[q]; if (!isFoot(p)) return false;
   if (rules && rules.brokenRanks && s.w[q]) return false;
   const r = rowOf(q), c = colOf(q);
   for (const dc of [-1, 1]) { const cc = c + dc; if (cc >= 0 && cc < W) { const o = s.b[sq(r, cc)]; if (isFoot(o) && sideOf(o) === sideOf(p)) return true; } }
