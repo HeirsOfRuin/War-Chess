@@ -315,3 +315,23 @@ Who takes whom, 24 games each (captures per game by the capturing unit; shots ma
 3. The other four rows did not move outside the error.
 4. Recommendation: drop the formed Commander (a part that does not do its job is removed), and
    give the Mongols a tool against a formed line. Round 15 measures two.
+
+## Round 13 (2026-12-23): Viking bowmen at range 3
+
+v0.3 with the formed Commander (queued before it was dropped) and `vaRange: 3`. Depth 2, 60
+games per row. Compared with round 12, which had the formed Commander and bowmen at 2.
+
+| Matchup | Bowmen 2 (round 12) | Bowmen 3 | Draws at 3 |
+|---|---|---|---|
+| Vikings v Mongols | Vikings 90% ±8 | Vikings 87% ±9 | 3% |
+| England v Vikings | England 40%, Vikings 30% | **England 13% ±9, Vikings 35% ±12** | **52% ±13** |
+| Vikings v samurai | Vikings 5% ±6 | **Vikings 25% ±11**, samurai 47% | 28% ±11 |
+
+### Findings
+1. **Range 3 helps against the samurai (5% to 25%) but mostly by turning losses into draws**
+   (28%, 14 of them at the 300-ply cap).
+2. **Against England it doubles the draws, 30% to 52%,** 26 of 60 at the cap. With bowmen able
+   to answer the longbows, neither side has a reason to close.
+3. Not adopted. The Vikings' trouble is that a shield wall which can't be shot and doesn't
+   advance stalls the game; a longer bow adds to that. The next fix should give the wall a
+   reason to move, or the other side a way to make it.
