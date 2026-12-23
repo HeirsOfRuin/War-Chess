@@ -40,6 +40,7 @@ const DEFAULT_RULES = {
   walls: 2,             // stone walls the samurai may build
   vaRange: 2,           // Viking bowmen's shooting range
   shieldWall: 1,        // Vikings: hirdmen or bondi with this many of either beside them on their row can't be shot; 0 off
+  spearWall: false,     // Vikings (under test): enemy cavalry that takes a piece and ends beside a man in the shield wall is struck down
   maxPlies: 300,
 };
 // ... or on a square beside its own Commander, by ending a plain move there.
@@ -147,6 +148,17 @@ function rangeOf(s, f, rules) {
 }
 // For the screen: the squares the piece at f can shoot into, empty or not.
 function fieldOfFire(s, f, rules) { const out = []; const n = rangeOf(s, f, rules); if (n) shotTargets(s, f, sideOf(s.b[f]), n, out, rules, true); return out; }
+
+// Spear wall: is a Viking hirdman or bondi standing in the shield wall beside square q, for a cavalry piece of `side`?
+function spearsBeside(s, q, side, rules) {
+  const r = rowOf(q), c = colOf(q);
+  for (const [dr, dc] of DIR8) {
+    const rr = r + dr, cc = c + dc; if (!onBoard(rr, cc)) continue;
+    const e = sq(rr, cc), p = s.b[e];
+    if (p && sideOf(p) !== side && shielded(s, e, rules)) return true;
+  }
+  return false;
+}
 
 // Moves: {k:'m'|'s'|'d', f, to, st (step square after shot, -1 none), tu (1 = Tumen turn)}
 function genMoves(s, rules) {
@@ -269,10 +281,12 @@ function play(s, m, rules) {
   if (captured && typeOf(captured) === T.C) { n.winner = side; n.reason = 'commander'; n.side = 1 - side; return n; }
   // Set bills: the mover is struck down where it ends, if that is beside the counter foot.
   let struck = 0;
-  if (rules.counter && m.k !== 'd') {
+  if ((rules.counter || rules.spearWall) && m.k !== 'd') {
     const end = m.k === 's' ? m.st : m.to;
     const mover = end >= 0 ? n.b[end] : 0;
-    if (mover && CAVALRY.has(typeOf(mover)) && (captured ? true : rules.counterOn === 'any') && billsBeside(n, end, side, rules)) {
+    const bills = rules.counter && (captured ? true : rules.counterOn === 'any') && billsBeside(n, end, side, rules);
+    const spears = rules.spearWall && captured && spearsBeside(n, end, side, rules);
+    if (mover && CAVALRY.has(typeOf(mover)) && (bills || spears)) {
       struck = mover; n.b[end] = 0; n.a[end] = 0; n.quiet = 0;
     }
   }
