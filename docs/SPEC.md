@@ -29,6 +29,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-22 | Playtest page: warn when a Commander can be taken; shade an archer's field of fire | "Didn't show when in check. archer range was confusing and odd." |
 | 2026-12-22 | Test the shooting fixes with set bills on: shooting over friends plus range 4; a volley (a longbowman with another beside it on a row or column shoots 1 further); a horse bow of range 1 | "Run the shooting tests with set bills on" |
 | 2026-12-22 | Each side also places 2 terrain tiles in its own half, after the middle ones, taking turns; marsh not in its own three deployment rows (assumed, so it can't trap its own cavalry); measured as a rule | "I think a pair landscape tiles on your side of the board as well would be handy" |
+| 2026-12-23 | Build and measure two rules. Quivers of 3 for every archer (longbowmen, bowmen, foot archers, mounted warriors, horse archers), refilled by ending a move beside the Commander; scorpions and pila exempt. The hill goes to whoever has more army value on it when time runs out, level to the holder. Quivers are a choice on the page, off until measured; the hill rule is on | "Thiughts on making the quiver the default for all ranged units?"; "Yes" (to building and measuring both) |
 | 2026-12-23 | Lines of 3 are the default under v0.3 (round 22: the Viking draws gone, 30% to 0% against England and Rome) | "make lines of 3 the default" |
 | 2026-12-23 | The computer attacking the hill commits: each turn it shoots, takes or closes, and does not step back or sideways short of the hill's edge (unless every such move loses at once) | "While that runs, make the hill attacker commit" |
 | 2026-12-23 | Four mounted warriors are the standard samurai army (was five): 5 retainers, 2 foot archers, 7 followers, value 41.5; both formations redrawn. After round 20 | "Yes, make four mounted warriors the standard samurai army" |
@@ -124,7 +125,12 @@ England gets pits instead. Pits at Crécy are from memory, not yet checked.
 | Heavy lancers (cavalry) | 2 | Knight's move | Knight's move, or **charge**: up to 4 in a straight line through empty squares, capturing at the end | 4.5 |
 | Levied infantry | 4 | 1 forward | 1 diagonally forward | 1 |
 
-**Quivers (under test, round 4).** Each horse archer carries a set number of shots
+**Quivers of 3 for every archer (under test, round 24).** Longbowmen, Viking bowmen, foot archers,
+mounted warriors and horse archers each carry 3 shots. An archer refills to 3 by ending a move
+(alone or in a line advance, not a step after a shot) beside its own Commander, and nowhere else.
+Empty, it moves but can't shoot. Scorpions have no quiver; a legionary still has its one pilum.
+
+**Quivers for horse archers only (round 4, superseded by the above).** Each horse archer carries a set number of shots
 (2 or 3 being measured). A shot spends one. It refills to full by ending a plain move in
 its own back two rows or beside its own Commander. Empty, it still moves but can't shoot.
 History note: Mongol armies resupplied arrows from the baggage and remount herds; from
@@ -224,9 +230,10 @@ long-standing idea about Roman fighting, argued over by historians. Scorpion val
   diagonal step across the bend was the leak). Knights and lancers may still leap it, as a chess
   knight jumps. Then each side places its tiles as usual.
 - **Hold the hill (a scenario).** The bottom army holds a hill (rows 2-3, files c-h) behind a
-  ditch (row 4, files c-h, the hill's own width since round 17; the flanks are open). Cavalry can't enter the ditch. The holder wins
-  if it still stands after 120 plies (60 turns each), or if 100 plies pass without a capture or
-  wound; the attacker must rout it or take its Commander. No tiles are placed. On the playtest
+  ditch (row 4, files c-h, the hill's own width since round 17; the flanks are open). Cavalry can't enter the ditch. The battle
+  ends after 120 plies (60 turns each), or if 100 plies pass without a capture or wound: whoever has
+  more army value standing on the hill then wins, level or empty going to the holder (the Commander
+  counts for nothing). Either side can still win sooner by rout or by taking the Commander. No tiles are placed. On the playtest
   page you choose to hold or to attack.
 
 ## Open questions

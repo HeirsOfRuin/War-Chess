@@ -33,6 +33,8 @@ const DEFAULT_RULES = {
   fireOverFriends: false,
   quiver: 0,        // horse-archer shots before refilling; 0 = unlimited (v0.1)
   refillRows: 2,    // a horse archer refills in its own back rows ...
+  quiverFor: 'HA',  // who carries a quiver: 'HA' horse archers only; 'bows' every archer (never scorpions or pila)
+  refillBy: 'rows', // 'rows': the back rows or beside the Commander; 'cmd': only beside the Commander
   // Set bills (under test): enemy cavalry that ends a move beside these English foot is struck down.
   counter: '',          // '' off; 'BM' billmen; 'BMMA' billmen and men-at-arms
   counterOn: 'capture', // 'capture': only a move that took a piece; 'any': any move, and a horse archer's step
@@ -47,7 +49,8 @@ const DEFAULT_RULES = {
   map: 'open',          // 'open'; 'river' (a river with two fords across the middle); 'hill' (hold the hill)
   attackBonus: 0,       // 'hill': the attacker gets this much more army value (0.4 = 40%), set up by setup.reinforce
   advance: 0,           // advance the line: up to this many foot side by side step forward together as one move (0 = off)
-  holdPlies: 120,       // 'hill': side 0 wins if it still stands after this many plies
+  holdPlies: 120,       // 'hill': the battle ends after this many plies
+  hillWin: 'stand',     // 'hill', at the end: 'stand' the holder wins if it still stands; 'value' the attacker wins with more army value on the hill
   shieldWall: 1,        // Vikings: hirdmen or bondi with this many of either beside them on their row can't be shot; 0 off
   // v0.3, "hand to hand decides" (each a switch; all off is v0.2 and earlier):
   wounds: false,        // a shot wounds; a wounded piece shot again, or taken hand to hand, is removed
@@ -70,7 +73,7 @@ function armyValue(b, side) {
 
 function newState(board, terrain, firstSide, rules) {
   const a = new Int8Array(SQ);
-  if (rules.quiver > 0) for (let q = 0; q < SQ; q++) if (typeOf(board[q]) === T.HA) a[q] = rules.quiver;
+  if (rules.quiver > 0) for (let q = 0; q < SQ; q++) if (hasQuiver(typeOf(board[q]), rules)) a[q] = rules.quiver;
   for (let q = 0; q < SQ; q++) if (typeOf(board[q]) === T.LG) a[q] = 1; // one pilum each
   return {
     a,                              // arrows left (horse archers) or pilum left (legionaries), by square; moves with the piece
@@ -90,10 +93,19 @@ function cloneState(s) {
     bonus: s.bonus, start: s.start, struck: 0, wounded: 0, quiet: s.quiet, winner: s.winner, reason: s.reason };
 }
 
-// Where a horse archer refills: its own back rows, or beside its own Commander.
+// Quivers: which pieces carry one under these rules.
+const BOWS = new Set([T.LB, T.FA, T.VA, T.JM, T.HA]);
+const hasQuiver = (ty, rules) => rules.quiver > 0 && (ty === T.HA || (rules.quiverFor === 'bows' && BOWS.has(ty)));
+// Army value standing on the hill, by side. The Commander is worth nothing here, as everywhere.
+function hillValue(s) {
+  const v = [0, 0];
+  for (let q = 0; q < SQ; q++) if (s.t[q] === TER.HILL && s.b[q]) v[sideOf(s.b[q])] += VALUE[typeOf(s.b[q])];
+  return v;
+}
+// Where an archer refills: beside its own Commander, or (refillBy 'rows') its own back rows too.
 function refillSquare(s, q, side, rules) {
   const r = rowOf(q);
-  if (side === 0 ? r < rules.refillRows : r >= W - rules.refillRows) return true;
+  if (rules.refillBy === 'cmd') { /* the Commander only */ } else if (side === 0 ? r < rules.refillRows : r >= W - rules.refillRows) return true;
   const c = colOf(q);
   for (const [dr, dc] of DIR8) {
     const rr = r + dr, cc = c + dc;
@@ -158,6 +170,7 @@ function shotTargets(s, from, side, range, out, rules, field) {
 // How far the piece at f shoots (0 if it doesn't), counting a hill under it.
 function rangeOf(s, f, rules) {
   const ty = typeOf(s.b[f]);
+  if (rules.quiverFor === 'bows' && hasQuiver(ty, rules) && s.a[f] <= 0) return 0; // an empty quiver
   const base = { [T.LB]: rules.lbRange, [T.FA]: rules.faRange, [T.VA]: rules.vaRange, [T.JM]: rules.jmRange, [T.HA]: rules.haRange, [T.SC]: rules.scRange,
     [T.LG]: s.a[f] > 0 ? rules.pilumRange : 0 }[ty] || 0;
   // The hill adds range to bows and pila, not to the scorpion: a bolt-thrower's reach is the machine's.
@@ -319,15 +332,16 @@ function play(s, m, rules) {
     [n.b[f], n.b[q]] = [n.b[q], n.b[f]]; [n.a[f], n.a[q]] = [n.a[q], n.a[f]]; [n.w[f], n.w[q]] = [n.w[q], n.w[f]];
   } else if (m.k === 'l') {
     for (let i = 0; i < m.n; i++) { const f = m.f + i, q = m.to + i; n.b[q] = n.b[f]; n.b[f] = 0; n.a[q] = n.a[f]; n.a[f] = 0; n.w[q] = n.w[f]; n.w[f] = 0; }
+    for (let i = 0; i < m.n; i++) { const q = m.to + i; if (hasQuiver(typeOf(n.b[q]), rules) && refillSquare(n, q, side, rules)) n.a[q] = rules.quiver; }
   } else if (m.k === 'd') { n.t[m.to] = armyOf(rules, side) === 'JPN' ? TER.WALL : TER.PIT; n.digs[side]--; }
   else if (m.k === 's') {
     if (rules.wounds && !n.w[m.to]) { n.w[m.to] = 1; n.wounded = 1; } // a first shot wounds
     else { captured = n.b[m.to]; n.b[m.to] = 0; n.a[m.to] = 0; n.w[m.to] = 0; }
-    if ((rules.quiver > 0 && typeOf(n.b[m.f]) === T.HA) || typeOf(n.b[m.f]) === T.LG) n.a[m.f]--;
+    if (hasQuiver(typeOf(n.b[m.f]), rules) || typeOf(n.b[m.f]) === T.LG) n.a[m.f]--;
     if (m.st >= 0) { n.b[m.st] = n.b[m.f]; n.b[m.f] = 0; n.a[m.st] = n.a[m.f]; n.a[m.f] = 0; n.w[m.st] = n.w[m.f]; n.w[m.f] = 0; }
   } else {
     captured = n.b[m.to]; n.b[m.to] = n.b[m.f]; n.b[m.f] = 0; n.a[m.to] = n.a[m.f]; n.a[m.f] = 0; n.w[m.to] = n.w[m.f]; n.w[m.f] = 0;
-    if (rules.quiver > 0 && typeOf(n.b[m.to]) === T.HA && refillSquare(n, m.to, side, rules)) n.a[m.to] = rules.quiver;
+    if (hasQuiver(typeOf(n.b[m.to]), rules) && refillSquare(n, m.to, side, rules)) n.a[m.to] = rules.quiver;
   }
   n.quiet = captured || n.wounded ? 0 : n.quiet + 1;
   if (captured && typeOf(captured) === T.C) { n.winner = side; n.reason = 'commander'; n.side = 1 - side; return n; }
@@ -357,9 +371,12 @@ function play(s, m, rules) {
   if (armyOf(rules, side) === 'MON' && s.bonus < 0 && n.tumenCd[side] > 0) n.tumenCd[side]--;
   n.side = 1 - side;
   n.ply++;
-  if (rules.map === 'hill' && (n.ply >= rules.holdPlies || n.quiet >= 100)) { n.winner = 0; n.reason = 'held'; } // the hill held
+  if (rules.map === 'hill' && (n.ply >= rules.holdPlies || n.quiet >= 100)) {
+    const hv = hillValue(n); // time is up: who has the hill? Level (or empty) goes to the holder
+    if (rules.hillWin === 'value' && hv[1] > hv[0]) { n.winner = 1; n.reason = 'taken'; } else { n.winner = 0; n.reason = 'held'; }
+  }
   else if (n.ply >= rules.maxPlies || n.quiet >= 100) { n.winner = 2; n.reason = n.quiet >= 100 ? 'quiet' : 'cap'; }
   return n;
 }
 
-module.exports = { V02, V03, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play, refillSquare, armyOf, SIDE, shielded, rangeOf, fieldOfFire, formed };
+module.exports = { V02, V03, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play, refillSquare, hasQuiver, hillValue, armyOf, SIDE, shielded, rangeOf, fieldOfFire, formed };

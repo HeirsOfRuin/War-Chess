@@ -185,19 +185,19 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   // Everything is replayed from the setup and the list of moves, so undo and reload are exact.
   const STORE = 'war-chess-play-v3'; // v3: piece codes widened for the Vikings; older saves are left where they are
   const fresh = () => ({
-    phase: 'muster', player: 0, depth: 2, first: 'toss', lb: 4, quiver: 0, over: true, counter: 'BM', bm: 'pawn', ha: 2, own: 0, adv: 3, mine: 'ENG', foe: 'MON', ver: 'v03', map: 'open', role: 'def',
+    phase: 'muster', player: 0, depth: 2, first: 'toss', lb: 4, quiver: 0, over: true, counter: 'BM', bm: 'pawn', ha: 2, own: 0, adv: 3, qall: true, hw: 'value', mine: 'ENG', foe: 'MON', ver: 'v03', map: 'open', role: 'def',
     seed: (Math.random() * 1e9) | 0, t: Array(100).fill(0), tstep: 0, kind: TER.WOODS,
     form: 0, mirror: false, eform: 0, emirror: false, firstSide: 0, b0: null, moves: [], notes: '',
   });
   let g = fresh(), s = null, ui = { sel: -1, mode: '', shotTo: -1, tumen: false }, thinking = false, token = 0;
   // A save made before rule sets existed was played under v0.2: say so, or it would replay under v0.3.
-  try { const saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && saved.phase) g = Object.assign(fresh(), saved.ver ? {} : { ver: 'v02' }, 'adv' in saved || saved.phase === 'muster' ? {} : { adv: 0 }, saved); } catch (e) {}
+  try { const saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && saved.phase) g = Object.assign(fresh(), saved.ver ? {} : { ver: 'v02' }, 'adv' in saved || saved.phase === 'muster' ? {} : { adv: 0 }, 'hw' in saved || saved.phase === 'muster' ? {} : { qall: false, hw: 'stand' }, saved); } catch (e) {}
   if (window.claude?.hot?.data?.g) g = Object.assign(fresh(), window.claude.hot.data.g);
   window.claude?.hot?.snapshot?.(() => ({ g }));
   const save = () => { try { localStorage.setItem(STORE, JSON.stringify(g)); } catch (e) {} };
 
   const V3 = () => g.ver !== 'v02';
-  const rules = () => Object.assign({}, R.DEFAULT_RULES, { lbRange: g.lb, quiver: g.quiver, fireOverFriends: g.over, counter: V3() ? '' : g.counter, bmMove: g.bm, haRange: g.ha, ownTiles: g.own, advance: V3() ? g.adv || 0 : 0, armies: AR(), map: g.map || 'open',
+  const rules = () => Object.assign({}, R.DEFAULT_RULES, { lbRange: g.lb, quiver: g.quiver, quiverFor: g.qall ? 'bows' : 'HA', refillBy: g.qall ? 'cmd' : 'rows', hillWin: g.hw, fireOverFriends: g.over, counter: V3() ? '' : g.counter, bmMove: g.bm, haRange: g.ha, ownTiles: g.own, advance: V3() ? g.adv || 0 : 0, armies: AR(), map: g.map || 'open',
     wounds: V3(), shootCommander: !V3(), formedFoot: V3() });
   function replay(n = g.moves.length) {
     const rl = rules();
@@ -354,7 +354,7 @@ onmessage = (ev) => {
       h += `<use href="#b-${LETS()[sideOf(p)]}-${KEY[typeOf(p)]}" x="${x + 6}" y="${y + 6}" width="88" height="88"/>`;
       if (s && g.phase === 'play' && s.w && s.w[q]) h += `<g transform="translate(${x + 80} ${y + 20})"><circle r="15" fill="#c2482b" stroke="#2a160e" stroke-width="2.5"/><path d="M-6 -6 L6 6 M6 -6 L-6 6" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></g>`;
       if (s && typeOf(p) === T.LG && s.a[q] > 0 && g.phase === 'play') h += `<path d="M${x + 16} ${y + 92} L${x + 34} ${y + 74}" stroke="#2a160e" stroke-width="5" stroke-linecap="round"/><path d="M${x + 16} ${y + 92} L${x + 34} ${y + 74}" stroke="#c9a24a" stroke-width="2.6" stroke-linecap="round"/>`;
-      if (s && g.quiver > 0 && typeOf(p) === T.HA && g.phase !== 'array') {
+      if (s && g.quiver > 0 && R.hasQuiver(typeOf(p), rules()) && g.phase !== 'array') {
         for (let i = 0; i < g.quiver; i++) h += `<circle cx="${x + 50 + (i - (g.quiver - 1) / 2) * 14}" cy="${y + 92}" r="5" fill="${i < s.a[q] ? '#c2482b' : '#ece2c8'}" stroke="#2a160e" stroke-width="1.5"/>`;
       }
     }
@@ -421,14 +421,14 @@ onmessage = (ev) => {
         <div class="group"><div class="label">Your army</div><div class="choices">${ARMIES.map((a) => radio('mine', a, g.mine, NAMES[a][1], armyBadge(a))).join('')}</div></div>
         <div class="group"><div class="label">The enemy</div><div class="choices">${ARMIES.filter((a) => a !== g.mine).map((a) => radio('foe', a, g.foe, NAMES[a][1], armyBadge(a))).join('')}</div></div>
         <div class="group"><div class="label">Battlefield</div><div class="choices">${Object.entries(SETUP.MAPS).map(([k, m]) => radio('map', k, g.map, m.name)).join('')}</div><p class="sub">${esc(SETUP.MAPS[g.map].note)}</p>
-          ${g.map === 'hill' ? `<div class="choices">${radio('role', 'def', g.role, 'You hold the hill')}${radio('role', 'att', g.role, 'You attack it')}</div>` : ''}</div>
+          ${g.map === 'hill' ? `<div class="choices">${radio('role', 'def', g.role, 'You hold the hill')}${radio('role', 'att', g.role, 'You attack it')}</div><div class="choices">${radio('hw', 'value', g.hw, 'At the end, whoever has more on the hill wins')}${radio('hw', 'stand', g.hw, 'The holder wins by surviving')}</div>` : ''}</div>
         <div class="group"><div class="label">The enemy commander</div><div class="choices">${STRENGTH.map(([d, n]) => radio('depth', d, g.depth, n)).join('')}</div><p class="sub">${esc(STRENGTH.find((x) => x[0] === g.depth)[2])}.</p></div>
         <div class="group"><div class="label">First move</div><div class="choices">${radio('first', 'toss', g.first, 'Coin toss')}${radio('first', 'me', g.first, 'You')}${radio('first', 'them', g.first, 'The enemy')}</div></div>
         <div class="group"><div class="label">Rule set</div><div class="choices">${radio('ver', 'v03', g.ver, 'v0.3: hand to hand decides')}${radio('ver', 'v02', g.ver, 'v0.2')}</div>
           <p class="sub">${V3() ? 'v0.3: a shot wounds and a second shot, or any capture, removes the piece. The Commander can\'t be shot. Foot standing beside other foot on its row can\'t be taken by cavalry. Two or three foot side by side may step forward together as one move.' : 'v0.2: a shot removes the piece; the Commander can be shot; set bills against cavalry.'}</p></div>
         <div class="group"><div class="label">Rules being tested</div>
           <div class="choices">${radio('lb', 4, g.lb, 'Longbow range 4')}${radio('lb', 3, g.lb, 'Range 3 (v0.1)')}</div>
-          <div class="choices">${radio('quiver', 0, g.quiver, 'No quivers')}${radio('quiver', 3, g.quiver, 'Quiver of 3')}${radio('quiver', 2, g.quiver, 'Quiver of 2')}</div>
+          <div class="choices">${radio('quiver', 0, g.quiver, 'No quivers')}${radio('quiver', 3, g.quiver, 'Quivers: 3 shots for every archer')}</div>
           <div class="choices">${radio('over', 'true', g.over, 'Shoot over own troops')}${radio('over', 'false', g.over, 'Blocked by own troops (v0.1)')}</div>
           ${V3() ? '' : `<div class="choices">${radio('counter', 'BM', g.counter, 'Set bills: billmen')}${radio('counter', 'BMMA', g.counter, 'Billmen and men-at-arms')}${radio('counter', '', g.counter, 'No set bills (v0.1)')}</div>`}
           <div class="choices">${radio('bm', 'pawn', g.bm, 'Billmen: 1 forward')}${radio('bm', 'line', g.bm, 'Billmen: 1 along a row or column')}</div>
@@ -459,7 +459,7 @@ onmessage = (ev) => {
       if (g.phase === 'play' && danger(g.player)) status += `<p class="status" style="color:var(--verm)">Your Commander can be taken. Move it, guard it or block the line.</p>`;
       else if (g.phase === 'play' && s.side === g.player && danger(1 - g.player)) status += `<p class="sub">The enemy Commander is open to you.</p>`;
       if (g.phase === 'over') {
-        const why = { commander: 'by taking the Commander', rout: 'by rout', held: 'by holding the hill', quiet: '', cap: '', stalemate: '' }[s.reason];
+        const why = { commander: 'by taking the Commander', rout: 'by rout', held: 'by holding the hill', taken: 'by taking the hill', quiet: '', cap: '', stalemate: '' }[s.reason];
         const txt = s.winner === 2 ? `Drawn${s.reason === 'quiet' ? ': 100 plies without a capture' : s.reason === 'stalemate' ? ': no legal move' : ': the turn limit'}` : (s.winner === g.player ? 'Victory' : 'Defeat') + `: ${nm(s.winner, 2)} ${why}`;
         h += `<div class="banner" style="background:${s.winner === 2 ? '#6a5a45' : COL[AR()[s.winner]]}"><b>${esc(txt)}</b><span>After ${s.ply} plies.</span></div>`;
       }
@@ -471,7 +471,7 @@ onmessage = (ev) => {
         <p class="note">The line marks the rout: lose 60% of the army's value and it breaks.</p></div>`;
       const cd = s.tumenCd[1];
       h += `<p class="doctrine">${[0, 1].map((sd) => { const a = AR()[sd], n = s.digs[sd], c = s.tumenCd[sd];
-        return a === 'ENG' ? `Prepared ground: ${n} pit${n === 1 ? '' : 's'} left for England.` : a === 'VIK' ? 'Shield wall: Viking hirdmen and bondi side by side can\'t be shot.' : a === 'ROM' ? 'Line relief: a legionary may change places with a legionary or auxiliary beside it.' : a === 'JPN' ? `Stone wall: ${n} wall${n === 1 ? '' : 's'} left for the samurai.` : `Tumen: ${c <= 0 ? 'ready' : `ready in ${c} Mongol turn${c === 1 ? '' : 's'}`}.`; }).join(' ')}${rules().map === 'hill' ? ` Hold the hill: ${nm(0, 1)} ${nm(0, 3) === 'is' ? 'wins' : 'win'} if still standing after ${Math.max(0, rules().holdPlies - s.ply)} more plies.` : ''}</p>`;
+        return a === 'ENG' ? `Prepared ground: ${n} pit${n === 1 ? '' : 's'} left for England.` : a === 'VIK' ? 'Shield wall: Viking hirdmen and bondi side by side can\'t be shot.' : a === 'ROM' ? 'Line relief: a legionary may change places with a legionary or auxiliary beside it.' : a === 'JPN' ? `Stone wall: ${n} wall${n === 1 ? '' : 's'} left for the samurai.` : `Tumen: ${c <= 0 ? 'ready' : `ready in ${c} Mongol turn${c === 1 ? '' : 's'}`}.`; }).join(' ')}${rules().map === 'hill' && g.hw === 'value' ? (() => { const hv = R.hillValue(s); return ` The hill: ${nm(0, 1)} ${hv[0]}, ${nm(1, 1)} ${hv[1]}, with ${Math.max(0, rules().holdPlies - s.ply)} plies left. ${nm(1, 1)} must have more army value on it when time runs out; level goes to ${nm(0, 1)}.`; })() : rules().map === 'hill' ? ` Hold the hill: ${nm(0, 1)} ${nm(0, 3) === 'is' ? 'wins' : 'win'} if still standing after ${Math.max(0, rules().holdPlies - s.ply)} more plies.` : ''}</p>`;
       if (g.phase === 'play' && s.side === g.player && !thinking) {
         let ctl = '';
         if (ui.mode === 'step') ctl += `<button id="stay">Stay in place</button><button id="cancel">Cancel shot</button>`;
@@ -495,7 +495,7 @@ onmessage = (ev) => {
         if (g.counter && (typeOf(p) === T.BM || (g.counter === 'BMMA' && typeOf(p) === T.MA))) x += ' Set bills: enemy cavalry that takes a piece and ends beside it is struck down.';
         return x;
       };
-      if (sel) h += `<div class="unitcard">${badgeSvg(sel)}<div><h3>${R.NAME[typeOf(sel)]} at ${name(ui.sel)}</h3><p>Moves: ${moveText(sel)}. Attacks: ${(() => { const rg = R.rangeOf(s, ui.sel, rules()), ty = typeOf(sel); return ty === T.HA ? `Shoot up to ${rg}, then may step 1 square` : ty === T.JM ? `Take by riding, or shoot up to ${rg}` : ty === T.LG ? (rg ? `The same, or throw its pilum up to ${rg}` : 'The same') : rg ? `Shoot up to ${rg}` : INFO[ty][1]; })()}${s.t[ui.sel] === TER.HILL && R.rangeOf(s, ui.sel, rules()) && typeOf(sel) !== T.SC ? ' (1 more from the hill)' : ''}.${extra(sel)}${typeOf(sel) === T.HA && g.quiver > 0 ? ` Arrows: ${s.a[ui.sel]} of ${g.quiver}; refill by ending a move in your back two ranks or beside your Commander.` : ''}</p></div></div>`;
+      if (sel) h += `<div class="unitcard">${badgeSvg(sel)}<div><h3>${R.NAME[typeOf(sel)]} at ${name(ui.sel)}</h3><p>Moves: ${moveText(sel)}. Attacks: ${(() => { const rg = R.rangeOf(s, ui.sel, rules()), ty = typeOf(sel); return ty === T.HA ? `Shoot up to ${rg}, then may step 1 square` : ty === T.JM ? `Take by riding, or shoot up to ${rg}` : ty === T.LG ? (rg ? `The same, or throw its pilum up to ${rg}` : 'The same') : rg ? `Shoot up to ${rg}` : INFO[ty][1]; })()}${s.t[ui.sel] === TER.HILL && R.rangeOf(s, ui.sel, rules()) && typeOf(sel) !== T.SC ? ' (1 more from the hill)' : ''}.${extra(sel)}${g.quiver > 0 && R.hasQuiver(typeOf(sel), rules()) ? ` Arrows: ${s.a[ui.sel]} of ${g.quiver}; refill by ending a move ${g.qall ? '' : 'in your back two ranks or '}beside your Commander.` : ''}</p></div></div>`;
       else if (g.phase === 'play' && s.side === g.player) h += `<p class="sub">Tap one of your pieces to see where it can go. Red crosshairs are shots.</p>`;
       const lines = logLines();
       h += `<div class="log" id="log">${lines.map(([n, sd, t], i) => `<div><span>${i && lines[i - 1][0] === n ? '' : n + '.'}</span><span class="${AR()[sd]}">${esc(t)}</span></div>`).join('') || '<p class="sub">No moves yet.</p>'}</div>`;
@@ -515,7 +515,7 @@ onmessage = (ev) => {
     else if (el.name === 'ver') g.ver = v; else if (el.name === 'lb') g.lb = +v; else if (el.name === 'quiver') g.quiver = +v; else if (el.name === 'over') g.over = v === 'true';
     else if (el.name === 'kind') g.kind = +v;
     else if (el.name === 'counter') g.counter = v; else if (el.name === 'bm') g.bm = v;
-    else if (el.name === 'ha') g.ha = +v; else if (el.name === 'own') g.own = +v; else if (el.name === 'adv') g.adv = +v;
+    else if (el.name === 'ha') g.ha = +v; else if (el.name === 'own') g.own = +v; else if (el.name === 'adv') g.adv = +v; else if (el.name === 'hw') g.hw = v;
     save(); render();
   });
   P.addEventListener('input', (ev) => { if (ev.target.id === 'notes') { g.notes = ev.target.value; save(); } });
@@ -532,7 +532,7 @@ onmessage = (ev) => {
     else if (b.id === 'tumen') { ui.tumen = !ui.tumen; render(); }
     else if (b.id === 'undo') undo();
     else if (b.id === 'copy') copyRecord();
-    else if (b.id === 'new') { token++; thinking = false; const keep = { map: g.map, role: g.role, player: g.player, ver: g.ver, mine: g.mine, foe: g.foe, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm, ha: g.ha, own: g.own, adv: g.adv }; g = Object.assign(fresh(), keep); s = null; lastMove = null; ui = { sel: -1, mode: '', shotTo: -1, tumen: false }; save(); render(); }
+    else if (b.id === 'new') { token++; thinking = false; const keep = { map: g.map, role: g.role, player: g.player, ver: g.ver, mine: g.mine, foe: g.foe, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm, ha: g.ha, own: g.own, adv: g.adv, hw: g.hw }; g = Object.assign(fresh(), keep); s = null; lastMove = null; ui = { sel: -1, mode: '', shotTo: -1, tumen: false }; save(); render(); }
   });
 
   // Take back to the last time it was your move at the start of a turn.
@@ -553,13 +553,13 @@ onmessage = (ev) => {
     out.push('War Chess playtest record', `Date: ${date}`,
       `You: ${nm(g.player, 1)}. Enemy: ${nm(1 - g.player, 1)}, ${STRENGTH.find((x) => x[0] === g.depth)[1]} (depth ${g.depth}). First move: ${nm(g.firstSide, 1)}.`,
       `Battlefield: ${SETUP.MAPS[g.map || 'open'].name}${g.map === 'hill' ? ` (${nm(0, 1)} hold${nm(0, 3) === 'is' ? 's' : ''} it)` : ''}.`,
-      `Rules: ${V3() ? `v0.3 (shots wound, Commander can't be shot, formed foot); ` : 'v0.2; '}longbow range ${g.lb}; ${g.quiver ? 'quiver of ' + g.quiver : 'no quivers'}; archers ${g.over ? 'shoot over' : 'blocked by'} own troops; ${V3() ? 'formed foot instead of set bills' : g.counter ? 'set bills (' + (g.counter === 'BMMA' ? 'billmen and men-at-arms' : 'billmen') + ')' : 'no set bills'}; billmen move ${g.bm === 'line' ? '1 along a row or column' : '1 forward'}; horse bow range ${g.ha}; ${g.own ? '2 own-half tiles each' : 'middle tiles only'}${rules().advance ? '; foot may advance in lines of up to ' + g.adv : ''}.`,
+      `Rules: ${V3() ? `v0.3 (shots wound, Commander can't be shot, formed foot); ` : 'v0.2; '}longbow range ${g.lb}; ${g.quiver ? 'quiver of ' + g.quiver + (g.qall ? ' for every archer, refilled beside the Commander' : ' for horse archers') : 'no quivers'}; archers ${g.over ? 'shoot over' : 'blocked by'} own troops; ${V3() ? 'formed foot instead of set bills' : g.counter ? 'set bills (' + (g.counter === 'BMMA' ? 'billmen and men-at-arms' : 'billmen') + ')' : 'no set bills'}; billmen move ${g.bm === 'line' ? '1 along a row or column' : '1 forward'}; horse bow range ${g.ha}; ${g.own ? '2 own-half tiles each' : 'middle tiles only'}${rules().advance ? '; foot may advance in lines of up to ' + g.adv : ''}${g.map === 'hill' ? '; the hill ' + (g.hw === 'value' ? 'goes to whoever has more army value on it after ' + rules().holdPlies + ' plies, level to the holder' : 'is held by surviving') : ''}.`,
       `Terrain: ${terr.join(', ') || 'none'}.${pits.length ? ' Pits dug: ' + pits.join(', ') + '.' : ''}`,
       `Formations: ${nm(0, 1)}, ${fm(0)}; ${nm(1, 1)}, ${fm(1)}.`, '', 'Moves:');
     for (const [n, sd, t] of lines) { out.push(`${n}. ${nm(sd, 1)}: ${t}`); }
     if (s) {
       const left = [R.armyValue(s.b, 0), R.armyValue(s.b, 1)];
-      out.push('', s.winner < 0 ? `In progress after ${s.ply} plies.` : s.winner === 2 ? `Drawn (${s.reason}) after ${s.ply} plies.` : `${nm(s.winner, 2)} ${{ rout: 'by rout', held: 'by holding the hill', commander: 'by taking the Commander' }[s.reason] || ''} after ${s.ply} plies.`,
+      out.push('', s.winner < 0 ? `In progress after ${s.ply} plies.` : s.winner === 2 ? `Drawn (${s.reason}) after ${s.ply} plies.` : `${nm(s.winner, 2)} ${{ rout: 'by rout', held: 'by holding the hill', taken: 'by taking the hill', commander: 'by taking the Commander' }[s.reason] || ''} after ${s.ply} plies.`,
         `Value left: ${nm(0, 1)} ${left[0]}/${s.start[0]}, ${nm(1, 1)} ${left[1]}/${s.start[1]}.`);
     }
     out.push('', 'Notes:', g.notes || '(none)');
@@ -591,7 +591,7 @@ onmessage = (ev) => {
       if (ok && g.phase === 'over' && st.winner < 0) ok = false;
     } catch (e) { ok = false; }
     if (ok) { s = replay(); lastMove = g.moves[g.moves.length - 1] || null; }
-    else { const keep = { map: g.map, role: g.role, player: g.player, ver: g.ver, mine: g.mine, foe: g.foe, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm, ha: g.ha, own: g.own, adv: g.adv };
+    else { const keep = { map: g.map, role: g.role, player: g.player, ver: g.ver, mine: g.mine, foe: g.foe, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm, ha: g.ha, own: g.own, adv: g.adv, hw: g.hw };
       g = Object.assign(fresh(), keep); s = null; restoreNote = 'Your saved game could not be restored under the current rules, so a new battle is ready.'; save(); }
   } else if (g.phase === 'play' || g.phase === 'over') g = fresh();
   render();

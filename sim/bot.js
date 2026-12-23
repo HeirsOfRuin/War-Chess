@@ -46,9 +46,9 @@ function evaluate(s, rules) {
   if (rules.wounds && s.w) for (let q = 0; q < SQ; q++) if (s.w[q] && s.b[q]) e -= (sideOf(s.b[q]) === 0 ? 1 : -1) * VALUE[typeOf(s.b[q])] * 40;
   // Shield wall: a Viking hirdman or bondi that can't be shot is worth keeping in line.
   if ((rules.armies || []).includes('VIK') && rules.shieldWall) for (let q = 0; q < SQ; q++) if (R.shielded(s, q, rules)) e += (sideOf(s.b[q]) === 0 ? 1 : -1) * (rules.wallBot === undefined ? 40 : rules.wallBot);
-  // Quivers: an empty horse archer is worth less, and wants to ride back toward its Commander to refill.
+  // Quivers: an empty archer is worth less, and wants to ride back toward its Commander to refill.
   if (rules.quiver > 0) for (let q = 0; q < R.SQ; q++) {
-    const p = s.b[q]; if (typeOf(p) !== T.HA) continue;
+    const p = s.b[q]; if (!p || !R.hasQuiver(typeOf(p), rules)) continue;
     const sd = sideOf(p), sign = sd === 0 ? 1 : -1;
     e += sign * 12 * s.a[q];
     if (s.a[q] === 0 && cmd[sd] >= 0) e -= sign * (60 + 10 * Math.max(Math.abs(rowOf(q) - rowOf(cmd[sd])), Math.abs(colOf(q) - colOf(cmd[sd]))));
@@ -80,6 +80,11 @@ function evaluate(s, rules) {
     }
     e -= 300 * (1 - left0);
   } else if (rules.map === 'hill') e -= 300 * (1 - left0);
+  // The hill counts at the end (hillWin 'value'): army value on it is worth more as the clock runs.
+  if (rules.map === 'hill' && rules.hillWin === 'value') {
+    const hv = R.hillValue(s), u = Math.min(1, s.ply / rules.holdPlies);
+    e += Math.max(-8, Math.min(8, hv[0] - hv[1])) * (8 + 40 * u * u);
+  }
   return e;
 }
 
@@ -106,7 +111,7 @@ function commits(s, m, cavFree) {
 
 function makeSearch(rules, opts) {
   const rng = mulberry32(opts.seed || 1);
-  let nodes = 0;
+  let nodes = 0, back = 0;
   const noise = opts.noise || 0;
   const cav = rules.hillCav === undefined ? 20 : rules.hillCav; // null: riders must commit too, kept only to compare against
   function score(s) { // from side-to-move view
@@ -160,6 +165,8 @@ function makeSearch(rules, opts) {
     ms = order(s, ms);
     const rate = rules.hillCommit === undefined ? 60 : rules.hillCommit;
     const attack = rules.map === 'hill' && s.side === 1 && rate > 0;
+    // The holder goes back to the hill as the clock runs, while its lead on it is thin.
+    if (rules.map === 'hill' && rules.hillWin === 'value' && s.side === 0) { const hv = R.hillValue(s); back = hv[0] - hv[1] < 4 ? 40 * Math.min(1, s.ply / rules.holdPlies) : 0; } else back = 0;
     if (attack) { const go = ms.filter((m) => commits(s, m, cav !== null)); if (go.length) { const r = pick(s, go, rate); if (r.score > -WIN / 2) return Object.assign(r, { nodes }); } }
     return Object.assign(pick(s, ms, 0), { nodes });
   }
@@ -170,6 +177,7 @@ function makeSearch(rules, opts) {
       let v = c.side === s.side && c.winner < 0 ? search(c, opts.depth - 1, -Infinity, Infinity) : -search(c, opts.depth - 1, -Infinity, Infinity);
       v += (rng() - 0.5) * noise;
       if (rate) v += (cav !== null && m.k !== 'l' && m.k !== 'd' && R.CAVALRY.has(typeOf(s.b[m.f])) ? cav : rate) * hillGain(m);
+      if (back && m.k !== 'd' && typeOf(s.b[m.f]) !== T.C) v += back * hillGain(m);
       if (v > best) { best = v; bestM = m; }
     }
     return { move: bestM, score: best };
