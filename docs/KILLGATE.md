@@ -252,3 +252,31 @@ v0.2, bot holding the shield wall, depth 2, 60 games per row. Baseline is round 
    lines that can't shoot each other's front sit and wait. Of decisive games England wins
    71% (30 of 42). England's pits and set bills still do nothing in this matchup (no cavalry).
 3. Candidate for the Vikings: both. Open: the draws against England.
+
+## Round 11 (2026-12-23): v0.3, hand to hand decides
+
+v0.3 = v0.2 shooting (longbow 4, over own troops) with wounds, no shots at the Commander, and
+formed foot instead of set bills. Depth 2, 60 games per row; bot holding the shield wall and
+counting a wounded piece at 60%. v0.2 from rounds 6, 7, 9b and this round.
+
+| Matchup (side 0 named) | v0.2 | v0.3 | Draws v0.3 |
+|---|---|---|---|
+| England v Mongols | England 35% ±12 | England 40% ±12 | 0% |
+| England v samurai | England 70% ±12 | England 37% ±12 | 0% |
+| Samurai v Mongols | Samurai 42% ±12 | Samurai 40% ±12 | 0% |
+| Vikings v Mongols | Vikings 5% ±6 | **Vikings 57% ±13** | 2% |
+| England v Vikings | England 97% ±5, Vikings 0% | England 47% ±13, Vikings 23% ±11 | **30% ±12** |
+| Vikings v samurai | Vikings 0% ±0 (this round) | **Vikings 3% ±5** | 5% |
+
+### Findings
+1. **Four of six matchups sit between 37% and 63%** on v0.3, against two of six on v0.2. The
+   Vikings v Mongols swing (5% to 57%) is formed foot: cavalry can no longer ride into the line.
+2. **The draws did not rise except where they already were:** England v Vikings, 30% (18 of
+   60, 10 at the 300-ply cap), the same as round 10. Two lines neither side can break.
+3. **Vikings v samurai is still broken (3%).** 21 of 60 end with the Viking Commander taken:
+   mounted warriors ride 2 and take it, since the Commander is not foot and so never formed.
+   The same hole showed against the Mongols in round 9b.
+4. Shots rose (England v samurai: 17.0 English, 13.2 samurai a game) because one kill now
+   takes two. Who-kills-whom under v0.3 is not yet measured; that is the check that hand to
+   hand now decides.
+5. A bot-only measurement. The author's playtest on v0.3 is the gate that matters.
