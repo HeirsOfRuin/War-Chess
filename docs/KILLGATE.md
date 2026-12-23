@@ -217,3 +217,17 @@ v0.2, depth 2, 60 games per row.
    commander-pressure terms march the bondi out of line. A term was added (`sim/bot.js`:
    +0.4 a point for each man the wall protects; it is zero in games without Vikings, and the
    ten recorded v0.1 games replay byte for byte). Re-measured in round 9b.
+
+### Round 9b: the bot holds the shield wall (+0.4 a point per protected man)
+
+| Row | Before the bot change | After |
+|---|---|---|
+| Vikings v Mongols | 0% ±0; Mongol shots 4.9 a game | Vikings 5% ±6; Mongol shots **2.0**; 45 of 60 end with the Commander taken |
+| England v Vikings | England 100% ±0; English shots 10.2 | England 97% ±5; English shots **6.2** |
+
+The bot fault was real and is fixed: with the wall held, enemy shooting halves. The results
+barely move, so the fault is now in the design. Against the Mongols the Vikings no longer die
+to arrows; they lose their Commander to cavalry riding round or over the wall (45 of 60).
+Against England they are outshot 6.2 to 1.7: bowmen at range 2 from the rear rows reach
+almost nothing. Two candidate fixes, for the author: the bowmen's range, and a spear wall
+that answers cavalry as set bills do for England.
