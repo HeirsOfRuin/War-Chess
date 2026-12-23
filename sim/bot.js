@@ -70,7 +70,7 @@ function evaluate(s, rules) {
   }
   // Hold the hill: side 1 must attack before the clock runs out. Its pieces are pulled toward the
   // hill, harder as the plies pass, and each loss the holder takes counts double toward the rout.
-  if (rules.map === 'hill') {
+  if (rules.map === 'hill' && rules.hillCommit === 0) { // the old pull, kept only to compare against
     const u = Math.min(1, s.ply / (rules.holdPlies || 120));
     for (let q = 0; q < SQ; q++) {
       const p = s.b[q]; if (!p || sideOf(p) !== 1 || typeOf(p) === T.C) continue;
@@ -79,8 +79,28 @@ function evaluate(s, rules) {
       e -= (9 - d) * (10 + 20 * u);
     }
     e -= 300 * (1 - left0);
-  }
+  } else if (rules.map === 'hill') e -= 300 * (1 - left0);
   return e;
+}
+
+// Hold the hill, the attacker's side: squares from the hill (rows 1-2 on the board, files c-h).
+function hillDist(q) { const r = rowOf(q), c = colOf(q); return Math.max(Math.max(0, r - 2), c < 2 ? 2 - c : c > 7 ? c - 7 : 0); }
+// How many squares nearer the hill a move brings the attacker's men, all together.
+function hillGain(m) {
+  if (m.k === 'l') { let g = 0; for (let i = 0; i < m.n; i++) g += hillDist(m.f + i) - hillDist(m.to + i); return g; }
+  if (m.k === 'm') return hillDist(m.f) - hillDist(m.to);
+  if (m.k === 's' && m.st >= 0) return hillDist(m.f) - hillDist(m.st);
+  return 0;
+}
+// The attacker commits: it shoots, takes or closes. It doesn't step back or sideways unless it is already
+// at the hill's edge. The gain is scored on the move, not on the piece, because scoring it on the
+// piece made a man near the hill dearer to lose than his value, and the attack hung back.
+function commits(s, m) {
+  if (m.k === 's') return true;
+  if (m.k === 'm' && s.b[m.to]) return true;
+  if (m.k === 'd') return false;
+  if (typeOf(s.b[m.f]) === T.C) return false;
+  return hillGain(m) > 0 || (m.k === 'm' && hillDist(m.f) <= 1);
 }
 
 function makeSearch(rules, opts) {
@@ -136,14 +156,21 @@ function makeSearch(rules, opts) {
     let ms = moves(s, rules);
     if (!ms.length) return null;
     ms = order(s, ms);
+    const rate = rules.hillCommit === undefined ? 60 : rules.hillCommit;
+    const attack = rules.map === 'hill' && s.side === 1 && rate > 0;
+    if (attack) { const go = ms.filter((m) => commits(s, m)); if (go.length) { const r = pick(s, go, rate); if (r.score > -WIN / 2) return Object.assign(r, { nodes }); } }
+    return Object.assign(pick(s, ms, 0), { nodes });
+  }
+  function pick(s, ms, rate) {
     let bestM = ms[0], best = -Infinity;
     for (const m of ms) {
       const c = child(s, m);
       let v = c.side === s.side && c.winner < 0 ? search(c, opts.depth - 1, -Infinity, Infinity) : -search(c, opts.depth - 1, -Infinity, Infinity);
       v += (rng() - 0.5) * noise;
+      if (rate) v += rate * hillGain(m);
       if (v > best) { best = v; bestM = m; }
     }
-    return { move: bestM, score: best, nodes };
+    return { move: bestM, score: best };
   }
   return { choose, rng };
 }

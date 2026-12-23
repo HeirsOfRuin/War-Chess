@@ -502,3 +502,25 @@ about even; Rome and the Vikings are not fixed.
 
 Samurai v Mongols with 4 riders: samurai 48% ±13, Mongols 52% (60 games; 40% ±12 with 5 riders).
 Losing a rider for two foot does not hurt the samurai here. Recommendation: adopt four riders.
+
+## The hill attacker commits (2026-12-23)
+
+A fault in the bot's hill scoring: the pull toward the hill was scored on the piece, so a man near
+the hill was worth up to 270 more than his own value and dearer to lose the closer he came. The
+attack hung back, as the author said after playtest 7. Now the gain is scored on the move, and the
+attacker may only shoot, take or close. Depth 2, attacker +40%, 8 games per row, same seeds:
+
+| Holder v attacker | Attacker | Lines of 3 | Holder won by | Foot onto the hill's rows, a game | Captures by hand, attacker / holder |
+|---|---|---|---|---|---|
+| England v Rome | old | off | 7 held, 1 rout | 0.3 | 1.3 / 1.1 |
+| England v Rome | commits | off | 3 held, 5 rout | 0.1 | 1.3 / 1.5 |
+| England v Rome | old | on | 6 held, 2 rout | 0.4 | 2.0 / 2.0 |
+| England v Rome | commits | on | 1 held, 7 rout | **2.3** | **3.4 / 4.9** |
+| Rome v samurai | old | off | 8 held | 0.0 | 2.5 / 2.1 |
+| Rome v samurai | commits | off | 6 held, 2 rout | 0.6 | 4.3 / 4.3 |
+| Rome v samurai | old | on | 7 held, 1 rout | 0.0 | 3.4 / 3.3 |
+| Rome v samurai | commits | on | 4 held, 4 rout | **1.9** | **5.3 / 6.3** |
+
+The attack arrives only with both: committing gets the men moving, lines get them there. The holder
+still won all 64. What is left is force, not will. Rounds 17 and 19 were measured with the old
+attacker and understate the attack.
