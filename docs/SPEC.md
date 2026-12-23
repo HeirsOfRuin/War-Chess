@@ -15,6 +15,7 @@ Mongols. Digital, played against an engine.
 
 | Date | Decision | The author's words |
 |---|---|---|
+| 2026-12-23 | Hold the hill: on every third of its own turns the attacker moves twice (`rules.hillTempo` 3). The details are taken on recommendation: two different pieces, each may take or shoot, the second may be skipped, and the Mongols can't call Tumen on that turn. Being measured (round 27) | "give the hill attacker two moves every third turn" |
 | 2026-12-23 | Scorpion bolts wound a man in a shield wall (`rules.boltsPierce`); only the Vikings' shield wall ever stopped a shot, so "formed footmen" is read as that. Bows and pila are still stopped | "I don't think the scorpion should be stopped by formed footmen." |
 | 2026-12-23 | Heavy lancers weakened. The form is taken on recommendation and the author's to change: no knight's move; ride up to 2 in a straight line to empty squares, take only by a charge of 2 or 3 (`rules.lancer` 'ride', `lancerCharge` 3). Being measured (round 26) | "The lancer is too strong, it moves way to far." |
 | 2026-12-22 | The premise: chess as the base, historical armies as the pieces | "Could we use chess as a basis to design our own strategy game? Using a variety of ancient civilizations as thenes for Gabe pieces? 14th century England, 2nd century Rome, Hannibal and his army, 12/13th century Mongolians, Japanese Samurai, 10th century Vikings, etc." |

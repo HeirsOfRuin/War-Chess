@@ -23,7 +23,7 @@ const typeOf = (p) => p & 31, sideOf = (p) => p >> 5;
 
 // The rule sets the playtest page and the gate name. DEFAULT_RULES stays v0.1 so recorded games replay.
 const V02 = { counter: 'BM', fireOverFriends: true, lbRange: 4 };
-const V03 = { fireOverFriends: true, lbRange: 4, wounds: true, shootCommander: false, formedFoot: true, advance: 3, lancer: 'ride', lancerCharge: 3, boltsPierce: true }; // formed foot replaces set bills
+const V03 = { fireOverFriends: true, lbRange: 4, wounds: true, shootCommander: false, formedFoot: true, advance: 3, lancer: 'ride', lancerCharge: 3, boltsPierce: true, hillTempo: 3 }; // formed foot replaces set bills
 const DEFAULT_RULES = {
   lbRange: 3, haRange: 2, hillBonus: 1,
   haStepAfterShot: true,
@@ -51,6 +51,7 @@ const DEFAULT_RULES = {
   advance: 0,           // advance the line: up to this many foot side by side step forward together as one move (0 = off)
   holdPlies: 120,       // 'hill': the battle ends after this many plies
   hillWin: 'stand',     // 'hill', at the end: 'stand' the holder wins if it still stands; 'value' the attacker wins with more army value on the hill
+  hillTempo: 0,         // 'hill': every this many of its own turns the attacker moves a second, different piece (3 = turns 3, 6, 9 ...); 0 off
   shieldWall: 1,        // Vikings: hirdmen or bondi with this many of either beside them on their row can't be shot; 0 off
   // v0.3, "hand to hand decides" (each a switch; all off is v0.2 and earlier):
   wounds: false,        // a shot wounds; a wounded piece shot again, or taken hand to hand, is removed
@@ -84,7 +85,9 @@ function newState(board, terrain, firstSide, rules) {
     b: board, t: terrain, side: firstSide, ply: 0,
     digs: [doctrineUses(rules, 0), doctrineUses(rules, 1)], // pits or walls left, by side
     tumenCd: [0, 1].map((sd) => (armyOf(rules, sd) === 'MON' ? rules.tumenEvery : 0)), // own turns until Tumen is ready
-    bonus: -1,                      // square of the first piece moved in a Tumen turn; -1 if none
+    bonus: -1,                      // square of the first piece moved in a Tumen or double turn; -1 if none
+    bonusN: 1, any: 0,              // men moved from that square along the row (a line); any 1 = a double turn: the second piece may be of any kind
+    tempo: rules.map === 'hill' ? rules.hillTempo || 0 : 0, // the hill attacker's turns until its double turn (1 = this one)
     start: [armyValue(board, 0), armyValue(board, 1)],
     quiet: 0,
     winner: -1, reason: '',
@@ -93,7 +96,7 @@ function newState(board, terrain, firstSide, rules) {
 
 function cloneState(s) {
   return { a: s.a.slice(), w: s.w ? s.w.slice() : new Int8Array(SQ), b: s.b.slice(), t: s.t.slice(), side: s.side, ply: s.ply, digs: s.digs.slice(), tumenCd: s.tumenCd.slice(),
-    bonus: s.bonus, start: s.start, struck: 0, wounded: 0, quiet: s.quiet, winner: s.winner, reason: s.reason };
+    bonus: s.bonus, bonusN: s.bonusN, any: s.any, tempo: s.tempo, start: s.start, struck: 0, wounded: 0, quiet: s.quiet, winner: s.winner, reason: s.reason };
 }
 
 // Quivers: which pieces carry one under these rules.
@@ -208,6 +211,8 @@ function canAdvance(s, q, side) {
   const r = rowOf(q) + (side === 0 ? 1 : -1); if (!onBoard(r, colOf(q))) return false;
   const e = sq(r, colOf(q)); return !s.b[e] && passable(s.t[e], false);
 }
+// Is this the hill attacker's double turn (rules.hillTempo), its first move still to come?
+const doubleTurn = (s) => s.side === 1 && s.tempo === 1 && s.bonus < 0;
 // Moves: {k:'m'|'s'|'d'|'x'|'l', f, to, st (step square after shot, -1 none), tu (1 = Tumen turn)}
 // 'l' (advance the line): n men from f, the lowest file, each step one square forward; to is the square ahead of f.
 function genMoves(s, rules) {
@@ -215,7 +220,9 @@ function genMoves(s, rules) {
   const isEnemy = (p) => p && sideOf(p) !== side;
   const bonus = s.bonus >= 0;
   const army = armyOf(rules, side);
-  const tumenReady = army === 'MON' && !bonus && s.tumenCd[side] <= 0;
+  const second = bonus && s.any; // the second half of a double turn
+  const moved = (q) => q >= s.bonus && q < s.bonus + s.bonusN;
+  const tumenReady = army === 'MON' && !bonus && s.tumenCd[side] <= 0 && !doubleTurn(s); // never three moves in a turn
   const add = (m, cav) => {
     if (cav && rules.formedFoot && m.k === 'm' && b[m.to] && formed(s, m.to, rules)) return; // formed foot: cavalry can't take it
     out.push(m);
@@ -225,7 +232,7 @@ function genMoves(s, rules) {
     const p = b[f];
     if (!p || sideOf(p) !== side) continue;
     const ty = typeOf(p), cav = CAVALRY.has(ty);
-    if (bonus && (!cav || f === s.bonus)) continue;
+    if (second ? moved(f) : bonus && (!cav || f === s.bonus)) continue;
     const r = rowOf(f), c = colOf(f);
     const canLand = (q) => passable(s.t[q], cav);
     if (ty === T.C || ty === T.MA || ty === T.RT || ty === T.VH || ty === T.LG) {
@@ -238,7 +245,7 @@ function genMoves(s, rules) {
         if (s.a[f] > 0) { const tg = []; shotTargets(s, f, side, rangeOf(s, f, rules), tg, rules); for (const q of tg) add({ k: 's', f, to: q, st: -1 }, false); }
         // Line relief: change places with a legionary or auxiliary beside it on a row or column.
         for (const [dr, dc] of DIR4) { const rr = r + dr, cc = c + dc; if (!onBoard(rr, cc)) continue;
-          const q = sq(rr, cc), o = b[q]; if (o && sideOf(o) === side && (typeOf(o) === T.LG || typeOf(o) === T.AX)) add({ k: 'x', f, to: q }, false); }
+          const q = sq(rr, cc), o = b[q]; if (o && sideOf(o) === side && (typeOf(o) === T.LG || typeOf(o) === T.AX) && !(second && moved(q))) add({ k: 'x', f, to: q }, false); }
       }
     } else if (ty === T.LB || ty === T.FA || ty === T.VA || ty === T.SC) {
       for (const [dr, dc] of DIR4) {
@@ -310,13 +317,13 @@ function genMoves(s, rules) {
       for (const dc of [-1, 1]) if (onBoard(rr, c + dc) && isEnemy(b[sq(rr, c + dc)])) add({ k: 'm', f, to: sq(rr, c + dc) }, false);
     }
   }
-  if (rules.advance >= 2 && !bonus) for (let f = 0; f < SQ; f++) {
-    for (let n = 1; n <= rules.advance && colOf(f) + n <= W && canAdvance(s, f + n - 1, side); n++) {
+  if (rules.advance >= 2 && (!bonus || second)) for (let f = 0; f < SQ; f++) {
+    for (let n = 1; n <= rules.advance && colOf(f) + n <= W && canAdvance(s, f + n - 1, side) && !(second && moved(f + n - 1)); n++) {
       if (n >= 2) out.push({ k: 'l', f, to: sq(rowOf(f) + fwd, colOf(f)), n });
     }
   }
   // England digs pits next to a longbowman; the samurai build a wall in their own half next to their foot.
-  if ((army === 'ENG' || army === 'JPN') && !bonus && s.digs[side] > 0) {
+  if ((army === 'ENG' || army === 'JPN') && (!bonus || second) && s.digs[side] > 0) {
     const seen = new Set(), by = army === 'ENG' ? [T.LB] : [T.RT, T.FA, T.GN];
     const ownHalf = (r) => (side === 0 ? r <= 4 : r >= 5);
     for (let f = 0; f < SQ; f++) {
@@ -372,8 +379,18 @@ function play(s, m, rules) {
     if (armyValue(n.b, foe) <= n.start[foe] * (1 - rules.routAt)) { n.winner = side; n.reason = 'rout'; n.side = 1 - side; return n; }
   }
   if (struck && armyValue(n.b, side) <= n.start[side] * (1 - rules.routAt)) { n.winner = 1 - side; n.reason = 'rout'; n.side = 1 - side; return n; }
+  const ended = m.k === 's' && m.st >= 0 ? m.st : (m.k === 's' ? m.f : m.to);
+  if (side === 1 && s.tempo > 0 && s.bonus < 0) {
+    const twice = doubleTurn(s);
+    n.tempo = twice ? rules.hillTempo : s.tempo - 1;
+    if (twice) {
+      n.bonus = ended; n.bonusN = m.k === 'l' ? m.n : 1; n.any = 1;
+      if (armyOf(rules, side) === 'MON' && n.tumenCd[side] > 0) n.tumenCd[side]--;
+      return n; // same side moves again
+    }
+  }
   if (m.tu) {
-    n.bonus = m.k === 's' && m.st >= 0 ? m.st : (m.k === 's' ? m.f : m.to);
+    n.bonus = ended; n.bonusN = 1; n.any = 0;
     n.tumenCd[side] = rules.tumenEvery;
     return n; // same side moves again
   }
@@ -389,4 +406,4 @@ function play(s, m, rules) {
   return n;
 }
 
-module.exports = { V02, V03, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play, refillSquare, hasQuiver, hillValue, armyOf, SIDE, shielded, rangeOf, fieldOfFire, formed };
+module.exports = { V02, V03, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play, refillSquare, hasQuiver, hillValue, doubleTurn, armyOf, SIDE, shielded, rangeOf, fieldOfFire, formed };
