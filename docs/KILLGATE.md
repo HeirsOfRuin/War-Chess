@@ -231,3 +231,24 @@ to arrows; they lose their Commander to cavalry riding round or over the wall (4
 Against England they are outshot 6.2 to 1.7: bowmen at range 2 from the rear rows reach
 almost nothing. Two candidate fixes, for the author: the bowmen's range, and a spear wall
 that answers cavalry as set bills do for England.
+
+## Round 10 (2026-12-23): fixing the Vikings
+
+v0.2, bot holding the shield wall, depth 2, 60 games per row. Baseline is round 9b.
+
+| Variant | Vikings v Mongols | England v Vikings (E / V / draw) |
+|---|---|---|
+| Baseline (9b) | Vikings 5% ±6 | 97% / 0% / 3% |
+| Bowmen range 3 | Vikings 10% ±8 | 53% ±13 / 12% ±8 / 35% ±12 |
+| Spear wall | Vikings 25% ±11 | 92% ±7 / 3% ±5 / 5% ±6 |
+| **Both** | **Vikings 57% ±13** (Mongols 37% ±12, draws 7%) | **50% ±13 / 20% ±10 / 30% ±12** |
+
+### Findings
+1. **The two fixes need each other.** Alone, each moves the Mongol matchup little (10%,
+   25%); together the Vikings win 57%. The spear wall stops the cavalry riding into the
+   line (Commander taken in 18 games of 60, from 45); range 3 lets the bowmen answer the
+   horse archers from behind it (Viking shots 2.2 a game, from 0.2).
+2. **England v Vikings now draws too often:** 30% ±12, 15 of them at the 300-ply cap. Two
+   lines that can't shoot each other's front sit and wait. Of decisive games England wins
+   71% (30 of 42). England's pits and set bills still do nothing in this matchup (no cavalry).
+3. Candidate for the Vikings: both. Open: the draws against England.
