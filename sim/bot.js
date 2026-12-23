@@ -42,6 +42,8 @@ function evaluate(s, rules) {
   const left0 = v0 / (s.start[0] * 100), left1 = v1 / (s.start[1] * 100);
   e += (v0 - v1) + 300 * (left0 - left1);
   e += 15 * (s.digs[0] - s.digs[1]); // pits or walls still to use
+  // Shield wall: a Viking hirdman or bondi that can't be shot is worth keeping in line.
+  if ((rules.armies || []).includes('VIK') && rules.shieldWall) for (let q = 0; q < SQ; q++) if (R.shielded(s, q, rules)) e += (sideOf(s.b[q]) === 0 ? 1 : -1) * (rules.wallBot === undefined ? 40 : rules.wallBot);
   // Quivers: an empty horse archer is worth less, and wants to ride back toward its Commander to refill.
   if (rules.quiver > 0) for (let q = 0; q < R.SQ; q++) {
     const p = s.b[q]; if (typeOf(p) !== T.HA) continue;

@@ -189,3 +189,31 @@ Kills a game at range 4: samurai 4.2 to the Mongols' 4.2; samurai 9.8 to England
    the samurai already dominate; round 9 repeats the ablation at range 3, and the bot's
    wall placement (anywhere next to its foot in its own half) may be the cause rather than
    the rule.
+
+## Round 9 (2026-12-23): the wall at range 3, and the Vikings' first measurement
+
+v0.2, depth 2, 60 games per row.
+
+| Row | Result | Kills a game | Note |
+|---|---|---|---|
+| Samurai v Mongols, no walls | Samurai 22% ±10 | 1.7 / 5.7 | with walls (round 7): 42% ±12 |
+| England v samurai, no walls | England 77% ±11 | 9.5 / 5.5 | with walls (round 7): 70% ±12 |
+| Vikings v Mongols | Vikings 0% ±0 | 0.3 / 4.9 | 28 of 60 lost the Commander |
+| England v Vikings | England 100% ±0 | 10.2 / 1.0 | |
+| Vikings v samurai | Vikings 0% ±0 | 0.6 / 8.2 | |
+| Vikings v Mongols, no shield wall | Vikings 0% ±0 | 0.3 / 6.6 | |
+| England v Vikings, no shield wall | England 98% ±3 | 11.7 / 0.5 | |
+
+### Findings
+1. **The samurai wall is not inert.** Against the Mongols it is worth 20 points (42% with,
+   22% without; difference 20 ±16). Against England it changes nothing measurable (70% v
+   77%). It counts against cavalry, which is what it is for. It stays. Round 8's null result
+   came from a matchup the samurai already won 90% of the time.
+2. **The Vikings lose every matchup.** Who kills whom, 24 games v the Mongols: horse
+   archers 4.5 kills a game, heavy lancers 3.5; Viking bowmen 0.1 shots a game (range 2 from
+   the rear rows reaches almost nothing). The shield wall takes about 1.5 enemy shots a game
+   away but no wins.
+3. **Check the bot first.** The bot did not value the shield wall: its pawn-advance and
+   commander-pressure terms march the bondi out of line. A term was added (`sim/bot.js`:
+   +0.4 a point for each man the wall protects; it is zero in games without Vikings, and the
+   ten recorded v0.1 games replay byte for byte). Re-measured in round 9b.
