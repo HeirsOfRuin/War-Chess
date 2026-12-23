@@ -29,6 +29,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-22 | Playtest page: warn when a Commander can be taken; shade an archer's field of fire | "Didn't show when in check. archer range was confusing and odd." |
 | 2026-12-22 | Test the shooting fixes with set bills on: shooting over friends plus range 4; a volley (a longbowman with another beside it on a row or column shoots 1 further); a horse bow of range 1 | "Run the shooting tests with set bills on" |
 | 2026-12-22 | Each side also places 2 terrain tiles in its own half, after the middle ones, taking turns; marsh not in its own three deployment rows (assumed, so it can't trap its own cavalry); measured as a rule | "I think a pair landscape tiles on your side of the board as well would be handy" |
+| 2026-12-23 | Formed Commander (a Commander with its own foot beside it on its row can't be taken by cavalry) on the playtest page, on by default under v0.3, with a switch; measured in round 12 | "Yes, run round 12", then "While that runs, add the formed Commander to the playtest page" |
 | 2026-12-23 | v0.3, "hand to hand decides": a shot wounds and a second shot or any capture removes; the Commander can't be shot; foot beside foot on its row can't be taken by cavalry (replacing set bills and the spear wall). Built as switches beside v0.2 and measured | "This game isn't working. The immediate capture from an attack kills the point of various pieces. Cavalry and archers are far too overpowered." Then: "Yes, build v0.3 and measure it" |
 | 2026-12-22 | The Vikings as the fourth army: roster, the shield-wall doctrine and art after the picture stones, taken on recommendation and the author's to change; the playtest page chooses your army and the enemy's from all four | "While the tests run, add the Vikings as the fourth army" |
 | 2026-12-22 | v0.2: set bills, longbow range 4 and shooting over own troops become the rules and the playtest defaults; the volley is removed; next round tests the mounted warrior at range 4 and the samurai with no walls | "1. Yes 2. Yes 3. Yes", to: make those the playtest defaults, remove the volley, run mounted warriors at range 4 and the wall ablation |
@@ -45,7 +46,8 @@ shoot-and-step, take with no such risk. v0.3 puts the risk back. It is v0.2 with
   shot again, or taken in any capture, is removed. A wounded piece moves and fights as before.
 - **The Commander can't be shot.** It is taken only hand to hand.
 - **Formed foot.** A foot piece (not cavalry, not the Commander) with a foot piece of its own
-  side beside it on its row can't be taken by cavalry. This replaces set bills and the spear
+  side beside it on its row can't be taken by cavalry. Under test (`cmdFormed`, on by
+  default on the playtest page): a Commander with its own foot beside it on its row too. This replaces set bills and the spear
   wall. The Vikings' shield wall still keeps their formed men from being shot at all.
 
 England keeps its pits, the Mongols Tumen, the samurai the wall. The rule switches are

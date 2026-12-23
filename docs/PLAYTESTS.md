@@ -3,6 +3,32 @@
 Each record as the playtest page copied it, with the author's notes. These are the gate the
 numbers can't stand in for: a matchup can measure 50% and still be a sniping contest.
 
+## 4: Vikings v England on v0.3, 2026-12-22
+
+You: The Vikings. Enemy: England, Captain (depth 2). Rules: v0.3; longbow range 4; quiver of 3;
+shooting over own troops; billmen 1 along a row or column; 2 own-half tiles each.
+Formations: the Vikings, Shield wall (mirrored); England, Archers on the flanks (mirrored).
+
+England won by rout on ply 146; value left Vikings 15/42, England 24/42. The same matchup on
+v0.2 (playtest 2) was over by ply 32 with England untouched.
+
+- **Hand to hand, the Vikings won: 8 captures to England's 6.** The centre fight from move 109
+  to 129 ran like chess: knights take a bondi, hirdmen take the knights, men-at-arms take the
+  hirdmen; men-at-arms take a hirdman, champions take them, take a billman, and are taken.
+- **The shooting, England won: 15 shots (9 wounds, 6 kills) to the Vikings' 4 (2 and 2).** The
+  same trade twice: a Viking bowman on e3 shoots 2 and kills its target over two turns, and the
+  longbow on i7, 4 squares off, kills it back the same way (moves 20 to 23, 64 to 67). The
+  longbow outranges the bowman by 2 and is never at risk.
+- **A man who steps out of line to take gets shot:** the hirdman that took a billman on f4
+  (move 54) was killed there next turn; the one that took on f5 (102) was wounded at once and
+  shot dead on f4 at the end, the shot that broke the army.
+- The Commander was never threatened.
+
+The Viking bowmen at range 3 (round 10) were not carried into v0.3; this game is the case for
+them.
+
+No notes.
+
 ## 3: England v Mongols on v0.3, 2026-12-22
 
 You: England. Enemy: The Mongols, Captain (depth 2). Rules: v0.3; longbow range 4; quiver of 3;
