@@ -108,6 +108,8 @@ function makeSearch(rules, opts) {
   const rng = mulberry32(opts.seed || 1);
   let nodes = 0;
   const noise = opts.noise || 0;
+  const cav = rules.hillCav === undefined ? 20 : rules.hillCav; // null: riders must commit too, kept only to compare against
+  const lineCost = rules.lineCost || 0; // under test: taken off a line advance for each man past the first
   function score(s) { // from side-to-move view
     if (s.winner === 2) return 0;
     if (s.winner >= 0) return s.winner === s.side ? WIN : -WIN;
@@ -159,7 +161,7 @@ function makeSearch(rules, opts) {
     ms = order(s, ms);
     const rate = rules.hillCommit === undefined ? 60 : rules.hillCommit;
     const attack = rules.map === 'hill' && s.side === 1 && rate > 0;
-    if (attack) { const go = ms.filter((m) => commits(s, m, rules.hillCav !== undefined)); if (go.length) { const r = pick(s, go, rate); if (r.score > -WIN / 2) return Object.assign(r, { nodes }); } }
+    if (attack) { const go = ms.filter((m) => commits(s, m, cav !== null)); if (go.length) { const r = pick(s, go, rate); if (r.score > -WIN / 2) return Object.assign(r, { nodes }); } }
     return Object.assign(pick(s, ms, 0), { nodes });
   }
   function pick(s, ms, rate) {
@@ -168,7 +170,8 @@ function makeSearch(rules, opts) {
       const c = child(s, m);
       let v = c.side === s.side && c.winner < 0 ? search(c, opts.depth - 1, -Infinity, Infinity) : -search(c, opts.depth - 1, -Infinity, Infinity);
       v += (rng() - 0.5) * noise;
-      if (rate) v += (rules.hillCav !== undefined && m.k !== 'l' && m.k !== 'd' && R.CAVALRY.has(typeOf(s.b[m.f])) ? rules.hillCav : rate) * hillGain(m);
+      if (rate) v += (cav !== null && m.k !== 'l' && m.k !== 'd' && R.CAVALRY.has(typeOf(s.b[m.f])) ? cav : rate) * hillGain(m);
+      if (lineCost && m.k === 'l') v -= lineCost * (m.n - 1);
       if (v > best) { best = v; bestM = m; }
     }
     return { move: bestM, score: best };

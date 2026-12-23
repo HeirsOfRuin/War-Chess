@@ -601,3 +601,24 @@ round 20 layouts.)
 3. Hill, England holding against the Mongols, +40%, lines of 3, same 24 starts: the old
    attacker won 6 of 24 (73 plies on average), the committed one 1 of 24 (45 plies); with riders free
    and foot committed, 4 of 24.
+
+## Riders freed on the hill, and why England fell (2026-12-23)
+
+Depth 2, v0.3, lines of 3.
+
+- **Riders freed.** Only foot must shoot, take or close; riders move as they like (20 a square
+  toward the hill). Mongols attacking England: 4 of 24, against 1 of 24 when all commit. Samurai
+  attacking Rome still go up: 1.7 foot onto the hill's rows a game (8 games), 1.9 before (another
+  8). The holder won all 8. Now the default. `hillCav: null` is the old way, for comparison.
+- **England, never using lines** (the Mongols still may): 35% ±12 over 60 games against the
+  Mongols, on the starts where it won 22% ±10 with them. Part of England's fall looks like the bot
+  using lines badly, though the two are within the error of each other. The bot scores each step
+  forward by each billman, so a line of 3 is paid three times. `lineCost`, off by default, takes it
+  back; under test.
+
+Round 22, the last open-field rows (60 games each):
+
+| Matchup | Without lines | Lines of 3 |
+|---|---|---|
+| Rome v Mongols | Rome 47% ±13 | Rome 43% ±13 |
+| Rome v samurai | Rome 25% ±11 (4 riders) | Rome 18% ±10, 3% draws |
