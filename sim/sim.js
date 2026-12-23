@@ -26,6 +26,7 @@ function playGame(seed, depth, rules) {
     const m = pick.move;
     if (m.k === 's') { stats.shots[s.side]++; if (m.st >= 0) stats.steps++; }
     if (m.k === 'd') stats.digs++;
+    if (m.k === 'l') { stats.lines = stats.lines || [0, 0]; stats.lines[s.side]++; }
     if (m.tu) stats.tumen++;
     const before = s;
     s = R.play(s, m, rules);

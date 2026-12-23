@@ -185,7 +185,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   // Everything is replayed from the setup and the list of moves, so undo and reload are exact.
   const STORE = 'war-chess-play-v3'; // v3: piece codes widened for the Vikings; older saves are left where they are
   const fresh = () => ({
-    phase: 'muster', player: 0, depth: 2, first: 'toss', lb: 4, quiver: 0, over: true, counter: 'BM', bm: 'pawn', ha: 2, own: 0, mine: 'ENG', foe: 'MON', ver: 'v03', map: 'open', role: 'def',
+    phase: 'muster', player: 0, depth: 2, first: 'toss', lb: 4, quiver: 0, over: true, counter: 'BM', bm: 'pawn', ha: 2, own: 0, adv: 0, mine: 'ENG', foe: 'MON', ver: 'v03', map: 'open', role: 'def',
     seed: (Math.random() * 1e9) | 0, t: Array(100).fill(0), tstep: 0, kind: TER.WOODS,
     form: 0, mirror: false, eform: 0, emirror: false, firstSide: 0, b0: null, moves: [], notes: '',
   });
@@ -197,7 +197,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   const save = () => { try { localStorage.setItem(STORE, JSON.stringify(g)); } catch (e) {} };
 
   const V3 = () => g.ver !== 'v02';
-  const rules = () => Object.assign({}, R.DEFAULT_RULES, { lbRange: g.lb, quiver: g.quiver, fireOverFriends: g.over, counter: V3() ? '' : g.counter, bmMove: g.bm, haRange: g.ha, ownTiles: g.own, armies: AR(), map: g.map || 'open',
+  const rules = () => Object.assign({}, R.DEFAULT_RULES, { lbRange: g.lb, quiver: g.quiver, fireOverFriends: g.over, counter: V3() ? '' : g.counter, bmMove: g.bm, haRange: g.ha, ownTiles: g.own, advance: g.adv || 0, armies: AR(), map: g.map || 'open',
     wounds: V3(), shootCommander: !V3(), formedFoot: V3() });
   function replay(n = g.moves.length) {
     const rl = rules();
@@ -225,6 +225,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
     if (m.k === 'd') return `${AR()[st.side] === 'JPN' ? 'Wall built' : 'Pit dug'} at ${name(m.to)}`;
     const who = R.NAME[typeOf(st.b[m.f])], vic = st.b[m.to] ? R.NAME[typeOf(st.b[m.to])] : '';
     if (m.k === 'x') return `${who} ${name(m.f)} change places with ${vic} at ${name(m.to)}`;
+    if (m.k === 'l') return `Line advances, ${name(m.f)} to ${name(m.f + m.n - 1)}: ${Array.from({ length: m.n }, (_, i) => R.NAME[typeOf(st.b[m.f + i])]).join(', ')}, to row ${rowOf(m.to) + 1}`;
     let t = m.k === 's' ? `${who} ${name(m.f)} shoot ${vic} at ${name(m.to)}` + (m.st >= 0 ? `, step to ${name(m.st)}` : '')
       : vic ? `${who} ${name(m.f)} take ${vic} at ${name(m.to)}` : `${who} ${name(m.f)} to ${name(m.to)}`;
     if (st.bonus >= 0) t += ' (Tumen)';
@@ -317,8 +318,9 @@ onmessage = (ev) => {
     const ms = legal();
     if (ui.mode === 'dig') return ms.filter((m) => m.k === 'd');
     if (ui.mode === 'step') return ms.filter((m) => m.k === 's' && m.f === ui.sel && m.to === ui.shotTo && m.st >= 0);
+    if (ui.mode === 'line') return ms.filter((m) => m.k === 'l' && (ui.sel < 0 || m.f === ui.sel || m.f + m.n - 1 === ui.sel));
     if (ui.sel < 0) return [];
-    return ms.filter((m) => m.f === ui.sel && (!tumenReady() || !isCav(typeOf(s.b[m.f])) || !!m.tu === ui.tumen));
+    return ms.filter((m) => m.k !== 'l' && m.f === ui.sel && (!tumenReady() || !isCav(typeOf(s.b[m.f])) || !!m.tu === ui.tumen));
   }
   function render() { renderBoard(); renderPanel(); }
   function renderBoard() {
@@ -334,7 +336,7 @@ onmessage = (ev) => {
     for (let r = 0; r < 10; r++) { const y = (flip() ? r : 9 - r) * 100; h += `<text x="10" y="${y + 24}" font-family="Alegreya SC, serif" font-size="20" fill="#6a5a45">${r + 1}</text>`; }
     // last move
     if (lastMove && lastMove !== 'pass' && g.phase !== 'muster') {
-      const sqs = lastMove.k === 'd' ? [lastMove.to] : [lastMove.f, lastMove.to].concat(lastMove.st >= 0 ? [lastMove.st] : []);
+      const sqs = lastMove.k === 'd' ? [lastMove.to] : lastMove.k === 'l' ? Array.from({ length: lastMove.n }, (_, i) => [lastMove.f + i, lastMove.to + i]).flat() : [lastMove.f, lastMove.to].concat(lastMove.st >= 0 ? [lastMove.st] : []);
       for (const q of sqs) { const [x, y] = xy(q); h += `<rect x="${x + 3}" y="${y + 3}" width="94" height="94" fill="#e2c06a" opacity=".35"/>`; }
       if (lastMove.k === 's') { const [x1, y1] = xy(lastMove.f), [x2, y2] = xy(lastMove.to); h += `<path d="M${x1 + 50} ${y1 + 50} L${x2 + 50} ${y2 + 50}" stroke="#c2482b" stroke-width="5" stroke-dasharray="12 10" stroke-linecap="round" opacity=".55"/>`; }
     }
@@ -360,7 +362,10 @@ onmessage = (ev) => {
     if (g.phase === 'array') { const y0 = flip() ? 700 : 0; h += `<rect x="0" y="${y0}" width="1000" height="300" fill="#2a160e" opacity=".18"/><text x="500" y="${y0 + 160}" text-anchor="middle" font-family="Alegreya SC, serif" font-size="34" fill="#2a160e" opacity=".7">The enemy deploys unseen</text>`; }
     // targets
     if (ui.mode === 'step' && ui.shotTo >= 0) { const [x1, y1] = xy(ui.sel), [x2, y2] = xy(ui.shotTo); h += `<path d="M${x1 + 50} ${y1 + 50} L${x2 + 50} ${y2 + 50}" stroke="#c2482b" stroke-width="7" stroke-dasharray="16 12" stroke-linecap="round"/>`; }
-    for (const m of tg) {
+    if (ui.mode === 'line') { // the men who can end the line: any end before the first tap, the matching ends after it
+      const ends = new Set(); for (const m of tg) { ends.add(m.f); ends.add(m.f + m.n - 1); } ends.delete(ui.sel);
+      for (const q of ends) { const [x, y] = xy(q); h += `<circle cx="${x + 50}" cy="${y + 50}" r="46" fill="none" stroke="#5f7d3a" stroke-width="7" stroke-dasharray="${ui.sel < 0 ? '10 8' : 'none'}"/>`; }
+    } else for (const m of tg) {
       const q = m.k === 'd' ? m.to : (ui.mode === 'step' ? m.st : m.to); const [x, y] = xy(q);
       if (m.k === 'd') h += `<rect x="${x + 12}" y="${y + 12}" width="76" height="76" fill="none" stroke="#6b5434" stroke-width="5" stroke-dasharray="10 8"/>`;
       else if (ui.mode === 'step') h += `<circle cx="${x + 50}" cy="${y + 50}" r="14" fill="#24497a" opacity=".75"/>`;
@@ -387,6 +392,13 @@ onmessage = (ev) => {
     const tg = targets();
     if (ui.mode === 'step') { const m = tg.find((m) => m.st === q); if (m) apply(m); return; }
     if (ui.mode === 'dig') { const m = tg.find((m) => m.to === q); if (m) apply(m); else { ui.mode = ''; render(); } return; }
+    if (ui.mode === 'line') {
+      const m = ui.sel >= 0 && tg.find((m) => (m.f === ui.sel && m.f + m.n - 1 === q) || (m.f === q && m.f + m.n - 1 === ui.sel));
+      if (m) { apply(m); return; }
+      const can = legal().some((m) => m.k === 'l' && (m.f === q || m.f + m.n - 1 === q));
+      if (can && q !== ui.sel) ui.sel = q; else { ui.sel = -1; if (!can) ui.mode = ''; }
+      render(); return;
+    }
     const hit = tg.filter((m) => m.to === q);
     if (hit.length) {
       const shot = hit.filter((m) => m.k === 's');
@@ -421,6 +433,7 @@ onmessage = (ev) => {
           ${V3() ? '' : `<div class="choices">${radio('counter', 'BM', g.counter, 'Set bills: billmen')}${radio('counter', 'BMMA', g.counter, 'Billmen and men-at-arms')}${radio('counter', '', g.counter, 'No set bills (v0.1)')}</div>`}
           <div class="choices">${radio('bm', 'pawn', g.bm, 'Billmen: 1 forward')}${radio('bm', 'line', g.bm, 'Billmen: 1 along a row or column')}</div>
           <div class="choices">${radio('ha', 2, g.ha, 'Horse bow range 2')}${radio('ha', 1, g.ha, 'Horse bow range 1')}</div>
+          <div class="choices">${radio('adv', 0, g.adv, 'One piece a turn')}${radio('adv', 3, g.adv, 'Foot may advance in lines of 2 or 3')}</div>
           <div class="choices">${radio('own', 0, g.own, 'Terrain in the middle only')}${radio('own', 2, g.own, 'Plus 2 tiles in your own half')}</div>
           <p class="sub">The first choice in every row is the current rule. v0.3 is new and being measured.</p></div>
         <button class="primary" id="go">To the field</button>`;
@@ -463,8 +476,10 @@ onmessage = (ev) => {
         let ctl = '';
         if (ui.mode === 'step') ctl += `<button id="stay">Stay in place</button><button id="cancel">Cancel shot</button>`;
         if (s.digs[g.player] > 0 && s.bonus < 0 && legal().some((m) => m.k === 'd')) ctl += `<button id="dig" class="${ui.mode === 'dig' ? 'on' : ''}">${ui.mode === 'dig' ? 'Cancel' : AR()[g.player] === 'JPN' ? 'Build a wall' : 'Dig a pit'}</button>`;
+        if (s.bonus < 0 && ui.mode !== 'step' && legal().some((m) => m.k === 'l')) ctl += `<button id="line" class="${ui.mode === 'line' ? 'on' : ''}">${ui.mode === 'line' ? 'Cancel' : 'Advance a line'}</button>`;
         if (tumenReady()) ctl += `<button id="tumen" class="${ui.tumen ? 'on' : ''}">Tumen: ${ui.tumen ? 'on for this move' : 'off'}</button>`;
         if (ctl) h += `<div class="row">${ctl}</div>`;
+        if (ui.mode === 'line') h += `<p class="sub">${ui.sel < 0 ? 'Tap the man at one end of the line.' : 'Now tap the man at the other end. The line steps forward one square.'}</p>`;
         if (tumenReady()) h += `<p class="sub">With Tumen on, your cavalry move is followed by a second, different cavalry move.</p>`;
       }
       const sel = ui.sel >= 0 ? s.b[ui.sel] : 0;
@@ -500,7 +515,7 @@ onmessage = (ev) => {
     else if (el.name === 'ver') g.ver = v; else if (el.name === 'lb') g.lb = +v; else if (el.name === 'quiver') g.quiver = +v; else if (el.name === 'over') g.over = v === 'true';
     else if (el.name === 'kind') g.kind = +v;
     else if (el.name === 'counter') g.counter = v; else if (el.name === 'bm') g.bm = v;
-    else if (el.name === 'ha') g.ha = +v; else if (el.name === 'own') g.own = +v;
+    else if (el.name === 'ha') g.ha = +v; else if (el.name === 'own') g.own = +v; else if (el.name === 'adv') g.adv = +v;
     save(); render();
   });
   P.addEventListener('input', (ev) => { if (ev.target.id === 'notes') { g.notes = ev.target.value; save(); } });
@@ -513,10 +528,11 @@ onmessage = (ev) => {
     else if (b.id === 'stay') { const m = legal().find((m) => m.k === 's' && m.f === ui.sel && m.to === ui.shotTo && m.st < 0); if (m) apply(m); }
     else if (b.id === 'cancel') { ui.mode = ''; ui.shotTo = -1; render(); }
     else if (b.id === 'dig') { ui.mode = ui.mode === 'dig' ? '' : 'dig'; ui.sel = -1; render(); }
+    else if (b.id === 'line') { ui.mode = ui.mode === 'line' ? '' : 'line'; ui.sel = -1; render(); }
     else if (b.id === 'tumen') { ui.tumen = !ui.tumen; render(); }
     else if (b.id === 'undo') undo();
     else if (b.id === 'copy') copyRecord();
-    else if (b.id === 'new') { token++; thinking = false; const keep = { map: g.map, role: g.role, player: g.player, ver: g.ver, mine: g.mine, foe: g.foe, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm, ha: g.ha, own: g.own }; g = Object.assign(fresh(), keep); s = null; lastMove = null; ui = { sel: -1, mode: '', shotTo: -1, tumen: false }; save(); render(); }
+    else if (b.id === 'new') { token++; thinking = false; const keep = { map: g.map, role: g.role, player: g.player, ver: g.ver, mine: g.mine, foe: g.foe, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm, ha: g.ha, own: g.own, adv: g.adv }; g = Object.assign(fresh(), keep); s = null; lastMove = null; ui = { sel: -1, mode: '', shotTo: -1, tumen: false }; save(); render(); }
   });
 
   // Take back to the last time it was your move at the start of a turn.
@@ -537,7 +553,7 @@ onmessage = (ev) => {
     out.push('War Chess playtest record', `Date: ${date}`,
       `You: ${nm(g.player, 1)}. Enemy: ${nm(1 - g.player, 1)}, ${STRENGTH.find((x) => x[0] === g.depth)[1]} (depth ${g.depth}). First move: ${nm(g.firstSide, 1)}.`,
       `Battlefield: ${SETUP.MAPS[g.map || 'open'].name}${g.map === 'hill' ? ` (${nm(0, 1)} hold${nm(0, 3) === 'is' ? 's' : ''} it)` : ''}.`,
-      `Rules: ${V3() ? `v0.3 (shots wound, Commander can't be shot, formed foot); ` : 'v0.2; '}longbow range ${g.lb}; ${g.quiver ? 'quiver of ' + g.quiver : 'no quivers'}; archers ${g.over ? 'shoot over' : 'blocked by'} own troops; ${V3() ? 'formed foot instead of set bills' : g.counter ? 'set bills (' + (g.counter === 'BMMA' ? 'billmen and men-at-arms' : 'billmen') + ')' : 'no set bills'}; billmen move ${g.bm === 'line' ? '1 along a row or column' : '1 forward'}; horse bow range ${g.ha}; ${g.own ? '2 own-half tiles each' : 'middle tiles only'}.`,
+      `Rules: ${V3() ? `v0.3 (shots wound, Commander can't be shot, formed foot); ` : 'v0.2; '}longbow range ${g.lb}; ${g.quiver ? 'quiver of ' + g.quiver : 'no quivers'}; archers ${g.over ? 'shoot over' : 'blocked by'} own troops; ${V3() ? 'formed foot instead of set bills' : g.counter ? 'set bills (' + (g.counter === 'BMMA' ? 'billmen and men-at-arms' : 'billmen') + ')' : 'no set bills'}; billmen move ${g.bm === 'line' ? '1 along a row or column' : '1 forward'}; horse bow range ${g.ha}; ${g.own ? '2 own-half tiles each' : 'middle tiles only'}${g.adv ? '; foot may advance in lines of up to ' + g.adv : ''}.`,
       `Terrain: ${terr.join(', ') || 'none'}.${pits.length ? ' Pits dug: ' + pits.join(', ') + '.' : ''}`,
       `Formations: ${nm(0, 1)}, ${fm(0)}; ${nm(1, 1)}, ${fm(1)}.`, '', 'Moves:');
     for (const [n, sd, t] of lines) { out.push(`${n}. ${nm(sd, 1)}: ${t}`); }
@@ -569,13 +585,13 @@ onmessage = (ev) => {
       for (const m of g.moves) {
         if (st.winner >= 0) { ok = false; break; }
         if (m === 'pass') { st = BOT.pass(st); continue; }
-        if (!R.genMoves(st, rl).some((x) => x.k === m.k && x.f === m.f && x.to === m.to && (x.st ?? -1) === (m.st ?? -1) && !!x.tu === !!m.tu)) { ok = false; break; }
+        if (!R.genMoves(st, rl).some((x) => x.k === m.k && x.f === m.f && x.to === m.to && (x.st ?? -1) === (m.st ?? -1) && (x.n || 0) === (m.n || 0) && !!x.tu === !!m.tu)) { ok = false; break; }
         st = R.play(st, m, rl);
       }
       if (ok && g.phase === 'over' && st.winner < 0) ok = false;
     } catch (e) { ok = false; }
     if (ok) { s = replay(); lastMove = g.moves[g.moves.length - 1] || null; }
-    else { const keep = { map: g.map, role: g.role, player: g.player, ver: g.ver, mine: g.mine, foe: g.foe, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm, ha: g.ha, own: g.own };
+    else { const keep = { map: g.map, role: g.role, player: g.player, ver: g.ver, mine: g.mine, foe: g.foe, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm, ha: g.ha, own: g.own, adv: g.adv };
       g = Object.assign(fresh(), keep); s = null; restoreNote = 'Your saved game could not be restored under the current rules, so a new battle is ready.'; save(); }
   } else if (g.phase === 'play' || g.phase === 'over') g = fresh();
   render();

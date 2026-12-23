@@ -46,6 +46,7 @@ const DEFAULT_RULES = {
   scRange: 5,           // Rome: scorpions' shooting range
   map: 'open',          // 'open'; 'river' (a river with two fords across the middle); 'hill' (hold the hill)
   attackBonus: 0,       // 'hill': the attacker gets this much more army value (0.4 = 40%), set up by setup.reinforce
+  advance: 0,           // advance the line: up to this many foot side by side step forward together as one move (0 = off)
   holdPlies: 120,       // 'hill': side 0 wins if it still stands after this many plies
   shieldWall: 1,        // Vikings: hirdmen or bondi with this many of either beside them on their row can't be shot; 0 off
   // v0.3, "hand to hand decides" (each a switch; all off is v0.2 and earlier):
@@ -185,7 +186,14 @@ function spearsBeside(s, q, side, rules) {
   return false;
 }
 
-// Moves: {k:'m'|'s'|'d', f, to, st (step square after shot, -1 none), tu (1 = Tumen turn)}
+// Can the man at q take part in advancing the line? Any foot but the scorpion crew; the square ahead must be free.
+function canAdvance(s, q, side) {
+  const p = s.b[q]; if (!isFoot(p) || sideOf(p) !== side || typeOf(p) === T.SC) return false;
+  const r = rowOf(q) + (side === 0 ? 1 : -1); if (!onBoard(r, colOf(q))) return false;
+  const e = sq(r, colOf(q)); return !s.b[e] && passable(s.t[e], false);
+}
+// Moves: {k:'m'|'s'|'d'|'x'|'l', f, to, st (step square after shot, -1 none), tu (1 = Tumen turn)}
+// 'l' (advance the line): n men from f, the lowest file, each step one square forward; to is the square ahead of f.
 function genMoves(s, rules) {
   const out = [], side = s.side, b = s.b, fwd = side === 0 ? 1 : -1;
   const isEnemy = (p) => p && sideOf(p) !== side;
@@ -279,6 +287,11 @@ function genMoves(s, rules) {
       for (const dc of [-1, 1]) if (onBoard(rr, c + dc) && isEnemy(b[sq(rr, c + dc)])) add({ k: 'm', f, to: sq(rr, c + dc) }, false);
     }
   }
+  if (rules.advance >= 2 && !bonus) for (let f = 0; f < SQ; f++) {
+    for (let n = 1; n <= rules.advance && colOf(f) + n <= W && canAdvance(s, f + n - 1, side); n++) {
+      if (n >= 2) out.push({ k: 'l', f, to: sq(rowOf(f) + fwd, colOf(f)), n });
+    }
+  }
   // England digs pits next to a longbowman; the samurai build a wall in their own half next to their foot.
   if ((army === 'ENG' || army === 'JPN') && !bonus && s.digs[side] > 0) {
     const seen = new Set(), by = army === 'ENG' ? [T.LB] : [T.RT, T.FA, T.GN];
@@ -304,6 +317,8 @@ function play(s, m, rules) {
   if (m.k === 'x') { // line relief: two pieces change places, each with its own marks
     const f = m.f, q = m.to;
     [n.b[f], n.b[q]] = [n.b[q], n.b[f]]; [n.a[f], n.a[q]] = [n.a[q], n.a[f]]; [n.w[f], n.w[q]] = [n.w[q], n.w[f]];
+  } else if (m.k === 'l') {
+    for (let i = 0; i < m.n; i++) { const f = m.f + i, q = m.to + i; n.b[q] = n.b[f]; n.b[f] = 0; n.a[q] = n.a[f]; n.a[f] = 0; n.w[q] = n.w[f]; n.w[f] = 0; }
   } else if (m.k === 'd') { n.t[m.to] = armyOf(rules, side) === 'JPN' ? TER.WALL : TER.PIT; n.digs[side]--; }
   else if (m.k === 's') {
     if (rules.wounds && !n.w[m.to]) { n.w[m.to] = 1; n.wounded = 1; } // a first shot wounds

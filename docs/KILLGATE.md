@@ -497,3 +497,8 @@ being run again.
 Every row moves toward the foot army, but no single row is clear of the error on a difference
 (England +16 against about ±18, Rome +12 against ±14, Vikings +4 against ±8). England now reads
 about even; Rome and the Vikings are not fixed.
+
+### Round 20, the last row
+
+Samurai v Mongols with 4 riders: samurai 48% ±13, Mongols 52% (60 games; 40% ±12 with 5 riders).
+Losing a rider for two foot does not hurt the samurai here. Recommendation: adopt four riders.
