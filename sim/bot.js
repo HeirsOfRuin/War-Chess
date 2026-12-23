@@ -95,11 +95,12 @@ function hillGain(m) {
 // The attacker commits: it shoots, takes or closes. It doesn't step back or sideways unless it is already
 // at the hill's edge. The gain is scored on the move, not on the piece, because scoring it on the
 // piece made a man near the hill dearer to lose than his value, and the attack hung back.
-function commits(s, m) {
+function commits(s, m, cavFree) {
   if (m.k === 's') return true;
   if (m.k === 'm' && s.b[m.to]) return true;
   if (m.k === 'd') return false;
   if (typeOf(s.b[m.f]) === T.C) return false;
+  if (cavFree && R.CAVALRY.has(typeOf(s.b[m.f]))) return true; // riders may wheel and draw off; foot may not
   return hillGain(m) > 0 || (m.k === 'm' && hillDist(m.f) <= 1);
 }
 
@@ -158,7 +159,7 @@ function makeSearch(rules, opts) {
     ms = order(s, ms);
     const rate = rules.hillCommit === undefined ? 60 : rules.hillCommit;
     const attack = rules.map === 'hill' && s.side === 1 && rate > 0;
-    if (attack) { const go = ms.filter((m) => commits(s, m)); if (go.length) { const r = pick(s, go, rate); if (r.score > -WIN / 2) return Object.assign(r, { nodes }); } }
+    if (attack) { const go = ms.filter((m) => commits(s, m, rules.hillCav !== undefined)); if (go.length) { const r = pick(s, go, rate); if (r.score > -WIN / 2) return Object.assign(r, { nodes }); } }
     return Object.assign(pick(s, ms, 0), { nodes });
   }
   function pick(s, ms, rate) {
@@ -167,7 +168,7 @@ function makeSearch(rules, opts) {
       const c = child(s, m);
       let v = c.side === s.side && c.winner < 0 ? search(c, opts.depth - 1, -Infinity, Infinity) : -search(c, opts.depth - 1, -Infinity, Infinity);
       v += (rng() - 0.5) * noise;
-      if (rate) v += rate * hillGain(m);
+      if (rate) v += (rules.hillCav !== undefined && m.k !== 'l' && m.k !== 'd' && R.CAVALRY.has(typeOf(s.b[m.f])) ? rules.hillCav : rate) * hillGain(m);
       if (v > best) { best = v; bestM = m; }
     }
     return { move: bestM, score: best };
