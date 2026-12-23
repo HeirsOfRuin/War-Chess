@@ -426,9 +426,14 @@ attack term on.
 | Holder v attacker | +40% | +60% |
 |---|---|---|
 | Rome v samurai | Rome 100% (all held to the clock) | Rome 98% ±3 (59 held) |
-| England v Mongols | England 92% ±7 (54 by routing the attack) | running |
-| Vikings v Mongols | Vikings 80% ±10 (19 held, 35 by rout) | running |
+| England v Mongols | England 92% ±7 (54 by routing the attack) | England 85% ±9 (54 by rout) |
+| Vikings v Mongols | Vikings 80% ±10 (19 held, 35 by rout) | Vikings 68% ±12 (17 held, 38 by rout) |
 
 Against Rome the samurai attacker kept 42.5 of its 66 points at +60% and still never won: it
 does not close. Mounted warriors can't enter the ditch, and the pull toward the hill is not
 enough to send them round its open ends.
+
+Round 17 findings: 60% more army moves the holder from 100% to between 68% and 98%, no row near
+even. Two different failures: the samurai do not attack at all (held to the clock); the Mongols
+attack and are routed, shot by longbows that reach 5 from the hill. Proposed next: narrow the
+ditch to the hill's own files (c-h) so the ends are wider, and re-measure at +40%.
