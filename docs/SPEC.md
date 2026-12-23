@@ -29,6 +29,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-22 | Playtest page: warn when a Commander can be taken; shade an archer's field of fire | "Didn't show when in check. archer range was confusing and odd." |
 | 2026-12-22 | Test the shooting fixes with set bills on: shooting over friends plus range 4; a volley (a longbowman with another beside it on a row or column shoots 1 further); a horse bow of range 1 | "Run the shooting tests with set bills on" |
 | 2026-12-22 | Each side also places 2 terrain tiles in its own half, after the middle ones, taking turns; marsh not in its own three deployment rows (assumed, so it can't trap its own cavalry); measured as a rule | "I think a pair landscape tiles on your side of the board as well would be handy" |
+| 2026-12-23 | Rome as the fifth army: legionaries who throw one pilum each, and two scorpions to set it apart from the Vikings; roster, line relief and art taken on recommendation and the author's to change. Two new battlefields: a river with fords across the middle, and Hold the hill, a scenario with a ditch. Viking bowmen at range 3 added to the next round | "Yes, add bowmen range 3 to the next round. Then begin look at rome. They would need a couple scorpions or something to make them different than the Vikings, and legions who can throw pilum is nice. Also, let's make 2 other maps, 1 with a river in the middle, and 1 with a ditch and hill for one team who has to hold the hill (this one is more a scenario)" |
 | 2026-12-23 | Formed Commander (a Commander with its own foot beside it on its row can't be taken by cavalry) on the playtest page, on by default under v0.3, with a switch; measured in round 12 | "Yes, run round 12", then "While that runs, add the formed Commander to the playtest page" |
 | 2026-12-23 | v0.3, "hand to hand decides": a shot wounds and a second shot or any capture removes; the Commander can't be shot; foot beside foot on its row can't be taken by cavalry (replacing set bills and the spear wall). Built as switches beside v0.2 and measured | "This game isn't working. The immediate capture from an attack kills the point of various pieces. Cavalry and archers are far too overpowered." Then: "Yes, build v0.3 and measure it" |
 | 2026-12-22 | The Vikings as the fourth army: roster, the shield-wall doctrine and art after the picture stones, taken on recommendation and the author's to change; the playtest page chooses your army and the enemy's from all four | "While the tests run, add the Vikings as the fourth army" |
@@ -179,6 +180,44 @@ History notes, all from memory and unchecked: the shield wall (skjaldborg) as th
 battle line; the hird and the bondi; a raven banner carried by Viking armies (the
 Anglo-Saxon Chronicle, 878); no Viking-age helmet with horns (the Gjermundbu helmet, 10th
 century). The broad "Dane axe" on the hirdmen's badge is more 11th century than 10th.
+
+### Rome, 2nd century (army value 42; draft, not yet measured)
+
+| Unit | Count | Move | Attack | Value |
+|---|---|---|---|---|
+| Commander | 1 | 1 square any direction | Same | — |
+| Legionaries | 8 | 1 square any direction | Same, or throw a pilum up to 2, once a game | 2.5 |
+| Auxilia | 6 | 1 square along a row or column, to an empty square | 1 diagonally forward | 1 |
+| Cavalry | 2 | Like a chess knight | Same | 3 |
+| Scorpions | 2 | 1 square along a row or column, to an empty square | Shoot up to 5 | 5 |
+
+The pilum may be thrown with an enemy beside the legionary (it was thrown just before contact),
+unlike a bow. A gold mark on the badge shows a legionary still has it.
+
+**Doctrine: Line relief.** As its move, a legionary may change places with a legionary or
+auxiliary beside it on a row or column. Under v0.3 a fresh man steps into a wounded man's place.
+
+How it differs from the Vikings: both are foot armies, but Rome has the longest shot in the game
+(the scorpion's 5), a one-off volley of pila, two horse, and a line that rotates rather than locks.
+
+History notes, from memory and unchecked: the pilum thrown before contact; the scorpio as a
+legion's bolt-shooter; Trajan's Column (AD 113) showing legionaries with curved shields and
+auxiliaries with flat oval ones; the relief of a tired front line by the men behind it is a
+long-standing idea about Roman fighting, argued over by historians. Scorpion value 5 is a guess.
+
+## Battlefields (2026-12-23)
+
+- **Open field** (as before): each side places 2 tiles in the middle, then own-half tiles if chosen.
+- **River.** A river bends across the middle (row 5, files a-f; row 6, files e-j), the same from
+  either side, with fords at b5 and i6. No piece enters the river except at a ford; shots cross
+  it. The bend is drawn so no square on one bank touches the other, even corner to corner (a
+  diagonal step across the bend was the leak). Knights and lancers may still leap it, as a chess
+  knight jumps. Then each side places its tiles as usual.
+- **Hold the hill (a scenario).** The bottom army holds a hill (rows 2-3, files c-h) behind a
+  ditch (row 4, files b-i; the flanks are open). Cavalry can't enter the ditch. The holder wins
+  if it still stands after 120 plies (60 turns each), or if 100 plies pass without a capture or
+  wound; the attacker must rout it or take its Commander. No tiles are placed. On the playtest
+  page you choose to hold or to attack.
 
 ## Open questions
 1. Does shoot-then-step stay? (The kill gate measures it.)

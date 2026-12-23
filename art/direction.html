@@ -91,6 +91,7 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
   <defs>
     <radialGradient id="enamelE" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#b23a2c"/><stop offset=".7" stop-color="#8f2a20"/><stop offset="1" stop-color="#6e1d16"/></radialGradient>
     <radialGradient id="enamelJ" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3a332d"/><stop offset=".7" stop-color="#221d19"/><stop offset="1" stop-color="#14110e"/></radialGradient>
+    <radialGradient id="enamelR" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#6a3a63"/><stop offset=".7" stop-color="#4a2546"/><stop offset="1" stop-color="#321830"/></radialGradient>
     <radialGradient id="enamelV" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3f5a49"/><stop offset=".7" stop-color="#2b4234"/><stop offset="1" stop-color="#1c2d23"/></radialGradient>
     <radialGradient id="enamelM" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3563a0"/><stop offset=".7" stop-color="#24497a"/><stop offset="1" stop-color="#18355c"/></radialGradient>
     <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d68a"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8d6a24"/></linearGradient>
@@ -181,6 +182,21 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
       </div>
     </div>
     <div class="units" id="unitsV"></div>
+  </section>
+
+  <section class="army" id="rome">
+    <div class="army-head">
+      <div class="eyebrow">Rome, 2nd century</div>
+      <h2>Trajan's Column and the painted scutum</h2>
+      <p>Imperial purple within a band of laurel leaves, with the red and gold of legionary shields. The Commander is the aquila, the eagle standard. The shield designs follow the wings and thunderbolts carved on Trajan's Column (AD 113); their colours are a reconstruction.</p>
+      <div class="palette">
+        <span class="chip"><i style="background:#4a2546"></i>Imperial purple</span>
+        <span class="chip"><i style="background:#a32f24"></i>Pompeian red</span>
+        <span class="chip"><i style="background:#c9a24a"></i>Gold</span>
+        <span class="chip"><i style="background:#a8743a"></i>Bronze</span>
+      </div>
+    </div>
+    <div class="units" id="unitsR"></div>
   </section>
 
   <div class="rule"></div>
@@ -420,15 +436,77 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
     },
   };
 
+  const GR2 = '#5f7d3a', SV2 = '#d4d7d8';
+  // Rome, 2nd century: imperial purple, a laurel band, Pompeian red and gold, after Trajan's Column
+  // and the painted shields of the legions.
+  const PR = '#a32f24', BZ = '#a8743a';
+  const RO = {
+    C: () => { // the aquila: a gold eagle, wings raised, on a pole, a laurel wreath below
+      let s = `<path d="M50 99 V44" stroke="${DK}" stroke-width="6"/><path d="M50 99 V44" stroke="${BZ}" stroke-width="3.6"/>`;
+      s += `<ellipse cx="50" cy="62" rx="14" ry="12" fill="none" stroke="${GR2}" stroke-width="4"/>`;
+      for (let i = 0; i < 8; i++) { const a = Math.PI * (0.62 + i * 0.22); s += `<ellipse cx="${(50 + Math.cos(a) * 14).toFixed(1)}" cy="${(62 + Math.sin(a) * 12).toFixed(1)}" rx="3.4" ry="1.6" transform="rotate(${(a * 180 / Math.PI + 90).toFixed(0)} ${(50 + Math.cos(a) * 14).toFixed(1)} ${(62 + Math.sin(a) * 12).toFixed(1)})" fill="${GR2}"/>`; }
+      s += `<path d="M38 44 H62" stroke="${GOLD}" stroke-width="4"/>`;
+      // wings: raised and spread, with scalloped feather tips along the lower edge
+      const wing = (k) => { // k = -1 left, 1 right
+        const X = (v) => 50 + k * v;
+        let feathers = ''; for (let i = 0; i < 5; i++) { const fx = X(14 + i * 7.5), fy = 36 - i * 5.5; feathers += ` Q${X(17 + i * 7.5)} ${fy + 6} ${X(21.5 + i * 7.5)} ${fy - 1.5}`; }
+        return `<path d="M${X(4)} 30 C${X(10)} 20 ${X(22)} 8 ${X(44)} 4 C${X(42)} 10 ${X(46)} 14 ${X(48)} 12 C${X(44)} 20 ${X(36)} 26 ${X(52)} 20 L${X(51)} 22 Q${X(40)} 30 ${X(14)} 36${feathers.replace(/Q/g, ' L').split(' L').slice(0, 1).join('')} Z" fill="${GOLD}" stroke="${DK}" stroke-width="1.8" stroke-linejoin="round"/>` +
+          [0, 1, 2, 3].map((i) => `<path d="M${X(10 + i * 8)} ${30 - i * 4} L${X(18 + i * 9)} ${14 - i * 2}" stroke="${DK}" stroke-width="1" opacity=".55"/>`).join('');
+      };
+      s += wing(-1) + wing(1);
+      s += `<path d="M44 26 C44 36 46 42 50 44 C54 42 56 36 56 26 C56 20 44 20 44 26 Z" fill="${GOLD}" stroke="${DK}" stroke-width="1.8"/>`;
+      s += `<path d="M47 22 C46 14 54 12 57 16 L63 17 L57 20 C56 24 52 25 49 24 Z" fill="${GOLD}" stroke="${DK}" stroke-width="1.6"/><circle cx="54" cy="17" r="1.2" fill="${DK}"/>`;
+      s += `<path d="M46 30 H54 M46 35 H54" stroke="${DK}" stroke-width=".9" opacity=".5"/>`;
+      s += `<path d="M42 42 L58 42 M44 36 L47 42 M56 36 L53 42" stroke="${DK}" stroke-width="1.4"/>`;
+      return s;
+    },
+    LG: () => { // the curved scutum, painted with wings and thunderbolt, a pilum behind
+      let s = `<path d="M18 92 L84 8" stroke="${DK}" stroke-width="5"/><path d="M18 92 L84 8" stroke="#7a5534" stroke-width="3"/><path d="M76 16 L90 0 L86 20 Z" fill="${SV2}" stroke="${DK}" stroke-width="1"/><path d="M71 22 L80 10" stroke="${SV2}" stroke-width="2.6"/>`;
+      s += `<path d="M28 14 C40 10 60 10 72 14 C75 38 75 62 72 88 C60 92 40 92 28 88 C25 62 25 38 28 14 Z" fill="${PR}" stroke="${DK}" stroke-width="2.4"/>`;
+      s += `<path d="M31 17 C42 13.5 58 13.5 69 17 C71.5 38 71.5 62 69 85 C58 88.5 42 88.5 31 85 C28.5 62 28.5 38 31 17 Z" fill="none" stroke="${GOLD}" stroke-width="1.6"/>`;
+      s += `<path d="M50 38 C42 30 34 30 32 34 C38 34 42 38 46 44 Z M50 38 C58 30 66 30 68 34 C62 34 58 38 54 44 Z" fill="${GOLD}"/>`;
+      s += `<path d="M50 62 C42 70 34 70 32 66 C38 66 42 62 46 56 Z M50 62 C58 70 66 70 68 66 C62 66 58 62 54 56 Z" fill="${GOLD}"/>`;
+      s += `<path d="M48 26 L44 40 L50 38 L46 52 M52 74 L56 60 L50 62 L54 48" stroke="${GOLD}" stroke-width="2" fill="none"/>`;
+      s += `<circle cx="50" cy="50" r="8" fill="${GOLD}" stroke="${DK}" stroke-width="1.6"/><circle cx="48" cy="48" r="2.6" fill="#fff" opacity=".6"/>`;
+      return s;
+    },
+    AX: () => { // the auxiliary's flat oval shield and spear
+      let s = `<path d="M70 98 L70 6" stroke="${DK}" stroke-width="5"/><path d="M70 98 V6" stroke="#7a5534" stroke-width="3"/><path d="M70 0 L65 14 H75 Z" fill="${SV2}" stroke="${DK}" stroke-width="1"/>`;
+      s += `<ellipse cx="44" cy="54" rx="26" ry="38" fill="#3f6b78" stroke="${DK}" stroke-width="2.4"/><ellipse cx="44" cy="54" rx="22.5" ry="34" fill="none" stroke="${GOLD}" stroke-width="1.6"/>`;
+      s += `<path d="M44 20 V88" stroke="${GOLD}" stroke-width="2"/><path d="M28 36 C36 42 52 42 60 36 M28 72 C36 66 52 66 60 72" stroke="${GOLD}" stroke-width="1.6" fill="none"/>`;
+      s += `<ellipse cx="44" cy="54" rx="7" ry="9" fill="${BZ}" stroke="${DK}" stroke-width="1.6"/>`;
+      return s;
+    },
+    EQ: () => { // a cavalry horse's head with a bronze chamfron and a red plume
+      let s = `<path d="M34 96 C30 80 32 62 38 50 C34 40 34 28 40 20 L46 10 L50 20 C58 22 70 30 78 44 C84 54 82 62 76 64 C70 66 64 60 60 56 C58 70 62 84 66 96 Z" fill="#8a5a36" stroke="${DK}" stroke-width="2.2"/>`;
+      s += `<path d="M38 52 C40 64 40 80 42 96" stroke="#5e3a20" stroke-width="2" fill="none"/><path d="M40 22 C36 34 34 44 38 50" stroke="#2d1e14" stroke-width="5" fill="none"/>`;
+      s += `<path d="M52 22 C60 26 70 34 76 46 L70 50 C64 40 58 32 50 28 Z" fill="${BZ}" stroke="${DK}" stroke-width="1.4"/><circle cx="62" cy="38" r="3" fill="${GOLD}" stroke="${DK}" stroke-width="1"/>`;
+      s += `<path d="M46 12 C40 2 30 0 24 4 C32 4 38 8 42 16 Z" fill="${PR}" stroke="${DK}" stroke-width="1.2"/>`;
+      s += `<circle cx="58" cy="44" r="2.2" fill="${DK}"/><path d="M60 56 L74 62 M58 50 L78 46" stroke="${DK}" stroke-width="1.6"/><circle cx="76" cy="58" r="2" fill="${DK}"/>`;
+      return s;
+    },
+    SC: () => { // the scorpio: a frame with two torsion springs, arms, bowstring and a bolt
+      let s = `<path d="M14 52 C22 42 34 38 40 40 M86 52 C78 42 66 38 60 40" stroke="#6b4a2b" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+      s += `<path d="M14 52 L50 70 L86 52" stroke="${IV}" stroke-width="1.6" fill="none"/>`;
+      s += `<rect x="36" y="30" width="28" height="22" rx="2" fill="#7a5534" stroke="${DK}" stroke-width="2"/>`;
+      for (const x of [40, 60]) { s += `<rect x="${x - 4}" y="24" width="8" height="34" rx="3" fill="${BZ}" stroke="${DK}" stroke-width="1.6"/>`; for (let y = 28; y < 56; y += 4) s += `<path d="M${x - 4} ${y} h8" stroke="${DK}" stroke-width=".8" opacity=".6"/>`; }
+      s += `<path d="M46 56 H54 V98 H46 Z" fill="#7a5534" stroke="${DK}" stroke-width="1.6"/>`;
+      s += `<path d="M50 72 V6" stroke="${IV}" stroke-width="2.4"/><path d="M50 0 L45 12 H55 Z" fill="${SV2}" stroke="${DK}" stroke-width="1"/><path d="M47 70 l3 -6 l3 6" fill="${PR}"/>`;
+      return s;
+    },
+  };
+
   // ---------- the badge ----------
   function ornamentRing(side) {
     let s = '';
-    const n = side === 'E' ? 16 : side === 'J' ? 12 : side === 'V' ? 10 : 14, R = 41.5;
+    const n = side === 'E' ? 16 : side === 'J' ? 12 : side === 'V' ? 10 : side === 'R' ? 18 : 14, R = 41.5;
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2 - Math.PI / 2, x = 50 + Math.cos(a) * R, y = 50 + Math.sin(a) * R, deg = a * 180 / Math.PI + 90;
       if (side === 'E') { // quatrefoil
         s += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(1)})">` +
           [[0, -1.6], [1.6, 0], [0, 1.6], [-1.6, 0]].map(([dx, dy]) => `<circle cx="${dx}" cy="${dy}" r="1.45" fill="${HI}"/>`).join('') + `<circle r=".8" fill="#5a1712"/></g>`;
+      } else if (side === 'R') { // a laurel leaf, pointing round the ring
+        s += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(deg + 90).toFixed(1)})"><path d="M-3.4 0 C-1.6 -1.8 1.6 -1.8 3.4 0 C1.6 1.8 -1.6 1.8 -3.4 0 Z" fill="${HI}"/><path d="M-3 0 H3" stroke="#2a1428" stroke-width=".5"/></g>`;
       } else if (side === 'V') { // a small interlaced knot, a ring through a loop
         s += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(1)})"><path d="M-3 0 C-3 -3 3 -3 3 0 C3 3 -3 3 -3 0 Z M0 -3.2 C2.6 -3.2 2.6 3.2 0 3.2 C-2.6 3.2 -2.6 -3.2 0 -3.2 Z" fill="none" stroke="${HI}" stroke-width="1.1"/></g>`;
       } else if (side === 'J') { // a small tomoe, Hachiman's comma
@@ -440,8 +518,8 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
     return s;
   }
   function badge(side, key) {
-    const field = `url(#enamel${side})`, band = { E: '#5a1712', M: '#122746', J: '#3a2a1c', V: '#3b2a1a' }[side];
-    const em = { E, M, J, V }[side][key]();
+    const field = `url(#enamel${side})`, band = { E: '#5a1712', M: '#122746', J: '#3a2a1c', V: '#3b2a1a', R: '#2a1428' }[side];
+    const em = { E, M, J, V, R: RO }[side][key]();
     return `<circle cx="50" cy="51.5" r="48" fill="#000" opacity=".22"/>
       <circle cx="50" cy="50" r="48" fill="${GOLD}"/><circle cx="50" cy="50" r="46.2" fill="${band}"/>
       ${ornamentRing(side)}
@@ -464,6 +542,9 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
     V: [['C', 'Commander', 'The raven banner: a rounded, fringed war banner on a spear.'], ['VH', 'Hirdmen', 'A broad, bearded axe on a long haft. The jarl’s household.'],
         ['VC', 'Champions', 'A sword with a lobed pommel. Up to 2 squares on foot, any straight line.'], ['VA', 'Bowmen', 'A plain self bow and three arrows. Shoots 2.'],
         ['VB', 'Bondi', 'A round shield in painted quarters, with an iron boss and a spear behind.']],
+    R: [['C', 'Commander', 'The aquila, the legion’s gold eagle, over a laurel wreath.'], ['LG', 'Legionaries', 'The curved scutum, painted with wings and thunderbolts, and a pilum. Throws it once a game, up to 2.'],
+        ['AX', 'Auxilia', 'The auxiliary’s flat oval shield and spear.'], ['EQ', 'Cavalry', 'A cavalry horse in a bronze chamfron with a red plume.'],
+        ['SC', 'Scorpions', 'The scorpio, a bolt-shooter with two torsion springs. Shoots 5.']],
   };
 
   // ---------- terrain, in ink ----------
@@ -505,6 +586,27 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
       s += `<path d="M${x + 6} ${y + 76} H${x + 94}" stroke="${INK}" stroke-width="2" opacity=".4"/><path d="M${x + 6} ${y + 28} H${x + 94}" stroke="#fff" stroke-width="1.5" opacity=".35"/>`;
       return s;
     },
+    river: (x, y) => {
+      // Water filling the whole square, so neighbouring squares run together into one river; ink ripples.
+      let s = `<rect x="${x}" y="${y}" width="100" height="100" fill="#8fa9b0"/><rect x="${x}" y="${y}" width="100" height="100" fill="#5f7f8a" opacity=".35"/>`;
+      for (const [dy, off] of [[22, 0], [48, 18], [74, 6]]) s += `<path d="M${x + 4 + off} ${y + dy} q8 -6 16 0 t16 0 t16 0" stroke="${INK}" stroke-width="1.6" fill="none" opacity=".55"/><path d="M${x + 40 + off} ${y + dy + 12} q7 -5 14 0 t14 0" stroke="#e8eef0" stroke-width="1.4" fill="none" opacity=".7"/>`;
+      return s;
+    },
+    ford: (x, y) => {
+      // A ford: the same water, paler over the shallows, with a line of stepping stones across.
+      let s = `<rect x="${x}" y="${y}" width="100" height="100" fill="#8fa9b0"/><rect x="${x + 12}" y="${y}" width="76" height="100" fill="#c8d4c8" opacity=".75"/>`;
+      for (const [dx, dy, rx] of [[34, 14, 9], [58, 30, 8], [40, 50, 10], [62, 68, 8], [42, 86, 9]]) s += `<ellipse cx="${x + dx}" cy="${y + dy}" rx="${rx}" ry="${rx * .7}" fill="#b6a98e" stroke="${INK}" stroke-width="1.6"/><path d="M${x + dx - rx * .5} ${y + dy - 2} q${rx * .4} -3 ${rx * .8} 0" stroke="#e6dcc4" stroke-width="1.2" fill="none"/>`;
+      s += `<path d="M${x + 14} ${y + 4} V${y + 96} M${x + 86} ${y + 4} V${y + 96}" stroke="${INK}" stroke-width="1" stroke-dasharray="3 5" opacity=".45"/>`;
+      return s;
+    },
+    ditch: (x, y) => {
+      // A dug ditch across the square: thrown-up spoil on the near side, a dark trench, sharpened stakes.
+      let s = `<rect x="${x}" y="${y + 18}" width="100" height="14" fill="#c9b07a" opacity=".6"/>`;
+      for (let i = 0; i < 12; i++) s += `<path d="M${x + 4 + i * 8} ${y + 22} l3 8" stroke="${INK}" stroke-width="1" opacity=".55"/>`;
+      s += `<rect x="${x}" y="${y + 34}" width="100" height="34" fill="#3b2a18"/><path d="M${x} ${y + 34} H${x + 100}" stroke="${INK}" stroke-width="2.2"/><path d="M${x} ${y + 68} H${x + 100}" stroke="#a88c5c" stroke-width="2"/>`;
+      for (let i = 0; i < 5; i++) { const sx = x + 10 + i * 20; s += `<path d="M${sx} ${y + 66} L${sx + 6} ${y + 42} L${sx + 9} ${y + 66}" fill="#b08a55" stroke="${INK}" stroke-width="1.2"/>`; }
+      return s;
+    },
     pit: (x, y) => {
       // A dug pit seen from above: thrown-up spoil around the rim, a dark hole with its far wall in light,
       // stake points in the bottom, and brushwood laid over one side to hide it.
@@ -531,11 +633,11 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
   // register badges as symbols, so the board and the sheet share one drawing
   const defs = document.getElementById('symbols');
   let sym = '';
-  for (const side of ['E', 'M', 'J', 'V']) for (const [k] of UNITS[side]) sym += `<symbol id="b-${side}-${k}" viewBox="0 0 100 100">${badge(side, k)}</symbol>`;
+  for (const side of ['E', 'M', 'J', 'V', 'R']) for (const [k] of UNITS[side]) sym += `<symbol id="b-${side}-${k}" viewBox="0 0 100 100">${badge(side, k)}</symbol>`;
   defs.innerHTML = sym;
   const use = (side, k, cls, label) => `<svg class="${cls}" viewBox="0 0 100 100" role="img" aria-label="${label}"><use href="#b-${side}-${k}"/></svg>`;
 
-  for (const side of ['E', 'M', 'J', 'V']) {
+  for (const side of ['E', 'M', 'J', 'V', 'R']) {
     document.getElementById('units' + side).innerHTML = UNITS[side].map(([k, name, note]) =>
       `<div class="unit">${use(side, k, 'big', name)}<h3>${name}</h3><p>${note}</p><div class="small">${use(side, k, '', name + ' at board size')}<span>at board size</span></div></div>`).join('');
   }
@@ -565,7 +667,7 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
   B.innerHTML = g;
 
   // terrain sheet
-  const TT = [['woods', 'Woods', 'Blocks shots; cavalry stop.'], ['marsh', 'Marsh', 'No cavalry.'], ['hill', 'Hill', 'Archers shoot one further.'], ['pit', 'Pit', 'Dug by England; no cavalry.'], ['wall', 'Stone wall', 'Built by the samurai; no one passes, no shot crosses.']];
+  const TT = [['woods', 'Woods', 'Blocks shots; cavalry stop.'], ['marsh', 'Marsh', 'No cavalry.'], ['hill', 'Hill', 'Archers shoot one further.'], ['pit', 'Pit', 'Dug by England; no cavalry.'], ['wall', 'Stone wall', 'Built by the samurai; no one passes, no shot crosses.'], ['river', 'River', 'No one enters; shots cross. The River map.'], ['ford', 'Ford', 'The way over the river.'], ['ditch', 'Ditch', 'No cavalry. The Hold the hill map.']];
   document.getElementById('terrain').innerHTML = TT.map(([k, n, d]) => `<figure><svg viewBox="0 0 100 100" role="img" aria-label="${n}"><rect width="100" height="100" fill="#ece2c8"/>${T[k](0, 0)}</svg><figcaption><b>${n}.</b> ${d}</figcaption></figure>`).join('');
 })();
 </script>

@@ -17,6 +17,10 @@ const FORMATIONS = {
     { name: 'Riders at the centre', note: 'Mounted warriors at the centre, ready to ride out; retainers and archers beside them.', rows: ['_J_JC__J__', 'AR_JRRJ_RA', 'G_GG__GG_G'] },
     { name: 'Behind the retainers', note: 'Followers and retainers in front, archers at the centre, riders on the wings.', rows: ['__J_C_J___', 'J_RRAARR_J', 'GGG_J__GGG'] },
   ],
+  ROM: [
+    { name: 'Two lines', note: 'Legionaries in a double line, auxilia on the wings, scorpions and cavalry behind.', rows: ['_Q_S_CS_Q_', 'X_LLLLLL_X', 'XX_L__L_XX'] },
+    { name: 'Auxilia in front', note: 'The auxilia open the fight; the legions wait behind them with the scorpions.', rows: ['Q_LLCLL__Q', '_SLL__LLS_', 'XXX____XXX'] },
+  ],
   VIK: [
     { name: 'Shield wall', note: 'Bondi and hirdmen shoulder to shoulder across the front; bowmen and champions behind.', rows: ['_A_KCK_A__', 'A_BH__HB_A', 'BBBHBBHBBB'] },
     { name: 'Champions forward', note: 'A shorter wall with a gap for the champions; hirdmen and bowmen in the second rank.', rows: ['AB__C__BA_', 'HBAH__HABH', 'BBBK__KBBB'] },
@@ -28,6 +32,7 @@ const LETTERS = {
   MON: { C: T.C, S: T.KS, A: T.HA, H: T.HL, I: T.LI },
   JPN: { C: T.C, J: T.JM, R: T.RT, A: T.FA, G: T.GN },
   VIK: { C: T.C, H: T.VH, K: T.VC, A: T.VA, B: T.VB },
+  ROM: { C: T.C, L: T.LG, X: T.AX, Q: T.EQ, S: T.SC },
 };
 
 function deploy(board, side, formation, mirror) {
@@ -45,6 +50,7 @@ const ARMY = {
   MON: { [T.C]: 1, [T.KS]: 1, [T.HA]: 6, [T.HL]: 2, [T.LI]: 4 },
   JPN: { [T.C]: 1, [T.JM]: 5, [T.RT]: 4, [T.FA]: 2, [T.GN]: 6 },
   VIK: { [T.C]: 1, [T.VH]: 4, [T.VC]: 2, [T.VA]: 4, [T.VB]: 10 },
+  ROM: { [T.C]: 1, [T.LG]: 8, [T.AX]: 6, [T.EQ]: 2, [T.SC]: 2 },
 };
 function checkArmy(board, side, army) {
   const got = {};
@@ -94,17 +100,42 @@ function ownPick(t, side, rng, army) {
   }
   return -1;
 }
+// The battlefields. Each is laid before the tiles; the tiles go on what is left.
+// River: across the middle, a bend through rows 5 and 6 (board rows 4 and 5), the same seen from either
+// side; two fords. No piece enters the river except at a ford; shots cross it. The bend is drawn so that
+// no square on one bank touches a square on the other, even corner to corner.
+// Hold the hill (a scenario): side 0 holds a hill (rows 2-3, files c-h) behind a ditch (row 4, files b-i)
+// and wins if it still stands after rules.holdPlies plies; side 1 must rout it or take its Commander.
+const MAPS = {
+  open: { name: 'Open field', note: 'Each side places 2 tiles in the middle.' },
+  river: { name: 'River', note: 'A river bends across the middle, crossed at two fords. Each side then places 2 tiles.' },
+  hill: { name: 'Hold the hill', note: 'A scenario: the bottom army holds a hill behind a ditch for 60 turns each. No tiles.' },
+};
+function mapTerrain(rules) {
+  const t = new Int8Array(100), map = (rules && rules.map) || 'open';
+  if (map === 'river') {
+    for (let c = 0; c <= 5; c++) t[sq(4, c)] = TER.RIVER;
+    for (let c = 4; c <= 9; c++) t[sq(5, c)] = TER.RIVER;
+    t[sq(4, 1)] = TER.FORD; t[sq(5, 8)] = TER.FORD;
+  } else if (map === 'hill') {
+    for (let r = 1; r <= 2; r++) for (let c = 2; c <= 7; c++) t[sq(r, c)] = TER.HILL;
+    for (let c = 1; c <= 8; c++) t[sq(3, c)] = TER.DITCH;
+  }
+  return t;
+}
 // Each side places 2 tiles in the middle, taking turns, side 0 first; then, if the rules say so, its own
 // tiles in its own half, taking turns again.
 const TERRAIN_ORDER = [0, 1, 0, 1];
 function terrainSteps(rules) {
+  if (rules && rules.map === 'hill') return []; // the scenario's ground is fixed
   const steps = TERRAIN_ORDER.map((side) => ({ side, zone: 'mid' }));
   for (let i = 0; i < ((rules && rules.ownTiles) || 0); i++) steps.push({ side: 0, zone: 'own' }, { side: 1, zone: 'own' });
   return steps;
 }
 function placeTerrain(t, rng, rules) {
+  t.set(mapTerrain(rules));
   const armies = (rules && rules.armies) || R.DEFAULT_RULES.armies;
   for (const st of terrainSteps(rules)) terrainPick(t, st.side, rng, st.zone, armies[st.side]);
 }
 
-module.exports = { FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
+module.exports = { MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };

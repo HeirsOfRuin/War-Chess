@@ -1,15 +1,15 @@
 // Rules engine: two armies on a 10x10 board. Side 0 sets up at the bottom (rows 0-2), side 1 at the top.
 // Which army each side is: rules.armies, default England (side 0) against the Mongols (side 1).
-// Armies: 'ENG' England, 'MON' the Mongols, 'JPN' the Kamakura samurai, 'VIK' the Vikings.
+// Armies: 'ENG' England, 'MON' the Mongols, 'JPN' the Kamakura samurai, 'VIK' the Vikings, 'ROM' Rome.
 // Pure: no DOM, no Math.random. Every draw comes from the rng passed in.
 'use strict';
 
 const W = 10, SQ = 100;
-const T = { C: 1, LB: 2, MA: 3, HK: 4, BM: 5, KS: 6, HA: 7, HL: 8, LI: 9, JM: 10, RT: 11, FA: 12, GN: 13, VH: 14, VC: 15, VA: 16, VB: 17 };
-const NAME = ['', 'Commander', 'Longbowmen', 'Men-at-arms', 'Household knights', 'Billmen', 'Keshig', 'Horse archers', 'Heavy lancers', 'Levied infantry', 'Mounted warriors', 'Retainers', 'Foot archers', 'Followers', 'Hirdmen', 'Champions', 'Bowmen', 'Bondi'];
-const VALUE = [0, 0, 3, 3, 3, 1, 7, 3.5, 4.5, 1, 4, 2.5, 3, 1, 3, 4, 3, 1];
-const CAVALRY = new Set([T.HK, T.KS, T.HA, T.HL, T.JM]);
-const TER = { NONE: 0, WOODS: 1, MARSH: 2, HILL: 3, PIT: 4, WALL: 5 };
+const T = { C: 1, LB: 2, MA: 3, HK: 4, BM: 5, KS: 6, HA: 7, HL: 8, LI: 9, JM: 10, RT: 11, FA: 12, GN: 13, VH: 14, VC: 15, VA: 16, VB: 17, LG: 18, AX: 19, EQ: 20, SC: 21 };
+const NAME = ['', 'Commander', 'Longbowmen', 'Men-at-arms', 'Household knights', 'Billmen', 'Keshig', 'Horse archers', 'Heavy lancers', 'Levied infantry', 'Mounted warriors', 'Retainers', 'Foot archers', 'Followers', 'Hirdmen', 'Champions', 'Bowmen', 'Bondi', 'Legionaries', 'Auxilia', 'Cavalry', 'Scorpions'];
+const VALUE = [0, 0, 3, 3, 3, 1, 7, 3.5, 4.5, 1, 4, 2.5, 3, 1, 3, 4, 3, 1, 2.5, 1, 3, 5];
+const CAVALRY = new Set([T.HK, T.KS, T.HA, T.HL, T.JM, T.EQ]);
+const TER = { NONE: 0, WOODS: 1, MARSH: 2, HILL: 3, PIT: 4, WALL: 5, RIVER: 6, FORD: 7, DITCH: 8 };
 const DIR8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
 const DIR4 = DIR8.slice(0, 4);
 const KNIGHT = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
@@ -42,6 +42,10 @@ const DEFAULT_RULES = {
   jmRange: 3, faRange: 2, // samurai mounted warriors' and foot archers' shooting range
   walls: 2,             // stone walls the samurai may build
   vaRange: 2,           // Viking bowmen's shooting range
+  pilumRange: 2,        // Rome: each legionary throws one pilum a game, up to this far
+  scRange: 5,           // Rome: scorpions' shooting range
+  map: 'open',          // 'open'; 'river' (a river with two fords across the middle); 'hill' (hold the hill)
+  holdPlies: 120,       // 'hill': side 0 wins if it still stands after this many plies
   shieldWall: 1,        // Vikings: hirdmen or bondi with this many of either beside them on their row can't be shot; 0 off
   // v0.3, "hand to hand decides" (each a switch; all off is v0.2 and earlier):
   wounds: false,        // a shot wounds; a wounded piece shot again, or taken hand to hand, is removed
@@ -66,8 +70,9 @@ function armyValue(b, side) {
 function newState(board, terrain, firstSide, rules) {
   const a = new Int8Array(SQ);
   if (rules.quiver > 0) for (let q = 0; q < SQ; q++) if (typeOf(board[q]) === T.HA) a[q] = rules.quiver;
+  for (let q = 0; q < SQ; q++) if (typeOf(board[q]) === T.LG) a[q] = 1; // one pilum each
   return {
-    a,                              // arrows left, by square, for horse archers (moves with the piece)
+    a,                              // arrows left (horse archers) or pilum left (legionaries), by square; moves with the piece
     w: new Int8Array(SQ),           // 1 where the piece is wounded (moves with the piece)
     b: board, t: terrain, side: firstSide, ply: 0,
     digs: [doctrineUses(rules, 0), doctrineUses(rules, 1)], // pits or walls left, by side
@@ -109,9 +114,9 @@ function billsBeside(s, q, side, rules) {
 }
 
 
-function cavalryMayEnter(t) { return t !== TER.MARSH && t !== TER.PIT && t !== TER.WALL; }
-// Nobody enters a wall; cavalry also keep out of marsh and pits.
-function passable(t, cav) { return t !== TER.WALL && (!cav || cavalryMayEnter(t)); }
+function cavalryMayEnter(t) { return t !== TER.MARSH && t !== TER.PIT && t !== TER.WALL && t !== TER.RIVER && t !== TER.DITCH; }
+// Nobody enters a wall or a river (only its fords); cavalry also keep out of marsh, pits and the ditch.
+function passable(t, cav) { return t !== TER.WALL && t !== TER.RIVER && (!cav || cavalryMayEnter(t)); }
 
 function engaged(s, from, side) {
   const r = rowOf(from), c = colOf(from);
@@ -152,7 +157,8 @@ function shotTargets(s, from, side, range, out, rules, field) {
 // How far the piece at f shoots (0 if it doesn't), counting a hill under it.
 function rangeOf(s, f, rules) {
   const ty = typeOf(s.b[f]);
-  const base = { [T.LB]: rules.lbRange, [T.FA]: rules.faRange, [T.VA]: rules.vaRange, [T.JM]: rules.jmRange, [T.HA]: rules.haRange }[ty] || 0;
+  const base = { [T.LB]: rules.lbRange, [T.FA]: rules.faRange, [T.VA]: rules.vaRange, [T.JM]: rules.jmRange, [T.HA]: rules.haRange, [T.SC]: rules.scRange,
+    [T.LG]: s.a[f] > 0 ? rules.pilumRange : 0 }[ty] || 0;
   return base ? base + (s.t[f] === TER.HILL ? rules.hillBonus : 0) : 0;
 }
 // For the screen: the squares the piece at f can shoot into, empty or not.
@@ -197,12 +203,19 @@ function genMoves(s, rules) {
     if (bonus && (!cav || f === s.bonus)) continue;
     const r = rowOf(f), c = colOf(f);
     const canLand = (q) => passable(s.t[q], cav);
-    if (ty === T.C || ty === T.MA || ty === T.RT || ty === T.VH) {
+    if (ty === T.C || ty === T.MA || ty === T.RT || ty === T.VH || ty === T.LG) {
       for (const [dr, dc] of DIR8) {
         const rr = r + dr, cc = c + dc; if (!onBoard(rr, cc)) continue;
         const q = sq(rr, cc); if ((!b[q] || isEnemy(b[q])) && canLand(q)) add({ k: 'm', f, to: q }, cav);
       }
-    } else if (ty === T.LB || ty === T.FA || ty === T.VA) {
+      if (ty === T.LG) {
+        // The pilum: thrown once a game, up to 2, even with an enemy beside it (it was thrown just before contact).
+        if (s.a[f] > 0) { const tg = []; shotTargets(s, f, side, rangeOf(s, f, rules), tg, rules); for (const q of tg) add({ k: 's', f, to: q, st: -1 }, false); }
+        // Line relief: change places with a legionary or auxiliary beside it on a row or column.
+        for (const [dr, dc] of DIR4) { const rr = r + dr, cc = c + dc; if (!onBoard(rr, cc)) continue;
+          const q = sq(rr, cc), o = b[q]; if (o && sideOf(o) === side && (typeOf(o) === T.LG || typeOf(o) === T.AX)) add({ k: 'x', f, to: q }, false); }
+      }
+    } else if (ty === T.LB || ty === T.FA || ty === T.VA || ty === T.SC) {
       for (const [dr, dc] of DIR4) {
         const rr = r + dr, cc = c + dc; if (!onBoard(rr, cc)) continue;
         const q = sq(rr, cc); if (!b[q] && canLand(q)) add({ k: 'm', f, to: q }, false);
@@ -211,7 +224,7 @@ function genMoves(s, rules) {
         const tg = []; shotTargets(s, f, side, rangeOf(s, f, rules), tg, rules);
         for (const q of tg) add({ k: 's', f, to: q, st: -1 }, false);
       }
-    } else if (ty === T.HK || ty === T.HL) {
+    } else if (ty === T.HK || ty === T.HL || ty === T.EQ) {
       for (const [dr, dc] of KNIGHT) {
         const rr = r + dr, cc = c + dc; if (!onBoard(rr, cc)) continue;
         const q = sq(rr, cc); if ((!b[q] || isEnemy(b[q])) && canLand(q)) add({ k: 'm', f, to: q }, cav);
@@ -257,9 +270,9 @@ function genMoves(s, rules) {
         if (b[q]) { if (isEnemy(b[q])) add({ k: 'm', f, to: q }, false); break; }
         add({ k: 'm', f, to: q }, false);
       }
-    } else if (ty === T.BM || ty === T.LI || ty === T.GN || ty === T.VB) {
+    } else if (ty === T.BM || ty === T.LI || ty === T.GN || ty === T.VB || ty === T.AX) {
       const rr = r + fwd;
-      if (ty === T.BM && rules.bmMove === 'line') {
+      if ((ty === T.BM && rules.bmMove === 'line') || ty === T.AX) {
         for (const [dr, dc] of DIR4) { const r2 = r + dr, c2 = c + dc; if (onBoard(r2, c2) && !b[sq(r2, c2)] && canLand(sq(r2, c2))) add({ k: 'm', f, to: sq(r2, c2) }, false); }
       } else if (onBoard(rr, c) && !b[sq(rr, c)] && canLand(sq(rr, c))) add({ k: 'm', f, to: sq(rr, c) }, false);
       for (const dc of [-1, 1]) if (onBoard(rr, c + dc) && isEnemy(b[sq(rr, c + dc)])) add({ k: 'm', f, to: sq(rr, c + dc) }, false);
@@ -287,11 +300,14 @@ function genMoves(s, rules) {
 function play(s, m, rules) {
   const n = cloneState(s), side = s.side;
   let captured = 0;
-  if (m.k === 'd') { n.t[m.to] = armyOf(rules, side) === 'JPN' ? TER.WALL : TER.PIT; n.digs[side]--; }
+  if (m.k === 'x') { // line relief: two pieces change places, each with its own marks
+    const f = m.f, q = m.to;
+    [n.b[f], n.b[q]] = [n.b[q], n.b[f]]; [n.a[f], n.a[q]] = [n.a[q], n.a[f]]; [n.w[f], n.w[q]] = [n.w[q], n.w[f]];
+  } else if (m.k === 'd') { n.t[m.to] = armyOf(rules, side) === 'JPN' ? TER.WALL : TER.PIT; n.digs[side]--; }
   else if (m.k === 's') {
     if (rules.wounds && !n.w[m.to]) { n.w[m.to] = 1; n.wounded = 1; } // a first shot wounds
     else { captured = n.b[m.to]; n.b[m.to] = 0; n.a[m.to] = 0; n.w[m.to] = 0; }
-    if (rules.quiver > 0 && typeOf(n.b[m.f]) === T.HA) n.a[m.f]--;
+    if ((rules.quiver > 0 && typeOf(n.b[m.f]) === T.HA) || typeOf(n.b[m.f]) === T.LG) n.a[m.f]--;
     if (m.st >= 0) { n.b[m.st] = n.b[m.f]; n.b[m.f] = 0; n.a[m.st] = n.a[m.f]; n.a[m.f] = 0; n.w[m.st] = n.w[m.f]; n.w[m.f] = 0; }
   } else {
     captured = n.b[m.to]; n.b[m.to] = n.b[m.f]; n.b[m.f] = 0; n.a[m.to] = n.a[m.f]; n.a[m.f] = 0; n.w[m.to] = n.w[m.f]; n.w[m.f] = 0;
@@ -325,7 +341,8 @@ function play(s, m, rules) {
   if (armyOf(rules, side) === 'MON' && s.bonus < 0 && n.tumenCd[side] > 0) n.tumenCd[side]--;
   n.side = 1 - side;
   n.ply++;
-  if (n.ply >= rules.maxPlies || n.quiet >= 100) { n.winner = 2; n.reason = n.quiet >= 100 ? 'quiet' : 'cap'; }
+  if (rules.map === 'hill' && (n.ply >= rules.holdPlies || n.quiet >= 100)) { n.winner = 0; n.reason = 'held'; } // the hill held
+  else if (n.ply >= rules.maxPlies || n.quiet >= 100) { n.winner = 2; n.reason = n.quiet >= 100 ? 'quiet' : 'cap'; }
   return n;
 }
 
