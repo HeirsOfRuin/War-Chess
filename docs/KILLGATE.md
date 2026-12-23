@@ -661,3 +661,38 @@ England v Mongols, open field, v0.3, lines of 3, depth 2, 120 fresh starts, the 
 A gap of 17 points, about 2.9 standard errors. Without lines at all England won 40% ±12. So most of
 England's fall in this matchup was the bot, not the rule. Now the default. **Rounds 22 and 23 were
 played with the old bot** and overstate what lines cost an army; the open field is being run again.
+
+## Round 24, first rows (2026-12-23): open field, lines of 3, the fixed bot, no quivers
+
+60 games a row, depth 2. These replace round 22's rows for the same matchups.
+
+| Matchup | Round 22 (old bot) | Fixed bot |
+|---|---|---|
+| England v Mongols | England 22% ±10 | England 32% ±12 |
+| England v samurai | England 42% ±12 | England 57% ±13 |
+| England v Vikings | England 32% ±12 | England 42% ±12, Vikings 53% ±13, 5% draws |
+| Rome v England | Rome 65% ±12 | Rome 58% ±12, England 38% ±12, 3% draws |
+
+England is up in all four, each inside its error alone. The with-quivers rows were skipped by a fault in the
+queue script (it looked for "quivers: X" and found it inside "no quivers: X"); they are running now.
+
+## Round 25 (2026-12-23): the hill decided by army value on it, 60 games a row, depth 2
+
+| Holder v attacker | Holder wins, attacker +40% | Holder wins, attacker +70% |
+|---|---|---|
+| England v Rome | 82% ±10 | 83% ±9 |
+| Rome v samurai | 97% ±5 | 97% ±5 |
+| England v Mongols | 82% ±10 | 73% ±11 |
+| Vikings v Mongols | 62% ±12 | not run yet |
+
+"Taken" (more value on the hill when time ran out) decided at most one game in any row. The attacker's other
+wins came by rout or by taking the Commander.
+
+### Findings
+1. **More troops do not help the attacker.** From +40% to +70%, Rome and the samurai did not move and the Mongols gained 9 points, inside the error. A likely reason,
+   not tested: a side moves one unit a turn whatever its size, so the extra men stand behind and wait.
+2. **The value rule alone does not balance the hill.** In three traced Rome v samurai games at +70% the
+   samurai had more army left than Rome at the end and nothing on the hill; they stood 2 to 7 squares away.
+3. **It is not only timidity.** A bot that closes harder as time runs out, riders too, was tried on 8 Rome v
+   samurai games at +70%: 0 wins, 5 by rout and 3 on time. On England v Mongols at +40% it won 2 of 6, too
+   few to read. Removed.
