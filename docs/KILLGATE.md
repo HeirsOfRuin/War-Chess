@@ -400,3 +400,35 @@ v0.3, `jmRange: 2`, depth 2, 60 games per row. Against v0.3 at range 3 (rounds 1
 Without the formed Commander the matchup is already even; broken ranks changes nothing in it,
 and the arrow storm breaks it the other way. Arrow storm not adopted. Broken ranks waits on its
 rows against England and the samurai.
+
+## Round 15, the rest (2026-12-23): broken ranks against England and the samurai
+
+| Matchup | v0.3 (round 11) | + broken ranks |
+|---|---|---|
+| England v Mongols | England 40% ±12 | **England 23% ±11** |
+| Samurai v Mongols | Samurai 40% ±12 | Samurai 45% ±13 |
+| Vikings v Mongols | Vikings 57% ±13 | Vikings 55% ±13 |
+
+(Arrow storm only touches shield walls; its England v Mongols row matched broken ranks game for
+game, as it should. Its samurai row was not run.)
+
+Broken ranks does nothing against the Vikings or the samurai and costs England 17 points: the
+horse archers wound a billman, and the lancers ride him down. Both options removed from the
+rules. **The Mongols need no change:** without the formed Commander they sit at 42% to 60%
+against every army measured (rounds 11 and 14).
+
+## Round 17, first rows (2026-12-23): Hold the hill with a stronger attacker
+
+The equal-armies run (round 16) was stopped by the time limit before it started; the spot
+checks (20 of 20 to the holder) stand in for it. Depth 2, 60 games per row, the computer's new
+attack term on.
+
+| Holder v attacker | +40% | +60% |
+|---|---|---|
+| Rome v samurai | Rome 100% (all held to the clock) | Rome 98% ±3 (59 held) |
+| England v Mongols | England 92% ±7 (54 by routing the attack) | running |
+| Vikings v Mongols | Vikings 80% ±10 (19 held, 35 by rout) | running |
+
+Against Rome the samurai attacker kept 42.5 of its 66 points at +60% and still never won: it
+does not close. Mounted warriors can't enter the ditch, and the pull toward the hill is not
+enough to send them round its open ends.
