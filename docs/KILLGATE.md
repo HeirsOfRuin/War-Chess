@@ -557,3 +557,21 @@ with lines.
 | ROM v JPN | +70% | holder held:3,holder rout:5 | 30.7 / 28.1 | 1.3 |
 | ENG v ROM | +100% | holder rout:3,holder held:5 | 30.6 / 34.1 | 2.3 |
 | ROM v JPN | +100% | holder held:8 | 29.1 / 36.7 | 1.6 |
+
+## Round 22, the hill (2026-12-23), first rows: committed attacker, lines of 3, +40%
+
+Depth 2, 60 games per row, samurai with 4 riders.
+
+| Holder v attacker | Holder | Ends |
+|---|---|---|
+| Rome v samurai | Rome 100% | 48 by rout, 12 held |
+| England v samurai | England 100% | 50 by rout, 10 held |
+
+The samurai now attack (11 to 13 line advances a game) and are routed in 98 of 120.
+
+## Round 21, the river, old rules (2026-12-23), stopped after two rows
+
+Without lines of 3, depth 2, 60 games per row: England v Mongols, England 78% ±10 (40% on the open
+field), 5% draws; England v samurai (5 riders), England 62% ±12, samurai 18%, 20% draws (37% to
+England on the open field). Stopped when lines of 3 became the default; the river is being run
+again under the current rules.
