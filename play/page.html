@@ -463,7 +463,7 @@ onmessage = (ev) => {
       const extra = (p) => {
         let x = '';
         if (s.w && s.w[ui.sel]) x += ' Wounded: the next shot, or any capture, removes it.';
-        if (rules().formedFoot && R.formed(s, ui.sel)) x += ' In formation: cavalry can\'t take it while foot stands beside it on its row.';
+        if (rules().formedFoot && R.formed(s, ui.sel, rules())) x += ' In formation: cavalry can\'t take it while foot stands beside it on its row.';
         if (typeOf(p) === T.C && rules().shootCommander === false) x += ' It can\'t be shot; it must be taken hand to hand.';
         if (R.shielded(s, ui.sel, rules())) x += ' In the shield wall: it can\'t be shot while it stands beside another hirdman or bondi.';
         if (R.rangeOf(s, ui.sel, rules()) > 0) x += engagedAt(ui.sel, sideOf(p)) ? ' Can\'t shoot now: an enemy is beside it.' : ' The shaded squares are its field of fire.';

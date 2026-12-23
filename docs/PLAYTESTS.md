@@ -3,6 +3,22 @@
 Each record as the playtest page copied it, with the author's notes. These are the gate the
 numbers can't stand in for: a matchup can measure 50% and still be a sniping contest.
 
+## 3: England v Mongols on v0.3, 2026-12-22
+
+You: England. Enemy: The Mongols, Captain (depth 2). Rules: v0.3; longbow range 4; quiver of 3;
+shooting over own troops; billmen 1 along a row or column; 2 own-half tiles each.
+Formations: England, Archers on the flanks; the Mongols, Horse archers forward (mirrored).
+
+The Mongols won on ply 65 by taking the Commander; value left England 29/42, Mongols 29.5/41,
+the closest finish yet. Six English shots wounded; four Mongol shots wounded and three killed
+(each a second shot at a piece already wounded). The keshig did the damage: from f6 it took a
+man-at-arms, a billman and a longbowman, rode round to a1 and e1, was wounded, and took the
+Commander at d3 from f1. The Commander stood beside a longbowman on c3; a Commander is not
+foot, so formed foot did not protect it. Round 12 tests a Commander that counts as formed.
+A horse archer still kills in two shoot-and-step turns with no risk (moves 20 and 22, at e4).
+
+No notes.
+
 ## 2: Vikings v England, 2026-12-22
 
 You: The Vikings. Enemy: England, Captain (depth 2). First move: England.
