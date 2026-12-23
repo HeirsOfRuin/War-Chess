@@ -68,6 +68,18 @@ function evaluate(s, rules) {
     const lead = Math.min(3, (mine - theirs) / 300);
     e += (sd === 0 ? 1 : -1) * lead * (25 * edge + 4 * close + 30 * ring);
   }
+  // Hold the hill: side 1 must attack before the clock runs out. Its pieces are pulled toward the
+  // hill, harder as the plies pass, and each loss the holder takes counts double toward the rout.
+  if (rules.map === 'hill') {
+    const u = Math.min(1, s.ply / (rules.holdPlies || 120));
+    for (let q = 0; q < SQ; q++) {
+      const p = s.b[q]; if (!p || sideOf(p) !== 1 || typeOf(p) === T.C) continue;
+      const r = rowOf(q), c = colOf(q);
+      const d = Math.max(Math.max(0, r - 2), c < 2 ? 2 - c : c > 7 ? c - 7 : 0); // squares from the hill (rows 1-2 on the board, files c-h)
+      e -= (9 - d) * (10 + 20 * u);
+    }
+    e -= 300 * (1 - left0);
+  }
   return e;
 }
 

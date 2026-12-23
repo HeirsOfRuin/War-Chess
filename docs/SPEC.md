@@ -29,6 +29,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-22 | Playtest page: warn when a Commander can be taken; shade an archer's field of fire | "Didn't show when in check. archer range was confusing and odd." |
 | 2026-12-22 | Test the shooting fixes with set bills on: shooting over friends plus range 4; a volley (a longbowman with another beside it on a row or column shoots 1 further); a horse bow of range 1 | "Run the shooting tests with set bills on" |
 | 2026-12-22 | Each side also places 2 terrain tiles in its own half, after the middle ones, taking turns; marsh not in its own three deployment rows (assumed, so it can't trap its own cavalry); measured as a rule | "I think a pair landscape tiles on your side of the board as well would be handy" |
+| 2026-12-23 | After playtest 6: the hill adds no range to scorpions (5 anywhere), and the computer attacking the hill is pulled toward it, harder as the clock runs, with the holder's losses counted double | "Teach the hill attacker to actually attack. I like both your ideas." |
 | 2026-12-23 | Formed Commander dropped, after round 12 (it did not stop the Vikings' Commander being taken by samurai, 5% ±6, and it took the Mongols to 10% against the Vikings) | "Drop it then" |
 | 2026-12-23 | Rome as the fifth army: legionaries who throw one pilum each, and two scorpions to set it apart from the Vikings; roster, line relief and art taken on recommendation and the author's to change. Two new battlefields: a river with fords across the middle, and Hold the hill, a scenario with a ditch. Viking bowmen at range 3 added to the next round | "Yes, add bowmen range 3 to the next round. Then begin look at rome. They would need a couple scorpions or something to make them different than the Vikings, and legions who can throw pilum is nice. Also, let's make 2 other maps, 1 with a river in the middle, and 1 with a ditch and hill for one team who has to hold the hill (this one is more a scenario)" |
 | 2026-12-23 | Formed Commander (a Commander with its own foot beside it on its row can't be taken by cavalry) on the playtest page, on by default under v0.3, with a switch; measured in round 12 | "Yes, run round 12", then "While that runs, add the formed Commander to the playtest page" |
@@ -190,7 +191,7 @@ century). The broad "Dane axe" on the hirdmen's badge is more 11th century than 
 | Legionaries | 8 | 1 square any direction | Same, or throw a pilum up to 2, once a game | 2.5 |
 | Auxilia | 6 | 1 square along a row or column, to an empty square | 1 diagonally forward | 1 |
 | Cavalry | 2 | Like a chess knight | Same | 3 |
-| Scorpions | 2 | 1 square along a row or column, to an empty square | Shoot up to 5 | 5 |
+| Scorpions | 2 | 1 square along a row or column, to an empty square | Shoot up to 5; a hill adds nothing | 5 |
 
 The pilum may be thrown with an enemy beside the legionary (it was thrown just before contact),
 unlike a bow. A gold mark on the badge shows a legionary still has it.

@@ -162,7 +162,8 @@ function rangeOf(s, f, rules) {
   const ty = typeOf(s.b[f]);
   const base = { [T.LB]: rules.lbRange, [T.FA]: rules.faRange, [T.VA]: rules.vaRange, [T.JM]: rules.jmRange, [T.HA]: rules.haRange, [T.SC]: rules.scRange,
     [T.LG]: s.a[f] > 0 ? rules.pilumRange : 0 }[ty] || 0;
-  return base ? base + (s.t[f] === TER.HILL ? rules.hillBonus : 0) : 0;
+  // The hill adds range to bows and pila, not to the scorpion: a bolt-thrower's reach is the machine's.
+  return base ? base + (s.t[f] === TER.HILL && ty !== T.SC ? rules.hillBonus : 0) : 0;
 }
 // For the screen: the squares the piece at f can shoot into, empty or not.
 function fieldOfFire(s, f, rules) { const out = []; const n = rangeOf(s, f, rules); if (n) shotTargets(s, f, sideOf(s.b[f]), n, out, rules, true); return out; }

@@ -158,7 +158,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
     [T.LG]: ['1 square, any direction; or change places with a legionary or auxiliary beside it', 'The same, or throw its pilum up to 2 (once a game)'],
     [T.AX]: ['1 square along a row or column, to an empty square', '1 diagonally forward'],
     [T.EQ]: ['Like a chess knight', 'The same'],
-    [T.SC]: ['1 square along a row or column, to an empty square', 'Shoot up to 5'],
+    [T.SC]: ['1 square along a row or column, to an empty square', 'Shoot up to 5 (a hill adds nothing)'],
   };
   const isCav = (ty) => R.CAVALRY.has(ty);
   const name = (sqr) => FILES[colOf(sqr)] + (rowOf(sqr) + 1);
@@ -480,7 +480,7 @@ onmessage = (ev) => {
         if (g.counter && (typeOf(p) === T.BM || (g.counter === 'BMMA' && typeOf(p) === T.MA))) x += ' Set bills: enemy cavalry that takes a piece and ends beside it is struck down.';
         return x;
       };
-      if (sel) h += `<div class="unitcard">${badgeSvg(sel)}<div><h3>${R.NAME[typeOf(sel)]} at ${name(ui.sel)}</h3><p>Moves: ${moveText(sel)}. Attacks: ${(() => { const rg = R.rangeOf(s, ui.sel, rules()), ty = typeOf(sel); return ty === T.HA ? `Shoot up to ${rg}, then may step 1 square` : ty === T.JM ? `Take by riding, or shoot up to ${rg}` : ty === T.LG ? (rg ? `The same, or throw its pilum up to ${rg}` : 'The same') : rg ? `Shoot up to ${rg}` : INFO[ty][1]; })()}${s.t[ui.sel] === TER.HILL && R.rangeOf(s, ui.sel, rules()) ? ' (1 more from the hill)' : ''}.${extra(sel)}${typeOf(sel) === T.HA && g.quiver > 0 ? ` Arrows: ${s.a[ui.sel]} of ${g.quiver}; refill by ending a move in your back two ranks or beside your Commander.` : ''}</p></div></div>`;
+      if (sel) h += `<div class="unitcard">${badgeSvg(sel)}<div><h3>${R.NAME[typeOf(sel)]} at ${name(ui.sel)}</h3><p>Moves: ${moveText(sel)}. Attacks: ${(() => { const rg = R.rangeOf(s, ui.sel, rules()), ty = typeOf(sel); return ty === T.HA ? `Shoot up to ${rg}, then may step 1 square` : ty === T.JM ? `Take by riding, or shoot up to ${rg}` : ty === T.LG ? (rg ? `The same, or throw its pilum up to ${rg}` : 'The same') : rg ? `Shoot up to ${rg}` : INFO[ty][1]; })()}${s.t[ui.sel] === TER.HILL && R.rangeOf(s, ui.sel, rules()) && typeOf(sel) !== T.SC ? ' (1 more from the hill)' : ''}.${extra(sel)}${typeOf(sel) === T.HA && g.quiver > 0 ? ` Arrows: ${s.a[ui.sel]} of ${g.quiver}; refill by ending a move in your back two ranks or beside your Commander.` : ''}</p></div></div>`;
       else if (g.phase === 'play' && s.side === g.player) h += `<p class="sub">Tap one of your pieces to see where it can go. Red crosshairs are shots.</p>`;
       const lines = logLines();
       h += `<div class="log" id="log">${lines.map(([n, sd, t], i) => `<div><span>${i && lines[i - 1][0] === n ? '' : n + '.'}</span><span class="${AR()[sd]}">${esc(t)}</span></div>`).join('') || '<p class="sub">No moves yet.</p>'}</div>`;
