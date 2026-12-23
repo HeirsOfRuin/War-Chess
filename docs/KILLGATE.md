@@ -481,3 +481,18 @@ kill. A foot soldier needs 4 or 5 steps to reach the hill, so while one man cros
 has time for 4 or 5 shots, enough for about two kills. Foot cannot cross shot-over ground one
 man at a time. Riders cross in 2 or 3 moves, which is why the Mongols can attack. The scoring
 changes were not kept.
+
+## Round 20, three of four rows (2026-12-23): four mounted warriors instead of five
+
+v0.3, open field, samurai with 4 riders, 5 retainers, 2 archers, 7 followers (value 41.5). Depth
+2, 60 games per row. The samurai v Mongols row was lost when the machine restarted and is
+being run again.
+
+| Matchup | 5 riders (rounds 11, 14) | 4 riders |
+|---|---|---|
+| Rome v samurai | Rome 13% ±9 | Rome 25% ±11, samurai 72% |
+| England v samurai | England 37% ±12 | **England 53% ±13**, samurai 45% |
+| Vikings v samurai | Vikings 3% ±5 | Vikings 7% ±6, samurai 87% (29 of 60 by the Commander) |
+
+Every row moves toward the foot army, but only England's by more than its own error. England is
+even; Rome and the Vikings are not fixed.
