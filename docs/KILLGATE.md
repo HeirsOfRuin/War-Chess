@@ -437,3 +437,23 @@ Round 17 findings: 60% more army moves the holder from 100% to between 68% and 9
 even. Two different failures: the samurai do not attack at all (held to the clock); the Mongols
 attack and are routed, shot by longbows that reach 5 from the hill. Proposed next: narrow the
 ditch to the hill's own files (c-h) so the ends are wider, and re-measure at +40%.
+
+## Round 19 (2026-12-23): the ditch narrowed to the hill's own files
+
+Hold the hill, ditch on files c-h (was b-i), attacker +40%, depth 2, 60 games per row.
+
+| Holder v attacker | Ditch b-i (round 17) | Ditch c-h |
+|---|---|---|
+| Rome v samurai | Rome 100% (60 held) | Rome 100% (60 held) |
+| England v Mongols | England 92% ±7 | **England 62% ±12** (48 by rout, 10 by the Commander) |
+| Vikings v Mongols | Vikings 80% ±10 | Vikings 77% ±11 |
+
+Spot check, 12 games: England holding against the samurai, England 12 of 12 (7 held to the
+clock, 5 by rout).
+
+### Findings
+1. **The wider ends worked for the Mongols against England** (92% to 62%): their cavalry now
+   get round, and 10 of 60 end with the English Commander taken.
+2. **The samurai still do not attack**, against Rome or England: most games run to the clock.
+   That is the computer, not the map. Their foot (followers, retainers) is what must climb the
+   hill, and the attack term pulls every piece by the same amount; the riders stand off and shoot.
