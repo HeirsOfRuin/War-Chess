@@ -622,3 +622,12 @@ Round 22, the last open-field rows (60 games each):
 |---|---|---|
 | Rome v Mongols | Rome 47% ±13 | Rome 43% ±13 |
 | Rome v samurai | Rome 25% ±11 (4 riders) | Rome 18% ±10, 3% draws |
+
+## Round 23, the river with lines of 3 (2026-12-23), first two of ten rows
+
+v0.3, depth 2, 60 games per row, samurai with 4 riders.
+
+| Matchup | Open field, lines of 3 | River, lines of 3 |
+|---|---|---|
+| England v Mongols | England 22% ±10 | England 75% ±11, 2% draws |
+| England v samurai | England 42% ±12 | England 58% ±12, samurai 23%, 18% draws |
