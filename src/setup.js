@@ -67,6 +67,16 @@ function reinforce(board, side, army, frac) {
   return value;
 }
 
+// Under test (round 20): the samurai with four mounted warriors, not five. The rearmost rider
+// nearest the centre becomes a retainer, and a follower joins the front rank, centre outward:
+// 4 riders, 5 retainers, 2 archers, 7 followers, value 41.5.
+function fourRiders(board, side) {
+  const ranks = side === 0 ? [0, 1, 2, 3] : [9, 8, 7, 6], cols = [4, 5, 3, 6, 2, 7, 1, 8, 0, 9];
+  let done = false;
+  for (const r of ranks) { if (done) break; for (const c of cols) { const q = sq(r, c); if (board[q] === T.JM + R.SIDE * side) { board[q] = T.RT + R.SIDE * side; done = true; break; } } }
+  for (const r of ranks.slice().reverse()) for (const c of cols) { const q = sq(r, c); if (!board[q]) { board[q] = T.GN + R.SIDE * side; return; } }
+}
+
 const ARMY = {
   ENG: { [T.C]: 1, [T.LB]: 6, [T.MA]: 4, [T.HK]: 2, [T.BM]: 6 },
   MON: { [T.C]: 1, [T.KS]: 1, [T.HA]: 6, [T.HL]: 2, [T.LI]: 4 },
@@ -126,12 +136,12 @@ function ownPick(t, side, rng, army) {
 // River: across the middle, a bend through rows 5 and 6 (board rows 4 and 5), the same seen from either
 // side; two fords. No piece enters the river except at a ford; shots cross it. The bend is drawn so that
 // no square on one bank touches a square on the other, even corner to corner.
-// Hold the hill (a scenario): side 0 holds a hill (rows 2-3, files c-h) behind a ditch (row 4, files b-i)
+// Hold the hill (a scenario): side 0 holds a hill (rows 2-3, files c-h) behind a ditch (row 4, files c-h; narrowed from b-i after round 17)
 // and wins if it still stands after rules.holdPlies plies; side 1 must rout it or take its Commander.
 const MAPS = {
   open: { name: 'Open field', note: 'Each side places 2 tiles in the middle.' },
   river: { name: 'River', note: 'A river bends across the middle, crossed at two fords. Each side then places 2 tiles.' },
-  hill: { name: 'Hold the hill', note: 'A scenario: the bottom army holds a hill behind a ditch for 60 turns each. No tiles.' },
+  hill: { name: 'Hold the hill', note: 'A scenario: the bottom army holds a hill behind a ditch for 60 turns each; the ditch covers only the hill’s front. No tiles.' },
 };
 function mapTerrain(rules) {
   const t = new Int8Array(100), map = (rules && rules.map) || 'open';
@@ -141,7 +151,7 @@ function mapTerrain(rules) {
     t[sq(4, 1)] = TER.FORD; t[sq(5, 8)] = TER.FORD;
   } else if (map === 'hill') {
     for (let r = 1; r <= 2; r++) for (let c = 2; c <= 7; c++) t[sq(r, c)] = TER.HILL;
-    for (let c = 1; c <= 8; c++) t[sq(3, c)] = TER.DITCH;
+    for (let c = 2; c <= 7; c++) t[sq(3, c)] = TER.DITCH;
   }
   return t;
 }
@@ -160,4 +170,4 @@ function placeTerrain(t, rng, rules) {
   for (const st of terrainSteps(rules)) terrainPick(t, st.side, rng, st.zone, armies[st.side]);
 }
 
-module.exports = { reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
+module.exports = { fourRiders, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };

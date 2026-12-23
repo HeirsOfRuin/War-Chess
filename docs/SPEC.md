@@ -29,6 +29,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-22 | Playtest page: warn when a Commander can be taken; shade an archer's field of fire | "Didn't show when in check. archer range was confusing and odd." |
 | 2026-12-22 | Test the shooting fixes with set bills on: shooting over friends plus range 4; a volley (a longbowman with another beside it on a row or column shoots 1 further); a horse bow of range 1 | "Run the shooting tests with set bills on" |
 | 2026-12-22 | Each side also places 2 terrain tiles in its own half, after the middle ones, taking turns; marsh not in its own three deployment rows (assumed, so it can't trap its own cavalry); measured as a rule | "I think a pair landscape tiles on your side of the board as well would be handy" |
+| 2026-12-23 | Hill: the ditch narrowed to the hill's files (c-h) and re-measured with the attacker +40%; the samurai tested with four mounted warriors instead of five (one becomes a retainer, one follower added) | "Yes" (to both proposals after rounds 17 and 18) |
 | 2026-12-23 | After playtest 6: the hill adds no range to scorpions (5 anywhere), and the computer attacking the hill is pulled toward it, harder as the clock runs, with the holder's losses counted double | "Teach the hill attacker to actually attack. I like both your ideas." |
 | 2026-12-23 | Formed Commander dropped, after round 12 (it did not stop the Vikings' Commander being taken by samurai, 5% ±6, and it took the Mongols to 10% against the Vikings) | "Drop it then" |
 | 2026-12-23 | Rome as the fifth army: legionaries who throw one pilum each, and two scorpions to set it apart from the Vikings; roster, line relief and art taken on recommendation and the author's to change. Two new battlefields: a river with fords across the middle, and Hold the hill, a scenario with a ditch. Viking bowmen at range 3 added to the next round | "Yes, add bowmen range 3 to the next round. Then begin look at rome. They would need a couple scorpions or something to make them different than the Vikings, and legions who can throw pilum is nice. Also, let's make 2 other maps, 1 with a river in the middle, and 1 with a ditch and hill for one team who has to hold the hill (this one is more a scenario)" |
@@ -216,7 +217,7 @@ long-standing idea about Roman fighting, argued over by historians. Scorpion val
   diagonal step across the bend was the leak). Knights and lancers may still leap it, as a chess
   knight jumps. Then each side places its tiles as usual.
 - **Hold the hill (a scenario).** The bottom army holds a hill (rows 2-3, files c-h) behind a
-  ditch (row 4, files b-i; the flanks are open). Cavalry can't enter the ditch. The holder wins
+  ditch (row 4, files c-h, the hill's own width since round 17; the flanks are open). Cavalry can't enter the ditch. The holder wins
   if it still stands after 120 plies (60 turns each), or if 100 plies pass without a capture or
   wound; the attacker must rout it or take its Commander. No tiles are placed. On the playtest
   page you choose to hold or to attack.
