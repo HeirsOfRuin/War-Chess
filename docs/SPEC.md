@@ -29,6 +29,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-22 | Playtest page: warn when a Commander can be taken; shade an archer's field of fire | "Didn't show when in check. archer range was confusing and odd." |
 | 2026-12-22 | Test the shooting fixes with set bills on: shooting over friends plus range 4; a volley (a longbowman with another beside it on a row or column shoots 1 further); a horse bow of range 1 | "Run the shooting tests with set bills on" |
 | 2026-12-22 | Each side also places 2 terrain tiles in its own half, after the middle ones, taking turns; marsh not in its own three deployment rows (assumed, so it can't trap its own cavalry); measured as a rule | "I think a pair landscape tiles on your side of the board as well would be handy" |
+| 2026-12-23 | Four mounted warriors are the standard samurai army (was five): 5 retainers, 2 foot archers, 7 followers, value 41.5; both formations redrawn. After round 20 | "Yes, make four mounted warriors the standard samurai army" |
 | 2026-12-23 | Advance the line, as a switch, off by default (`rules.advance`, 3): as one move, 2 or 3 foot side by side on a row each step one square forward, every square ahead being empty and passable. No captures; not the Commander, cavalry or scorpions. Under test (round 22) | "A switch and test it, but keep it to a max amount of troops. An entire line of 6+ would be too much. Maybe 3?" |
 | 2026-12-23 | Hill: the ditch narrowed to the hill's files (c-h) and re-measured with the attacker +40%; the samurai tested with four mounted warriors instead of five (one becomes a retainer, one follower added) | "Yes" (to both proposals after rounds 17 and 18) |
 | 2026-12-23 | After playtest 6: the hill adds no range to scorpions (5 anywhere), and the computer attacking the hill is pulled toward it, harder as the clock runs, with the holder's losses counted double | "Teach the hill attacker to actually attack. I like both your ideas." |
@@ -138,15 +139,15 @@ different cavalry piece.
 History note: England's longbow outranging the Mongol bow (3 against 2) is a game choice,
 not a claim. Both bows had long reach.
 
-### The samurai, Kamakura Japan, 1274–1281 (army value 42; draft, not yet measured)
+### The samurai, Kamakura Japan, 1274–1281 (army value 41.5; four riders since round 20, five before)
 
 | Unit | Count | Move | Attack | Value |
 |---|---|---|---|---|
 | Commander | 1 | 1 square any direction | Same | — |
-| Mounted warriors (cavalry) | 5 | Up to 2 in a straight line | Same, or shoot up to 3, no step | 4 |
-| Retainers (naginata) | 4 | 1 square any direction | Same | 2.5 |
+| Mounted warriors (cavalry) | 4 | Up to 2 in a straight line | Same, or shoot up to 3, no step | 4 |
+| Retainers (naginata) | 5 | 1 square any direction | Same | 2.5 |
 | Foot archers | 2 | 1 square along a row or column, to an empty square | Shoot up to 2 | 3 |
-| Followers | 6 | 1 forward | 1 diagonally forward | 1 |
+| Followers | 7 | 1 forward | 1 diagonally forward | 1 |
 
 **Doctrine: Stone wall.** Twice per game, as a whole turn, build a wall on an empty square
 in the samurai's own half next to one of their foot (retainer, foot archer or follower).

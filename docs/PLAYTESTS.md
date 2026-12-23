@@ -3,6 +3,27 @@
 Each record as the playtest page copied it, with the author's notes. These are the gate the
 numbers can't stand in for: a matchup can measure 50% and still be a sniping contest.
 
+## 7: England holds the hill against Rome, 2026-12-23
+
+You: England. Enemy: Rome, Captain (depth 2). Hold the hill, England holding, the narrower ditch.
+Rules: v0.3; longbow range 4; quiver of 3; billmen 1 along a row or column. Armies equal: the
+page does not yet give the attacker more troops. Formations: England, Archers in the second
+line; Rome, Auxilia in front.
+
+England won by holding for 120 plies; value left England 28/42, Rome 23/42.
+
+The author: **"They never approach the hill much. Instead they let me pick them off."**
+
+- **Not one capture hand to hand, by either side.** Every loss was a shot.
+- England shot 23 times (13 wounds, 10 kills), from the hill at range 5. Rome's scorpions shot
+  12 times (6 wounds, 6 kills: four longbowmen, two billmen). No pilum was thrown.
+- **No Roman reached the ditch.** The nearest were an auxiliary on i5 (move 26, shot there) and
+  a horseman on f6. Wounded men stepped back or sideways, and the legionaries walked back and
+  forth on rows 7 to 9 in range of the longbows.
+
+The same fault as playtest 6, on the author's own word: the attacking computer neither closes
+nor stays out of range. It stands where it is shot.
+
 ## 6: Rome holds the hill against the samurai, 2026-12-22
 
 You: Rome. Enemy: the samurai, Captain (depth 2). Hold the hill, Rome holding. Rules: v0.3 with

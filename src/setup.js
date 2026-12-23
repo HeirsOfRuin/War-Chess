@@ -14,8 +14,8 @@ const FORMATIONS = {
     { name: 'Keshig at the Commander', note: 'The guard beside the Commander, horse archers on both wings.', rows: ['___SC_____', 'AH______HA', 'AA_IIII_AA'] },
   ],
   JPN: [
-    { name: 'Riders at the centre', note: 'Mounted warriors at the centre, ready to ride out; retainers and archers beside them.', rows: ['_J_JC__J__', 'AR_JRRJ_RA', 'G_GG__GG_G'] },
-    { name: 'Behind the retainers', note: 'Followers and retainers in front, archers at the centre, riders on the wings.', rows: ['__J_C_J___', 'J_RRAARR_J', 'GGG_J__GGG'] },
+    { name: 'Riders at the centre', note: 'Mounted warriors at the centre, ready to ride out; retainers and archers beside them.', rows: ['_J_RC__J__', 'AR_JRRJ_RA', 'G_GG_GGG_G'] },
+    { name: 'Behind the retainers', note: 'Followers and retainers in front, archers at the centre, riders on the wings.', rows: ['__JRC_J___', 'J_RRAARR_J', 'GGG_G__GGG'] },
   ],
   ROM: [
     { name: 'Two lines', note: 'Legionaries in a double line, auxilia on the wings, scorpions and cavalry behind.', rows: ['_Q_S_CS_Q_', 'X_LLLLLL_X', 'XX_L__L_XX'] },
@@ -67,20 +67,10 @@ function reinforce(board, side, army, frac) {
   return value;
 }
 
-// Under test (round 20): the samurai with four mounted warriors, not five. The rearmost rider
-// nearest the centre becomes a retainer, and a follower joins the front rank, centre outward:
-// 4 riders, 5 retainers, 2 archers, 7 followers, value 41.5.
-function fourRiders(board, side) {
-  const ranks = side === 0 ? [0, 1, 2, 3] : [9, 8, 7, 6], cols = [4, 5, 3, 6, 2, 7, 1, 8, 0, 9];
-  let done = false;
-  for (const r of ranks) { if (done) break; for (const c of cols) { const q = sq(r, c); if (board[q] === T.JM + R.SIDE * side) { board[q] = T.RT + R.SIDE * side; done = true; break; } } }
-  for (const r of ranks.slice().reverse()) for (const c of cols) { const q = sq(r, c); if (!board[q]) { board[q] = T.GN + R.SIDE * side; return; } }
-}
-
 const ARMY = {
   ENG: { [T.C]: 1, [T.LB]: 6, [T.MA]: 4, [T.HK]: 2, [T.BM]: 6 },
   MON: { [T.C]: 1, [T.KS]: 1, [T.HA]: 6, [T.HL]: 2, [T.LI]: 4 },
-  JPN: { [T.C]: 1, [T.JM]: 5, [T.RT]: 4, [T.FA]: 2, [T.GN]: 6 },
+  JPN: { [T.C]: 1, [T.JM]: 4, [T.RT]: 5, [T.FA]: 2, [T.GN]: 7 },
   VIK: { [T.C]: 1, [T.VH]: 4, [T.VC]: 2, [T.VA]: 4, [T.VB]: 10 },
   ROM: { [T.C]: 1, [T.LG]: 8, [T.AX]: 6, [T.EQ]: 2, [T.SC]: 2 },
 };
@@ -170,4 +160,4 @@ function placeTerrain(t, rng, rules) {
   for (const st of terrainSteps(rules)) terrainPick(t, st.side, rng, st.zone, armies[st.side]);
 }
 
-module.exports = { fourRiders, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
+module.exports = { reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
