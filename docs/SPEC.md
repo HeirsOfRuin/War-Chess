@@ -29,10 +29,27 @@ Mongols. Digital, played against an engine.
 | 2026-12-22 | Playtest page: warn when a Commander can be taken; shade an archer's field of fire | "Didn't show when in check. archer range was confusing and odd." |
 | 2026-12-22 | Test the shooting fixes with set bills on: shooting over friends plus range 4; a volley (a longbowman with another beside it on a row or column shoots 1 further); a horse bow of range 1 | "Run the shooting tests with set bills on" |
 | 2026-12-22 | Each side also places 2 terrain tiles in its own half, after the middle ones, taking turns; marsh not in its own three deployment rows (assumed, so it can't trap its own cavalry); measured as a rule | "I think a pair landscape tiles on your side of the board as well would be handy" |
+| 2026-12-23 | v0.3, "hand to hand decides": a shot wounds and a second shot or any capture removes; the Commander can't be shot; foot beside foot on its row can't be taken by cavalry (replacing set bills and the spear wall). Built as switches beside v0.2 and measured | "This game isn't working. The immediate capture from an attack kills the point of various pieces. Cavalry and archers are far too overpowered." Then: "Yes, build v0.3 and measure it" |
 | 2026-12-22 | The Vikings as the fourth army: roster, the shield-wall doctrine and art after the picture stones, taken on recommendation and the author's to change; the playtest page chooses your army and the enemy's from all four | "While the tests run, add the Vikings as the fourth army" |
 | 2026-12-22 | v0.2: set bills, longbow range 4 and shooting over own troops become the rules and the playtest defaults; the volley is removed; next round tests the mounted warrior at range 4 and the samurai with no walls | "1. Yes 2. Yes 3. Yes", to: make those the playtest defaults, remove the volley, run mounted warriors at range 4 and the wall ablation |
 | 2026-12-22 | The samurai as the third army: roster, the stone-wall doctrine and art after the Mongol Invasion Scrolls, taken on recommendation and the author's to change; any army may take either side; matchups England–Mongols, samurai–Mongols, England–samurai | "While the tests run, add the samurai as the third army" |
 | 2026-12-22 | Art: intricate and detailed. Each army drawn in its own period's art (England: Gothic manuscript and heraldry; Mongols: Ilkhanid Persian painting; samurai: the Mongol Invasion Scrolls), pieces as enamelled badges | "Also begin making it how you want the at to look. I think rather intricate and detailed should be fun" |
+
+## Rules v0.3 (2026-12-23, under measurement)
+
+The author's playtest 2 (`PLAYTESTS.md`): a Viking army lost 13 of 16 points to longbow
+shots and the game to a shot at its Commander from four squares, having taken one piece. In
+chess every capture puts the taker where it can be taken back; a shot, and a horse archer's
+shoot-and-step, take with no such risk. v0.3 puts the risk back. It is v0.2 with:
+- **Wounds.** A shot wounds the target (a red mark that moves with the piece). A wounded piece
+  shot again, or taken in any capture, is removed. A wounded piece moves and fights as before.
+- **The Commander can't be shot.** It is taken only hand to hand.
+- **Formed foot.** A foot piece (not cavalry, not the Commander) with a foot piece of its own
+  side beside it on its row can't be taken by cavalry. This replaces set bills and the spear
+  wall. The Vikings' shield wall still keeps their formed men from being shot at all.
+
+England keeps its pits, the Mongols Tumen, the samurai the wall. The rule switches are
+`wounds`, `shootCommander` and `formedFoot` (`V03` in `src/war.js`).
 
 ## Rules v0.2 (2026-12-22)
 

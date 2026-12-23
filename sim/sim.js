@@ -25,11 +25,13 @@ function playGame(seed, depth, rules) {
     if (m.k === 's') { stats.shots[s.side]++; if (m.st >= 0) stats.steps++; }
     if (m.k === 'd') stats.digs++;
     if (m.tu) stats.tumen++;
-    if (m.k !== 'd' && s.b[m.to] && R.sideOf(s.b[m.to]) !== s.side) {
-      const att = R.NAME[R.typeOf(s.b[m.f])] + (m.k === 's' ? ' (shot)' : ''), vic = R.NAME[R.typeOf(s.b[m.to])];
-      stats.by[att] = (stats.by[att] || 0) + 1; stats.lost[vic] = (stats.lost[vic] || 0) + 1;
-    }
+    const before = s;
     s = R.play(s, m, rules);
+    if (m.k !== 'd' && before.b[m.to] && R.sideOf(before.b[m.to]) !== before.side) {
+      const att = R.NAME[R.typeOf(before.b[m.f])] + (m.k === 's' ? ' (shot)' : ''), vic = R.NAME[R.typeOf(before.b[m.to])];
+      if (s.wounded) { stats.wounds = (stats.wounds || 0) + 1; }
+      else { stats.by[att] = (stats.by[att] || 0) + 1; stats.lost[vic] = (stats.lost[vic] || 0) + 1; }
+    }
     if (s.struck) stats.struck++;
   }
   return { seed, first, winner: s.winner, reason: s.reason, plies: s.ply, left: [R.armyValue(s.b, 0), R.armyValue(s.b, 1)], stats };

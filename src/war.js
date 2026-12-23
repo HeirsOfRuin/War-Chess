@@ -21,6 +21,9 @@ const onBoard = (r, c) => r >= 0 && r < W && c >= 0 && c < W;
 const SIDE = 32;
 const typeOf = (p) => p & 31, sideOf = (p) => p >> 5;
 
+// The rule sets the playtest page and the gate name. DEFAULT_RULES stays v0.1 so recorded games replay.
+const V02 = { counter: 'BM', fireOverFriends: true, lbRange: 4 };
+const V03 = { fireOverFriends: true, lbRange: 4, wounds: true, shootCommander: false, formedFoot: true }; // formed foot replaces set bills
 const DEFAULT_RULES = {
   lbRange: 3, haRange: 2, hillBonus: 1,
   haStepAfterShot: true,
@@ -40,6 +43,10 @@ const DEFAULT_RULES = {
   walls: 2,             // stone walls the samurai may build
   vaRange: 2,           // Viking bowmen's shooting range
   shieldWall: 1,        // Vikings: hirdmen or bondi with this many of either beside them on their row can't be shot; 0 off
+  // v0.3, "hand to hand decides" (each a switch; all off is v0.2 and earlier):
+  wounds: false,        // a shot wounds; a wounded piece shot again, or taken hand to hand, is removed
+  shootCommander: true, // false: the Commander can't be shot, only taken hand to hand
+  formedFoot: false,    // foot with friendly foot beside it on its row can't be taken by cavalry
   spearWall: false,     // Vikings (under test): enemy cavalry that takes a piece and ends beside a man in the shield wall is struck down
   maxPlies: 300,
 };
@@ -60,6 +67,7 @@ function newState(board, terrain, firstSide, rules) {
   if (rules.quiver > 0) for (let q = 0; q < SQ; q++) if (typeOf(board[q]) === T.HA) a[q] = rules.quiver;
   return {
     a,                              // arrows left, by square, for horse archers (moves with the piece)
+    w: new Int8Array(SQ),           // 1 where the piece is wounded (moves with the piece)
     b: board, t: terrain, side: firstSide, ply: 0,
     digs: [doctrineUses(rules, 0), doctrineUses(rules, 1)], // pits or walls left, by side
     tumenCd: [0, 1].map((sd) => (armyOf(rules, sd) === 'MON' ? rules.tumenEvery : 0)), // own turns until Tumen is ready
@@ -71,8 +79,8 @@ function newState(board, terrain, firstSide, rules) {
 }
 
 function cloneState(s) {
-  return { a: s.a.slice(), b: s.b.slice(), t: s.t.slice(), side: s.side, ply: s.ply, digs: s.digs.slice(), tumenCd: s.tumenCd.slice(),
-    bonus: s.bonus, start: s.start, struck: 0, quiet: s.quiet, winner: s.winner, reason: s.reason };
+  return { a: s.a.slice(), w: s.w ? s.w.slice() : new Int8Array(SQ), b: s.b.slice(), t: s.t.slice(), side: s.side, ply: s.ply, digs: s.digs.slice(), tumenCd: s.tumenCd.slice(),
+    bonus: s.bonus, start: s.start, struck: 0, wounded: 0, quiet: s.quiet, winner: s.winner, reason: s.reason };
 }
 
 // Where a horse archer refills: its own back rows, or beside its own Commander.
@@ -135,7 +143,7 @@ function shotTargets(s, from, side, range, out, rules, field) {
       const q = sq(rr, cc);
       if (s.t[q] === TER.WOODS || s.t[q] === TER.WALL) break;
       const p = s.b[q];
-      if (p) { if (sideOf(p) !== side) { if (!shielded(s, q, rules)) out.push(q); break; } if (!rules.fireOverFriends) break; }
+      if (p) { if (sideOf(p) !== side) { if (!shielded(s, q, rules) && (rules.shootCommander !== false || typeOf(p) !== T.C)) out.push(q); break; } if (!rules.fireOverFriends) break; }
       else if (field) out.push(q);
     }
   }
@@ -148,6 +156,15 @@ function rangeOf(s, f, rules) {
 }
 // For the screen: the squares the piece at f can shoot into, empty or not.
 function fieldOfFire(s, f, rules) { const out = []; const n = rangeOf(s, f, rules); if (n) shotTargets(s, f, sideOf(s.b[f]), n, out, rules, true); return out; }
+
+// Formed foot: a foot piece (not cavalry, not the Commander) with a friendly foot piece beside it on its row.
+const isFoot = (p) => p && !CAVALRY.has(typeOf(p)) && typeOf(p) !== T.C;
+function formed(s, q) {
+  const p = s.b[q]; if (!isFoot(p)) return false;
+  const r = rowOf(q), c = colOf(q);
+  for (const dc of [-1, 1]) { const cc = c + dc; if (cc >= 0 && cc < W) { const o = s.b[sq(r, cc)]; if (isFoot(o) && sideOf(o) === sideOf(p)) return true; } }
+  return false;
+}
 
 // Spear wall: is a Viking hirdman or bondi standing in the shield wall beside square q, for a cavalry piece of `side`?
 function spearsBeside(s, q, side, rules) {
@@ -168,6 +185,7 @@ function genMoves(s, rules) {
   const army = armyOf(rules, side);
   const tumenReady = army === 'MON' && !bonus && s.tumenCd[side] <= 0;
   const add = (m, cav) => {
+    if (cav && rules.formedFoot && m.k === 'm' && b[m.to] && formed(s, m.to)) return; // formed foot: cavalry can't take it
     out.push(m);
     if (tumenReady && cav) out.push(Object.assign({}, m, { tu: 1 }));
   };
@@ -270,14 +288,15 @@ function play(s, m, rules) {
   let captured = 0;
   if (m.k === 'd') { n.t[m.to] = armyOf(rules, side) === 'JPN' ? TER.WALL : TER.PIT; n.digs[side]--; }
   else if (m.k === 's') {
-    captured = n.b[m.to]; n.b[m.to] = 0; n.a[m.to] = 0;
+    if (rules.wounds && !n.w[m.to]) { n.w[m.to] = 1; n.wounded = 1; } // a first shot wounds
+    else { captured = n.b[m.to]; n.b[m.to] = 0; n.a[m.to] = 0; n.w[m.to] = 0; }
     if (rules.quiver > 0 && typeOf(n.b[m.f]) === T.HA) n.a[m.f]--;
-    if (m.st >= 0) { n.b[m.st] = n.b[m.f]; n.b[m.f] = 0; n.a[m.st] = n.a[m.f]; n.a[m.f] = 0; }
+    if (m.st >= 0) { n.b[m.st] = n.b[m.f]; n.b[m.f] = 0; n.a[m.st] = n.a[m.f]; n.a[m.f] = 0; n.w[m.st] = n.w[m.f]; n.w[m.f] = 0; }
   } else {
-    captured = n.b[m.to]; n.b[m.to] = n.b[m.f]; n.b[m.f] = 0; n.a[m.to] = n.a[m.f]; n.a[m.f] = 0;
+    captured = n.b[m.to]; n.b[m.to] = n.b[m.f]; n.b[m.f] = 0; n.a[m.to] = n.a[m.f]; n.a[m.f] = 0; n.w[m.to] = n.w[m.f]; n.w[m.f] = 0;
     if (rules.quiver > 0 && typeOf(n.b[m.to]) === T.HA && refillSquare(n, m.to, side, rules)) n.a[m.to] = rules.quiver;
   }
-  n.quiet = captured ? 0 : n.quiet + 1;
+  n.quiet = captured || n.wounded ? 0 : n.quiet + 1;
   if (captured && typeOf(captured) === T.C) { n.winner = side; n.reason = 'commander'; n.side = 1 - side; return n; }
   // Set bills: the mover is struck down where it ends, if that is beside the counter foot.
   let struck = 0;
@@ -287,7 +306,7 @@ function play(s, m, rules) {
     const bills = rules.counter && (captured ? true : rules.counterOn === 'any') && billsBeside(n, end, side, rules);
     const spears = rules.spearWall && captured && spearsBeside(n, end, side, rules);
     if (mover && CAVALRY.has(typeOf(mover)) && (bills || spears)) {
-      struck = mover; n.b[end] = 0; n.a[end] = 0; n.quiet = 0;
+      struck = mover; n.b[end] = 0; n.a[end] = 0; n.w[end] = 0; n.quiet = 0;
     }
   }
   n.struck = struck;
@@ -309,4 +328,4 @@ function play(s, m, rules) {
   return n;
 }
 
-module.exports = { W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play, refillSquare, armyOf, SIDE, shielded, rangeOf, fieldOfFire };
+module.exports = { V02, V03, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play, refillSquare, armyOf, SIDE, shielded, rangeOf, fieldOfFire, formed };
