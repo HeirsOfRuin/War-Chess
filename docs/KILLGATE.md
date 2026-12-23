@@ -370,3 +370,33 @@ What the mounted warriors do, counted on real moves only (12 games against each 
 3. The same cause sits under Vikings v samurai (5%): range 2 bowmen against range 3 riders.
 4. Round 18 tests the samurai side of it, mounted warriors at range 2, against all four other
    armies. A Rome-side fix (a third scorpion, or a longer pilum) comes after, if needed.
+
+## Round 18 (2026-12-23): mounted warriors at range 2
+
+v0.3, `jmRange: 2`, depth 2, 60 games per row. Against v0.3 at range 3 (rounds 11, 14).
+
+| Matchup | Range 3 | Range 2 |
+|---|---|---|
+| Rome v samurai | Rome 13% ±9 | **Rome 80% ±10** |
+| Vikings v samurai | Vikings 3% ±5 | Vikings 22% ±10, samurai 67%, 12% draws (25 of 60 by the Commander) |
+| England v samurai | England 37% ±12 | **England 87% ±9** |
+| Samurai v Mongols | Samurai 40% ±12 | Samurai 35% ±12 |
+
+### Findings
+1. **Range is the cause:** one square swings Rome 13% to 80% and England 37% to 87%.
+2. **Range 2 overcorrects.** The samurai go from the strongest army against foot to the weakest.
+   Not adopted. The answer sits between: fewer shots at 3, not none.
+3. Against the Vikings range 2 helps less (22%): 25 of 60 still end with the Viking Commander
+   taken by riders, the hole from round 11 that no rule has yet closed.
+
+## Round 15, first rows (2026-12-23): Mongol options against the Vikings
+
+| Vikings v Mongols | Vikings | Mongols |
+|---|---|---|
+| v0.3 (round 11) | 57% ±13 | 42% |
+| + broken ranks | 55% ±13 | 43% |
+| + broken ranks + arrow storm | **7% ±6** | **92% ±7** |
+
+Without the formed Commander the matchup is already even; broken ranks changes nothing in it,
+and the arrow storm breaks it the other way. Arrow storm not adopted. Broken ranks waits on its
+rows against England and the samurai.
