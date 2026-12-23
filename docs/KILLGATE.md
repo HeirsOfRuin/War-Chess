@@ -524,3 +524,27 @@ attacker may only shoot, take or close. Depth 2, attacker +40%, 8 games per row,
 The attack arrives only with both: committing gets the men moving, lines get them there. The holder
 still won all 64. What is left is force, not will. Rounds 17 and 19 were measured with the old
 attacker and understate the attack.
+
+## Round 22, open field (2026-12-23): lines of 3
+
+v0.3, depth 2, 60 games per row, against v0.3 without lines.
+
+| Matchup | Without | Lines of 3 |
+|---|---|---|
+| England v Vikings | 47 / 23 / 30 draws | England 32% ±12, Vikings 68%, **0 draws** |
+| Rome v Vikings | 58 / 12 / 30 draws | Rome 65% ±12, Vikings 35%, **0 draws** |
+| Vikings v Mongols | Vikings 57% ±13 | Vikings 58% ±12, 2% draws |
+| Vikings v samurai | Vikings 7% ±6 (4 riders) | Vikings 12% ±8, samurai 88% (4 riders) |
+
+The stalemates are gone. Adopted as the default. Matchups without the Vikings are not yet measured
+with lines.
+
+## Shots per man (2026-12-23), v0.3 with lines, no quivers, 8 games each
+
+| Shooter | Shots a man, a game | Men who shoot more than 3 | Shots past a man's 3rd | Most by one man |
+|---|---|---|---|---|
+| Longbowmen v samurai | 3.1 | 29% | 42% | 20 |
+| Longbowmen v Rome | 2.2 | 25% | 30% | 11 |
+| Mounted warriors v England | 2.8 | 34% | 30% | 9 |
+| Scorpions v England | 6.1 | 75% | 53% | 14 |
+| Viking bowmen v Rome | 0.5 | 0% | 0% | 3 |

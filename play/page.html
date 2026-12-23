@@ -185,19 +185,19 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   // Everything is replayed from the setup and the list of moves, so undo and reload are exact.
   const STORE = 'war-chess-play-v3'; // v3: piece codes widened for the Vikings; older saves are left where they are
   const fresh = () => ({
-    phase: 'muster', player: 0, depth: 2, first: 'toss', lb: 4, quiver: 0, over: true, counter: 'BM', bm: 'pawn', ha: 2, own: 0, adv: 0, mine: 'ENG', foe: 'MON', ver: 'v03', map: 'open', role: 'def',
+    phase: 'muster', player: 0, depth: 2, first: 'toss', lb: 4, quiver: 0, over: true, counter: 'BM', bm: 'pawn', ha: 2, own: 0, adv: 3, mine: 'ENG', foe: 'MON', ver: 'v03', map: 'open', role: 'def',
     seed: (Math.random() * 1e9) | 0, t: Array(100).fill(0), tstep: 0, kind: TER.WOODS,
     form: 0, mirror: false, eform: 0, emirror: false, firstSide: 0, b0: null, moves: [], notes: '',
   });
   let g = fresh(), s = null, ui = { sel: -1, mode: '', shotTo: -1, tumen: false }, thinking = false, token = 0;
   // A save made before rule sets existed was played under v0.2: say so, or it would replay under v0.3.
-  try { const saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && saved.phase) g = Object.assign(fresh(), saved.ver ? {} : { ver: 'v02' }, saved); } catch (e) {}
+  try { const saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && saved.phase) g = Object.assign(fresh(), saved.ver ? {} : { ver: 'v02' }, 'adv' in saved || saved.phase === 'muster' ? {} : { adv: 0 }, saved); } catch (e) {}
   if (window.claude?.hot?.data?.g) g = Object.assign(fresh(), window.claude.hot.data.g);
   window.claude?.hot?.snapshot?.(() => ({ g }));
   const save = () => { try { localStorage.setItem(STORE, JSON.stringify(g)); } catch (e) {} };
 
   const V3 = () => g.ver !== 'v02';
-  const rules = () => Object.assign({}, R.DEFAULT_RULES, { lbRange: g.lb, quiver: g.quiver, fireOverFriends: g.over, counter: V3() ? '' : g.counter, bmMove: g.bm, haRange: g.ha, ownTiles: g.own, advance: g.adv || 0, armies: AR(), map: g.map || 'open',
+  const rules = () => Object.assign({}, R.DEFAULT_RULES, { lbRange: g.lb, quiver: g.quiver, fireOverFriends: g.over, counter: V3() ? '' : g.counter, bmMove: g.bm, haRange: g.ha, ownTiles: g.own, advance: V3() ? g.adv || 0 : 0, armies: AR(), map: g.map || 'open',
     wounds: V3(), shootCommander: !V3(), formedFoot: V3() });
   function replay(n = g.moves.length) {
     const rl = rules();
@@ -425,7 +425,7 @@ onmessage = (ev) => {
         <div class="group"><div class="label">The enemy commander</div><div class="choices">${STRENGTH.map(([d, n]) => radio('depth', d, g.depth, n)).join('')}</div><p class="sub">${esc(STRENGTH.find((x) => x[0] === g.depth)[2])}.</p></div>
         <div class="group"><div class="label">First move</div><div class="choices">${radio('first', 'toss', g.first, 'Coin toss')}${radio('first', 'me', g.first, 'You')}${radio('first', 'them', g.first, 'The enemy')}</div></div>
         <div class="group"><div class="label">Rule set</div><div class="choices">${radio('ver', 'v03', g.ver, 'v0.3: hand to hand decides')}${radio('ver', 'v02', g.ver, 'v0.2')}</div>
-          <p class="sub">${V3() ? 'v0.3: a shot wounds and a second shot, or any capture, removes the piece. The Commander can\'t be shot. Foot standing beside other foot on its row can\'t be taken by cavalry.' : 'v0.2: a shot removes the piece; the Commander can be shot; set bills against cavalry.'}</p></div>
+          <p class="sub">${V3() ? 'v0.3: a shot wounds and a second shot, or any capture, removes the piece. The Commander can\'t be shot. Foot standing beside other foot on its row can\'t be taken by cavalry. Two or three foot side by side may step forward together as one move.' : 'v0.2: a shot removes the piece; the Commander can be shot; set bills against cavalry.'}</p></div>
         <div class="group"><div class="label">Rules being tested</div>
           <div class="choices">${radio('lb', 4, g.lb, 'Longbow range 4')}${radio('lb', 3, g.lb, 'Range 3 (v0.1)')}</div>
           <div class="choices">${radio('quiver', 0, g.quiver, 'No quivers')}${radio('quiver', 3, g.quiver, 'Quiver of 3')}${radio('quiver', 2, g.quiver, 'Quiver of 2')}</div>
@@ -433,7 +433,7 @@ onmessage = (ev) => {
           ${V3() ? '' : `<div class="choices">${radio('counter', 'BM', g.counter, 'Set bills: billmen')}${radio('counter', 'BMMA', g.counter, 'Billmen and men-at-arms')}${radio('counter', '', g.counter, 'No set bills (v0.1)')}</div>`}
           <div class="choices">${radio('bm', 'pawn', g.bm, 'Billmen: 1 forward')}${radio('bm', 'line', g.bm, 'Billmen: 1 along a row or column')}</div>
           <div class="choices">${radio('ha', 2, g.ha, 'Horse bow range 2')}${radio('ha', 1, g.ha, 'Horse bow range 1')}</div>
-          <div class="choices">${radio('adv', 0, g.adv, 'One piece a turn')}${radio('adv', 3, g.adv, 'Foot may advance in lines of 2 or 3')}</div>
+          ${V3() ? `<div class="choices">${radio('adv', 3, g.adv, 'Foot may advance in lines of 2 or 3')}${radio('adv', 0, g.adv, 'One piece a turn')}</div>` : ''}
           <div class="choices">${radio('own', 0, g.own, 'Terrain in the middle only')}${radio('own', 2, g.own, 'Plus 2 tiles in your own half')}</div>
           <p class="sub">The first choice in every row is the current rule. v0.3 is new and being measured.</p></div>
         <button class="primary" id="go">To the field</button>`;
@@ -553,7 +553,7 @@ onmessage = (ev) => {
     out.push('War Chess playtest record', `Date: ${date}`,
       `You: ${nm(g.player, 1)}. Enemy: ${nm(1 - g.player, 1)}, ${STRENGTH.find((x) => x[0] === g.depth)[1]} (depth ${g.depth}). First move: ${nm(g.firstSide, 1)}.`,
       `Battlefield: ${SETUP.MAPS[g.map || 'open'].name}${g.map === 'hill' ? ` (${nm(0, 1)} hold${nm(0, 3) === 'is' ? 's' : ''} it)` : ''}.`,
-      `Rules: ${V3() ? `v0.3 (shots wound, Commander can't be shot, formed foot); ` : 'v0.2; '}longbow range ${g.lb}; ${g.quiver ? 'quiver of ' + g.quiver : 'no quivers'}; archers ${g.over ? 'shoot over' : 'blocked by'} own troops; ${V3() ? 'formed foot instead of set bills' : g.counter ? 'set bills (' + (g.counter === 'BMMA' ? 'billmen and men-at-arms' : 'billmen') + ')' : 'no set bills'}; billmen move ${g.bm === 'line' ? '1 along a row or column' : '1 forward'}; horse bow range ${g.ha}; ${g.own ? '2 own-half tiles each' : 'middle tiles only'}${g.adv ? '; foot may advance in lines of up to ' + g.adv : ''}.`,
+      `Rules: ${V3() ? `v0.3 (shots wound, Commander can't be shot, formed foot); ` : 'v0.2; '}longbow range ${g.lb}; ${g.quiver ? 'quiver of ' + g.quiver : 'no quivers'}; archers ${g.over ? 'shoot over' : 'blocked by'} own troops; ${V3() ? 'formed foot instead of set bills' : g.counter ? 'set bills (' + (g.counter === 'BMMA' ? 'billmen and men-at-arms' : 'billmen') + ')' : 'no set bills'}; billmen move ${g.bm === 'line' ? '1 along a row or column' : '1 forward'}; horse bow range ${g.ha}; ${g.own ? '2 own-half tiles each' : 'middle tiles only'}${rules().advance ? '; foot may advance in lines of up to ' + g.adv : ''}.`,
       `Terrain: ${terr.join(', ') || 'none'}.${pits.length ? ' Pits dug: ' + pits.join(', ') + '.' : ''}`,
       `Formations: ${nm(0, 1)}, ${fm(0)}; ${nm(1, 1)}, ${fm(1)}.`, '', 'Moves:');
     for (const [n, sd, t] of lines) { out.push(`${n}. ${nm(sd, 1)}: ${t}`); }

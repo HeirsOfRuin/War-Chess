@@ -3,6 +3,24 @@
 Each record as the playtest page copied it, with the author's notes. These are the gate the
 numbers can't stand in for: a matchup can measure 50% and still be a sniping contest.
 
+## 8: Rome attacks the hill against the Vikings, 2026-12-23
+
+You: Rome, attacking. Enemy: the Vikings, Captain (depth 2), holding. Lines of up to 3 on. Armies
+equal. Formations: the Vikings, Champions forward (mirrored); Rome, Auxilia in front.
+
+The Vikings won by holding for 120 plies; value left Vikings 32/42, Rome 28.5/42.
+
+- **One champion again.** From d3 it took the auxiliary on a7, the cavalry on a10 and the
+  legionary on c10 (moves 8 to 14) before it was taken: 6.5 points for 4, in Rome's own back rank.
+- **Rome's attack did not reach the ditch.** Its furthest man was the legionary on c5 (move 101),
+  taken there. 19 of Rome's 60 turns moved a scorpion without shooting; the scorpions shot 4 times
+  for 1 kill, the front of the shield wall being closed to them.
+- **The holder left the hill.** The Vikings made 14 line advances and fought on rows 4 to 6. They
+  won by the clock, not by standing on the hill: nothing in the rules makes the holder hold it.
+- Lines were used 14 times by the Vikings and twice by Rome.
+
+No notes.
+
 ## 7: England holds the hill against Rome, 2026-12-23
 
 You: England. Enemy: Rome, Captain (depth 2). Hold the hill, England holding, the narrower ditch.

@@ -23,7 +23,7 @@ const typeOf = (p) => p & 31, sideOf = (p) => p >> 5;
 
 // The rule sets the playtest page and the gate name. DEFAULT_RULES stays v0.1 so recorded games replay.
 const V02 = { counter: 'BM', fireOverFriends: true, lbRange: 4 };
-const V03 = { fireOverFriends: true, lbRange: 4, wounds: true, shootCommander: false, formedFoot: true }; // formed foot replaces set bills
+const V03 = { fireOverFriends: true, lbRange: 4, wounds: true, shootCommander: false, formedFoot: true, advance: 3 }; // formed foot replaces set bills
 const DEFAULT_RULES = {
   lbRange: 3, haRange: 2, hillBonus: 1,
   haStepAfterShot: true,

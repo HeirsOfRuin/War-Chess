@@ -29,6 +29,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-22 | Playtest page: warn when a Commander can be taken; shade an archer's field of fire | "Didn't show when in check. archer range was confusing and odd." |
 | 2026-12-22 | Test the shooting fixes with set bills on: shooting over friends plus range 4; a volley (a longbowman with another beside it on a row or column shoots 1 further); a horse bow of range 1 | "Run the shooting tests with set bills on" |
 | 2026-12-22 | Each side also places 2 terrain tiles in its own half, after the middle ones, taking turns; marsh not in its own three deployment rows (assumed, so it can't trap its own cavalry); measured as a rule | "I think a pair landscape tiles on your side of the board as well would be handy" |
+| 2026-12-23 | Lines of 3 are the default under v0.3 (round 22: the Viking draws gone, 30% to 0% against England and Rome) | "make lines of 3 the default" |
 | 2026-12-23 | The computer attacking the hill commits: each turn it shoots, takes or closes, and does not step back or sideways short of the hill's edge (unless every such move loses at once) | "While that runs, make the hill attacker commit" |
 | 2026-12-23 | Four mounted warriors are the standard samurai army (was five): 5 retainers, 2 foot archers, 7 followers, value 41.5; both formations redrawn. After round 20 | "Yes, make four mounted warriors the standard samurai army" |
 | 2026-12-23 | Advance the line, as a switch, off by default (`rules.advance`, 3): as one move, 2 or 3 foot side by side on a row each step one square forward, every square ahead being empty and passable. No captures; not the Commander, cavalry or scorpions. Under test (round 22) | "A switch and test it, but keep it to a max amount of troops. An entire line of 6+ would be too much. Maybe 3?" |
@@ -52,6 +53,9 @@ shoot-and-step, take with no such risk. v0.3 puts the risk back. It is v0.2 with
 - **Wounds.** A shot wounds the target (a red mark that moves with the piece). A wounded piece
   shot again, or taken in any capture, is removed. A wounded piece moves and fights as before.
 - **The Commander can't be shot.** It is taken only hand to hand.
+- **Advance the line.** As one move, 2 or 3 foot side by side on a row each step one square
+  forward, if every square ahead is empty and passable. No captures. Not the Commander, cavalry
+  or scorpions.
 - **Formed foot.** A foot piece (not cavalry, not the Commander) with a foot piece of its own
   side beside it on its row can't be taken by cavalry. (A formed Commander was tried in
   round 12 and dropped.) This replaces set bills and the spear
