@@ -52,6 +52,8 @@ const DEFAULT_RULES = {
   shootCommander: true, // false: the Commander can't be shot, only taken hand to hand
   formedFoot: false,    // foot with friendly foot beside it on its row can't be taken by cavalry
   cmdFormed: false,     // with formedFoot: a Commander with its own foot beside it on its row counts as formed
+  brokenRanks: false,   // a wounded man is neither formed nor in a shield wall (shoot, then charge)
+  arrowStorm: false,    // Mongol horse archers may shoot men in a shield wall
   spearWall: false,     // Vikings (under test): enemy cavalry that takes a piece and ends beside a man in the shield wall is struck down
   maxPlies: 300,
 };
@@ -134,6 +136,7 @@ const WALLMEN = new Set([T.VH, T.VB]);
 function shielded(s, q, rules) {
   const p = s.b[q];
   if (!rules.shieldWall || !p || !WALLMEN.has(typeOf(p)) || armyOf(rules, sideOf(p)) !== 'VIK') return false;
+  if (rules.brokenRanks && s.w[q]) return false;
   const r = rowOf(q), c = colOf(q); let n = 0;
   for (const dc of [-1, 1]) { const cc = c + dc; if (cc >= 0 && cc < W) { const o = s.b[sq(r, cc)]; if (o && sideOf(o) === sideOf(p) && WALLMEN.has(typeOf(o))) n++; } }
   return n >= rules.shieldWall;
@@ -142,6 +145,7 @@ function shielded(s, q, rules) {
 // target, not a man in a shield wall. With `field`, every square the line reaches goes in `out`.
 function shotTargets(s, from, side, range, out, rules, field) {
   const r = rowOf(from), c = colOf(from);
+  const storm = rules.arrowStorm && typeOf(s.b[from]) === T.HA && armyOf(rules, side) === 'MON';
   for (const [dr, dc] of DIR8) {
     for (let k = 1; k <= range; k++) {
       const rr = r + dr * k, cc = c + dc * k;
@@ -149,7 +153,7 @@ function shotTargets(s, from, side, range, out, rules, field) {
       const q = sq(rr, cc);
       if (s.t[q] === TER.WOODS || s.t[q] === TER.WALL) break;
       const p = s.b[q];
-      if (p) { if (sideOf(p) !== side) { if (!shielded(s, q, rules) && (rules.shootCommander !== false || typeOf(p) !== T.C)) out.push(q); break; } if (!rules.fireOverFriends) break; }
+      if (p) { if (sideOf(p) !== side) { if ((storm || !shielded(s, q, rules)) && (rules.shootCommander !== false || typeOf(p) !== T.C)) out.push(q); break; } if (!rules.fireOverFriends) break; }
       else if (field) out.push(q);
     }
   }
@@ -168,6 +172,7 @@ function fieldOfFire(s, f, rules) { const out = []; const n = rangeOf(s, f, rule
 const isFoot = (p) => p && !CAVALRY.has(typeOf(p)) && typeOf(p) !== T.C;
 function formed(s, q, rules) {
   const p = s.b[q]; if (!isFoot(p) && !(rules && rules.cmdFormed && p && typeOf(p) === T.C)) return false;
+  if (rules && rules.brokenRanks && s.w[q]) return false;
   const r = rowOf(q), c = colOf(q);
   for (const dc of [-1, 1]) { const cc = c + dc; if (cc >= 0 && cc < W) { const o = s.b[sq(r, cc)]; if (isFoot(o) && sideOf(o) === sideOf(p)) return true; } }
   return false;

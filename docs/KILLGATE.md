@@ -280,3 +280,38 @@ counting a wounded piece at 60%. v0.2 from rounds 6, 7, 9b and this round.
    takes two. Who-kills-whom under v0.3 is not yet measured; that is the check that hand to
    hand now decides.
 5. A bot-only measurement. The author's playtest on v0.3 is the gate that matters.
+
+## Round 12 (2026-12-23): the formed Commander
+
+v0.3 plus `cmdFormed`: a Commander with its own foot beside it on its row can't be taken by
+cavalry. Built to close the hole in round 11, finding 3. Depth 2, 60 games per row.
+
+| Matchup (side 0 named) | v0.3 (round 11) | + formed Commander | Ended by taking the Commander |
+|---|---|---|---|
+| England v Mongols | England 40% ±12 | England 40% ±12 | 6 of 60 |
+| England v samurai | England 37% ±12 | England 40% ±12 | 3 |
+| Samurai v Mongols | Samurai 40% ±12 | Samurai 52% ±13 | 9 |
+| Vikings v Mongols | Vikings 57% ±13 | **Vikings 90% ±8** | 2 |
+| England v Vikings | 47 / 23 / 30 draws | 40 / 30 / 30 draws | 7 |
+| Vikings v samurai | Vikings 3% ±5 | **Vikings 5% ±6** | 11 |
+
+Who takes whom, 24 games each (captures per game by the capturing unit; shots marked):
+
+- England v Mongols: horse archers (shot) 4.2, longbowmen (shot) 4.1, heavy lancers 3.8, keshig
+  1.8, men-at-arms 1.1. Losses: billmen 4.6, horse archers 3.2, men-at-arms 2.3.
+- Vikings v samurai: mounted warriors riding 4.8 and shooting 3.4, bondi 2.8, hirdmen 2.5.
+  Losses: bondi 5.8, followers 4.8, mounted warriors 2.6. Samurai won 23, drew 1.
+- Vikings v Mongols: champions 2.8, heavy lancers 2.2, hirdmen 1.9, bondi 1.7, keshig 1.7,
+  horse archers (shot) 1.5. Losses: **horse archers 4.4 of 6**, bondi 2.3. Vikings won 20 of 24.
+
+### Findings
+1. **The formed Commander failed at its job.** Vikings v samurai moved 3% to 5%, inside the
+   error, and 11 of 60 still end with the Commander taken: it is formed only with foot beside it
+   on its row, and the bot does not keep it there.
+2. **It broke Vikings v Mongols, 57% to 90%.** In round 11 the Mongols' way to win this matchup
+   was the Commander; with that shut they have none. Their horse archers can't shoot the shield
+   wall, their cavalry can't ride into formed foot, and the horse archers die (4.4 of 6 a game,
+   mostly to champions) closing to range 2 for the few men they can shoot.
+3. The other four rows did not move outside the error.
+4. Recommendation: drop the formed Commander (a part that does not do its job is removed), and
+   give the Mongols a tool against a formed line. Round 15 measures two.

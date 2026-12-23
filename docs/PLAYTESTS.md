@@ -3,6 +3,30 @@
 Each record as the playtest page copied it, with the author's notes. These are the gate the
 numbers can't stand in for: a matchup can measure 50% and still be a sniping contest.
 
+## 5: England v Vikings on v0.3 with the formed Commander, 2026-12-22
+
+You: England. Enemy: the Vikings, Captain (depth 2), moving first. Rules: v0.3 with the formed
+Commander; longbow range 4; quiver of 3; shooting over own troops; billmen 1 along a row or
+column; 2 own-half tiles each. Open field. Formations: England, Archers in the second line; the
+Vikings, Shield wall (mirrored).
+
+The Vikings won by rout on ply 156; value left England 16/42, Vikings 25/42.
+
+- **Ninety plies without a capture.** The first was on ply 91, nine short of the 100-ply quiet
+  draw. The Viking bot held its wall and walked its bowmen back and forth (i9 to i10 and back
+  six times); England had nothing to shoot, since the front of a shield wall can't be shot and
+  the bowmen sat out of range. This is the 30% of England v Vikings that the gate scores as draws.
+- **One champion won the game.** Wounded on f7 (move 104), it took the household knight on d5,
+  the longbowman on c4, ran through to c2, took the men-at-arms on a4 and another longbowman on
+  c4: four captures in five turns behind England's line before a longbow killed it (114). A
+  wounded man fights at full strength, and England's rear rank (longbows) has no answer in hand
+  to hand.
+- **The Viking bowmen shot once all game** (move 137, a wound).
+- Then the right flank: billmen pushed to h7 and i8 were taken, and the hirdman on g6 took the
+  longbowman on h5 for the rout.
+
+No notes.
+
 ## 4: Vikings v England on v0.3, 2026-12-22
 
 You: The Vikings. Enemy: England, Captain (depth 2). Rules: v0.3; longbow range 4; quiver of 3;
