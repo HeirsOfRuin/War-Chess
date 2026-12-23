@@ -10,8 +10,8 @@ shooting over own troops; billmen 1 along a row or column; 2 own-half tiles each
 Formations: England, Archers on the flanks; the Mongols, Horse archers forward (mirrored).
 
 The Mongols won on ply 65 by taking the Commander; value left England 29/42, Mongols 29.5/41,
-the closest finish yet. Six English shots wounded; four Mongol shots wounded and three killed
-(each a second shot at a piece already wounded). The keshig did the damage: from f6 it took a
+the closest finish yet. English shots: four wounded, one killed (the lancer at a4, already
+wounded). Mongol shots: four wounded, three killed (each a second shot at a wounded billman). The keshig did the damage: from f6 it took a
 man-at-arms, a billman and a longbowman, rode round to a1 and e1, was wounded, and took the
 Commander at d3 from f1. The Commander stood beside a longbowman on c3; a Commander is not
 foot, so formed foot did not protect it. Round 12 tests a Commander that counts as formed.
