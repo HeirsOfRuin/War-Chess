@@ -613,8 +613,10 @@ Depth 2, v0.3, lines of 3.
 - **England, never using lines** (the Mongols still may): 35% ±12 over 60 games against the
   Mongols, on the starts where it won 22% ±10 with them. Part of England's fall looks like the bot
   using lines badly, though the two are within the error of each other. The bot scores each step
-  forward by each billman, so a line of 3 is paid three times. `lineCost`, off by default, takes it
-  back; under test.
+  forward by each billman, so a line of 3 is paid three times. Taking 7 points
+  off for each man past the first gave England 32% ±12 (60 games, same starts): inside
+  the error of 22%, so undecided. It is out of the bot until a larger test on fresh starts
+  (120 games each way) settles it. Why England fell is still open.
 
 Round 22, the last open-field rows (60 games each):
 

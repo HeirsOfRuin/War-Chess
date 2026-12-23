@@ -109,7 +109,6 @@ function makeSearch(rules, opts) {
   let nodes = 0;
   const noise = opts.noise || 0;
   const cav = rules.hillCav === undefined ? 20 : rules.hillCav; // null: riders must commit too, kept only to compare against
-  const lineCost = rules.lineCost || 0; // under test: taken off a line advance for each man past the first
   function score(s) { // from side-to-move view
     if (s.winner === 2) return 0;
     if (s.winner >= 0) return s.winner === s.side ? WIN : -WIN;
@@ -171,7 +170,6 @@ function makeSearch(rules, opts) {
       let v = c.side === s.side && c.winner < 0 ? search(c, opts.depth - 1, -Infinity, Infinity) : -search(c, opts.depth - 1, -Infinity, Infinity);
       v += (rng() - 0.5) * noise;
       if (rate) v += (cav !== null && m.k !== 'l' && m.k !== 'd' && R.CAVALRY.has(typeOf(s.b[m.f])) ? cav : rate) * hillGain(m);
-      if (lineCost && m.k === 'l') v -= lineCost * (m.n - 1);
       if (v > best) { best = v; bestM = m; }
     }
     return { move: bestM, score: best };
