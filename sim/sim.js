@@ -4,7 +4,7 @@
 const R = require('../src/war.js');
 const { makeSearch, mulberry32, pass } = require('./bot.js');
 
-const { FORMATIONS, deploy, checkArmy, placeTerrain } = require('../src/setup.js');
+const { FORMATIONS, deploy, checkArmy, placeTerrain, reinforce } = require('../src/setup.js');
 
 function playGame(seed, depth, rules) {
   const rng = mulberry32(seed * 7919 + 13);
@@ -14,6 +14,7 @@ function playGame(seed, depth, rules) {
   deploy(b, 0, FORMATIONS[A0][Math.floor(rng() * FORMATIONS[A0].length)], rng() < 0.5);
   deploy(b, 1, FORMATIONS[A1][Math.floor(rng() * FORMATIONS[A1].length)], rng() < 0.5);
   checkArmy(b, 0, A0); checkArmy(b, 1, A1);
+  if (rules.map === 'hill' && rules.attackBonus > 0) reinforce(b, 1, A1, rules.attackBonus);
   const first = seed % 2; // alternate who moves first
   let s = R.newState(b, t, first, rules);
   const bots = [makeSearch(rules, { depth, seed: seed * 3 + 1, noise: 30 }), makeSearch(rules, { depth, seed: seed * 3 + 2, noise: 30 })];

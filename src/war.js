@@ -45,6 +45,7 @@ const DEFAULT_RULES = {
   pilumRange: 2,        // Rome: each legionary throws one pilum a game, up to this far
   scRange: 5,           // Rome: scorpions' shooting range
   map: 'open',          // 'open'; 'river' (a river with two fords across the middle); 'hill' (hold the hill)
+  attackBonus: 0,       // 'hill': the attacker gets this much more army value (0.4 = 40%), set up by setup.reinforce
   holdPlies: 120,       // 'hill': side 0 wins if it still stands after this many plies
   shieldWall: 1,        // Vikings: hirdmen or bondi with this many of either beside them on their row can't be shot; 0 off
   // v0.3, "hand to hand decides" (each a switch; all off is v0.2 and earlier):

@@ -45,6 +45,28 @@ function deploy(board, side, formation, mirror) {
   });
 }
 
+// Hold the hill: the attacker (side 1) gets `rules.attackBonus` more army value (0.4 = 40% more), added
+// one unit at a time, always the type it has least added of in proportion to its own roster, so the
+// reinforcement has the army's own mix. They stand in the rank in front of the formation, centre
+// outward, then in any empty square behind. No randomness.
+function reinforce(board, side, army, frac) {
+  const roster = Object.entries(ARMY[army]).map(([t, n]) => [+t, n]).filter(([t]) => t !== T.C);
+  const base = roster.reduce((a, [t, n]) => a + R.VALUE[t] * n, 0), target = base * frac;
+  const added = {}; let value = 0; const list = [];
+  for (;;) {
+    let best = null;
+    for (const [t, n] of roster) { const k = (added[t] || 0) / n; if (!best || k < best[1] - 1e-9 || (Math.abs(k - best[1]) < 1e-9 && n > best[2])) best = [t, k, n]; }
+    const v = R.VALUE[best[0]];
+    if (value + v / 2 > target) break;
+    added[best[0]] = (added[best[0]] || 0) + 1; value += v; list.push(best[0]);
+  }
+  const order = [3, 0, 1, 2].map((back) => (side === 0 ? back : 9 - back));
+  const cols = [4, 5, 3, 6, 2, 7, 1, 8, 0, 9];
+  const free = []; for (const r of order) for (const c of cols) if (!board[sq(r, c)]) free.push(sq(r, c));
+  list.forEach((t, i) => { if (i < free.length) board[free[i]] = t + R.SIDE * side; });
+  return value;
+}
+
 const ARMY = {
   ENG: { [T.C]: 1, [T.LB]: 6, [T.MA]: 4, [T.HK]: 2, [T.BM]: 6 },
   MON: { [T.C]: 1, [T.KS]: 1, [T.HA]: 6, [T.HL]: 2, [T.LI]: 4 },
@@ -138,4 +160,4 @@ function placeTerrain(t, rng, rules) {
   for (const st of terrainSteps(rules)) terrainPick(t, st.side, rng, st.zone, armies[st.side]);
 }
 
-module.exports = { MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
+module.exports = { reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
