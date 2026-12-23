@@ -625,7 +625,7 @@ Round 22, the last open-field rows (60 games each):
 | Rome v Mongols | Rome 47% ±13 | Rome 43% ±13 |
 | Rome v samurai | Rome 25% ±11 (4 riders) | Rome 18% ±10, 3% draws |
 
-## Round 23, the river with lines of 3 (2026-12-23), nine of ten rows
+## Round 23, the river with lines of 3 (2026-12-23), all ten rows
 
 v0.3, depth 2, 60 games per row, samurai with 4 riders.
 
@@ -640,10 +640,11 @@ v0.3, depth 2, 60 games per row, samurai with 4 riders.
 | Vikings v Mongols | Vikings 58% ±12 | **100% draws** (56 of 60 by 100 quiet plies) |
 | Vikings v samurai | Vikings 12% ±8 | **100% draws** (56 of 60 quiet) |
 | England v Vikings | England 32% ±12 | England 5% ±6, **95% draws** (49 of 60 quiet) |
+| Rome v Vikings | Rome 65% ±12 | Rome 3% ±5, Vikings 0%, 97% draws (quiet:43,cap:15,rout:2) |
 
 ### Findings
 1. **The river is the Mongols' worst ground:** they lose all three matchups that finish, 23% to 30%,
    having won all three in the open.
 2. **The Vikings do not play on it.** Neither side crosses. The likely
    reason (not tested): the shield wall can't be shot, and nothing makes either side cross.
-3. The river needs an objective before its balance means anything. Rome v Vikings still to come.
+3. The river needs an objective before its balance means anything.
