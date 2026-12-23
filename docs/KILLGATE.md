@@ -548,3 +548,12 @@ with lines.
 | Mounted warriors v England | 2.8 | 34% | 30% | 9 |
 | Scorpions v England | 6.1 | 75% | 53% | 14 |
 | Viking bowmen v Rome | 0.5 | 0% | 0% | 3 |
+
+## The committed attacker with more troops (2026-12-23), 8 games per row, depth 2, lines of 3
+
+| Holder v attacker | Extra | Result | Value left, holder / attacker | Foot onto the hill's rows, a game |
+|---|---|---|---|---|
+| ENG v ROM | +70% | holder rout:5,holder held:3 | 32.1 / 27.4 | 2.3 |
+| ROM v JPN | +70% | holder held:3,holder rout:5 | 30.7 / 28.1 | 1.3 |
+| ENG v ROM | +100% | holder rout:3,holder held:5 | 30.6 / 34.1 | 2.3 |
+| ROM v JPN | +100% | holder held:8 | 29.1 / 36.7 | 1.6 |
