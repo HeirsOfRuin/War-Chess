@@ -185,7 +185,8 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
     form: 0, mirror: false, eform: 0, emirror: false, firstSide: 0, b0: null, moves: [], notes: '',
   });
   let g = fresh(), s = null, ui = { sel: -1, mode: '', shotTo: -1, tumen: false }, thinking = false, token = 0;
-  try { const saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && saved.phase) g = Object.assign(fresh(), saved); } catch (e) {}
+  // A save made before rule sets existed was played under v0.2: say so, or it would replay under v0.3.
+  try { const saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && saved.phase) g = Object.assign(fresh(), saved.ver ? {} : { ver: 'v02' }, saved); } catch (e) {}
   if (window.claude?.hot?.data?.g) g = Object.assign(fresh(), window.claude.hot.data.g);
   window.claude?.hot?.snapshot?.(() => ({ g }));
   const save = () => { try { localStorage.setItem(STORE, JSON.stringify(g)); } catch (e) {} };
@@ -397,7 +398,7 @@ onmessage = (ev) => {
   function renderPanel() {
     let h = '';
     if (g.phase === 'muster') {
-      h += `<h2>Muster</h2>
+      h += `${restoreNote ? `<p class="status">${restoreNote}</p>` : ""}<h2>Muster</h2>
         <div class="group"><div class="label">Your army</div><div class="choices">${ARMIES.map((a) => radio('mine', a, g.mine, NAMES[a][1], armyBadge(a))).join('')}</div></div>
         <div class="group"><div class="label">The enemy</div><div class="choices">${ARMIES.filter((a) => a !== g.mine).map((a) => radio('foe', a, g.foe, NAMES[a][1], armyBadge(a))).join('')}</div></div>
         <div class="group"><div class="label">The enemy commander</div><div class="choices">${STRENGTH.map(([d, n]) => radio('depth', d, g.depth, n)).join('')}</div><p class="sub">${esc(STRENGTH.find((x) => x[0] === g.depth)[2])}.</p></div>
@@ -546,8 +547,25 @@ onmessage = (ev) => {
   }
 
   // ---------- start ----------
-  if ((g.phase === 'play' || g.phase === 'over') && g.b0) { s = replay(); lastMove = g.moves[g.moves.length - 1] || null; }
-  else if (g.phase === 'play' || g.phase === 'over') g = fresh();
+  // Restore a saved game only if every move is still legal under its rules and the ending still holds;
+  // otherwise set it aside and open a new muster with the same settings (it froze the page once).
+  let restoreNote = '';
+  if ((g.phase === 'play' || g.phase === 'over') && g.b0) {
+    let ok = true;
+    try {
+      const rl = rules(); let st = R.newState(Int8Array.from(g.b0), Int8Array.from(g.t), g.firstSide, rl);
+      for (const m of g.moves) {
+        if (st.winner >= 0) { ok = false; break; }
+        if (m === 'pass') { st = BOT.pass(st); continue; }
+        if (!R.genMoves(st, rl).some((x) => x.k === m.k && x.f === m.f && x.to === m.to && (x.st ?? -1) === (m.st ?? -1) && !!x.tu === !!m.tu)) { ok = false; break; }
+        st = R.play(st, m, rl);
+      }
+      if (ok && g.phase === 'over' && st.winner < 0) ok = false;
+    } catch (e) { ok = false; }
+    if (ok) { s = replay(); lastMove = g.moves[g.moves.length - 1] || null; }
+    else { const keep = { ver: g.ver, mine: g.mine, foe: g.foe, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm, ha: g.ha, own: g.own };
+      g = Object.assign(fresh(), keep); s = null; restoreNote = 'Your saved game could not be restored under the current rules, so a new battle is ready.'; save(); }
+  } else if (g.phase === 'play' || g.phase === 'over') g = fresh();
   render();
   if (g.phase === 'ground') groundBots();
   if (g.phase === 'play') botMove();
