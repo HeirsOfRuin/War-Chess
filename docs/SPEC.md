@@ -15,6 +15,8 @@ Mongols. Digital, played against an engine.
 
 | Date | Decision | The author's words |
 |---|---|---|
+| 2026-12-23 | Scorpion bolts wound a man in a shield wall (`rules.boltsPierce`); only the Vikings' shield wall ever stopped a shot, so "formed footmen" is read as that. Bows and pila are still stopped | "I don't think the scorpion should be stopped by formed footmen." |
+| 2026-12-23 | Heavy lancers weakened. The form is taken on recommendation and the author's to change: no knight's move; ride up to 2 in a straight line to empty squares, take only by a charge of 2 or 3 (`rules.lancer` 'ride', `lancerCharge` 3). Being measured (round 26) | "The lancer is too strong, it moves way to far." |
 | 2026-12-22 | The premise: chess as the base, historical armies as the pieces | "Could we use chess as a basis to design our own strategy game? Using a variety of ancient civilizations as thenes for Gabe pieces? 14th century England, 2nd century Rome, Hannibal and his army, 12/13th century Mongolians, Japanese Samurai, 10th century Vikings, etc." |
 | 2026-12-22 | A chess-like goal, with more options; chess mixed with a war game | "The idea is an end have similar to cues, bit with more possibilities. Like chess mixed with a war game." |
 | 2026-12-22 | Digital; Kamakura-era samurai; England against the Mongols first | "Digital, Kamakura samurai, start with England vs Mongols." |
@@ -122,7 +124,7 @@ England gets pits instead. Pits at Crécy are from memory, not yet checked.
 | Commander | 1 | 1 square any direction | Same | — |
 | Keshig (cavalry) | 1 | Up to 4 in a straight line | Same | 7 |
 | Horse archers (cavalry) | 6 | Up to 3 in a straight line, to empty squares | Shoot up to 2, then may step 1 square | 3.5 |
-| Heavy lancers (cavalry) | 2 | Knight's move | Knight's move, or **charge**: up to 4 in a straight line through empty squares, capturing at the end | 4.5 |
+| Heavy lancers (cavalry) | 2 | Up to 2 in a straight line, to empty squares | **Charge** only: 2 or 3 in a straight line through empty squares, capturing at the end; never a piece right beside it. (Until playtest 9: a knight's move, or a charge of up to 4) | 4.5 |
 | Levied infantry | 4 | 1 forward | 1 diagonally forward | 1 |
 
 **Quivers of 3 for every archer (under test, round 24).** Longbowmen, Viking bowmen, foot archers,
@@ -205,7 +207,7 @@ century). The broad "Dane axe" on the hirdmen's badge is more 11th century than 
 | Legionaries | 8 | 1 square any direction | Same, or throw a pilum up to 2, once a game | 2.5 |
 | Auxilia | 6 | 1 square along a row or column, to an empty square | 1 diagonally forward | 1 |
 | Cavalry | 2 | Like a chess knight | Same | 3 |
-| Scorpions | 2 | 1 square along a row or column, to an empty square | Shoot up to 5; a hill adds nothing | 5 |
+| Scorpions | 2 | 1 square along a row or column, to an empty square | Shoot up to 5; a hill adds nothing; a shield wall doesn't stop it | 5 |
 
 The pilum may be thrown with an enemy beside the legionary (it was thrown just before contact),
 unlike a bow. A gold mark on the badge shows a legionary still has it.
@@ -227,7 +229,7 @@ long-standing idea about Roman fighting, argued over by historians. Scorpion val
 - **River.** A river bends across the middle (row 5, files a-f; row 6, files e-j), the same from
   either side, with fords at b5 and i6. No piece enters the river except at a ford; shots cross
   it. The bend is drawn so no square on one bank touches the other, even corner to corner (a
-  diagonal step across the bend was the leak). Knights and lancers may still leap it, as a chess
+  diagonal step across the bend was the leak). Knights (and lancers, before playtest 9) may still leap it, as a chess
   knight jumps. Then each side places its tiles as usual.
 - **Hold the hill (a scenario).** The bottom army holds a hill (rows 2-3, files c-h) behind a
   ditch (row 4, files c-h, the hill's own width since round 17; the flanks are open). Cavalry can't enter the ditch. The battle

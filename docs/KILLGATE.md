@@ -683,16 +683,33 @@ queue script (it looked for "quivers: X" and found it inside "no quivers: X"); t
 | England v Rome | 82% ±10 | 83% ±9 |
 | Rome v samurai | 97% ±5 | 97% ±5 |
 | England v Mongols | 82% ±10 | 73% ±11 |
-| Vikings v Mongols | 62% ±12 | not run yet |
+| Vikings v Mongols | 62% ±12 | 40% ±12 |
 
 "Taken" (more value on the hill when time ran out) decided at most one game in any row. The attacker's other
 wins came by rout or by taking the Commander.
 
 ### Findings
-1. **More troops do not help the attacker.** From +40% to +70%, Rome and the samurai did not move and the Mongols gained 9 points, inside the error. A likely reason,
-   not tested: a side moves one unit a turn whatever its size, so the extra men stand behind and wait.
+1. **More troops help the Mongols, not Rome or the samurai.** From +40% to +70% the Mongols went from 38% to
+   60% against the Vikings and 18% to 27% against England (the second inside the error); Rome and the samurai
+   did not move. A likely reason, not tested: a side moves one unit a turn whatever its size, and only fast
+   troops can bring the extra men up in time. (These Mongols had the old lancer.)
 2. **The value rule alone does not balance the hill.** In three traced Rome v samurai games at +70% the
    samurai had more army left than Rome at the end and nothing on the hill; they stood 2 to 7 squares away.
 3. **It is not only timidity.** A bot that closes harder as time runs out, riders too, was tried on 8 Rome v
    samurai games at +70%: 0 wins, 5 by rout and 3 on time. On England v Mongols at +40% it won 2 of 6, too
    few to read. Removed.
+
+## Round 24, quivers of 3 for every archer (2026-12-23): England's four matchups
+
+Open field, lines of 3, fixed bot, 60 games a row, depth 2, the same starts. Scorpions and pila exempt.
+
+| Matchup | No quivers | Quivers of 3 |
+|---|---|---|
+| England v Mongols | England 32% ±12 | England 27% ±11 |
+| England v samurai | England 57% ±13 | England 33% ±12 |
+| England v Vikings | England 42% ±12 | England 30% ±12, 10% draws |
+| Rome v England | England 38% ±12 | **England 5% ±6**, Rome 92% ±7 |
+
+**Quivers hurt England everywhere, and break Rome v England.** Rome's scorpions keep shooting after
+England's bows are empty. Quivers stay off by default. The samurai v Mongols row without quivers: samurai
+35% ±12. The other rows were stopped: they used the old lancer (playtest 9).

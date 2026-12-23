@@ -23,7 +23,7 @@ const typeOf = (p) => p & 31, sideOf = (p) => p >> 5;
 
 // The rule sets the playtest page and the gate name. DEFAULT_RULES stays v0.1 so recorded games replay.
 const V02 = { counter: 'BM', fireOverFriends: true, lbRange: 4 };
-const V03 = { fireOverFriends: true, lbRange: 4, wounds: true, shootCommander: false, formedFoot: true, advance: 3 }; // formed foot replaces set bills
+const V03 = { fireOverFriends: true, lbRange: 4, wounds: true, shootCommander: false, formedFoot: true, advance: 3, lancer: 'ride', lancerCharge: 3, boltsPierce: true }; // formed foot replaces set bills
 const DEFAULT_RULES = {
   lbRange: 3, haRange: 2, hillBonus: 1,
   haStepAfterShot: true,
@@ -57,6 +57,9 @@ const DEFAULT_RULES = {
   shootCommander: true, // false: the Commander can't be shot, only taken hand to hand
   formedFoot: false,    // foot with friendly foot beside it on its row can't be taken by cavalry
   spearWall: false,     // Vikings (under test): enemy cavalry that takes a piece and ends beside a man in the shield wall is struck down
+  boltsPierce: false,   // Rome: a scorpion's bolt wounds a man in a shield wall; false: the wall stops it too
+  lancer: 'leap',       // heavy lancers: 'leap' a knight's move, taking or not; 'ride' up to 2 in a straight line to empty squares, taking only by the charge
+  lancerCharge: 4,      // the charge: 2 to this many squares in a straight line, capturing at the end
   maxPlies: 300,
 };
 // ... or on a square beside its own Commander, by ending a plain move there.
@@ -152,9 +155,9 @@ function shielded(s, q, rules) {
   return n >= rules.shieldWall;
 }
 // Squares an archer at `from` can shoot: straight line, clear path, no woods or wall on the path or
-// target, not a man in a shield wall. With `field`, every square the line reaches goes in `out`.
+// target, not a man in a shield wall (unless `boltsPierce` and the shooter is a scorpion). With `field`, every square the line reaches goes in `out`.
 function shotTargets(s, from, side, range, out, rules, field) {
-  const r = rowOf(from), c = colOf(from);
+  const r = rowOf(from), c = colOf(from), bolt = rules.boltsPierce && typeOf(s.b[from]) === T.SC;
   for (const [dr, dc] of DIR8) {
     for (let k = 1; k <= range; k++) {
       const rr = r + dr * k, cc = c + dc * k;
@@ -162,7 +165,7 @@ function shotTargets(s, from, side, range, out, rules, field) {
       const q = sq(rr, cc);
       if (s.t[q] === TER.WOODS || s.t[q] === TER.WALL) break;
       const p = s.b[q];
-      if (p) { if (sideOf(p) !== side) { if (!shielded(s, q, rules) && (rules.shootCommander !== false || typeOf(p) !== T.C)) out.push(q); break; } if (!rules.fireOverFriends) break; }
+      if (p) { if (sideOf(p) !== side) { if ((bolt || !shielded(s, q, rules)) && (rules.shootCommander !== false || typeOf(p) !== T.C)) out.push(q); break; } if (!rules.fireOverFriends) break; }
       else if (field) out.push(q);
     }
   }
@@ -247,12 +250,19 @@ function genMoves(s, rules) {
         for (const q of tg) add({ k: 's', f, to: q, st: -1 }, false);
       }
     } else if (ty === T.HK || ty === T.HL || ty === T.EQ) {
-      for (const [dr, dc] of KNIGHT) {
+      if (ty === T.HL && rules.lancer === 'ride') {
+        for (const [dr, dc] of DIR8) for (let k = 1; k <= 2; k++) {
+          const rr = r + dr * k, cc = c + dc * k; if (!onBoard(rr, cc)) break;
+          const q = sq(rr, cc); if (b[q] || !passable(s.t[q], true)) break;
+          add({ k: 'm', f, to: q }, cav);
+          if (s.t[q] === TER.WOODS) break;
+        }
+      } else for (const [dr, dc] of KNIGHT) {
         const rr = r + dr, cc = c + dc; if (!onBoard(rr, cc)) continue;
         const q = sq(rr, cc); if ((!b[q] || isEnemy(b[q])) && canLand(q)) add({ k: 'm', f, to: q }, cav);
       }
-      if (ty === T.HL) { // charge: straight line up to 4, must capture at the end
-        for (const [dr, dc] of DIR8) for (let k = 1; k <= 4; k++) {
+      if (ty === T.HL) { // charge: straight line, must capture at the end
+        for (const [dr, dc] of DIR8) for (let k = 1; k <= rules.lancerCharge; k++) {
           const rr = r + dr * k, cc = c + dc * k; if (!onBoard(rr, cc)) break;
           const q = sq(rr, cc);
           if (!passable(s.t[q], true)) break;

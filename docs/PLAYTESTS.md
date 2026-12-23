@@ -3,6 +3,22 @@
 Each record as the playtest page copied it, with the author's notes. These are the gate the
 numbers can't stand in for: a matchup can measure 50% and still be a sniping contest.
 
+## 9: Vikings v the Mongols on the river, 2026-12-23
+
+You: the Vikings. Enemy: the Mongols, Captain (depth 2), moving first. River map, lines of up to 3,
+quivers of 3 for every archer. In progress after 77 plies; value left Vikings 22/42, Mongols 32.5/41.
+
+> The lancer is too strong, it moves way to far.
+>
+> I don't think the scorpion should be stopped by formed footmen.
+
+- **The two lancers took half of everything the Vikings lost:** 10 of 20 points, for one lancer. The
+  first took a bondi at i6, a hirdman at h4 and a bowman at h1 on three of its four moves from ply 51;
+  the second took a hirdman three squares off on the diagonal, as a Tumen second move.
+- Its knight's move carried it over the river (i6 to h4), where nothing else can cross except at a ford.
+- Three of the four captures were charges of 2 or 3 squares, one a knight's move. So a charge of 3 can
+  still make them; a charge of 2 is measured beside it (round 26).
+
 ## 8: Rome attacks the hill against the Vikings, 2026-12-23
 
 You: Rome, attacking. Enemy: the Vikings, Captain (depth 2), holding. Lines of up to 3 on. Armies

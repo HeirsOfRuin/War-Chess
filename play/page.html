@@ -145,7 +145,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
     [T.BM]: ['1 forward', '1 diagonally forward'],
     [T.KS]: ['Up to 4 in a straight line', 'The same'],
     [T.HA]: ['Up to 3 in a straight line, to empty squares', 'Shoot up to 2, then may step 1 square'],
-    [T.HL]: ["A knight's move", "A knight's move, or charge: up to 4 in a straight line through empty squares, capturing at the end"],
+    [T.HL]: ['Up to 2 in a straight line, to empty squares', 'Charge: 2 or 3 in a straight line through empty squares, taking at the end. It can\'t take a piece right beside it'],
     [T.LI]: ['1 forward', '1 diagonally forward'],
     [T.JM]: ['Up to 2 in a straight line', 'The same, or shoot up to 3 (no step)'],
     [T.RT]: ['1 square, any direction', 'The same'],
@@ -158,7 +158,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
     [T.LG]: ['1 square, any direction; or change places with a legionary or auxiliary beside it', 'The same, or throw its pilum up to 2 (once a game)'],
     [T.AX]: ['1 square along a row or column, to an empty square', '1 diagonally forward'],
     [T.EQ]: ['Like a chess knight', 'The same'],
-    [T.SC]: ['1 square along a row or column, to an empty square', 'Shoot up to 5 (a hill adds nothing)'],
+    [T.SC]: ['1 square along a row or column, to an empty square', 'Shoot up to 5 (a hill adds nothing). A shield wall doesn\'t stop its bolts'],
   };
   const isCav = (ty) => R.CAVALRY.has(ty);
   const name = (sqr) => FILES[colOf(sqr)] + (rowOf(sqr) + 1);
@@ -174,7 +174,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
     ['England, about 1346', [T.C, T.LB, T.MA, T.HK, T.BM], '<b>Prepared ground.</b> Twice a game, as a whole turn, England digs a pit on an empty square next to a longbowman. Cavalry can\'t enter a pit.'],
     ['The Mongols, 13th century', [T.C, T.KS, T.HA, T.HL, T.LI], '<b>Tumen.</b> Once every 4 Mongol turns, after a cavalry move, a second, different cavalry piece moves.'],
     ['The samurai, 1274–1281', [T.C, T.JM, T.RT, T.FA, T.GN], '<b>Stone wall.</b> Twice a game, as a whole turn, the samurai build a wall on an empty square in their own half next to one of their foot. No one enters a wall and no shot crosses it.'],
-    ['The Vikings, 10th century', [T.C, T.VH, T.VC, T.VA, T.VB], '<b>Shield wall.</b> Always on: a hirdman or bondi with another hirdman or bondi beside it on its row, left or right, can\'t be shot. Shoot the end of the line, or break it.'],
+    ['The Vikings, 10th century', [T.C, T.VH, T.VC, T.VA, T.VB], '<b>Shield wall.</b> Always on: a hirdman or bondi with another hirdman or bondi beside it on its row, left or right, can\'t be shot, except by a scorpion. Shoot the end of the line, or break it.'],
     ['Rome, 2nd century', [T.C, T.LG, T.AX, T.EQ, T.SC], '<b>Pilum and line relief.</b> Each legionary throws one pilum a game, up to 2 squares, even with an enemy beside it. As its move, a legionary may change places with a legionary or auxiliary beside it on a row or column, so a fresh man takes a wounded man\'s place in the line.'],
   ];
   document.getElementById('rulesArmies').innerHTML = RULE_ARMIES.map(([title, types, doc]) =>
@@ -185,20 +185,21 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   // Everything is replayed from the setup and the list of moves, so undo and reload are exact.
   const STORE = 'war-chess-play-v3'; // v3: piece codes widened for the Vikings; older saves are left where they are
   const fresh = () => ({
-    phase: 'muster', player: 0, depth: 2, first: 'toss', lb: 4, quiver: 0, over: true, counter: 'BM', bm: 'pawn', ha: 2, own: 0, adv: 3, qall: true, hw: 'value', mine: 'ENG', foe: 'MON', ver: 'v03', map: 'open', role: 'def',
+    phase: 'muster', player: 0, depth: 2, first: 'toss', lb: 4, quiver: 0, over: true, counter: 'BM', bm: 'pawn', ha: 2, own: 0, adv: 3, qall: true, hw: 'value', lan: 'ride', bolt: true, mine: 'ENG', foe: 'MON', ver: 'v03', map: 'open', role: 'def',
     seed: (Math.random() * 1e9) | 0, t: Array(100).fill(0), tstep: 0, kind: TER.WOODS,
     form: 0, mirror: false, eform: 0, emirror: false, firstSide: 0, b0: null, moves: [], notes: '',
   });
   let g = fresh(), s = null, ui = { sel: -1, mode: '', shotTo: -1, tumen: false }, thinking = false, token = 0;
   // A save made before rule sets existed was played under v0.2: say so, or it would replay under v0.3.
-  try { const saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && saved.phase) g = Object.assign(fresh(), saved.ver ? {} : { ver: 'v02' }, 'adv' in saved || saved.phase === 'muster' ? {} : { adv: 0 }, 'hw' in saved || saved.phase === 'muster' ? {} : { qall: false, hw: 'stand' }, saved); } catch (e) {}
+  try { const saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && saved.phase) g = Object.assign(fresh(), saved.ver ? {} : { ver: 'v02' }, 'adv' in saved || saved.phase === 'muster' ? {} : { adv: 0 }, 'hw' in saved || saved.phase === 'muster' ? {} : { qall: false, hw: 'stand' }, 'lan' in saved || saved.phase === 'muster' ? {} : { lan: 'leap', bolt: false }, saved); } catch (e) {}
   if (window.claude?.hot?.data?.g) g = Object.assign(fresh(), window.claude.hot.data.g);
   window.claude?.hot?.snapshot?.(() => ({ g }));
   const save = () => { try { localStorage.setItem(STORE, JSON.stringify(g)); } catch (e) {} };
 
   const V3 = () => g.ver !== 'v02';
+  const NEWLAN = () => V3() && g.lan === 'ride';
   const rules = () => Object.assign({}, R.DEFAULT_RULES, { lbRange: g.lb, quiver: g.quiver, quiverFor: g.qall ? 'bows' : 'HA', refillBy: g.qall ? 'cmd' : 'rows', hillWin: g.hw, fireOverFriends: g.over, counter: V3() ? '' : g.counter, bmMove: g.bm, haRange: g.ha, ownTiles: g.own, advance: V3() ? g.adv || 0 : 0, armies: AR(), map: g.map || 'open',
-    wounds: V3(), shootCommander: !V3(), formedFoot: V3() });
+    wounds: V3(), shootCommander: !V3(), formedFoot: V3(), lancer: NEWLAN() ? 'ride' : 'leap', lancerCharge: NEWLAN() ? 3 : 4, boltsPierce: V3() && !!g.bolt });
   function replay(n = g.moves.length) {
     const rl = rules();
     let st = R.newState(Int8Array.from(g.b0), Int8Array.from(g.t), g.firstSide, rl);
@@ -433,7 +434,9 @@ onmessage = (ev) => {
           ${V3() ? '' : `<div class="choices">${radio('counter', 'BM', g.counter, 'Set bills: billmen')}${radio('counter', 'BMMA', g.counter, 'Billmen and men-at-arms')}${radio('counter', '', g.counter, 'No set bills (v0.1)')}</div>`}
           <div class="choices">${radio('bm', 'pawn', g.bm, 'Billmen: 1 forward')}${radio('bm', 'line', g.bm, 'Billmen: 1 along a row or column')}</div>
           <div class="choices">${radio('ha', 2, g.ha, 'Horse bow range 2')}${radio('ha', 1, g.ha, 'Horse bow range 1')}</div>
-          ${V3() ? `<div class="choices">${radio('adv', 3, g.adv, 'Foot may advance in lines of 2 or 3')}${radio('adv', 0, g.adv, 'One piece a turn')}</div>` : ''}
+          ${V3() ? `<div class="choices">${radio('adv', 3, g.adv, 'Foot may advance in lines of 2 or 3')}${radio('adv', 0, g.adv, 'One piece a turn')}</div>
+          <div class="choices">${radio('lan', 'ride', g.lan, 'Lancers: ride 2, charge 2 or 3')}${radio('lan', 'leap', g.lan, 'Lancers: knight\'s move, charge up to 4')}</div>
+          <div class="choices">${radio('bolt', 'true', g.bolt, 'Scorpions shoot into a shield wall')}${radio('bolt', 'false', g.bolt, 'A shield wall stops them')}</div>` : ''}
           <div class="choices">${radio('own', 0, g.own, 'Terrain in the middle only')}${radio('own', 2, g.own, 'Plus 2 tiles in your own half')}</div>
           <p class="sub">The first choice in every row is the current rule. v0.3 is new and being measured.</p></div>
         <button class="primary" id="go">To the field</button>`;
@@ -483,19 +486,19 @@ onmessage = (ev) => {
         if (tumenReady()) h += `<p class="sub">With Tumen on, your cavalry move is followed by a second, different cavalry move.</p>`;
       }
       const sel = ui.sel >= 0 ? s.b[ui.sel] : 0;
-      const moveText = (p) => typeOf(p) === T.BM && g.bm === 'line' ? '1 square along a row or column, to an empty square' : INFO[typeOf(p)][0];
+      const moveText = (p) => typeOf(p) === T.BM && g.bm === 'line' ? '1 square along a row or column, to an empty square' : typeOf(p) === T.HL && !NEWLAN() ? "A knight's move" : INFO[typeOf(p)][0];
       const extra = (p) => {
         let x = '';
         if (s.w && s.w[ui.sel]) x += ' Wounded: the next shot, or any capture, removes it.';
         if (rules().formedFoot && R.formed(s, ui.sel, rules())) x += ' In formation: cavalry can\'t take it while its own foot stands beside it on its row.';
         if (typeOf(p) === T.C && rules().shootCommander === false) x += ' It can\'t be shot; it must be taken hand to hand.';
-        if (R.shielded(s, ui.sel, rules())) x += ' In the shield wall: it can\'t be shot while it stands beside another hirdman or bondi.';
+        if (R.shielded(s, ui.sel, rules())) x += ' In the shield wall: it can\'t be shot' + (rules().boltsPierce ? ' (except by a scorpion)' : '') + ' while it stands beside another hirdman or bondi.';
         if (typeOf(p) === T.LG) x += s.a[ui.sel] > 0 ? ' Pilum ready (the gold mark).' : ' Pilum thrown.';
         else if (R.rangeOf(s, ui.sel, rules()) > 0) x += engagedAt(ui.sel, sideOf(p)) ? ' Can\'t shoot now: an enemy is beside it.' : ' The shaded squares are its field of fire.';
         if (g.counter && (typeOf(p) === T.BM || (g.counter === 'BMMA' && typeOf(p) === T.MA))) x += ' Set bills: enemy cavalry that takes a piece and ends beside it is struck down.';
         return x;
       };
-      if (sel) h += `<div class="unitcard">${badgeSvg(sel)}<div><h3>${R.NAME[typeOf(sel)]} at ${name(ui.sel)}</h3><p>Moves: ${moveText(sel)}. Attacks: ${(() => { const rg = R.rangeOf(s, ui.sel, rules()), ty = typeOf(sel); return ty === T.HA ? `Shoot up to ${rg}, then may step 1 square` : ty === T.JM ? `Take by riding, or shoot up to ${rg}` : ty === T.LG ? (rg ? `The same, or throw its pilum up to ${rg}` : 'The same') : rg ? `Shoot up to ${rg}` : INFO[ty][1]; })()}${s.t[ui.sel] === TER.HILL && R.rangeOf(s, ui.sel, rules()) && typeOf(sel) !== T.SC ? ' (1 more from the hill)' : ''}.${extra(sel)}${g.quiver > 0 && R.hasQuiver(typeOf(sel), rules()) ? ` Arrows: ${s.a[ui.sel]} of ${g.quiver}; refill by ending a move ${g.qall ? '' : 'in your back two ranks or '}beside your Commander.` : ''}</p></div></div>`;
+      if (sel) h += `<div class="unitcard">${badgeSvg(sel)}<div><h3>${R.NAME[typeOf(sel)]} at ${name(ui.sel)}</h3><p>Moves: ${moveText(sel)}. Attacks: ${(() => { const rg = R.rangeOf(s, ui.sel, rules()), ty = typeOf(sel); return ty === T.HA ? `Shoot up to ${rg}, then may step 1 square` : ty === T.JM ? `Take by riding, or shoot up to ${rg}` : ty === T.LG ? (rg ? `The same, or throw its pilum up to ${rg}` : 'The same') : rg ? `Shoot up to ${rg}` : ty === T.HL && !NEWLAN() ? "A knight's move, or charge up to 4 in a straight line through empty squares" : INFO[ty][1]; })()}${s.t[ui.sel] === TER.HILL && R.rangeOf(s, ui.sel, rules()) && typeOf(sel) !== T.SC ? ' (1 more from the hill)' : ''}.${extra(sel)}${g.quiver > 0 && R.hasQuiver(typeOf(sel), rules()) ? ` Arrows: ${s.a[ui.sel]} of ${g.quiver}; refill by ending a move ${g.qall ? '' : 'in your back two ranks or '}beside your Commander.` : ''}</p></div></div>`;
       else if (g.phase === 'play' && s.side === g.player) h += `<p class="sub">Tap one of your pieces to see where it can go. Red crosshairs are shots.</p>`;
       const lines = logLines();
       h += `<div class="log" id="log">${lines.map(([n, sd, t], i) => `<div><span>${i && lines[i - 1][0] === n ? '' : n + '.'}</span><span class="${AR()[sd]}">${esc(t)}</span></div>`).join('') || '<p class="sub">No moves yet.</p>'}</div>`;
@@ -512,7 +515,7 @@ onmessage = (ev) => {
     const v = el.value;
     if (el.name === 'mine') { g.mine = v; g.form = 0; if (g.foe === v) g.foe = ARMIES.find((a) => a !== v); } else if (el.name === 'foe') { g.foe = v; g.eform = 0; } else if (el.name === 'depth') g.depth = +v; else if (el.name === 'first') g.first = v;
     else if (el.name === 'map') { g.map = v; g.player = v === 'hill' && g.role === 'att' ? 1 : 0; } else if (el.name === 'role') { g.role = v; g.player = v === 'att' ? 1 : 0; }
-    else if (el.name === 'ver') g.ver = v; else if (el.name === 'lb') g.lb = +v; else if (el.name === 'quiver') g.quiver = +v; else if (el.name === 'over') g.over = v === 'true';
+    else if (el.name === 'ver') g.ver = v; else if (el.name === 'lb') g.lb = +v; else if (el.name === 'quiver') g.quiver = +v; else if (el.name === 'over') g.over = v === 'true'; else if (el.name === 'lan') g.lan = v; else if (el.name === 'bolt') g.bolt = v === 'true';
     else if (el.name === 'kind') g.kind = +v;
     else if (el.name === 'counter') g.counter = v; else if (el.name === 'bm') g.bm = v;
     else if (el.name === 'ha') g.ha = +v; else if (el.name === 'own') g.own = +v; else if (el.name === 'adv') g.adv = +v; else if (el.name === 'hw') g.hw = v;
@@ -553,7 +556,7 @@ onmessage = (ev) => {
     out.push('War Chess playtest record', `Date: ${date}`,
       `You: ${nm(g.player, 1)}. Enemy: ${nm(1 - g.player, 1)}, ${STRENGTH.find((x) => x[0] === g.depth)[1]} (depth ${g.depth}). First move: ${nm(g.firstSide, 1)}.`,
       `Battlefield: ${SETUP.MAPS[g.map || 'open'].name}${g.map === 'hill' ? ` (${nm(0, 1)} hold${nm(0, 3) === 'is' ? 's' : ''} it)` : ''}.`,
-      `Rules: ${V3() ? `v0.3 (shots wound, Commander can't be shot, formed foot); ` : 'v0.2; '}longbow range ${g.lb}; ${g.quiver ? 'quiver of ' + g.quiver + (g.qall ? ' for every archer, refilled beside the Commander' : ' for horse archers') : 'no quivers'}; archers ${g.over ? 'shoot over' : 'blocked by'} own troops; ${V3() ? 'formed foot instead of set bills' : g.counter ? 'set bills (' + (g.counter === 'BMMA' ? 'billmen and men-at-arms' : 'billmen') + ')' : 'no set bills'}; billmen move ${g.bm === 'line' ? '1 along a row or column' : '1 forward'}; horse bow range ${g.ha}; ${g.own ? '2 own-half tiles each' : 'middle tiles only'}${rules().advance ? '; foot may advance in lines of up to ' + g.adv : ''}${g.map === 'hill' ? '; the hill ' + (g.hw === 'value' ? 'goes to whoever has more army value on it after ' + rules().holdPlies + ' plies, level to the holder' : 'is held by surviving') : ''}.`,
+      `Rules: ${V3() ? `v0.3 (shots wound, Commander can't be shot, formed foot); ` : 'v0.2; '}longbow range ${g.lb}; ${g.quiver ? 'quiver of ' + g.quiver + (g.qall ? ' for every archer, refilled beside the Commander' : ' for horse archers') : 'no quivers'}; archers ${g.over ? 'shoot over' : 'blocked by'} own troops; ${V3() ? 'formed foot instead of set bills' : g.counter ? 'set bills (' + (g.counter === 'BMMA' ? 'billmen and men-at-arms' : 'billmen') + ')' : 'no set bills'}; billmen move ${g.bm === 'line' ? '1 along a row or column' : '1 forward'}; horse bow range ${g.ha}; ${g.own ? '2 own-half tiles each' : 'middle tiles only'}${rules().advance ? '; foot may advance in lines of up to ' + g.adv : ''}${V3() ? '; lancers ' + (NEWLAN() ? 'ride 2, charge 2 or 3' : 'move as a knight, charge up to 4') + '; scorpion bolts ' + (g.bolt ? 'go into' : 'are stopped by') + ' a shield wall' : ''}${g.map === 'hill' ? '; the hill ' + (g.hw === 'value' ? 'goes to whoever has more army value on it after ' + rules().holdPlies + ' plies, level to the holder' : 'is held by surviving') : ''}.`,
       `Terrain: ${terr.join(', ') || 'none'}.${pits.length ? ' Pits dug: ' + pits.join(', ') + '.' : ''}`,
       `Formations: ${nm(0, 1)}, ${fm(0)}; ${nm(1, 1)}, ${fm(1)}.`, '', 'Moves:');
     for (const [n, sd, t] of lines) { out.push(`${n}. ${nm(sd, 1)}: ${t}`); }
