@@ -598,5 +598,6 @@ round 20 layouts.)
 2. Not yet explained. England advances a line 7 times a game. The first suspect is the bot: it
    scores each step forward by a billman, so three billmen stepping together score three times, and
    it may be walking its line off good ground. Check that before touching the rule.
-3. Hill, England holding against the Mongols, +40%, lines of 3, partial, same starts: the old
-   attacker won 4 of 20, the committed one 1 of 18; with riders free and foot committed, 4 of 24.
+3. Hill, England holding against the Mongols, +40%, lines of 3, same 24 starts: the old
+   attacker won 6 of 24 (73 plies on average), the committed one 1 of 24 (45 plies); with riders free
+   and foot committed, 4 of 24.
