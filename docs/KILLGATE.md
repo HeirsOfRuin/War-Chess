@@ -494,5 +494,6 @@ being run again.
 | England v samurai | England 37% ±12 | **England 53% ±13**, samurai 45% |
 | Vikings v samurai | Vikings 3% ±5 | Vikings 7% ±6, samurai 87% (29 of 60 by the Commander) |
 
-Every row moves toward the foot army, but only England's by more than its own error. England is
-even; Rome and the Vikings are not fixed.
+Every row moves toward the foot army, but no single row is clear of the error on a difference
+(England +16 against about ±18, Rome +12 against ±14, Vikings +4 against ±8). England now reads
+about even; Rome and the Vikings are not fixed.
