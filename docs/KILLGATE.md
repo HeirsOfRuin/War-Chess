@@ -566,6 +566,8 @@ Depth 2, 60 games per row, samurai with 4 riders.
 |---|---|---|
 | Rome v samurai | Rome 100% | 48 by rout, 12 held |
 | England v samurai | England 100% | 50 by rout, 10 held |
+| England v Mongols | England 93% ±6 | rout:56,commander:4 |
+| Vikings v Mongols | Vikings 97% ±5 | rout:59,commander:1 |
 
 The samurai now attack (11 to 13 line advances a game) and are routed in 98 of 120.
 
