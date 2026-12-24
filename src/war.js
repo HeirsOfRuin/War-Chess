@@ -72,6 +72,7 @@ const DEFAULT_RULES = {
   wagonStrike: true,    // Hussites: a flailman next to a wagon may take an enemy next to him without leaving his square
   wagonBoards: false,   // Hussites: arrows, stones and pila don't hurt a wagon; only a scorpion's bolt does (under test, round 38)
   wagonShelter: false,  // Hussites: a man with a wagon beside him on his row or column can't be shot, except by a scorpion (under test, round 38)
+  wagonGuns: false,     // Hussites: the handguns in a wagon wound a man in a shield wall (under test, round 38)
   wagonRoll: true,      // Hussites: 2 or 3 wagons side by side on a row roll forward as one move (needs `advance`)
   volley: false,        // England: a longbow shot goes into a shield wall if a second longbowman could shoot the same man (round 37)
   boltsPierce: false,   // Rome: a scorpion's bolt wounds a man in a shield wall; false: the wall stops it too
@@ -213,7 +214,7 @@ function boarded(s, q, rules) {
 // Squares an archer at `from` can shoot: straight line, clear path, no woods or wall on the path or
 // target, not a man in a shield wall (unless `boltsPierce` and the shooter is a scorpion, or a `volley`). With `field`, every square the line reaches goes in `out`.
 function shotTargets(s, from, side, range, out, rules, field) {
-  const r = rowOf(from), c = colOf(from), bolt = rules.boltsPierce && typeOf(s.b[from]) === T.SC, bow = rules.volley && typeOf(s.b[from]) === T.LB;
+  const r = rowOf(from), c = colOf(from), bolt = rules.boltsPierce && typeOf(s.b[from]) === T.SC, gun = rules.wagonGuns && typeOf(s.b[from]) === T.WW, bow = rules.volley && typeOf(s.b[from]) === T.LB;
   for (const [dr, dc] of DIR8) {
     for (let k = 1; k <= range; k++) {
       const rr = r + dr * k, cc = c + dc * k;
@@ -221,7 +222,7 @@ function shotTargets(s, from, side, range, out, rules, field) {
       const q = sq(rr, cc);
       if (s.t[q] === TER.WOODS || s.t[q] === TER.WALL) break;
       const p = s.b[q];
-      if (p) { if (sideOf(p) !== side) { if ((bolt || !boarded(s, q, rules)) && (bolt || !shielded(s, q, rules) || (bow && volleyOn(s, from, q, side, rules) >= 0)) && (rules.shootCommander !== false || typeOf(p) !== T.C)) out.push(q); break; } if (!rules.fireOverFriends) break; }
+      if (p) { if (sideOf(p) !== side) { if ((bolt || !boarded(s, q, rules)) && (bolt || gun || !shielded(s, q, rules) || (bow && volleyOn(s, from, q, side, rules) >= 0)) && (rules.shootCommander !== false || typeOf(p) !== T.C)) out.push(q); break; } if (!rules.fireOverFriends) break; }
       else if (field) out.push(q);
     }
   }
