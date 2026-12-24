@@ -19,8 +19,8 @@
   playtest page (`play/page.html` -> `dist/war-chess.html`) with them and with the real
   `src/` rules and `sim/bot.js`. Never copy rules or art into the page by hand.
 - The 3D board is `art3d/table.js`, approved 2026-12-24 and framed in `docs/FRAME-art3d.md`. The
-  playtest page uses it for all six armies (`troops.js`, `troops2.js`, shared `parts.js`), in the painted style (`carve.js` has maple
-  and marble, on the look page only), with the flat
+  playtest page uses it for all six armies (`troops.js`, `troops2.js`, shared `parts.js`), in the painted style or in maple or
+  marble (`carve.js`), with the flat
   board as a choice and as the fallback. It knows no rules: the page's `scene3()` tells it what to draw. `node art3d/build.mjs`
   builds the look sample from the same file. Figures and ground are sculpted in code; `vendor/` is three.js 0.170 (MIT), unedited.
 - `src/setup.js` holds the formations and terrain placement for both the page and the

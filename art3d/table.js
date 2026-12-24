@@ -61,6 +61,7 @@ export class Table {
   }
   setStyle(st) { this.style = st; const B = BLOCKS[st];
     for (const m of this.rail) m.material = this.surface(m.userData.k === 'metal' ? 'railmetal' : 'rail'); for (const o of this.field.children) if (o.userData.k) o.material = this.surface(o.userData.k);
+    for (const [k, painted, cut] of [['move', '#fff6d2', '#1f6f49'], ['sel', '#ffd45e', '#e07c00']]) this.marksKit[k][1].color.set(B ? cut : painted); // cream dots vanish on pale wood and stone
     this.mat.water.color.set(B ? (B.wood ? '#5f8d92' : '#86a9b4') : '#4f8793'); this.mat.water.opacity = B ? .72 : .8; this.place(); this.dirty = true; }
   label(txt, x, z, k) { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.fillStyle = '#e9cf82'; g.font = '700 46px "Alegreya SC", Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 32, 34);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; const o = new THREE.Mesh(new THREE.PlaneGeometry(.34, .34), new THREE.MeshBasicMaterial({ map: t, transparent: true })); o.rotation.set(-Math.PI / 2, 0, k < 0 ? Math.PI : 0); o.position.set(x, .068, z); this.rails[k < 0 ? 1 : 0].add(o); }

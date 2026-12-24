@@ -15,6 +15,9 @@ Mongols. Digital, played against an engine.
 
 | Date | Decision | The author's words |
 |---|---|---|
+| 2026-12-24 | The playtest page's defaults: quivers of 3 for every archer, refilled beside the Commander, and scorpions with 3 bolts and no refill, always as a pair (round 33: limiting only the scorpions leaves Rome 8% ±7 v England). A battle in progress keeps the rules it began with | "Yes to all" |
+| 2026-12-24 | The Mongols attack the hill with 55% more troops; everyone else keeps 40% (round 29) | "Yes to all" |
+| 2026-12-24 | Maple and marble on the playtest page, beside the painted style | "Yes to all, and add both maple and marble" |
 | 2026-12-24 | Scorpions with 3 bolts and no refill (`scRefill: false`), a choice on the playtest page; measured in round 33. Archers still refill beside the Commander | "Yes, build and test the no-refill scorpion rule" |
 | 2026-12-24 | The carved styles, as a sample on the look page: maple and marble, a pale block for one side and a dark one for the other, faded paint on cloth, shields and bases | "Also begin working on the example marble and maple wood carved tokens" |
 | 2026-12-24 | The figures for England, the Mongols, the samurai and the Vikings, so every battle can be played in 3D; the elephant's and horses' eyes set in under a lid | "While that runs, start the figures for the other four armies / The elephant still has funny eyes" |
