@@ -24,6 +24,8 @@ function playGame(seed, depth, rules) {
     if (!pick) { if (s.bonus >= 0) { s = pass(s); continue; } s.winner = 2; s.reason = 'stalemate'; break; }
     const m = pick.move;
     if (m.k === 's') { if (rules.volley && R.typeOf(s.b[m.f]) === R.T.LB && R.shielded(s, m.to, rules)) stats.volleys = (stats.volleys || 0) + 1; stats.shots[s.side]++; if (m.st >= 0) stats.steps++; }
+    if (m.k === 'h') stats.strikes = (stats.strikes || 0) + 1;
+    if ((m.k === 'm' || m.k === 'l') && R.typeOf(s.b[m.f]) === R.T.WW) { stats.wagonMoves = (stats.wagonMoves || 0) + 1; if (m.k === 'l') stats.rolls = (stats.rolls || 0) + 1; }
     if (m.k === 'd') stats.digs++;
     if (m.k === 'l') { stats.lines = stats.lines || [0, 0]; stats.lines[s.side]++; }
     if (m.tu) stats.tumen++;

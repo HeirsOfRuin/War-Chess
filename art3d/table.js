@@ -28,7 +28,7 @@ export class Table {
       gold: std({ color: '#dba93c', roughness: .3, metalness: .9 }), hurt: std({ color: '#c2281c', roughness: .4, emissive: '#7a120a', emissiveIntensity: .5 }), full: std({ color: '#e0402c', roughness: .4 }), empty: std({ color: '#d9cba8', roughness: .8 }) };
     const flat = (g) => g.rotateX(-Math.PI / 2), frame = new THREE.Shape([[-.44, -.44], [.44, -.44], [.44, .44], [-.44, .44]].map((p) => new THREE.Vector2(...p))); frame.holes.push(new THREE.Path([[-.36, -.36], [-.36, .36], [.36, .36], [.36, -.36]].map((p) => new THREE.Vector2(...p))));
     const disc = flat(new THREE.CircleGeometry(.16, 28)), dot = flat(new THREE.CircleGeometry(.09, 20)), big = flat(new THREE.CircleGeometry(.49, 40)), ring = flat(new THREE.RingGeometry(.415, .485, 44)), square = flat(new THREE.PlaneGeometry(.96, .96)), sqr = flat(new THREE.ShapeGeometry(frame));
-    this.marksKit = { sel: [ring, glow('#ffd45e', 1)], move: [disc, glow('#fff6d2', .85)], take: [ring, glow('#d0301f', .95)], shot: [ring, glow('#ff5a35', .95)], step: [disc, glow('#3d6fb0', .9)], end: [ring, glow('#4f8f3a', 1)], dig: [sqr, glow('#5b3d20', .8)], place: [dot, glow('#4a3820', .55)],
+    this.marksKit = { sel: [ring, glow('#ffd45e', 1)], move: [disc, glow('#fff6d2', .85)], take: [ring, glow('#d0301f', .95)], shot: [ring, glow('#ff5a35', .95)], step: [disc, glow('#3d6fb0', .9)], end: [ring, glow('#4f8f3a', 1)], dig: [sqr, glow('#5b3d20', .8)], place: [dot, glow('#4a3820', .55)], covered: [square, glow('#e2401f', .6)],
       last: [square, glow('#ffd45e', .3)], field: [square, glow('#d0301f', .2)], danger: [big, glow('#d0301f', .5)] };
     this.lineMat = { shot: glow('#d0301f', .8), last: glow('#c2482b', .5), panic: glow('#ffd45e', .55) };
     const T = THREE; this.geo = { base: new T.CylinderGeometry(.385, .41, BASE * .8, 36), rim: new T.TorusGeometry(.392, .02, 8, 44).rotateX(Math.PI / 2), low: new T.TorusGeometry(.412, .014, 6, 44).rotateX(Math.PI / 2), top: flat(new T.CircleGeometry(.374, 36)), pip: new T.SphereGeometry(.036, 12, 8), bolt: new T.CylinderGeometry(.02, .02, .34, 8).rotateX(Math.PI / 2) };
@@ -87,7 +87,7 @@ export class Table {
     if (s.move && s.move.id !== this.moveId) { const first = this.moveId === null; this.moveId = s.move.id; this.anim = this.still || first ? null : Object.assign({ at: performance.now() }, s.move); } else if (!s.move) { this.moveId = -1; this.anim = null; }
     this.place(); this.mark(s.marks || [], s.lines || []); this.dirty = true;
   }
-  mark(list, lines) { this.marks.clear(); const lift = { last: .012, field: .016, danger: .02 };
+  mark(list, lines) { this.marks.clear(); const lift = { last: .012, field: .016, danger: .02, covered: .02 };
     for (const [q, k] of list) { const [g, m] = this.marksKit[k], o = new THREE.Mesh(g, m); o.position.set(X(col(q)), this.H(q) + (lift[k] || .035), Z(row(q))); o.renderOrder = lift[k] ? 1 : 2; this.marks.add(o); }
     for (const [a, b, k] of lines) { const A = new THREE.Vector3(X(col(a)), this.H(a) + .2, Z(row(a))), B = new THREE.Vector3(X(col(b)), this.H(b) + .2, Z(row(b))), n = Math.max(3, Math.round(A.distanceTo(B) * 4)); if (k === 'panic') A.y = B.y = .06;
       for (let i = 1; i < n; i++) { const o = new THREE.Mesh(this.geo.pip, this.lineMat[k]); o.position.lerpVectors(A, B, i / n); o.scale.setScalar(k === 'panic' ? 2 : .8); this.marks.add(o); } } }

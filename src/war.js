@@ -1,14 +1,14 @@
 // Rules engine: two armies on a 10x10 board. Side 0 sets up at the bottom (rows 0-2), side 1 at the top.
 // Which army each side is: rules.armies, default England (side 0) against the Mongols (side 1).
-// Armies: 'ENG' England, 'MON' the Mongols, 'JPN' the Kamakura samurai, 'VIK' the Vikings, 'ROM' Rome, 'CAR' Carthage.
+// Armies: 'ENG' England, 'MON' the Mongols, 'JPN' the Kamakura samurai, 'VIK' the Vikings, 'ROM' Rome, 'CAR' Carthage, 'HUS' the Hussites.
 // Pure: no DOM, no Math.random. Every draw comes from the rng passed in.
 'use strict';
 
 const W = 10, SQ = 100;
-const T = { C: 1, LB: 2, MA: 3, HK: 4, BM: 5, KS: 6, HA: 7, HL: 8, LI: 9, JM: 10, RT: 11, FA: 12, GN: 13, VH: 14, VC: 15, VA: 16, VB: 17, LG: 18, AX: 19, EQ: 20, SC: 21, EL: 22, NU: 23, AF: 24, SL: 25, GA: 26 };
-const NAME = ['', 'Commander', 'Longbowmen', 'Men-at-arms', 'Household knights', 'Billmen', 'Keshig', 'Horse archers', 'Heavy lancers', 'Levied infantry', 'Mounted warriors', 'Retainers', 'Foot archers', 'Followers', 'Hirdmen', 'Champions', 'Bowmen', 'Bondi', 'Legionaries', 'Auxilia', 'Cavalry', 'Scorpions', 'Elephants', 'Numidians', 'African spearmen', 'Slingers', 'Gauls'];
-const VALUE = [0, 0, 3, 3, 3, 1, 7, 3.5, 4.5, 1, 4, 2.5, 3, 1, 3, 4, 3, 1, 2.5, 1, 3, 5, 5, 3, 3, 3, 1];
-const CAVALRY = new Set([T.HK, T.KS, T.HA, T.HL, T.JM, T.EQ, T.NU]); // elephants are not cavalry: formed foot does not stop them
+const T = { C: 1, LB: 2, MA: 3, HK: 4, BM: 5, KS: 6, HA: 7, HL: 8, LI: 9, JM: 10, RT: 11, FA: 12, GN: 13, VH: 14, VC: 15, VA: 16, VB: 17, LG: 18, AX: 19, EQ: 20, SC: 21, EL: 22, NU: 23, AF: 24, SL: 25, GA: 26, WW: 27, FL: 28, XB: 29, HH: 30 };
+const NAME = ['', 'Commander', 'Longbowmen', 'Men-at-arms', 'Household knights', 'Billmen', 'Keshig', 'Horse archers', 'Heavy lancers', 'Levied infantry', 'Mounted warriors', 'Retainers', 'Foot archers', 'Followers', 'Hirdmen', 'Champions', 'Bowmen', 'Bondi', 'Legionaries', 'Auxilia', 'Cavalry', 'Scorpions', 'Elephants', 'Numidians', 'African spearmen', 'Slingers', 'Gauls', 'War wagons', 'Flailmen', 'Crossbowmen', 'Hussite horse'];
+const VALUE = [0, 0, 3, 3, 3, 1, 7, 3.5, 4.5, 1, 4, 2.5, 3, 1, 3, 4, 3, 1, 2.5, 1, 3, 5, 5, 3, 3, 3, 1, 4, 1, 3, 3];
+const CAVALRY = new Set([T.HK, T.KS, T.HA, T.HL, T.JM, T.EQ, T.NU, T.HH]); // elephants are not cavalry: formed foot does not stop them
 const TER = { NONE: 0, WOODS: 1, MARSH: 2, HILL: 3, PIT: 4, WALL: 5, RIVER: 6, FORD: 7, DITCH: 8 };
 const DIR8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
 const DIR4 = DIR8.slice(0, 4);
@@ -25,7 +25,7 @@ const typeOf = (p) => p & 31, sideOf = (p) => p >> 5;
 const V02 = { counter: 'BM', fireOverFriends: true, lbRange: 4 };
 const V03 = { fireOverFriends: true, lbRange: 4, wounds: true, shootCommander: false, formedFoot: true, advance: 3, lancer: 'ride', lancerCharge: 3, boltsPierce: true, hillTempo: 3 }; // formed foot replaces set bills
 // The standard since 2026-12-24: quivers for all, scorpions' bolts for good, and the round 34 numbers for the samurai and Carthage.
-const V04 = { ...V03, quiver: 3, quiverFor: 'all', refillBy: 'cmd', scRefill: false, jmRange: 2, slRange: 4, elCharge: 4 };
+const V04 = { ...V03, quiver: 3, quiverFor: 'all', refillBy: 'cmd', scRefill: false, jmRange: 2, slRange: 4, elCharge: 4, volley: true, vaRange: 3 }; // volley and the Vikings' longer bow: round 37
 const DEFAULT_RULES = {
   lbRange: 3, haRange: 2, hillBonus: 1,
   haStepAfterShot: true,
@@ -66,6 +66,13 @@ const DEFAULT_RULES = {
   shootCommander: true, // false: the Commander can't be shot, only taken hand to hand
   formedFoot: false,    // foot with friendly foot beside it on its row can't be taken by cavalry
   spearWall: false,     // Vikings (under test): enemy cavalry that takes a piece and ends beside a man in the shield wall is struck down
+  wagonRange: 2,        // Hussites: how far a war wagon shoots
+  xbRange: 3,           // Hussites: crossbowmen's shooting range
+  wagonChain: true,     // Hussites: cavalry can't take a wagon with another wagon beside it on its row or column
+  wagonStrike: true,    // Hussites: a flailman next to a wagon may take an enemy next to him without leaving his square
+  wagonBoards: false,   // Hussites: arrows, stones and pila don't hurt a wagon; only a scorpion's bolt does (under test, round 38)
+  wagonShelter: false,  // Hussites: a man with a wagon beside him on his row or column can't be shot, except by a scorpion (under test, round 38)
+  wagonRoll: true,      // Hussites: 2 or 3 wagons side by side on a row roll forward as one move (needs `advance`)
   volley: false,        // England: a longbow shot goes into a shield wall if a second longbowman could shoot the same man (round 37)
   boltsPierce: false,   // Rome: a scorpion's bolt wounds a man in a shield wall; false: the wall stops it too
   lancer: 'leap',       // heavy lancers: 'leap' a knight's move, taking or not; 'ride' up to 2 in a straight line to empty squares, taking only by the charge
@@ -109,7 +116,7 @@ function cloneState(s) {
 }
 
 // Quivers: which pieces carry one under these rules.
-const BOWS = new Set([T.LB, T.FA, T.VA, T.JM, T.HA, T.SL]);
+const BOWS = new Set([T.LB, T.FA, T.VA, T.JM, T.HA, T.SL, T.WW, T.XB]);
 const hasQuiver = (ty, rules) => { if (!(rules.quiver > 0)) return false; const by = rules.quiverFor; return ty === T.SC ? by === 'all' || by === 'SC' : by !== 'SC' && (ty === T.HA || ((by === 'bows' || by === 'all') && BOWS.has(ty))); };
 // Army value standing on the hill, by side. The Commander is worth nothing here, as everywhere.
 function hillValue(s) {
@@ -147,6 +154,9 @@ function cavalryMayEnter(t) { return t !== TER.MARSH && t !== TER.PIT && t !== T
 // Nobody enters a wall or a river (only its fords); cavalry also keep out of marsh, pits and the ditch.
 function passable(t, cav) { return t !== TER.WALL && t !== TER.RIVER && (!cav || cavalryMayEnter(t)); }
 
+// A war wagon keeps to flat ground.
+const wagonMayEnter = (t) => t === TER.NONE || t === TER.FORD;
+
 function engaged(s, from, side) {
   const r = rowOf(from), c = colOf(from);
   for (const [dr, dc] of DIR8) {
@@ -176,15 +186,29 @@ function shielded(s, q, rules) {
 }
 // Volley: could a longbowman of `side`, other than the one at `from`, also shoot the man at q (in range, in line, an arrow
 // left, no enemy beside him)? Two archers dropping arrows on one man get past the shields.
+// Returns his square, or -1.
 function volleyOn(s, from, q, side, rules) {
   const r = rowOf(q), c = colOf(q);
   for (const [dr, dc] of DIR8) for (let k = 1; k <= rules.lbRange + rules.hillBonus; k++) {
     const rr = r + dr * k, cc = c + dc * k; if (!onBoard(rr, cc)) break;
     const e = sq(rr, cc), p = s.b[e];
-    if (p) { if (sideOf(p) !== side) break; if (e !== from && typeOf(p) === T.LB && k <= rangeOf(s, e, rules) && !engaged(s, e, side)) return true; if (!rules.fireOverFriends) break; }
+    if (p) { if (sideOf(p) !== side) break; if (e !== from && typeOf(p) === T.LB && k <= rangeOf(s, e, rules) && !engaged(s, e, side)) return e; if (!rules.fireOverFriends) break; }
     if (s.t[e] === TER.WOODS || s.t[e] === TER.WALL) break; // he may shoot out of woods, never through them
   }
-  return false;
+  return -1;
+}
+// For the screen: is the man at q in a shield wall that two longbowmen can already shoot into?
+function covered(s, q, rules) {
+  if (!rules.volley || !shielded(s, q, rules) || s.t[q] === TER.WOODS) return false;
+  const side = 1 - sideOf(s.b[q]), a = volleyOn(s, -1, q, side, rules); return a >= 0 && volleyOn(s, a, q, side, rules) >= 0;
+}
+// Behind boards: a war wagon (`wagonBoards`), or a man on foot or horseback with a wagon of his own beside him on his row or
+// column (`wagonShelter`). Only a scorpion's bolt gets through.
+function boarded(s, q, rules) {
+  const p = s.b[q]; if (!p || armyOf(rules, sideOf(p)) !== 'HUS') return false;
+  if (typeOf(p) === T.WW) return !!rules.wagonBoards;
+  if (!rules.wagonShelter) return false;
+  const r = rowOf(q), c = colOf(q); return DIR4.some(([dr, dc]) => onBoard(r + dr, c + dc) && s.b[sq(r + dr, c + dc)] === T.WW + SIDE * sideOf(p));
 }
 // Squares an archer at `from` can shoot: straight line, clear path, no woods or wall on the path or
 // target, not a man in a shield wall (unless `boltsPierce` and the shooter is a scorpion, or a `volley`). With `field`, every square the line reaches goes in `out`.
@@ -197,7 +221,7 @@ function shotTargets(s, from, side, range, out, rules, field) {
       const q = sq(rr, cc);
       if (s.t[q] === TER.WOODS || s.t[q] === TER.WALL) break;
       const p = s.b[q];
-      if (p) { if (sideOf(p) !== side) { if ((bolt || !shielded(s, q, rules) || (bow && volleyOn(s, from, q, side, rules))) && (rules.shootCommander !== false || typeOf(p) !== T.C)) out.push(q); break; } if (!rules.fireOverFriends) break; }
+      if (p) { if (sideOf(p) !== side) { if ((bolt || !boarded(s, q, rules)) && (bolt || !shielded(s, q, rules) || (bow && volleyOn(s, from, q, side, rules) >= 0)) && (rules.shootCommander !== false || typeOf(p) !== T.C)) out.push(q); break; } if (!rules.fireOverFriends) break; }
       else if (field) out.push(q);
     }
   }
@@ -206,7 +230,7 @@ function shotTargets(s, from, side, range, out, rules, field) {
 function rangeOf(s, f, rules) {
   const ty = typeOf(s.b[f]);
   if (rules.quiverFor !== 'HA' && hasQuiver(ty, rules) && s.a[f] <= 0) return 0; // an empty quiver
-  const base = { [T.LB]: rules.lbRange, [T.FA]: rules.faRange, [T.VA]: rules.vaRange, [T.JM]: rules.jmRange, [T.HA]: rules.haRange, [T.SC]: rules.scRange, [T.SL]: rules.slRange,
+  const base = { [T.LB]: rules.lbRange, [T.FA]: rules.faRange, [T.VA]: rules.vaRange, [T.JM]: rules.jmRange, [T.HA]: rules.haRange, [T.SC]: rules.scRange, [T.SL]: rules.slRange, [T.WW]: rules.wagonRange, [T.XB]: rules.xbRange,
     [T.LG]: s.a[f] > 0 ? rules.pilumRange : 0 }[ty] || 0;
   // The hill adds range to bows and pila, not to the scorpion: a bolt-thrower's reach is the machine's.
   return base ? base + (s.t[f] === TER.HILL && ty !== T.SC ? rules.hillBonus : 0) : 0;
@@ -215,12 +239,22 @@ function rangeOf(s, f, rules) {
 function fieldOfFire(s, f, rules) { const out = []; const n = rangeOf(s, f, rules); if (n) shotTargets(s, f, sideOf(s.b[f]), n, out, rules, true); return out; }
 
 // Formed foot: a foot piece (not cavalry, not the Commander) with a friendly foot piece beside it on its row.
-const isFoot = (p) => p && !CAVALRY.has(typeOf(p)) && typeOf(p) !== T.C && typeOf(p) !== T.EL;
+const isFoot = (p) => p && !CAVALRY.has(typeOf(p)) && typeOf(p) !== T.C && typeOf(p) !== T.EL && typeOf(p) !== T.WW;
 function formed(s, q, rules) {
   const p = s.b[q]; if (!isFoot(p) || surrounded(s, q, rules)) return false;
   const r = rowOf(q), c = colOf(q);
   for (const dc of [-1, 1]) { const cc = c + dc; if (cc >= 0 && cc < W) { const o = s.b[sq(r, cc)]; if (isFoot(o) && sideOf(o) === sideOf(p)) return true; } }
   return false;
+}
+
+// Chained wagons: a war wagon with another of its side beside it on its row or column.
+function chained(s, q, rules) {
+  const p = s.b[q]; if (!rules.wagonChain || !p || typeOf(p) !== T.WW || surrounded(s, q, rules)) return false;
+  const r = rowOf(q), c = colOf(q); return DIR4.some(([dr, dc]) => onBoard(r + dr, c + dc) && s.b[sq(r + dr, c + dc)] === p);
+}
+// Is there a war wagon of `side` on any of the 8 squares round q?
+function byWagon(s, q, side) {
+  const r = rowOf(q), c = colOf(q); return DIR8.some(([dr, dc]) => onBoard(r + dr, c + dc) && s.b[sq(r + dr, c + dc)] === T.WW + SIDE * side);
 }
 
 // Spear wall: is a Viking hirdman or bondi standing in the shield wall beside square q, for a cavalry piece of `side`?
@@ -235,14 +269,14 @@ function spearsBeside(s, q, side, rules) {
 }
 
 // Can the man at q take part in advancing the line? Any foot but the scorpion crew; the square ahead must be free.
-function canAdvance(s, q, side) {
-  const p = s.b[q]; if (!isFoot(p) || sideOf(p) !== side || typeOf(p) === T.SC) return false;
+function canAdvance(s, q, side, rules) {
+  const p = s.b[q], cart = p && typeOf(p) === T.WW; if (cart ? !rules.wagonRoll || sideOf(p) !== side : !isFoot(p) || sideOf(p) !== side || typeOf(p) === T.SC) return false;
   const r = rowOf(q) + (side === 0 ? 1 : -1); if (!onBoard(r, colOf(q))) return false;
-  const e = sq(r, colOf(q)); return !s.b[e] && passable(s.t[e], false);
+  const e = sq(r, colOf(q)); return !s.b[e] && (cart ? wagonMayEnter(s.t[e]) : passable(s.t[e], false));
 }
 // Is this the hill attacker's double turn (rules.hillTempo), its first move still to come?
 const doubleTurn = (s) => s.side === 1 && s.tempo === 1 && s.bonus < 0;
-// Moves: {k:'m'|'s'|'d'|'x'|'l', f, to, st (step square after shot, -1 none), tu (1 = Tumen turn)}
+// Moves: {k:'m'|'s'|'d'|'x'|'l'|'h', f, to, st (step square after shot, -1 none), tu (1 = Tumen turn)}
 // 'l' (advance the line): n men from f, the lowest file, each step one square forward; to is the square ahead of f.
 function genMoves(s, rules) {
   const out = [], side = s.side, b = s.b, fwd = side === 0 ? 1 : -1;
@@ -255,6 +289,7 @@ function genMoves(s, rules) {
   const add = (m, cav) => {
     if (cav && rules.formedFoot && m.k === 'm' && b[m.to] && formed(s, m.to, rules)) return; // formed foot: cavalry can't take it
     if (cav && rules.elephantFear && m.k === 'm' && typeOf(b[m.to]) === T.EL) return; // horses won't close with an elephant
+    if (cav && m.k === 'm' && b[m.to] && chained(s, m.to, rules)) return; // nor break a chain of wagons
     out.push(m);
     if (tumenReady && cav) out.push(Object.assign({}, m, { tu: 1 }));
   };
@@ -264,7 +299,7 @@ function genMoves(s, rules) {
     const ty = typeOf(p), cav = CAVALRY.has(ty);
     if (second ? moved(f) : bonus && (!cav || f === s.bonus)) continue;
     const r = rowOf(f), c = colOf(f);
-    const canLand = (q) => passable(s.t[q], cav);
+    const canLand = (q) => (ty === T.WW ? wagonMayEnter(s.t[q]) : passable(s.t[q], cav));
     if (ty === T.C || ty === T.MA || ty === T.RT || ty === T.VH || ty === T.LG || ty === T.AF) {
       for (const [dr, dc] of DIR8) {
         const rr = r + dr, cc = c + dc; if (!onBoard(rr, cc)) continue;
@@ -277,7 +312,7 @@ function genMoves(s, rules) {
         for (const [dr, dc] of DIR4) { const rr = r + dr, cc = c + dc; if (!onBoard(rr, cc)) continue;
           const q = sq(rr, cc), o = b[q]; if (o && sideOf(o) === side && (typeOf(o) === T.LG || typeOf(o) === T.AX) && !(second && moved(q))) add({ k: 'x', f, to: q }, false); }
       }
-    } else if (ty === T.LB || ty === T.FA || ty === T.VA || ty === T.SC || ty === T.SL) {
+    } else if (ty === T.LB || ty === T.FA || ty === T.VA || ty === T.SC || ty === T.SL || ty === T.WW || ty === T.XB) {
       for (const [dr, dc] of DIR4) {
         const rr = r + dr, cc = c + dc; if (!onBoard(rr, cc)) continue;
         const q = sq(rr, cc); if (!b[q] && canLand(q)) add({ k: 'm', f, to: q }, false);
@@ -340,7 +375,7 @@ function genMoves(s, rules) {
         if (k <= 2) add({ k: 'm', f, to: q }, false);
         if (s.t[q] === TER.WOODS) break;
       }
-    } else if (ty === T.NU) { // Numidians: ride up to 3 in a straight line to empty squares, or take a piece right beside them
+    } else if (ty === T.NU || ty === T.HH) { // Numidians, Hussite horse: ride up to 3 in a straight line to empty squares, or take a piece right beside them
       for (const [dr, dc] of DIR8) for (let k = 1; k <= 3; k++) {
         const rr = r + dr * k, cc = c + dc * k; if (!onBoard(rr, cc)) break;
         const q = sq(rr, cc); if (!passable(s.t[q], true)) break;
@@ -355,16 +390,18 @@ function genMoves(s, rules) {
         if (b[q]) { if (isEnemy(b[q])) add({ k: 'm', f, to: q }, false); break; }
         add({ k: 'm', f, to: q }, false);
       }
-    } else if (ty === T.BM || ty === T.LI || ty === T.GN || ty === T.VB || ty === T.AX || ty === T.GA) {
+    } else if (ty === T.BM || ty === T.LI || ty === T.GN || ty === T.VB || ty === T.AX || ty === T.GA || ty === T.FL) {
       const rr = r + fwd;
       if ((ty === T.BM && rules.bmMove === 'line') || ty === T.AX) {
         for (const [dr, dc] of DIR4) { const r2 = r + dr, c2 = c + dc; if (onBoard(r2, c2) && !b[sq(r2, c2)] && canLand(sq(r2, c2))) add({ k: 'm', f, to: sq(r2, c2) }, false); }
       } else if (onBoard(rr, c) && !b[sq(rr, c)] && canLand(sq(rr, c))) add({ k: 'm', f, to: sq(rr, c) }, false);
       for (const dc of [-1, 1]) if (onBoard(rr, c + dc) && isEnemy(b[sq(rr, c + dc)])) add({ k: 'm', f, to: sq(rr, c + dc) }, false);
+      // The strike from the wagons: he takes an enemy next to him and stays where he is.
+      if (ty === T.FL && rules.wagonStrike && byWagon(s, f, side)) for (const [dr, dc] of DIR8) if (onBoard(r + dr, c + dc) && isEnemy(b[sq(r + dr, c + dc)])) add({ k: 'h', f, to: sq(r + dr, c + dc) }, false);
     }
   }
   if (rules.advance >= 2 && (!bonus || second)) for (let f = 0; f < SQ; f++) {
-    for (let n = 1; n <= rules.advance && colOf(f) + n <= W && canAdvance(s, f + n - 1, side) && !(second && moved(f + n - 1)); n++) {
+    for (let n = 1; n <= rules.advance && colOf(f) + n <= W && canAdvance(s, f + n - 1, side, rules) && (typeOf(b[f]) === T.WW) === (typeOf(b[f + n - 1]) === T.WW) && !(second && moved(f + n - 1)); n++) {
       if (n >= 2) out.push({ k: 'l', f, to: sq(rowOf(f) + fwd, colOf(f)), n });
     }
   }
@@ -397,6 +434,7 @@ function play(s, m, rules) {
     for (let i = 0; i < m.n; i++) { const f = m.f + i, q = m.to + i; n.b[q] = n.b[f]; n.b[f] = 0; n.a[q] = n.a[f]; n.a[f] = 0; n.w[q] = n.w[f]; n.w[f] = 0; }
     for (let i = 0; i < m.n; i++) { const q = m.to + i; if (hasQuiver(typeOf(n.b[q]), rules) && refillSquare(n, q, side, rules)) n.a[q] = rules.quiver; }
   } else if (m.k === 'd') { n.t[m.to] = armyOf(rules, side) === 'JPN' ? TER.WALL : TER.PIT; n.digs[side]--; }
+  else if (m.k === 'h') { captured = n.b[m.to]; n.b[m.to] = 0; n.a[m.to] = 0; n.w[m.to] = 0; }
   else if (m.k === 's') {
     if (rules.wounds && !n.w[m.to]) { n.w[m.to] = 1; n.wounded = 1; } // a first shot wounds
     else { captured = n.b[m.to]; n.b[m.to] = 0; n.a[m.to] = 0; n.w[m.to] = 0; }
@@ -439,7 +477,7 @@ function play(s, m, rules) {
     if (armyValue(n.b, foe) <= n.start[foe] * (1 - rules.routAt)) { n.winner = side; n.reason = 'rout'; n.side = 1 - side; return n; }
   }
   if (struck && armyValue(n.b, side) <= n.start[side] * (1 - rules.routAt)) { n.winner = 1 - side; n.reason = 'rout'; n.side = 1 - side; return n; }
-  const ended = m.k === 's' && m.st >= 0 ? m.st : (m.k === 's' ? m.f : m.to);
+  const ended = m.k === 's' && m.st >= 0 ? m.st : (m.k === 's' || m.k === 'h' ? m.f : m.to);
   if (side === 1 && s.tempo > 0 && s.bonus < 0) {
     const twice = doubleTurn(s);
     n.tempo = twice ? rules.hillTempo : s.tempo - 1;
@@ -466,4 +504,4 @@ function play(s, m, rules) {
   return n;
 }
 
-module.exports = { V02, V03, V04, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play, refillSquare, hasQuiver, hillValue, doubleTurn, armyOf, SIDE, shielded, rangeOf, fieldOfFire, formed, surrounded };
+module.exports = { V02, V03, V04, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play, refillSquare, hasQuiver, hillValue, doubleTurn, armyOf, SIDE, shielded, covered, rangeOf, fieldOfFire, chained, byWagon, boarded, formed, surrounded };

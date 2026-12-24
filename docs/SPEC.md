@@ -15,6 +15,7 @@ Mongols. Digital, played against an engine.
 
 | Date | Decision | The author's words |
 |---|---|---|
+| 2026-12-24 | Standard, together: the volley (two longbowmen shoot into a shield wall) and Viking bowmen at range 3 (round 37). The page marks the Vikings' men that two longbowmen have covered. Battles in progress keep their old rules | "Yes, make both standard, then start building the Hussites" |
 | 2026-12-24 | The wood and marble pieces are their own sculpts (`art3d/carved.js`), simpler than the painted figures: arms on the body, tunics and cloaks closing the legs, weapons against the shoulder, plain bases, one even colour an army on a shield or crest | "Remember to make the wooden and marble pieces as a different model to the other pieces. The limbs should be close to their bodies, and everything should be more simple. Make sure they aren't so mottled that they look ugly." |
 | 2026-12-24 | The round 34 fixes are standard: Carthage with 3 slingers, 3 Africans and 5 Gauls, slings 4, elephants charge 4; the samurai's mounted bow shoots 2 (`V04`). Battles in progress keep their old rules | "Yes to all" |
 | 2026-12-24 | The Hussite war wagon shoots 2; the first Hussite test leaves out the field guns for two more crossbowmen; the Vikings are strengthened before the Hussites are built | "Yes to all" |
@@ -134,6 +135,9 @@ around it can't shoot.
 **Doctrine: Prepared ground.** Twice per game, as a whole turn, dig a pit on an empty
 square next to a longbowman. Cavalry can't enter or cross a pit.
 
+**Volley** (`volley`, since round 37). A longbowman may shoot a man in a shield wall if a second longbowman could shoot
+the same man: in line, in range, an arrow left, no enemy beside him. England's only answer to the Vikings, who have no cavalry.
+
 History note: the stakes in front of English archers are Agincourt (1415), so 14th-century
 England gets pits instead. Pits at Crécy are from memory, not yet checked.
 
@@ -201,7 +205,7 @@ and fights is a game choice. Eight quick games at depth 1 suggest the samurai ma
 | Commander | 1 | 1 square any direction | Same | — |
 | Hirdmen (the jarl's household) | 4 | 1 square any direction | Same | 3 |
 | Champions | 2 | Up to 2 in a straight line, on foot | Same | 4 |
-| Bowmen | 4 | 1 square along a row or column, to an empty square | Shoot up to 2 | 3 |
+| Bowmen | 4 | 1 square along a row or column, to an empty square | Shoot up to 3 (2 before round 37) | 3 |
 | Bondi (free farmers, spear and shield) | 10 | 1 forward | 1 diagonally forward | 1 |
 
 The only army without cavalry, and the largest (21 pieces).

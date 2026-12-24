@@ -31,7 +31,7 @@ function evaluate(s, rules) {
     if (sd === 0) v0 += val; else v1 += val;
     let pos = 0;
     const r = rowOf(q), c = colOf(q), adv = sd === 0 ? r : 9 - r;
-    if (ty === T.BM || ty === T.LI || ty === T.GN || ty === T.VB || ty === T.AX || ty === T.GA) pos += adv * 4;
+    if (ty === T.BM || ty === T.LI || ty === T.GN || ty === T.VB || ty === T.AX || ty === T.GA || ty === T.FL || ty === T.WW) pos += adv * 4;
     if (ty !== T.C) pos += (4.5 - Math.abs(4.5 - c)) * 2; // mild pull to the centre files
     // pressure on the enemy commander
     const ec = cmd[1 - sd];
@@ -46,6 +46,12 @@ function evaluate(s, rules) {
   if (rules.wounds && s.w) for (let q = 0; q < SQ; q++) if (s.w[q] && s.b[q]) e -= (sideOf(s.b[q]) === 0 ? 1 : -1) * VALUE[typeOf(s.b[q])] * 40;
   // Shield wall: a Viking hirdman or bondi that can't be shot is worth keeping in line.
   if ((rules.armies || []).includes('VIK') && rules.shieldWall) for (let q = 0; q < SQ; q++) if (R.shielded(s, q, rules)) e += (sideOf(s.b[q]) === 0 ? 1 : -1) * (rules.wallBot === undefined ? 40 : rules.wallBot);
+  // The wagon fort: wagons are worth keeping chained, and flailmen beside them.
+  if ((rules.armies || []).includes('HUS')) for (let q = 0; q < SQ; q++) {
+    const p = s.b[q]; if (!p) continue; const ty = typeOf(p), sg = sideOf(p) === 0 ? 1 : -1;
+    if (ty === T.WW && R.chained(s, q, rules)) e += sg * (rules.fortBot === undefined ? 40 : rules.fortBot);
+    else if (ty === T.FL && rules.wagonStrike && R.byWagon(s, q, sideOf(p))) e += sg * (rules.fortBot === undefined ? 40 : rules.fortBot) * .5;
+  }
   // Quivers: an empty archer is worth less, and wants to ride back toward its Commander to refill.
   if (rules.quiver > 0) for (let q = 0; q < R.SQ; q++) {
     const p = s.b[q]; if (!p || !R.hasQuiver(typeOf(p), rules)) continue;
@@ -102,7 +108,7 @@ function hillGain(m) {
 // at the hill's edge. The gain is scored on the move, not on the piece, because scoring it on the
 // piece made a man near the hill dearer to lose than his value, and the attack hung back.
 function commits(s, m, cavFree) {
-  if (m.k === 's') return true;
+  if (m.k === 's' || m.k === 'h') return true;
   if (m.k === 'm' && s.b[m.to]) return true;
   if (m.k === 'd') return false;
   if (typeOf(s.b[m.f]) === T.C) return false;

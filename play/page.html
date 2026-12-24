@@ -162,7 +162,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
     [T.GN]: ['1 forward', '1 diagonally forward'],
     [T.VH]: ['1 square, any direction', 'The same'],
     [T.VC]: ['Up to 2 in a straight line, on foot', 'The same'],
-    [T.VA]: ['1 square along a row or column, to an empty square', 'Shoot up to 2'],
+    [T.VA]: ['1 square along a row or column, to an empty square', 'Shoot up to 3'],
     [T.VB]: ['1 forward', '1 diagonally forward'],
     [T.LG]: ['1 square, any direction; or change places with a legionary or auxiliary beside it', 'The same, or throw its pilum up to 2 (once a game)'],
     [T.AX]: ['1 square along a row or column, to an empty square', '1 diagonally forward'],
@@ -185,10 +185,10 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   const badgeSvg = (p, cls = '') => `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><use href="#b-${LETS()[sideOf(p)]}-${KEY[typeOf(p)]}"/></svg>`;
   const armyBadge = (a) => `<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#b-${LETA[a]}-C"/></svg>`;
   const RULE_ARMIES = [
-    ['England, about 1346', [T.C, T.LB, T.MA, T.HK, T.BM], '<b>Prepared ground.</b> Twice a game, as a whole turn, England digs a pit on an empty square next to a longbowman. Cavalry can\'t enter a pit.'],
+    ['England, about 1346', [T.C, T.LB, T.MA, T.HK, T.BM], '<b>Prepared ground.</b> Twice a game, as a whole turn, England digs a pit on an empty square next to a longbowman. Cavalry can\'t enter a pit. <b>Volley.</b> A longbowman may shoot a man in a shield wall if a second longbowman could shoot the same man.'],
     ['The Mongols, 13th century', [T.C, T.KS, T.HA, T.HL, T.LI], '<b>Tumen.</b> Once every 4 Mongol turns, after a cavalry move, a second, different cavalry piece moves.'],
     ['The samurai, 1274–1281', [T.C, T.JM, T.RT, T.FA, T.GN], '<b>Stone wall.</b> Twice a game, as a whole turn, the samurai build a wall on an empty square in their own half next to one of their foot. No one enters a wall and no shot crosses it.'],
-    ['The Vikings, 10th century', [T.C, T.VH, T.VC, T.VA, T.VB], '<b>Shield wall.</b> Always on: a hirdman or bondi with another hirdman or bondi beside it on its row, left or right, can\'t be shot, except by a scorpion. Shoot the end of the line, or break it.'],
+    ['The Vikings, 10th century', [T.C, T.VH, T.VC, T.VA, T.VB], '<b>Shield wall.</b> Always on: a hirdman or bondi with another hirdman or bondi beside it on its row, left or right, can\'t be shot, except by a scorpion or when two English longbowmen both have him in line and range. Shoot the end of the line, or break it.'],
     ['Rome, 2nd century', [T.C, T.LG, T.AX, T.EQ, T.SC], '<b>Pilum and line relief.</b> Each legionary throws one pilum a game, up to 2 squares, even with an enemy beside it. As its move, a legionary may change places with a legionary or auxiliary beside it on a row or column, so a fresh man takes a wounded man\'s place in the line.'],
     ['Carthage, Hannibal\'s army, 218–201 BC', [T.C, T.EL, T.NU, T.AF, T.SL, T.GA], '<b>Envelopment.</b> An enemy between two of your pieces, on opposite sides of it (row, column or diagonal), has no formation and no shield wall, so your horse can take it. The attacker counts as one of the two. <b>Elephants.</b> Cavalry can\'t take one. They can\'t enter marsh, pits or the ditch, and they stop in woods. A shot that wounds one panics it: it runs up to 3 squares straight back toward its own edge, removing anyone in its way, friend or enemy. It stops short of a Commander or another elephant. Leave a lane behind it.'],
   ];
@@ -209,7 +209,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   try { const saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && saved.phase) g = Object.assign(fresh(), saved.ver ? {} : { ver: 'v02' }, 'adv' in saved || saved.phase === 'muster' ? {} : { adv: 0 }, 'hw' in saved || saved.phase === 'muster' ? {} : { qall: false, hw: 'stand' }, 'lan' in saved || saved.phase === 'muster' ? {} : { lan: 'leap', bolt: false }, 'tempo' in saved || saved.phase === 'muster' ? {} : { tempo: 0 }, 'more' in saved || saved.phase === 'muster' ? {} : { more: 0 }, 'qsc' in saved || saved.phase === 'muster' ? {} : { qsc: false }, { dv: 1 }, saved); } catch (e) {}
   // The defaults changed on 2026-12-24 (quivers for all, scorpions' bolts for good, the Mongols' larger attack). A battle in
   // progress keeps the rules it began with; the next one, or a setup page not yet started, gets the new defaults.
-  const newDefaults = (o) => { if (!(o.dv >= 2)) Object.assign(o, { quiver: 3, qall: true, qsc: 'once', more: 'std' }); o.dv = 3; return o; }; // 3: the samurai's shorter mounted bow, Carthage's longer slings and charge
+  const newDefaults = (o) => { if (!(o.dv >= 2)) Object.assign(o, { quiver: 3, qall: true, qsc: 'once', more: 'std' }); o.dv = 4; return o; }; // 3: the samurai's shorter mounted bow, Carthage's longer slings and charge; 4: two longbowmen shoot into a shield wall, Viking bows 3
   if (window.claude?.hot?.data?.g) g = Object.assign(fresh(), window.claude.hot.data.g);
   if (g.phase === 'muster') newDefaults(g);
   window.claude?.hot?.snapshot?.(() => ({ g }));
@@ -218,7 +218,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   const V3 = () => g.ver !== 'v02';
   const NEWLAN = () => V3() && g.lan === 'ride';
   const moreOf = () => g.more === 'std' ? (AR()[1] === 'MON' ? 0.55 : 0.4) : g.more || 0; // the Mongols need more to take a hill (round 29)
-  const rules = () => Object.assign({}, R.DEFAULT_RULES, { lbRange: g.lb, quiver: g.quiver, quiverFor: g.qall ? (g.qsc ? 'all' : 'bows') : 'HA', scRefill: g.qsc !== 'once', refillBy: g.qall ? 'cmd' : 'rows', hillWin: g.hw, fireOverFriends: g.over, counter: V3() ? '' : g.counter, bmMove: g.bm, haRange: g.ha, ownTiles: g.own, advance: V3() ? g.adv || 0 : 0, armies: AR(), map: g.map || 'open', ...(V3() && g.dv >= 3 ? { jmRange: R.V04.jmRange, slRange: R.V04.slRange, elCharge: R.V04.elCharge } : {}),
+  const rules = () => Object.assign({}, R.DEFAULT_RULES, { lbRange: g.lb, quiver: g.quiver, quiverFor: g.qall ? (g.qsc ? 'all' : 'bows') : 'HA', scRefill: g.qsc !== 'once', refillBy: g.qall ? 'cmd' : 'rows', hillWin: g.hw, fireOverFriends: g.over, counter: V3() ? '' : g.counter, bmMove: g.bm, haRange: g.ha, ownTiles: g.own, advance: V3() ? g.adv || 0 : 0, armies: AR(), map: g.map || 'open', ...(V3() && g.dv >= 3 ? { jmRange: R.V04.jmRange, slRange: R.V04.slRange, elCharge: R.V04.elCharge } : {}), ...(V3() && g.dv >= 4 ? { volley: true, vaRange: R.V04.vaRange } : {}),
     wounds: V3(), shootCommander: !V3(), formedFoot: V3(), lancer: NEWLAN() ? 'ride' : 'leap', lancerCharge: NEWLAN() ? 3 : 4, boltsPierce: V3() && !!g.bolt, hillTempo: V3() ? g.tempo || 0 : 0, attackBonus: g.map === 'hill' && V3() ? moreOf() : 0 });
   function replay(n = g.moves.length) {
     const rl = rules();
@@ -236,6 +236,8 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
     const st = Object.assign({}, s, { side: 1 - side, bonus: -1 });
     return R.genMoves(st, rules()).some((m) => m.k !== 'd' && m.to === cmd);
   }
+  // The player's men whose shield wall two enemy longbowmen can shoot into.
+  const covers = () => { const o = []; if (s && s.winner < 0 && rules().volley) for (let q = 0; q < 100; q++) if (s.b[q] && sideOf(s.b[q]) === g.player && R.covered(s, q, rules())) o.push(q); return o; };
   const cmdSq = (side) => { for (let q = 0; q < 100; q++) if (s.b[q] === T.C + R.SIDE * side) return q; return -1; };
   const engagedAt = (q, side) => { const r = rowOf(q), c = colOf(q); for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { if (!dr && !dc) continue; const rr = r + dr, cc = c + dc; if (rr < 0 || rr > 9 || cc < 0 || cc > 9) continue; const p = s.b[sq(rr, cc)]; if (p && sideOf(p) !== side) return true; } return false; };
   // The squares an archer at q could shoot into: straight lines, stopped by woods and by pieces it can't shoot past.
@@ -384,6 +386,7 @@ onmessage = (ev) => {
       move = { id, slides: run, shot: m.k === 's' ? [m.f, m.to] : null, late: s.panic ? [[s.panic.f, s.panic.to]] : [] }; }
     if (live && ui.sel >= 0 && ui.mode !== 'step' && R.rangeOf(s, ui.sel, rl) > 0) for (const q of R.fieldOfFire(s, ui.sel, rl)) marks.push([q, 'field']);
     if (g.phase === 'play' && s) for (const sd of [0, 1]) if (danger(sd)) marks.push([cmdSq(sd), 'danger']);
+    if (g.phase === 'play') for (const q of covers()) marks.push([q, 'covered']);
     if (ui.sel >= 0) marks.push([ui.sel, 'sel']); if (ui.mode === 'step' && ui.shotTo >= 0) lines.push([ui.sel, ui.shotTo, 'shot']);
     if (ui.mode === 'line') { const ends = new Set(); for (const m of tg) { ends.add(m.f); ends.add(m.f + m.n - 1); } ends.delete(ui.sel); for (const q of ends) marks.push([q, 'end']); }
     else for (const m of tg) { if (m.k === 'd') marks.push([m.to, 'dig']); else if (ui.mode === 'step') marks.push([m.st, 'step']); else if (m.k === 's') marks.push([m.to, 'shot']); else if (m.k === 'x') marks.push([m.to, 'end']); else marks.push([m.to, s.b[m.to] ? 'take' : 'move']); }
@@ -426,6 +429,7 @@ onmessage = (ev) => {
     const tg = targets();
     if (ui.sel >= 0 && s && ui.mode !== 'step' && R.rangeOf(s, ui.sel, rules()) > 0) for (const q of R.fieldOfFire(s, ui.sel, rules())) { const [x, y] = xy(q); h += `<rect x="${x + 2}" y="${y + 2}" width="96" height="96" fill="#c2482b" opacity=".13"/>`; }
     if (s && g.phase === 'play') for (const sd of [0, 1]) if (danger(sd)) { const q = cmdSq(sd), [x, y] = xy(q); h += `<circle cx="${x + 50}" cy="${y + 50}" r="47" fill="#c2482b" opacity="${sd === g.player ? .35 : .18}"/>`; }
+    if (s && g.phase === 'play') for (const q of covers()) { const [x, y] = xy(q); h += `<circle cx="${x + 50}" cy="${y + 50}" r="47" fill="none" stroke="#c2482b" stroke-width="6" stroke-dasharray="10 9"/>`; }
     if (ui.sel >= 0) { const [x, y] = xy(ui.sel); h += `<rect x="4" y="4" width="92" height="92" transform="translate(${x} ${y})" fill="none" stroke="#b8913a" stroke-width="7"/>`; }
     if (board) for (let q = 0; q < 100; q++) {
       const p = board[q]; if (!p) continue;
@@ -542,7 +546,8 @@ onmessage = (ev) => {
       else if (s.bonus >= 0) status = `<p class="status MON">Tumen: move a second cavalry piece</p>`;
       else status = `<p class="status ${AR()[g.player]}">Your move</p>`;
       if (g.phase === 'play' && danger(g.player)) status += `<p class="status" style="color:var(--verm)">Your Commander can be taken. Move it, guard it or block the line.</p>`;
-      else if (g.phase === 'play' && s.side === g.player && danger(1 - g.player)) status += `<p class="sub">The enemy Commander is open to you.</p>`;
+      if (g.phase === 'play' && covers().length) status += `<p class="sub">Two longbowmen can shoot into your shield wall at ${covers().map(name).join(', ')}.</p>`;
+      if (danger(g.player)) { /* said above */ } else if (g.phase === 'play' && s.side === g.player && danger(1 - g.player)) status += `<p class="sub">The enemy Commander is open to you.</p>`;
       if (g.phase === 'over') {
         const why = { commander: 'by taking the Commander', rout: 'by rout', held: 'by holding the hill', taken: 'by taking the hill', quiet: '', cap: '', stalemate: '' }[s.reason];
         const txt = s.winner === 2 ? `Drawn${s.reason === 'quiet' ? ': 100 plies without a capture' : s.reason === 'stalemate' ? ': no legal move' : ': the turn limit'}` : (s.winner === g.player ? 'Victory' : 'Defeat') + `: ${nm(s.winner, 2)} ${why}`;
@@ -575,7 +580,7 @@ onmessage = (ev) => {
         if (s.w && s.w[ui.sel]) x += ' Wounded: the next shot, or any capture, removes it.';
         if (rules().formedFoot && R.formed(s, ui.sel, rules())) x += ' In formation: cavalry can\'t take it while its own foot stands beside it on its row.';
         if (typeOf(p) === T.C && rules().shootCommander === false) x += ' It can\'t be shot; it must be taken hand to hand.';
-        if (R.shielded(s, ui.sel, rules())) x += ' In the shield wall: it can\'t be shot' + (rules().boltsPierce ? ' (except by a scorpion)' : '') + ' while it stands beside another hirdman or bondi.';
+        if (R.shielded(s, ui.sel, rules())) x += ' In the shield wall: it can\'t be shot' + (rules().boltsPierce ? ' (except by a scorpion)' : '') + ' while it stands beside another hirdman or bondi.' + (R.covered(s, ui.sel, rules()) ? ' But two longbowmen have it covered, so they can.' : '');
         if (typeOf(p) === T.LG) x += s.a[ui.sel] > 0 ? ' Pilum ready (the gold mark).' : ' Pilum thrown.';
         if (typeOf(p) === T.EL) x += ' Cavalry can\'t take it. If a shot wounds it, it runs up to 3 squares straight back, trampling anyone in the way.';
         if (R.surrounded(s, ui.sel, rules())) x += ' Surrounded: no formation and no shield wall protect it.';
@@ -642,7 +647,7 @@ onmessage = (ev) => {
     out.push('War Chess playtest record', `Date: ${date}`,
       `You: ${nm(g.player, 1)}. Enemy: ${nm(1 - g.player, 1)}, ${STRENGTH.find((x) => x[0] === g.depth)[1]} (depth ${g.depth}). First move: ${nm(g.firstSide, 1)}.`,
       `Battlefield: ${SETUP.MAPS[g.map || 'open'].name}${g.map === 'hill' ? ` (${nm(0, 1)} hold${nm(0, 3) === 'is' ? 's' : ''} it)` : ''}.`,
-      `Rules: ${V3() ? `v0.3 (shots wound, Commander can't be shot, formed foot); ` : 'v0.2; '}longbow range ${g.lb}; ${g.quiver ? 'quiver of ' + g.quiver + (g.qall ? ' for every archer' + (g.qsc === true ? ' and scorpion' : g.qsc ? '' : ', not scorpions') + ', refilled beside the Commander' + (g.qsc === 'once' ? '; scorpions have 3 bolts and no refill' : '') : ' for horse archers') : 'no quivers'}; archers ${g.over ? 'shoot over' : 'blocked by'} own troops; ${V3() ? 'formed foot instead of set bills' : g.counter ? 'set bills (' + (g.counter === 'BMMA' ? 'billmen and men-at-arms' : 'billmen') + ')' : 'no set bills'}; billmen move ${g.bm === 'line' ? '1 along a row or column' : '1 forward'}; horse bow range ${g.ha}; ${AR().includes('JPN') ? `mounted warriors shoot ${rules().jmRange}; ` : ''}${AR().includes('CAR') ? `slings ${rules().slRange}, elephants charge ${rules().elCharge}; ` : ''}${g.own ? '2 own-half tiles each' : 'middle tiles only'}${rules().advance ? '; foot may advance in lines of up to ' + g.adv : ''}${V3() ? '; lancers ' + (NEWLAN() ? 'ride 2, charge 2 or 3' : 'move as a knight, charge up to 4') + '; scorpion bolts ' + (g.bolt ? 'go into' : 'are stopped by') + ' a shield wall' : ''}${g.map === 'hill' ? '; the hill ' + (g.hw === 'value' ? 'goes to whoever has more army value on it after ' + rules().holdPlies + ' plies, level to the holder' : 'is held by surviving') + (rules().hillTempo ? '; the attacker moves twice every third turn' : '') + (rules().attackBonus ? `; the attacker has ${Math.round(rules().attackBonus * 100)}% more troops` : '') : ''}.`,
+      `Rules: ${V3() ? `v0.3 (shots wound, Commander can't be shot, formed foot); ` : 'v0.2; '}longbow range ${g.lb}; ${g.quiver ? 'quiver of ' + g.quiver + (g.qall ? ' for every archer' + (g.qsc === true ? ' and scorpion' : g.qsc ? '' : ', not scorpions') + ', refilled beside the Commander' + (g.qsc === 'once' ? '; scorpions have 3 bolts and no refill' : '') : ' for horse archers') : 'no quivers'}; archers ${g.over ? 'shoot over' : 'blocked by'} own troops; ${V3() ? 'formed foot instead of set bills' : g.counter ? 'set bills (' + (g.counter === 'BMMA' ? 'billmen and men-at-arms' : 'billmen') + ')' : 'no set bills'}; billmen move ${g.bm === 'line' ? '1 along a row or column' : '1 forward'}; horse bow range ${g.ha}; ${AR().includes('JPN') ? `mounted warriors shoot ${rules().jmRange}; ` : ''}${AR().includes('CAR') ? `slings ${rules().slRange}, elephants charge ${rules().elCharge}; ` : ''}${AR().includes('VIK') ? `Viking bows ${rules().vaRange}${rules().volley && AR().includes('ENG') ? ', two longbowmen shoot into a shield wall' : ''}; ` : ''}${g.own ? '2 own-half tiles each' : 'middle tiles only'}${rules().advance ? '; foot may advance in lines of up to ' + g.adv : ''}${V3() ? '; lancers ' + (NEWLAN() ? 'ride 2, charge 2 or 3' : 'move as a knight, charge up to 4') + '; scorpion bolts ' + (g.bolt ? 'go into' : 'are stopped by') + ' a shield wall' : ''}${g.map === 'hill' ? '; the hill ' + (g.hw === 'value' ? 'goes to whoever has more army value on it after ' + rules().holdPlies + ' plies, level to the holder' : 'is held by surviving') + (rules().hillTempo ? '; the attacker moves twice every third turn' : '') + (rules().attackBonus ? `; the attacker has ${Math.round(rules().attackBonus * 100)}% more troops` : '') : ''}.`,
       `Terrain: ${terr.join(', ') || 'none'}.${pits.length ? ' Pits dug: ' + pits.join(', ') + '.' : ''}`,
       `Formations: ${nm(0, 1)}, ${fm(0)}; ${nm(1, 1)}, ${fm(1)}.`, '', 'Moves:');
     for (const [n, sd, t] of lines) { out.push(`${n}. ${nm(sd, 1)}: ${t}`); }

@@ -922,4 +922,4 @@ an arrow left, no enemy beside him). It acts only in England v the Vikings.
 | two archers, bows 3 | 55% ±9 | 38% ±9 | 8% ±5 | 3.1 |
 
 About 3 shots a game are enough to move the battle 27 to 30 points. With both changes no Viking matchup is worse than 33% (the samurai)
-or better than 63% (the Mongols). Tested, not adopted: both are off in the standard rules and on the page until the author says so.
+or better than 63% (the Mongols). Both adopted 2026-12-24 (`V04`).

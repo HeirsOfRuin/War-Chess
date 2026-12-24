@@ -29,6 +29,10 @@ const FORMATIONS = {
     { name: 'Elephants in front', note: 'Two elephants in the front rank, each with an empty lane behind it to run back through.', rows: ['____C___N_', 'NFS_S__SFN', '_GGEFGEGG_'] },
     { name: 'The bow at Cannae', note: 'Gauls forward in the centre, Africans on the wings, horse in the rear to ride round.', rows: ['N___CS__NN', 'FS_E__E_SF', '__GGFGGG__'] },
   ],
+  HUS: [
+    { name: 'The fort', note: 'Four wagons chained across the centre, flailmen packed behind them, crossbows over their shoulders.', rows: ['_H_XC_X_H_', '_FXFFFFXF_', '__FWWWWF__'] },
+    { name: 'The road', note: 'Wagons in a column on one side, as on the march; horse on the other.', rows: ['_FWXCXF___', '_FWXF_XHH_', '_FWWFFF___'] },
+  ],
 };
 for (const army of Object.keys(FORMATIONS)) for (const f of FORMATIONS[army]) f.army = army;
 const LETTERS = {
@@ -38,6 +42,7 @@ const LETTERS = {
   VIK: { C: T.C, H: T.VH, K: T.VC, A: T.VA, B: T.VB },
   ROM: { C: T.C, L: T.LG, X: T.AX, Q: T.EQ, S: T.SC },
   CAR: { C: T.C, E: T.EL, N: T.NU, F: T.AF, S: T.SL, G: T.GA },
+  HUS: { C: T.C, W: T.WW, F: T.FL, X: T.XB, H: T.HH },
 };
 
 function deploy(board, side, formation, mirror) {
@@ -79,6 +84,7 @@ const ARMY = {
   VIK: { [T.C]: 1, [T.VH]: 4, [T.VC]: 2, [T.VA]: 4, [T.VB]: 10 },
   ROM: { [T.C]: 1, [T.LG]: 8, [T.AX]: 6, [T.EQ]: 2, [T.SC]: 2 },
   CAR: { [T.C]: 1, [T.EL]: 2, [T.NU]: 3, [T.AF]: 3, [T.SL]: 3, [T.GA]: 5 },
+  HUS: { [T.C]: 1, [T.WW]: 4, [T.FL]: 8, [T.XB]: 4, [T.HH]: 2 },
 };
 function checkArmy(board, side, army) {
   const got = {};
