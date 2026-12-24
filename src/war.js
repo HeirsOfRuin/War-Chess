@@ -66,6 +66,7 @@ const DEFAULT_RULES = {
   shootCommander: true, // false: the Commander can't be shot, only taken hand to hand
   formedFoot: false,    // foot with friendly foot beside it on its row can't be taken by cavalry
   spearWall: false,     // Vikings (under test): enemy cavalry that takes a piece and ends beside a man in the shield wall is struck down
+  volley: false,        // England: a longbow shot goes into a shield wall if a second longbowman could shoot the same man (round 37)
   boltsPierce: false,   // Rome: a scorpion's bolt wounds a man in a shield wall; false: the wall stops it too
   lancer: 'leap',       // heavy lancers: 'leap' a knight's move, taking or not; 'ride' up to 2 in a straight line to empty squares, taking only by the charge
   lancerCharge: 4,      // the charge: 2 to this many squares in a straight line, capturing at the end
@@ -173,10 +174,22 @@ function shielded(s, q, rules) {
   for (const dc of [-1, 1]) { const cc = c + dc; if (cc >= 0 && cc < W) { const o = s.b[sq(r, cc)]; if (o && sideOf(o) === sideOf(p) && WALLMEN.has(typeOf(o))) n++; } }
   return n >= rules.shieldWall;
 }
+// Volley: could a longbowman of `side`, other than the one at `from`, also shoot the man at q (in range, in line, an arrow
+// left, no enemy beside him)? Two archers dropping arrows on one man get past the shields.
+function volleyOn(s, from, q, side, rules) {
+  const r = rowOf(q), c = colOf(q);
+  for (const [dr, dc] of DIR8) for (let k = 1; k <= rules.lbRange + rules.hillBonus; k++) {
+    const rr = r + dr * k, cc = c + dc * k; if (!onBoard(rr, cc)) break;
+    const e = sq(rr, cc), p = s.b[e];
+    if (p) { if (sideOf(p) !== side) break; if (e !== from && typeOf(p) === T.LB && k <= rangeOf(s, e, rules) && !engaged(s, e, side)) return true; if (!rules.fireOverFriends) break; }
+    if (s.t[e] === TER.WOODS || s.t[e] === TER.WALL) break; // he may shoot out of woods, never through them
+  }
+  return false;
+}
 // Squares an archer at `from` can shoot: straight line, clear path, no woods or wall on the path or
-// target, not a man in a shield wall (unless `boltsPierce` and the shooter is a scorpion). With `field`, every square the line reaches goes in `out`.
+// target, not a man in a shield wall (unless `boltsPierce` and the shooter is a scorpion, or a `volley`). With `field`, every square the line reaches goes in `out`.
 function shotTargets(s, from, side, range, out, rules, field) {
-  const r = rowOf(from), c = colOf(from), bolt = rules.boltsPierce && typeOf(s.b[from]) === T.SC;
+  const r = rowOf(from), c = colOf(from), bolt = rules.boltsPierce && typeOf(s.b[from]) === T.SC, bow = rules.volley && typeOf(s.b[from]) === T.LB;
   for (const [dr, dc] of DIR8) {
     for (let k = 1; k <= range; k++) {
       const rr = r + dr * k, cc = c + dc * k;
@@ -184,7 +197,7 @@ function shotTargets(s, from, side, range, out, rules, field) {
       const q = sq(rr, cc);
       if (s.t[q] === TER.WOODS || s.t[q] === TER.WALL) break;
       const p = s.b[q];
-      if (p) { if (sideOf(p) !== side) { if ((bolt || !shielded(s, q, rules)) && (rules.shootCommander !== false || typeOf(p) !== T.C)) out.push(q); break; } if (!rules.fireOverFriends) break; }
+      if (p) { if (sideOf(p) !== side) { if ((bolt || !shielded(s, q, rules) || (bow && volleyOn(s, from, q, side, rules))) && (rules.shootCommander !== false || typeOf(p) !== T.C)) out.push(q); break; } if (!rules.fireOverFriends) break; }
       else if (field) out.push(q);
     }
   }

@@ -909,3 +909,17 @@ The Vikings are not weak across the board, which is what the author was told aft
 lean ahead of the Mongols (58%); they lose badly to Rome (20%, round 33) and the samurai (23%, round 34). Every fix that helps
 there also widens England's loss (82-83%). The likely cause is the one the SPEC recorded before measuring: England's pits and
 formed foot act on cavalry, and the Vikings have none. So the fault is half England's. Nothing from this round is adopted.
+
+### Round 37: the two-archer rule (120 games a row, depth 2, V04)
+`volley: true`: a longbowman may shoot a man in a shield wall if a second longbowman could shoot the same man (in line and range,
+an arrow left, no enemy beside him). It acts only in England v the Vikings.
+
+| Battle | Vikings win | England wins | Draw | Shots into the wall a game |
+|---|---|---|---|---|
+| no rule, bows 2 (round 36, 60 games) | 68% ±12 | 30% ±12 | 2% ±3 | - |
+| no rule, bows 3 (round 36, 60 games) | 82% ±10 | 13% ±9 | 5% ±6 | - |
+| two archers, bows 2 | 38% ±9 | 57% ±9 | 4% ±4 | 2.7 |
+| two archers, bows 3 | 55% ±9 | 38% ±9 | 8% ±5 | 3.1 |
+
+About 3 shots a game are enough to move the battle 27 to 30 points. With both changes no Viking matchup is worse than 33% (the samurai)
+or better than 63% (the Mongols). Tested, not adopted: both are off in the standard rules and on the page until the author says so.

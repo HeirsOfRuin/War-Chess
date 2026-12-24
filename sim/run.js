@@ -15,5 +15,6 @@ Promise.all(jobs).then(parts => {
     ` | shots ${A[0]} ${avg(x => x.stats.shots[0])} ${A[1]} ${avg(x => x.stats.shots[1])} steps ${avg(x => x.stats.steps)} tumen ${avg(x => x.stats.tumen)} digs ${avg(x => x.stats.digs)}` +
     (JSON.parse(over).advance ? ` | line advances ${A[0]} ${avg(x => (x.stats.lines || [0, 0])[0])} ${A[1]} ${avg(x => (x.stats.lines || [0, 0])[1])}` : '') +
     (A.includes('CAR') ? ` | panics ${avg(x => x.stats.panics || 0)} trampled ${avg(x => x.stats.trampled || 0)}` : '') +
+    (JSON.parse(over).volley ? ` | volleys ${avg(x => x.stats.volleys || 0)}` : '') +
     ` | first-mover wins ${pc(cnt(x => x.winner === x.first))}`);
 });
