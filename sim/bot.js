@@ -177,11 +177,14 @@ function makeSearch(rules, opts) {
     let bestM = ms[0], best = -Infinity;
     for (const m of ms) {
       const c = child(s, m);
-      let v = c.side === s.side && c.winner < 0 ? search(c, opts.depth - 1, -Infinity, Infinity) : -search(c, opts.depth - 1, -Infinity, Infinity);
-      v += (rng() - 0.5) * noise;
-      if (rate) v += (cav !== null && m.k !== 'l' && m.k !== 'd' && R.CAVALRY.has(typeOf(s.b[m.f])) ? cav : rate) * hillGain(m);
-      if (m.k === 'l') v -= lineCost * (m.n - 1);
-      if (back && m.k !== 'd' && typeOf(s.b[m.f]) !== T.C) v += back * hillGain(m);
+      // What is added to the searched score. A move whose score can't beat the best even with it is cut off early:
+      // the same moves are chosen, in less time.
+      let add = (rng() - 0.5) * noise;
+      if (rate) add += (cav !== null && m.k !== 'l' && m.k !== 'd' && R.CAVALRY.has(typeOf(s.b[m.f])) ? cav : rate) * hillGain(m);
+      if (m.k === 'l') add -= lineCost * (m.n - 1);
+      if (back && m.k !== 'd' && typeOf(s.b[m.f]) !== T.C) add += back * hillGain(m);
+      const floor = best - add - 1e-6;
+      const v = add + (c.side === s.side && c.winner < 0 ? search(c, opts.depth - 1, floor, Infinity) : -search(c, opts.depth - 1, -Infinity, -floor));
       if (v > best) { best = v; bestM = m; }
     }
     return { move: bestM, score: best };

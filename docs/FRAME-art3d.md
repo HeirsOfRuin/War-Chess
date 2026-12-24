@@ -1,6 +1,6 @@
 # Frame: the 3D table (2026-12-24)
 
-Status: **approved 2026-12-24, step 1 built**: the playtest page has the 3D board for Rome against Carthage, with a
+Status: **approved 2026-12-24, steps 1 and 3 built**: the playtest page has the 3D board for all six armies, with a
 switch to the flat one. The author: "Yes, put the 3D board in with Rome and Carthage. It looks great!" The look
 sample (`node art3d/build.mjs` into `dist/art3d/`) draws with the same `art3d/table.js`.
 
@@ -17,7 +17,7 @@ art, so the two versions are the same game.
 | Part | Design | In the sample |
 |---|---|---|
 | Board | One carved surface, light and dark squares with a shallow groove between them; files and ranks in brass | Yes |
-| Troops | One large figure to a token, wide shoulders, oversized shield or weapon, about 0.8 of a square tall | Rome (5), Carthage (6) |
+| Troops | One large figure to a token, wide shoulders, oversized shield or weapon, about 0.8 of a square tall | All six armies, 31 figures |
 | Base | Enamel in the army's colour with a gold rim, the unit's badge on top. A red rim means wounded | Yes |
 | Woods | Four or five trees at the corners of the square, so a figure can stand among them | Yes |
 | Marsh | Sunk, dark water, reeds and lily pads | Yes |
@@ -55,11 +55,13 @@ art, so the two versions are the same game.
 1. **Built.** The 3D board in the playtest page, as a choice beside the flat one: same rules, same taps, same saves.
    A browser that can't start 3D gets the flat board and is told so.
 2. **Moves you can see** (a piece slides and a shot flies already). Still to do: a figure walks, a shot flies, a taken piece falls, an elephant runs.
-3. **The other four armies:** 20 more figures (England, the Mongols, the samurai, the Vikings). Each reuses the man, the
-   horse and the shield already built.
+3. **Built.** The other four armies: 20 more figures in `troops2.js`. The man, the horse and the armour they share are
+   in `parts.js`.
 4. The 3D board becomes the default once a full game has been played on it without switching back.
 
-5. **A second style** to choose from, once this one is finished (the author, 2026-12-24).
+5. **A second style** to choose from, once this one is finished: carved wood or marble with light, faded paint on the
+   accents (the author, 2026-12-24). Every shape is already coloured by name, so this is a second set of colours and
+   surfaces on the same figures, with the grain or veining drawn in code.
 
 ## Decided by the look being approved
 Painted figures with large heads and shields, one to a token, Rome and Carthage first. The questions were:

@@ -47,6 +47,7 @@ const DEFAULT_RULES = {
   pilumRange: 2,        // Rome: each legionary throws one pilum a game, up to this far
   scRange: 5,           // Rome: scorpions' shooting range
   slRange: 3,           // Carthage: slingers' shooting range
+  elCharge: 2,          // Carthage: how far an elephant may charge; past 2 it must take something (tested 4, round 32)
   elephantFear: true,   // Carthage: cavalry can't take an elephant
   elephantPanic: 3,     // Carthage: a shot that wounds an elephant sends it this far straight back toward its own edge, trampling anyone in the way; 0 off
   envelop: true,        // Carthage: an enemy between two Carthaginian pieces on opposite sides of it has no formation and no shield wall
@@ -315,11 +316,11 @@ function genMoves(s, rules) {
         }
       }
     } else if (ty === T.EL) { // elephants: 1 or 2 along a row or column, taking at the end; no marsh, pit or ditch; they stop in woods
-      for (const [dr, dc] of DIR4) for (let k = 1; k <= 2; k++) {
+      for (const [dr, dc] of DIR4) for (let k = 1; k <= Math.max(2, rules.elCharge || 2); k++) {
         const rr = r + dr * k, cc = c + dc * k; if (!onBoard(rr, cc)) break;
         const q = sq(rr, cc); if (!passable(s.t[q], true)) break;
         if (b[q]) { if (isEnemy(b[q])) add({ k: 'm', f, to: q }, false); break; }
-        add({ k: 'm', f, to: q }, false);
+        if (k <= 2) add({ k: 'm', f, to: q }, false);
         if (s.t[q] === TER.WOODS) break;
       }
     } else if (ty === T.NU) { // Numidians: ride up to 3 in a straight line to empty squares, or take a piece right beside them

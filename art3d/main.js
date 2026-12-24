@@ -1,12 +1,12 @@
-// The look sample: two positions the test bot reached, to look at and turn. The game itself is play/page.html.
+// The look sample: three positions the test bot reached, to look at and turn. The game itself is play/page.html.
 import { Table } from './table.js';
 import { SCENES, DEFS, BADGES } from './data.js';
-const $ = (s) => document.querySelector(s), ARMY = ['ROM', 'CAR'], NAME = ['Rome', 'Carthage'];
+const $ = (s) => document.querySelector(s), NAME = { ENG: 'England', MON: 'The Mongols', JPN: 'The samurai', VIK: 'The Vikings', ROM: 'Rome', CAR: 'Carthage' };
 let T, S, sel = null, tour = -1; try { T = new Table($('#view'), { badges: BADGES, defs: DEFS }); } catch (e) { $('#wait').textContent = 'This browser can\'t show 3D here.'; throw e; }
 function draw() {
-  T.update({ t: S.t, pieces: S.pieces.map((p) => ({ ...p, army: ARMY[p.side] })), marks: sel ? [[sel.q, 'sel'], ...sel.moves.map(([to, k]) => [to, ['move', 'take', 'shot'][k]])] : [] });
+  T.update({ t: S.t, pieces: S.pieces.map((p) => ({ ...p, army: S.armies[p.side] })), marks: sel ? [[sel.q, 'sel'], ...sel.moves.map(([to, k]) => [to, ['move', 'take', 'shot'][k]])] : [] });
   const card = $('#card'); card.hidden = !sel; if (!sel) return; const n = sel.moves.filter((m) => !m[1]).length, a = sel.moves.length - n, b = document.createElement('b'); card.textContent = ''; b.textContent = sel.name;
-  card.append(b, `${NAME[sel.side]}${sel.w ? ', wounded' : ''}. ${n} move${n === 1 ? '' : 's'}${a ? `, ${a} target${a === 1 ? '' : 's'}` : ''}.`);
+  card.append(b, `${NAME[S.armies[sel.side]]}${sel.w ? ', wounded' : ''}. ${n} move${n === 1 ? '' : 's'}${a ? `, ${a} target${a === 1 ? '' : 's'}` : ''}.`);
 }
 const lay = (name) => { S = SCENES[name]; sel = null; tour = -1; draw(); };
 function show(step) { const best = {}; for (const p of S.pieces) { // of each kind, the one with most room around it
@@ -17,4 +17,4 @@ T.onView = (v) => document.querySelectorAll('[data-view]').forEach((b) => b.setA
 document.querySelectorAll('[data-view]').forEach((b) => b.onclick = () => { T.view(b.dataset.view); tour = -1; });
 document.querySelectorAll('[data-map]').forEach((b) => b.onclick = () => { lay(b.dataset.map); document.querySelectorAll('[data-map]').forEach((o) => o.setAttribute('aria-pressed', o === b)); });
 $('#next').onclick = () => show(1); $('#prev').onclick = () => show(-1);
-lay('river'); $('#wait').remove(); window.__a3 = { T, get sel() { return sel; }, info: T.gl.info, c1: T.c1 };
+lay('rome'); $('#wait').remove(); window.__a3 = { T, get sel() { return sel; }, info: T.gl.info, c1: T.c1 };

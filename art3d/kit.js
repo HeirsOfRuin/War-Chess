@@ -2,6 +2,8 @@
 // so a whole army draws in a handful of calls. One unit is one board square. Figures face +z.
 import * as THREE from './vendor/three.module.min.js';
 const V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
+// Colours that are always metal, so plate or mail can be asked for by colour alone, as a sleeve or a leg.
+export const PLATE = '#b3bbc1', MAIL = '#767d83', METALS = new Set([PLATE, MAIL]);
 const UP = new THREE.Vector3(0, 1, 0);
 
 export class Model {
@@ -16,7 +18,7 @@ export class Model {
   add(geo, color, pos = [0, 0, 0], rot = [0, 0, 0], scale = 1, metal = false) {
     this.at(pos, rot, scale, () => {
       const g = (geo.index ? geo.toNonIndexed() : geo.clone()).applyMatrix4(this.stack.at(-1));
-      this.parts[metal ? 'metal' : 'paint'].push([g.attributes.position.array, new THREE.Color(color), g.attributes.normal.array]);
+      this.parts[metal || METALS.has(color) ? 'metal' : 'paint'].push([g.attributes.position.array, new THREE.Color(color), g.attributes.normal.array]);
     });
     return this;
   }

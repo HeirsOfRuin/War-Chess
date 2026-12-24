@@ -4,7 +4,7 @@ import { THREE } from './kit.js';
 import { buildTroop, TROOPS } from './troops.js';
 import { makeGround, makeFrame, X, Z } from './ground.js';
 export const ARMIES = Object.keys(TROOPS); // the armies that have figures
-const ENAMEL = { ROM: '#5a2a55', CAR: '#1b6763' }, BG = '#cdbd9d', BASE = .1, MAX = 40, ease = (t) => t * t * (3 - 2 * t);
+const ENAMEL = { ENG: '#962a1f', MON: '#24508c', JPN: '#2a231e', VIK: '#2f4d3c', ROM: '#5a2a55', CAR: '#1b6763' }, BG = '#cdbd9d', BASE = .1, MAX = 72, ease = (t) => t * t * (3 - 2 * t);
 const row = (q) => Math.floor(q / 10), col = (q) => q % 10;
 const VIEWS = { table: { x: 0, z: .3, y: 0, a: 0, t: .82, d: .92 }, low: { x: 0, z: .4, y: .2, a: .5, t: 1.27, d: .62 }, plan: { x: 0, z: 0, y: 0, a: 0, t: .001, d: 1 } };
 
@@ -78,7 +78,7 @@ export class Table {
     if (a && a.shot) { const k = Math.min(1, now / 300); this.bolt.visible = k < 1 && this.v !== 'plan'; if (k < 1) { busy = true; const A = new THREE.Vector3(...spot(a.shot[0])), B = new THREE.Vector3(...spot(a.shot[1])); A.y += .55; B.y += .4; this.bolt.position.lerpVectors(A, B, k); this.bolt.position.y += Math.sin(k * Math.PI) * .25; this.bolt.lookAt(B); } } else this.bolt.visible = false;
     if (a && !busy) this.anim = null;
     // Your own men stand three-quarters on, so their shields can be seen from behind; riders a little more, to show the horse.
-    const face = (p) => { const own = this.flip ? p.side === 1 : p.side === 0, ride = /^(EQ|NU)/.test(p.key); return (own ? Math.PI - .85 - (ride ? .5 : 0) : .28 + (ride ? .75 : 0)) + (this.flip ? Math.PI : 0) + ((p.q * 37) % 10 - 5) * .012; };
+    const face = (p) => { const own = this.flip ? p.side === 1 : p.side === 0, ride = /^(EQ|NU|HK|KS|HA|HL|JM)/.test(p.key); return (own ? Math.PI - .85 - (ride ? .5 : 0) : .28 + (ride ? .75 : 0)) + (this.flip ? Math.PI : 0) + ((p.q * 37) % 10 - 5) * .012; };
     const kinds = {}; for (const p of L) (kinds[p.army + p.key] ||= []).push(p);
     for (const k of new Set([...Object.keys(kinds), ...Object.keys(this.built ||= {})])) { this.built[k] ||= this.parts(buildTroop(k.slice(0, 3), k.slice(3))); const list = kinds[k] || []; for (const [m, g] of this.built[k]) this.put(k + m, g, this.mat[m], list, face, BASE, this.figures); this.put(k + 'badge', this.geo.top, this.badgeMat(k.replace(/x$/, '')), list, this.flip ? () => Math.PI : null, BASE * .905, this.tokens, false); }
     for (const ar of ARMIES) { this.enamel ||= {}; this.enamel[ar] ||= new THREE.MeshStandardMaterial({ color: ENAMEL[ar], roughness: .28, metalness: .15 }); this.put('base' + ar, this.geo.base, this.enamel[ar], L.filter((p) => p.army === ar), null, BASE * .45, this.tokens); }
@@ -109,12 +109,13 @@ export class Table {
       if (this.v === 'plan' || moved < 7) return; this.c1.a -= dx * .006; if (!(this.o.embed && e.pointerType === 'touch')) this.c1.t = Math.min(1.42, Math.max(.15, this.c1.t - dy * .005)); Object.assign(this.c0, { a: this.c1.a, t: this.c1.t }); this.dirty = true; });
     const up = (e) => { const one = ptr.size === 1; if (ptr.delete(e.pointerId) && one && moved < 7 && e.type === 'pointerup') this.tap(e.clientX, e.clientY); }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
     el.addEventListener('wheel', (e) => { if (this.o.embed && !e.ctrlKey) return; e.preventDefault(); this.zoom(Math.exp(e.deltaY * (e.ctrlKey ? .008 : .001))); }, { passive: false }); }
-  // A tap can mean the figure under the finger or the ground behind it. Both are reported; the caller knows which makes sense.
-  hit(cx, cy) { const b = this.el.getBoundingClientRect(), ray = new THREE.Raycaster(), h = new THREE.Vector3(); ray.setFromCamera(new THREE.Vector2((cx - b.left) / b.width * 2 - 1, 1 - (cy - b.top) / b.height * 2), this.cam); let fig = -1, bd = 1e9, gnd = -1, gd = 1e9;
-    for (const p of this.pieces) { const x = X(col(p.q)), z = Z(row(p.q)), y = this.H(p.q), w = this.v === 'plan' ? .4 : .27; if (ray.ray.intersectBox(new THREE.Box3(new THREE.Vector3(x - w, y, z - w), new THREE.Vector3(x + w, y + (this.v === 'plan' ? .1 : .82), z + w)), h)) { const d = h.distanceTo(this.cam.position); if (d < bd) { bd = d; fig = p.q; } } }
+  // A tap can mean the figure under the finger or the ground behind it. Both are reported, and
+  // whether the tap only touched the top of the figure; the caller knows which makes sense.
+  hit(cx, cy) { const b = this.el.getBoundingClientRect(), ray = new THREE.Raycaster(), h = new THREE.Vector3(); ray.setFromCamera(new THREE.Vector2((cx - b.left) / b.width * 2 - 1, 1 - (cy - b.top) / b.height * 2), this.cam); let fig = -1, top = false, bd = 1e9, gnd = -1, gd = 1e9;
+    for (const p of this.pieces) { const x = X(col(p.q)), z = Z(row(p.q)), y = this.H(p.q), w = this.v === 'plan' ? .4 : .27; if (ray.ray.intersectBox(new THREE.Box3(new THREE.Vector3(x - w, y, z - w), new THREE.Vector3(x + w, y + (this.v === 'plan' ? .1 : .82), z + w)), h)) { const d = h.distanceTo(this.cam.position); if (d < bd) { bd = d; fig = p.q; top = this.v !== 'plan' && h.y - y > .8; } } }
     for (let q = 0; q < 100; q++) { const x = X(col(q)), z = Z(row(q)), y = this.H(q); if (ray.ray.intersectBox(new THREE.Box3(new THREE.Vector3(x - .5, y - .3, z - .5), new THREE.Vector3(x + .5, y, z + .5)), h)) { const d = h.distanceTo(this.cam.position); if (d < gd) { gd = d; gnd = q; } } }
-    return [fig, gnd]; }
-  tap(x, y) { const [f, g] = this.hit(x, y); if (this.onTap) this.onTap(f, g); }
+    return [fig, gnd, top]; }
+  tap(x, y) { const h = this.hit(x, y); if (this.onTap) this.onTap(...h); }
   // where a square's middle is on the screen (for tests)
   screen(q, up = 0) { const v = new THREE.Vector3(X(col(q)), this.H(q) + up, Z(row(q))).project(this.cam), b = this.el.getBoundingClientRect(); return [b.left + (v.x + 1) / 2 * b.width, b.top + (1 - v.y) / 2 * b.height]; }
 }

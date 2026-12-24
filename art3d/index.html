@@ -28,12 +28,12 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:-3px}
 @media(max-width:600px){header p{display:none}button{padding:8px 11px}}
 </style></head>
 <body>
-<canvas id="view" aria-label="A 3D battlefield with Roman and Carthaginian figures"></canvas>
+<canvas id="view" aria-label="A 3D battlefield with painted figures of six armies"></canvas>
 <div id="wait">Setting the table</div>
 <header><h1>War Chess in 3D</h1><p>Drag to turn, pinch or scroll to zoom, tap a piece.</p></header>
 <div id="card" aria-live="polite" hidden></div>
 <div class="bar">
-  <div class="set" role="group" aria-label="Battlefield"><button data-map="river" aria-pressed="true">River</button><button data-map="hill" aria-pressed="false">The hill</button></div>
+  <div class="set" role="group" aria-label="Armies"><button data-map="rome" aria-pressed="true">Rome</button><button data-map="england" aria-pressed="false">England</button><button data-map="samurai" aria-pressed="false">Samurai</button></div>
   <div class="set" role="group" aria-label="View"><button data-view="table" aria-pressed="true">Table</button><button data-view="low" aria-pressed="false">Low</button><button data-view="plan" aria-pressed="false">Plan</button></div>
   <div class="set" role="group" aria-label="Look at each troop"><button id="prev" aria-label="Previous troop">&#8249;</button><button id="next">Next troop &#8250;</button></div>
 </div>

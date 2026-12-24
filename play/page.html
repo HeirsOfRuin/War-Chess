@@ -345,7 +345,7 @@ onmessage = (ev) => {
 
   // ---------- the 3D board ----------
   // The same squares, marks and taps as the flat board, drawn by art3d/table.js. Its files load only when it is used.
-  const B3 = document.getElementById('board3'), BAR = document.getElementById('viewbar'), HAS3 = ['ROM', 'CAR'];
+  const B3 = document.getElementById('board3'), BAR = document.getElementById('viewbar'), HAS3 = ['ENG', 'MON', 'JPN', 'VIK', 'ROM', 'CAR'];
   let look = 'solid', T3 = null, t3state = '', v3 = 'table'; try { look = localStorage.getItem('war-chess-board') || 'solid'; } catch (e) {}
   const can3 = () => t3state !== 'failed' && AR().every((a) => HAS3.includes(a)), on3 = () => can3() && look === 'solid';
   async function load3() {
@@ -385,11 +385,12 @@ onmessage = (ev) => {
   }
   // A tap reports the figure under it and the ground under it. A figure you can act on wins, then
   // another of your own men, then ground you can move to: a wrong selection costs nothing, a wrong move does.
-  function tap3(fig, gnd) {
+  // A tap that passes over a man's head is for the square behind him, if that is marked or holds your own.
+  function tap3(fig, gnd, top) {
     if (g.phase === 'ground' || g.phase !== 'play') { if (gnd >= 0) tapSquare(gnd); return; }
     const tg = new Set(targets().flatMap((m) => ui.mode === 'step' ? [m.st] : ui.mode === 'line' ? [m.f, m.f + m.n - 1] : [m.to]));
     const own = (q) => q >= 0 && s.b[q] && sideOf(s.b[q]) === g.player;
-    const q = tg.has(fig) ? fig : tg.has(gnd) && !(own(fig) && fig !== ui.sel) ? gnd : own(gnd) && !own(fig) ? gnd : fig >= 0 ? fig : gnd; if (q >= 0) tapSquare(q);
+    const q = top && (tg.has(gnd) || own(gnd)) ? gnd : tg.has(fig) ? fig : tg.has(gnd) && !(own(fig) && fig !== ui.sel) ? gnd : own(gnd) && !own(fig) ? gnd : fig >= 0 ? fig : gnd; if (q >= 0) tapSquare(q);
   }
   function renderBoard() {
     renderBar(); const solid = on3(); if (solid && !t3state) load3(); B3.hidden = !(solid && t3state === 'ready'); B.toggleAttribute('hidden', !B3.hidden);

@@ -3,6 +3,21 @@
 Each record as the playtest page copied it, with the author's notes. These are the gate the
 numbers can't stand in for: a matchup can measure 50% and still be a sniping contest.
 
+## 11: Rome v Carthage in the open field, 2026-12-23
+
+You: Rome, moving first. Enemy: Carthage, Captain (depth 2). Open field, lines of up to 3, quivers of 3 for every
+archer **and scorpion**, refilled beside the Commander.
+
+Rome won by rout after 151 plies; value left Rome 37/42, Carthage 16/42.
+
+- **The scorpions won it again, quivers or not.** They took 52 of Rome's 76 turns and made 11 of its 14 kills. They
+  carried 6 bolts between them and shot 25: with the Commander standing just behind, a refill costs a move and no risk.
+- **Carthage never fought.** Its only two kills were by slingers. The Numidians, Africans and elephants made none; the
+  elephants moved seven times, two of them panics away from bolts.
+- All 8 Gauls died, 6 of them to scorpions, walking forward one at a time.
+
+No notes; with the record: "Any other armies with adding?"
+
 ## 10: Rome v the samurai on the river, 2026-12-23
 
 You: Rome, moving first. Enemy: the samurai, Captain (depth 2). River map, lines of up to 3, quivers of 3 for
