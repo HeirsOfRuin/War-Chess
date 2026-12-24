@@ -116,4 +116,4 @@ export const TROOPS = {
   },
   ...MORE,
 };
-export function buildTroop(army, key) { const m = new Model(); m.at([0, 0, 0], [0, 0, 0], army === 'CAR' && key === 'EL' ? 1.12 : .97, () => TROOPS[army][key](m)); return m; }
+export function buildTroop(army, key, carving = false) { const m = new Model(); m.carving = carving; m.at([0, 0, 0], [0, 0, 0], army === 'CAR' && key === 'EL' ? 1.12 : .97, () => TROOPS[army][key](m)); return m; }

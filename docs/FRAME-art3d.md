@@ -62,6 +62,11 @@ art, so the two versions are the same game.
 5. **A second style** to choose from, once this one is finished: carved wood or marble with light, faded paint on the
    accents (the author, 2026-12-24). Every shape is already coloured by name, so this is a second set of colours and
    surfaces on the same figures, with the grain or veining drawn in code.
+   **One piece** (2026-12-24). The first version only gave the assembled figures a wood or stone finish, and the author
+   wanted tokens carved from one block, as chess pieces are. `art3d/block.mjs` now carves them when the page is built: it
+   fuses each figure with its mount and a domed base, closes the gaps, and writes `dist/art3d/blocks/<ARMY>.js` (0.8 to 1 MB
+   an army, fetched only for a carved style). `carve.js` darkens the cuts and lightens the edges. In plan view the badges
+   show instead. If a carved file will not load, the assembled figures in the same finish are drawn. The first version was:
    **Built** (`art3d/carve.js`), on the look page and as a choice on the playtest page: from each shape's paint colour it works out how much paint
    survives, so skin, iron and leather are bare and cloth and shields keep a worn coat. Drawn by software, marble
    takes about a third longer a frame than the painted style; not yet timed on a phone.

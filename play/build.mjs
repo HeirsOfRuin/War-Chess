@@ -36,3 +36,4 @@ writeFileSync(join(root, 'dist/war-chess.html'), page);
 mkdirSync(join(root, 'dist/art3d/vendor'), { recursive: true });
 for (const f of ['table.js', 'kit.js', 'troops.js', 'troops2.js', 'parts.js', 'carve.js', 'ground.js', 'vendor/three.module.min.js', 'vendor/three-LICENSE']) copyFileSync(join(root, 'art3d', f), join(root, 'dist/art3d', f));
 console.log('dist/war-chess.html', (page.length / 1024).toFixed(0) + ' KB');
+await (await import('../art3d/block.mjs')).carveAll(); // the carved figures, only when their sources changed

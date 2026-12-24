@@ -848,3 +848,29 @@ nothing against the samurai, whose archers do refill.
 | charge 4, slings 4: CAR v JPN | Carthage 10% ±8 | Samurai 90% ±8 | 0% ±0 | 7.4 / 16.8 |
 
 Both together help against all three and are still nowhere near enough: 10 to 15%. Neither switch is on by default.
+
+### Round 34: three rosters for Carthage, two for the samurai (the new defaults: quivers of 3 for all, no refill for scorpions)
+Carthage has charge 4 and slings 4 in every row. The third roster is 3 slingers, 3 Africans and 5 Gauls. "Shorter bow" is `jmRange: 2`.
+
+| Battle | First side wins | Second side wins | Draw |
+|---|---|---|---|
+| 4 Africans, 5 Gauls: CAR v ROM | Carthage 35% ±12 | Rome 63% ±12 | 2% ±3 |
+| 5 Africans, 2 Gauls: CAR v ROM | Carthage 30% ±12 | Rome 70% ±12 | 0% ±0 |
+| 3 slingers, 5 Gauls: CAR v ROM | Carthage 43% ±13 | Rome 57% ±13 | 0% ±0 |
+| 4 Africans, 5 Gauls: CAR v ENG | Carthage 40% ±12 | England 57% ±13 | 3% ±5 |
+| 5 Africans, 2 Gauls: CAR v ENG | Carthage 47% ±13 | England 53% ±13 | 0% ±0 |
+| 3 slingers, 5 Gauls: CAR v ENG | Carthage 43% ±13 | England 57% ±13 | 0% ±0 |
+| 4 riders: JPN v ENG | Samurai 62% ±12 | England 35% ±12 | 3% ±5 |
+| 4 riders: JPN v VIK | Samurai 78% ±10 | Vikings 18% ±10 | 3% ±5 |
+| 4 riders: JPN v MON | Samurai 65% ±12 | Mongols 35% ±12 | 0% ±0 |
+| 3 riders: JPN v ROM | Samurai 78% ±10 | Rome 17% ±9 | 5% ±6 |
+| 4 riders, shorter bow: JPN v ROM | Samurai 48% ±13 | Rome 48% ±13 | 3% ±5 |
+| 3 riders: JPN v ENG | Samurai 45% ±13 | England 48% ±13 | 7% ±6 |
+| 4 riders, shorter bow: JPN v ENG | Samurai 37% ±12 | England 62% ±12 | 2% ±3 |
+| 3 riders: JPN v VIK | Samurai 72% ±11 | Vikings 25% ±11 | 3% ±5 |
+| 4 riders, shorter bow: JPN v VIK | Samurai 72% ±11 | Vikings 23% ±11 | 5% ±6 |
+
+Carthage goes from 10-15% (round 32, old roster) to 43% v Rome and v England with the third roster. The three rosters are within
+each other's error, so the choice between them is a lean, not a proof. For the samurai the shorter bow evens Rome (48%), which a
+fourth rider removed did not (78%); against England it goes past even (37%), and the Vikings still lose to both (72%).
+None of this is adopted: the standard armies are unchanged.

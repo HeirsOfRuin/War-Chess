@@ -15,6 +15,8 @@ Mongols. Digital, played against an engine.
 
 | Date | Decision | The author's words |
 |---|---|---|
+| 2026-12-24 | The carved styles redone: each piece is one block, figure, mount and domed base together, like a chess piece, with dark stain in the cuts and only a trace of paint | "I do want to retry the wood and marble. They were meant to be a carved one piece token, like chess pieces are" |
+| 2026-12-24 | The Hussites framed as the seventh army (`docs/FRAME-hussites.md`). A proposal; nothing built | "While that runs, start framing the Hussites as the next army." |
 | 2026-12-24 | The playtest page's defaults: quivers of 3 for every archer, refilled beside the Commander, and scorpions with 3 bolts and no refill, always as a pair (round 33: limiting only the scorpions leaves Rome 8% ±7 v England). A battle in progress keeps the rules it began with | "Yes to all" |
 | 2026-12-24 | The Mongols attack the hill with 55% more troops; everyone else keeps 40% (round 29) | "Yes to all" |
 | 2026-12-24 | Maple and marble on the playtest page, beside the painted style | "Yes to all, and add both maple and marble" |

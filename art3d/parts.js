@@ -6,7 +6,12 @@ export const RED = '#a8291d', LINEN = '#ece0c4', TEAL = '#1f7a75', LEATHER = '#6
 
 export const shade = (c, k) => '#' + new THREE.Color(c).multiplyScalar(k).getHexString();
 // A head at p. The eyes are narrow and sit in the shadow of the brow, as on a carved figure.
+// For the carved boards the face is cut bolder: without paint, only depth can draw it. m.faces says where the faces are.
 export function head(m, p, k, skin) {
+  if (m.carving) { m.at(p, [0, 0, 0], k, () => { (m.faces ||= []).push(new THREE.Vector3(0, -.012, .1).applyMatrix4(m.stack.at(-1)).toArray());
+    m.ball([0, 0, 0], [.077, .088, .08], skin).ball([0, -.042, .018], [.056, .05, .058], skin).ball([0, -.071, .056], [.024, .02, .022], skin);
+    for (const q of [-1, 1]) m.limb([q * .008, .026, .084], [q * .05, .024, .066], .0125, skin, .01).ball([q * .029, .001, .073], [.0145, .0085, .0115], skin).ball([q * .041, -.026, .062], [.02, .016, .017], skin).ball([q * .078, -.006, -.002], [.012, .022, .016], skin);
+    m.limb([0, .012, .084], [0, -.018, .104], .0095, skin, .0145).ball([0, -.0225, .097], [.021, .0085, .012], skin).limb([-.018, -.0435, .076], [.018, -.0435, .076], .0068, skin).limb([-.013, -.0565, .075], [.013, -.0565, .075], .0072, skin); }); return; }
   const D = shade(skin, .62), S = shade(skin, .86);
   m.at(p, [0, 0, 0], k, () => {
     m.ball([0, 0, 0], [.076, .088, .08], skin).ball([0, -.042, .016], [.054, .048, .056], skin).ball([0, .02, .062], [.05, .011, .02], S);
