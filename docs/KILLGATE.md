@@ -762,3 +762,68 @@ Holder's wins:
    so they do not show what the double turn did for them.
 3. **The hill is fought over now.** With one move a turn Rome held the samurai to time in 32 of 60 games;
    with double turns 3, and at +40% 4.
+
+## Rounds 28 to 33 (2026-12-24): scorpions and Carthage, depth 2, 60 games per row
+
+All on the open field with the v0.3 rules. The bot was made 5 to 6 times faster between rounds 30 and 31; it picks the
+same moves, so the rows compare.
+
+### Round 28: scorpions at range 4
+| Battle | First side wins | Second side wins | Draw | Shots |
+|---|---|---|---|---|
+| bolts 4: ROM v VIK | Rome 85% ±9 | Vikings 12% ±8 | 3% ±5 | 11.9 / 2.4 |
+| bolts 4: ROM v JPN | Rome 10% ±8 | Samurai 90% ±8 | 0% ±0 | 10.5 / 16.7 |
+| bolts 4: ROM v ENG | Rome 22% ±10 | England 77% ±11 | 2% ±3 | 11.1 / 22.2 |
+| bolts 5: ROM v JPN | Rome 25% ±11 | Samurai 72% ±11 | 3% ±5 | 13.9 / 14.3 |
+
+Dropped: Rome was already losing to the samurai and England, and range 4 costs it more there. Range 5 stays.
+
+### Round 30: Carthage, first measurement
+| Battle | First side wins | Second side wins | Draw | Shots |
+|---|---|---|---|---|
+| CAR v ROM | Carthage 2% ±3 | Rome 98% ±3 | 0% ±0 | 4.5 / 15.6 |
+| CAR v ENG | Carthage 2% ±3 | England 98% ±3 | 0% ±0 | 4.2 / 23.4 |
+| CAR v MON | Carthage 28% ±11 | Mongols 72% ±11 | 0% ±0 | 1.5 / 10.9 |
+| CAR v JPN | Carthage 0% ±0 | Samurai 100% ±0 | 0% ±0 | 4.0 / 16.7 |
+| CAR v VIK | Carthage 30% ±12 | Vikings 65% ±12 | 5% ±6 | 2.9 / 3.7 |
+| no envelopment: CAR v ROM | Carthage 2% ±3 | Rome 98% ±3 | 0% ±0 | 4.5 / 15.7 |
+| no panic: CAR v ROM | Carthage 2% ±3 | Rome 97% ±5 | 2% ±3 | 4.0 / 15.7 |
+| no fear: CAR v MON | Carthage 7% ±6 | Mongols 93% ±6 | 0% ±0 | 1.6 / 9.3 |
+
+Carthage is far too weak. Envelopment and panic change nothing that can be measured against Rome. Fear does: without it
+the Mongols win more. Over 12 games against each of four foes, the two elephants together took about one piece a game and about 7 of the
+8 Gauls died.
+
+### Round 31: quivers of 3, scorpions included, refilled beside the Commander
+| Battle | First side wins | Second side wins | Draw | Shots |
+|---|---|---|---|---|
+| all quivers: ROM v ENG | Rome 73% ±11 | England 25% ±11 | 2% ±3 | 13.6 / 15.6 |
+| all quivers: ROM v VIK | Rome 90% ±8 | Vikings 8% ±7 | 2% ±3 | 10.8 / 2.9 |
+| all quivers: ROM v JPN | Rome 30% ±12 | Samurai 68% ±12 | 2% ±3 | 13.3 / 12.0 |
+| all quivers: ROM v MON | Rome 55% ±13 | Mongols 45% ±13 | 0% ±0 | 7.5 / 7.8 |
+| all quivers: ROM v CAR | Rome 97% ±5 | Carthage 2% ±3 | 2% ±3 | 11.9 / 3.6 |
+| scorpion quivers only: ROM v VIK | Rome 82% ±10 | Vikings 12% ±8 | 7% ±6 | 10.4 / 2.6 |
+| scorpion quivers only: ROM v ENG | Rome 37% ±12 | England 63% ±12 | 0% ±0 | 12.5 / 20.9 |
+| scorpion quivers only: ROM v JPN | Rome 12% ±8 | Samurai 85% ±9 | 3% ±5 | 10.1 / 16.1 |
+| scorpion quivers only: ROM v MON | Rome 60% ±12 | Mongols 38% ±12 | 2% ±3 | 7.2 / 10.4 |
+| scorpion quivers only: ROM v CAR | Rome 100% ±0 | Carthage 0% ±0 | 0% ±0 | 11.7 / 3.8 |
+
+### Round 33: scorpions with 3 bolts and no refill
+| Battle | First side wins | Second side wins | Draw | Shots |
+|---|---|---|---|---|
+| all quivers, no refill: ROM v ENG | Rome 48% ±13 | England 50% ±13 | 2% ±3 | 10.2 / 15.5 |
+| all quivers, no refill: ROM v VIK | Rome 75% ±11 | Vikings 20% ±10 | 5% ±6 | 7.2 / 2.7 |
+| all quivers, no refill: ROM v JPN | Rome 8% ±7 | Samurai 90% ±8 | 2% ±3 | 9.4 / 12.2 |
+| all quivers, no refill: ROM v MON | Rome 52% ±13 | Mongols 48% ±13 | 0% ±0 | 6.4 / 8.3 |
+| all quivers, no refill: ROM v CAR | Rome 88% ±8 | Carthage 8% ±7 | 3% ±5 | 9.0 / 3.6 |
+
+With quivers for everyone, taking the refill away moves Rome from 73% to 48% v England, 90% to 75% v the Vikings, 30% to
+8% v the samurai, 55% to 52% v the Mongols and 97% to 88% v Carthage. It makes Rome v England even. It leaves Rome
+nothing against the samurai, whose archers do refill.
+
+### Round 32: Carthage with elephants that charge up to 4 squares to take, slings at range 4, and both
+| Battle | First side wins | Second side wins | Draw | Shots |
+|---|---|---|---|---|
+| charge 4: CAR v ROM | Carthage 7% ±6 | Rome 93% ±6 | 0% ±0 | 4.8 / 16.5 |
+| slings 4: CAR v ROM | Carthage 3% ±5 | Rome 95% ±6 | 2% ±3 | 7.6 / 17.4 |
+| charge 4, slings 4: CAR v ROM | Carthage 13% ±9 | Rome 87% ±9 | 0% ±0 | 8.9 / 17.1 |

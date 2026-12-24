@@ -17,4 +17,6 @@ T.onView = (v) => document.querySelectorAll('[data-view]').forEach((b) => b.setA
 document.querySelectorAll('[data-view]').forEach((b) => b.onclick = () => { T.view(b.dataset.view); tour = -1; });
 document.querySelectorAll('[data-map]').forEach((b) => b.onclick = () => { lay(b.dataset.map); document.querySelectorAll('[data-map]').forEach((o) => o.setAttribute('aria-pressed', o === b)); });
 $('#next').onclick = () => show(1); $('#prev').onclick = () => show(-1);
-lay('rome'); $('#wait').remove(); window.__a3 = { T, get sel() { return sel; }, info: T.gl.info, c1: T.c1 };
+const finish = (st) => { T.setStyle(st); document.querySelectorAll('[data-style]').forEach((o) => o.setAttribute('aria-pressed', o.dataset.style === st)); };
+document.querySelectorAll('[data-style]').forEach((b) => b.onclick = () => finish(b.dataset.style));
+lay('rome'); finish('maple'); $('#wait').remove(); window.__a3 = { T, get sel() { return sel; }, info: T.gl.info, c1: T.c1 };

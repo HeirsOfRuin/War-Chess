@@ -62,6 +62,9 @@ art, so the two versions are the same game.
 5. **A second style** to choose from, once this one is finished: carved wood or marble with light, faded paint on the
    accents (the author, 2026-12-24). Every shape is already coloured by name, so this is a second set of colours and
    surfaces on the same figures, with the grain or veining drawn in code.
+   **Sample built** (`art3d/carve.js`, on the look page only): from each shape's paint colour it works out how much paint
+   survives, so skin, iron and leather are bare and cloth and shields keep a worn coat. Drawn by software, marble
+   takes about a third longer a frame than the painted style; not yet timed on a phone.
 
 ## Decided by the look being approved
 Painted figures with large heads and shields, one to a token, Rome and Carthage first. The questions were:

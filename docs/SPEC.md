@@ -15,6 +15,8 @@ Mongols. Digital, played against an engine.
 
 | Date | Decision | The author's words |
 |---|---|---|
+| 2026-12-24 | Scorpions with 3 bolts and no refill (`scRefill: false`), a choice on the playtest page; measured in round 33. Archers still refill beside the Commander | "Yes, build and test the no-refill scorpion rule" |
+| 2026-12-24 | The carved styles, as a sample on the look page: maple and marble, a pale block for one side and a dark one for the other, faded paint on cloth, shields and bases | "Also begin working on the example marble and maple wood carved tokens" |
 | 2026-12-24 | The figures for England, the Mongols, the samurai and the Vikings, so every battle can be played in 3D; the elephant's and horses' eyes set in under a lid | "While that runs, start the figures for the other four armies / The elephant still has funny eyes" |
 | 2026-12-24 | The second style: carved figurines, in wood or in marble, with light, slightly faded paint for accents. Not built yet; the same figures in other colours and surfaces, so it needs no second set of sculpts | "The other [style] I am thinking a choice between wooden or marble carved figurines, with some lightly (slightly faded) painted colors to add some accent and life" |
 | 2026-12-24 | The figures refined: narrow eyes in the shadow of the brow instead of beads; Rome's general in a plain cuirass with a sash, no moulded chest; tunics with folds and borders, laced boots, strap skirts, hooped and mail armour, draped cloaks. These hold for the four armies still to come | "the eyes look silly, the breastplate on the Roman commander looks like boobs, and I'd like armor or clothes to be a bit more refined" |

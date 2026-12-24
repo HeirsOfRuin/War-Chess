@@ -3,6 +3,7 @@
 import { THREE } from './kit.js';
 import { buildTroop, TROOPS } from './troops.js';
 import { makeGround, makeFrame, X, Z } from './ground.js';
+import { BLOCKS, carved, carveAttribute } from './carve.js';
 export const ARMIES = Object.keys(TROOPS); // the armies that have figures
 const ENAMEL = { ENG: '#962a1f', MON: '#24508c', JPN: '#2a231e', VIK: '#2f4d3c', ROM: '#5a2a55', CAR: '#1b6763' }, BG = '#cdbd9d', BASE = .1, MAX = 72, ease = (t) => t * t * (3 - 2 * t);
 const row = (q) => Math.floor(q / 10), col = (q) => q % 10;
@@ -31,7 +32,7 @@ export class Table {
       last: [square, glow('#ffd45e', .3)], field: [square, glow('#d0301f', .2)], danger: [big, glow('#d0301f', .5)] };
     this.lineMat = { shot: glow('#d0301f', .8), last: glow('#c2482b', .5), panic: glow('#ffd45e', .55) };
     const T = THREE; this.geo = { base: new T.CylinderGeometry(.385, .41, BASE * .8, 36), rim: new T.TorusGeometry(.392, .02, 8, 44).rotateX(Math.PI / 2), low: new T.TorusGeometry(.412, .014, 6, 44).rotateX(Math.PI / 2), top: flat(new T.CircleGeometry(.374, 36)), pip: new T.SphereGeometry(.036, 12, 8), bolt: new T.CylinderGeometry(.02, .02, .34, 8).rotateX(Math.PI / 2) };
-    for (const [k, g] of this.parts(makeFrame())) { const m = new THREE.Mesh(g, this.mat[k]); m.receiveShadow = true; sc.add(m); }
+    this.style = 'painted'; this.rail = this.parts(makeFrame()).map(([k, g]) => { const m = new THREE.Mesh(g, this.mat[k]); m.userData.k = k; m.receiveShadow = true; sc.add(m); return m; });
     { const cloth = new THREE.Mesh(new THREE.CircleGeometry(46, 48), std({ color: '#b3a083', roughness: 1 })); cloth.rotation.x = -Math.PI / 2; cloth.position.y = -.56; cloth.receiveShadow = true; sc.add(cloth); }
     this.field = new THREE.Group(); this.figures = new THREE.Group(); this.tokens = new THREE.Group(); this.marks = new THREE.Group(); sc.add(this.field, this.figures, this.tokens, this.marks);
     this.veil = new THREE.Mesh(new THREE.BoxGeometry(10, .5, 3), glow('#2a160e', .42)); this.veil.visible = false; sc.add(this.veil);
@@ -40,17 +41,37 @@ export class Table {
     Promise.race([document.fonts.load('700 46px "Alegreya SC"'), new Promise((f) => setTimeout(f, 1500))]).catch(() => {}).then(() => { for (let i = 0; i < 10; i++) for (const k of [1, -1]) { this.label('abcdefghij'[i], X(i), 5.29 * k, k); this.label(String(i + 1), -5.29 * k, Z(i), k); } this.rails.forEach((g, i) => { g.visible = this.flip === !!i; }); this.dirty = true; });
     this.input(); new ResizeObserver(() => this.fit()).observe(canvas); this.fit(); this.view('table', true); const loop = () => { this.frame(); requestAnimationFrame(loop); }; loop();
   }
-  parts(model) { return ['paint', 'metal'].map((k) => [k, model.geometry(k)]).filter((x) => x[1]); }
+  parts(model) { return ['paint', 'metal'].map((k) => [k, model.geometry(k)]).filter((x) => x[1]).map(([k, g]) => [k, carveAttribute(g)]); }
+  // ---------- the finish: painted, or carved from maple or marble ----------
+  // look(kind, side) is the one place a surface is chosen. Kinds: paint and metal (figures, props, rails), land, gold,
+  // hurt, full, empty (rims and pips), base (the enamel, given its army).
+  surface(kind, side = 0, army = '') {
+    const st = this.style, B = BLOCKS[st], id = [st, kind, side, army].join(), c = this.cut ||= {};
+    if (!B) { if (kind === 'base') return c[id] ||= new THREE.MeshStandardMaterial({ color: ENAMEL[army], roughness: .28, metalness: .15 }); return this.mat[{ prop: 'paint', propmetal: 'metal', rail: 'paint', railmetal: 'metal' }[kind] || kind]; }
+    if (c[id]) return c[id]; const pair = B.sides[side];
+    if (kind === 'hurt' || kind === 'full') return this.mat[kind];
+    if (kind === 'land') return c[id] = carved(st, B.land, { land: true });
+    if (kind === 'prop' || kind === 'propmetal') return c[id] = carved(st, B.land, { facets: true });
+    if (kind === 'rail') return c[id] = carved(st, B.frame, { paint: '#ffffff', coat: 0, scale: B.wood ? .5 : .6 });
+    if (kind === 'railmetal') return this.mat.metal;
+    if (kind === 'gold') return c[id] = carved(st, pair, { paint: '#ffffff', coat: 0 }); // the rim is the bare block, so its colour says whose piece it is
+    if (kind === 'empty') return c[id] = carved(st, pair, { paint: '#ffffff', coat: 0 });
+    if (kind === 'base') return c[id] = carved(st, pair, { paint: ENAMEL[army], coat: .85 });
+    return c[id] = carved(st, pair, { facets: true });
+  }
+  setStyle(st) { this.style = st; const B = BLOCKS[st];
+    for (const m of this.rail) m.material = this.surface(m.userData.k === 'metal' ? 'railmetal' : 'rail'); for (const o of this.field.children) if (o.userData.k) o.material = this.surface(o.userData.k);
+    this.mat.water.color.set(B ? (B.wood ? '#5f8d92' : '#86a9b4') : '#4f8793'); this.mat.water.opacity = B ? .72 : .8; this.place(); this.dirty = true; }
   label(txt, x, z, k) { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.fillStyle = '#e9cf82'; g.font = '700 46px "Alegreya SC", Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 32, 34);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; const o = new THREE.Mesh(new THREE.PlaneGeometry(.34, .34), new THREE.MeshBasicMaterial({ map: t, transparent: true })); o.rotation.set(-Math.PI / 2, 0, k < 0 ? Math.PI : 0); o.position.set(x, .068, z); this.rails[k < 0 ? 1 : 0].add(o); }
   // The badge printed on a base: what the plan view shows.
-  badgeMat(k) { if (this.badge[k]) return this.badge[k]; const mat = this.badge[k] = new THREE.MeshStandardMaterial({ color: ENAMEL[k.slice(0, 3)], roughness: .4 }), svg = this.o.badges[k], im = new Image(); if (!svg) return mat;
-    im.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 256; c.getContext('2d').drawImage(im, 0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; mat.map = t; mat.color.set('#fff'); mat.needsUpdate = true; this.dirty = true; };
+  badgeMat(k, side = 0) { const B = BLOCKS[this.style], id = k + this.style + (B ? side : ''); if (this.badge[id]) return this.badge[id]; const mat = this.badge[id] = B ? carved(this.style, B.sides[side], { paint: ENAMEL[k.slice(0, 3)], coat: .85 }) : new THREE.MeshStandardMaterial({ color: ENAMEL[k.slice(0, 3)], roughness: .4 }), svg = this.o.badges[k], im = new Image(); if (!svg) return mat;
+    im.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 256; c.getContext('2d').drawImage(im, 0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (B) { this.badge[id] = carved(this.style, B.sides[side], { map: t, coat: .92 }); this.place(); } else { mat.map = t; mat.color.set('#fff'); mat.needsUpdate = true; } this.dirty = true; };
     im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="2 2 96 96" width="256" height="256">${this.o.defs}${svg}</svg>`); return mat; }
   ground(t) {
     const key = Array.from(t).join(''); if (key === this.t) return; this.t = key; for (const o of [...this.field.children]) { o.geometry.dispose(); this.field.remove(o); }
-    const G = makeGround(t); this.H = (q) => G.height(row(q), col(q)); const add = (g, m) => { const o = new THREE.Mesh(g, m); o.receiveShadow = true; this.field.add(o); return o; };
-    add(G.geometry, this.mat.land).castShadow = true; for (const [k, g] of this.parts(G.props)) add(g, this.mat[k]).castShadow = true;
+    const G = makeGround(t); this.H = (q) => G.height(row(q), col(q)); const add = (g, m, k) => { const o = new THREE.Mesh(g, k ? this.surface(k) : m); o.userData.k = k; o.receiveShadow = true; this.field.add(o); return o; };
+    add(carveAttribute(G.geometry), null, 'land').castShadow = true; for (const [k, g] of this.parts(G.props)) add(g, null, k === 'metal' ? 'propmetal' : 'prop').castShadow = true;
     for (const [x, z, h, y, marsh] of G.water) add((marsh ? new THREE.CircleGeometry(h, 11) : new THREE.PlaneGeometry(h * 2, h * 2)).rotateX(-Math.PI / 2), marsh ? this.mat.bog : this.mat.water).position.set(x, y, z);
   }
   // s: t (terrain), pieces [{ q, side, army, key, w (wounded), ammo, max }], flip (seen from side 1), marks [[q, kind]], lines [[from, to, kind]],
@@ -66,7 +87,7 @@ export class Table {
     for (const [a, b, k] of lines) { const A = new THREE.Vector3(X(col(a)), this.H(a) + .2, Z(row(a))), B = new THREE.Vector3(X(col(b)), this.H(b) + .2, Z(row(b))), n = Math.max(3, Math.round(A.distanceTo(B) * 4)); if (k === 'panic') A.y = B.y = .06;
       for (let i = 1; i < n; i++) { const o = new THREE.Mesh(this.geo.pip, this.lineMat[k]); o.position.lerpVectors(A, B, i / n); o.scale.setScalar(k === 'panic' ? 2 : .8); this.marks.add(o); } } }
   put(key, geo, mat, list, turn, dy, group, cast = true) {
-    let o = this.inst[key]; if (!o) { o = this.inst[key] = new THREE.InstancedMesh(geo, mat, MAX); o.castShadow = cast; o.receiveShadow = true; o.frustumCulled = false; group.add(o); }
+    let o = this.inst[key]; if (!o) { o = this.inst[key] = new THREE.InstancedMesh(geo, mat, MAX); o.castShadow = cast; o.receiveShadow = true; o.frustumCulled = false; group.add(o); } o.material = mat;
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1), n = Math.min(MAX, list.length);
     for (let i = 0; i < n; i++) { const p = list[i]; q.setFromAxisAngle(up, turn ? turn(p) : 0); o.setMatrixAt(i, m.compose(new THREE.Vector3(p.x + (p.ox || 0), p.y + dy, p.z + (p.oz || 0)), q, one)); } o.count = n; o.visible = n > 0; o.instanceMatrix.needsUpdate = true; }
   // Stand every piece where it is now, part way along its move while one is being played.
@@ -80,11 +101,11 @@ export class Table {
     // Your own men stand three-quarters on, so their shields can be seen from behind; riders a little more, to show the horse.
     const face = (p) => { const own = this.flip ? p.side === 1 : p.side === 0, ride = /^(EQ|NU|HK|KS|HA|HL|JM)/.test(p.key); return (own ? Math.PI - .85 - (ride ? .5 : 0) : .28 + (ride ? .75 : 0)) + (this.flip ? Math.PI : 0) + ((p.q * 37) % 10 - 5) * .012; };
     const kinds = {}; for (const p of L) (kinds[p.army + p.key] ||= []).push(p);
-    for (const k of new Set([...Object.keys(kinds), ...Object.keys(this.built ||= {})])) { this.built[k] ||= this.parts(buildTroop(k.slice(0, 3), k.slice(3))); const list = kinds[k] || []; for (const [m, g] of this.built[k]) this.put(k + m, g, this.mat[m], list, face, BASE, this.figures); this.put(k + 'badge', this.geo.top, this.badgeMat(k.replace(/x$/, '')), list, this.flip ? () => Math.PI : null, BASE * .905, this.tokens, false); }
-    for (const ar of ARMIES) { this.enamel ||= {}; this.enamel[ar] ||= new THREE.MeshStandardMaterial({ color: ENAMEL[ar], roughness: .28, metalness: .15 }); this.put('base' + ar, this.geo.base, this.enamel[ar], L.filter((p) => p.army === ar), null, BASE * .45, this.tokens); }
-    const ok = L.filter((p) => !p.w), bad = L.filter((p) => p.w); for (const [n, l] of [['gold', ok], ['hurt', bad]]) { this.put('rim' + n, this.geo.rim, this.mat[n], l, null, BASE * .84, this.tokens); this.put('low' + n, this.geo.low, this.mat[n], l, null, .018, this.tokens); }
+    for (const k of new Set([...Object.keys(kinds), ...Object.keys(this.built ||= {})])) { this.built[k] ||= this.parts(buildTroop(k.slice(0, 3), k.slice(3))); const list = kinds[k] || []; for (const [m, g] of this.built[k]) this.put(k + m, g, this.surface(m, list[0]?.side), list, face, BASE, this.figures); this.put(k + 'badge', this.geo.top, this.badgeMat(k.replace(/x$/, ''), list[0]?.side), list, this.flip ? () => Math.PI : null, BASE * .905, this.tokens, false); }
+    for (const ar of ARMIES) { const list = L.filter((p) => p.army === ar); this.put('base' + ar, this.geo.base, this.surface('base', list[0]?.side, ar), list, null, BASE * .45, this.tokens); }
+    for (const sd of [0, 1]) for (const n of ['gold', 'hurt']) { const l = L.filter((p) => p.side === sd && !!p.w === (n === 'hurt')); this.put('rim' + n + sd, this.geo.rim, this.surface(n, sd), l, null, BASE * .84, this.tokens); this.put('low' + n + sd, this.geo.low, this.surface(n, sd), l, null, .018, this.tokens); }
     const pips = { full: [], empty: [] }, s = this.flip ? -1 : 1; for (const p of L) for (let i = 0; i < (p.max || 0); i++) { const an = (i - (p.max - 1) / 2) * .24; pips[i < p.ammo ? 'full' : 'empty'].push(Object.assign({}, p, { ox: Math.sin(an) * .36 * s, oz: Math.cos(an) * .36 * s })); }
-    for (const k of ['full', 'empty']) this.put('pip' + k, this.geo.pip, this.mat[k], pips[k], null, BASE + .015, this.tokens, false);
+    for (const k of ['full', 'empty']) this.put('pip' + k, this.geo.pip, this.surface(k), pips[k], null, BASE + .015, this.tokens, false);
     this.figures.visible = this.v !== 'plan';
   }
   // ---------- the camera: a point on the table, an angle, a tilt and a distance ----------

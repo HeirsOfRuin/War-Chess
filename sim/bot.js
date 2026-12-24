@@ -51,6 +51,7 @@ function evaluate(s, rules) {
     const p = s.b[q]; if (!p || !R.hasQuiver(typeOf(p), rules)) continue;
     const sd = sideOf(p), sign = sd === 0 ? 1 : -1;
     e += sign * 12 * s.a[q];
+    if (typeOf(p) === T.SC && rules.scRefill === false) { e -= sign * (3 - Math.min(3, s.a[q])) * 45; continue; } // each bolt gone for good: an empty scorpion is worth little
     if (s.a[q] === 0 && cmd[sd] >= 0) e -= sign * (60 + 10 * Math.max(Math.abs(rowOf(q) - rowOf(cmd[sd])), Math.abs(colOf(q) - colOf(cmd[sd]))));
   }
   // Hunt the Commander: the side ahead pushes the enemy Commander to the edge and closes in with every piece.

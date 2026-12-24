@@ -27,5 +27,5 @@ const scenes = { rome: scene('ROM', 'CAR', 'river', 26, { 33: W.WOODS, 30: W.MAR
 const badges = {}; for (const [a, l] of Object.entries(LET)) for (const [k] of UNITS[l]) badges[a + k] = badge(l, k);
 mkdirSync(join(out, 'vendor'), { recursive: true });
 writeFileSync(join(out, 'data.js'), `// Built by art3d/build.mjs from the real rules and badge art. Don't edit.\nexport const SCENES = ${JSON.stringify(scenes)};\nexport const DEFS = ${JSON.stringify(cut('<!-- <pieces-defs> -->', '<!-- </pieces-defs> -->'))};\nexport const BADGES = ${JSON.stringify(badges)};\n`);
-for (const f of ['index.html', 'main.js', 'table.js', 'kit.js', 'troops.js', 'troops2.js', 'parts.js', 'ground.js', 'vendor/three.module.min.js', 'vendor/three-LICENSE']) copyFileSync(join(here, f), join(out, f));
+for (const f of ['index.html', 'main.js', 'table.js', 'kit.js', 'troops.js', 'troops2.js', 'parts.js', 'carve.js', 'ground.js', 'vendor/three.module.min.js', 'vendor/three-LICENSE']) copyFileSync(join(here, f), join(out, f));
 console.log('dist/art3d built:', Object.values(scenes).map((s) => s.pieces.length).join(', '), 'pieces');

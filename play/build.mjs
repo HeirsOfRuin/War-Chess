@@ -34,5 +34,5 @@ mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist/war-chess.html'), page);
 // The 3D board's modules sit beside the page and load only when it is used.
 mkdirSync(join(root, 'dist/art3d/vendor'), { recursive: true });
-for (const f of ['table.js', 'kit.js', 'troops.js', 'troops2.js', 'parts.js', 'ground.js', 'vendor/three.module.min.js', 'vendor/three-LICENSE']) copyFileSync(join(root, 'art3d', f), join(root, 'dist/art3d', f));
+for (const f of ['table.js', 'kit.js', 'troops.js', 'troops2.js', 'parts.js', 'carve.js', 'ground.js', 'vendor/three.module.min.js', 'vendor/three-LICENSE']) copyFileSync(join(root, 'art3d', f), join(root, 'dist/art3d', f));
 console.log('dist/war-chess.html', (page.length / 1024).toFixed(0) + ' KB');

@@ -32,6 +32,7 @@ const DEFAULT_RULES = {
   routAt: 0.6,
   fireOverFriends: false,
   quiver: 0,        // horse-archer shots before refilling; 0 = unlimited (v0.1)
+  scRefill: true,   // false: a scorpion with a quiver never refills it (round 33)
   refillRows: 2,    // a horse archer refills in its own back rows ...
   quiverFor: 'HA',  // who carries a quiver: 'HA' horse archers only; 'bows' every archer; 'all' every archer and the scorpions; 'SC' scorpions only (never pila)
   refillBy: 'rows', // 'rows': the back rows or beside the Commander; 'cmd': only beside the Commander
@@ -115,6 +116,7 @@ function hillValue(s) {
 }
 // Where an archer refills: beside its own Commander, or (refillBy 'rows') its own back rows too.
 function refillSquare(s, q, side, rules) {
+  if (rules.scRefill === false && typeOf(s.b[q]) === T.SC) return false; // its bolts are all it has
   const r = rowOf(q);
   if (rules.refillBy === 'cmd') { /* the Commander only */ } else if (side === 0 ? r < rules.refillRows : r >= W - rules.refillRows) return true;
   const c = colOf(q);
