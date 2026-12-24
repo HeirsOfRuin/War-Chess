@@ -15,6 +15,9 @@ Mongols. Digital, played against an engine.
 
 | Date | Decision | The author's words |
 |---|---|---|
+| 2026-12-24 | The hill attacker has 40% more troops by default on the playtest page; equal armies stay a choice. After round 27 (holder's wins 50 to 67% with it and double turns) | "Yes, put +40% on the page and run both tests" |
+| 2026-12-24 | Carthage, Hannibal's army, as the sixth: the only army on the author's first list not yet built. Roster, envelopment, elephants that panic, and the art are taken on recommendation and the author's to change | "Also begin working on the next army" |
+| 2026-12-24 | The art goes to 3D: a detailed board, and stylized 3D tokens for troops, terrain and obstacles. Framed in `FRAME-art3d.md` with a sample to judge; not in the game until the look is approved | "frame out the concept and design for the a great upgrade to art. I want it to be 3D, with a detailed board with a stylized 3d token for terrain, troops, and obstacles" |
 | 2026-12-23 | Hold the hill: on every third of its own turns the attacker moves twice (`rules.hillTempo` 3). The details are taken on recommendation: two different pieces, each may take or shoot, the second may be skipped, and the Mongols can't call Tumen on that turn. Being measured (round 27) | "give the hill attacker two moves every third turn" |
 | 2026-12-23 | Scorpion bolts wound a man in a shield wall (`rules.boltsPierce`); only the Vikings' shield wall ever stopped a shot, so "formed footmen" is read as that. Bows and pila are still stopped | "I don't think the scorpion should be stopped by formed footmen." |
 | 2026-12-23 | Heavy lancers weakened. The form is taken on recommendation and the author's to change: no knight's move; ride up to 2 in a straight line to empty squares, take only by a charge of 2 or 3 (`rules.lancer` 'ride', `lancerCharge` 3). Being measured (round 26) | "The lancer is too strong, it moves way to far." |
@@ -223,6 +226,32 @@ History notes, from memory and unchecked: the pilum thrown before contact; the s
 legion's bolt-shooter; Trajan's Column (AD 113) showing legionaries with curved shields and
 auxiliaries with flat oval ones; the relief of a tired front line by the men behind it is a
 long-standing idea about Roman fighting, argued over by historians. Scorpion value 5 is a guess.
+
+### Carthage, Hannibal's army, 218-201 BC (army value 42; draft, being measured)
+
+| Unit | Count | Move | Attack | Value |
+|---|---|---|---|---|
+| Commander | 1 | 1 square any direction | Same | — |
+| Elephants | 2 | 1 or 2 along a row or column | Same; formed foot doesn't stop it | 5 |
+| Numidians (cavalry) | 3 | Up to 3 in a straight line, to empty squares | 1 square any direction | 3 |
+| African spearmen | 3 | 1 square any direction | Same | 3 |
+| Slingers (Balearic) | 2 | 1 square along a row or column, to an empty square | Shoot up to 3 | 3 |
+| Gauls | 8 | 1 forward | 1 diagonally forward | 1 |
+
+**Doctrine: Envelopment** (`envelop`). An enemy between two Carthaginian pieces on opposite sides of it (row,
+column or diagonal) has no formation and no shield wall. The attacker counts as one of the two. So the Gauls
+hold a line in front and a Numidian ridden round behind can take from it, which no other cavalry can.
+
+**Elephants.** Not cavalry: they break a formed line. Enemy cavalry can't take one (`elephantFear`). They can't
+enter marsh, pits or the ditch, and stop in woods. A shot that wounds one panics it (`elephantPanic`, 3): it runs
+up to 3 squares straight back toward its own edge, removing anyone it meets, friend or enemy, and stops short of
+a Commander, another elephant or ground it can't enter. Where it is deployed, and what stands behind it, matter.
+
+How it differs: the only army that can take from a formed line with horse, and the only one whose best piece can
+do it harm. History notes, from memory and unchecked: Cannae (216 BC), Gauls and Iberians in a forward bow, Africans
+on the wings, horse closing the rear; horses shying from elephants; panicked elephants running through their own
+side; Numidians riding without bridles; Balearic slingers. Few elephants were left to Hannibal after the first
+winter in Italy, so elephants beside the Cannae line is a game choice.
 
 ## Battlefields (2026-12-23)
 

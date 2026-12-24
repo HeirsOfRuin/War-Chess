@@ -3,6 +3,22 @@
 Each record as the playtest page copied it, with the author's notes. These are the gate the
 numbers can't stand in for: a matchup can measure 50% and still be a sniping contest.
 
+## 10: Rome v the samurai on the river, 2026-12-23
+
+You: Rome, moving first. Enemy: the samurai, Captain (depth 2). River map, lines of up to 3, quivers of 3 for
+every archer (scorpions exempt). Rules from before playtest 9 (old lancer, bolts stopped by a shield wall).
+
+Rome won by rout after 172 plies; value left Rome 26/42, samurai 13/41.5.
+
+- **The scorpions won it alone.** They took 57 of Rome's 87 turns (27 shots, 30 moves) and made 12 of its 13 kills.
+  The other was an auxiliary taking a mounted warrior on i5.
+- **The two armies hardly met:** three hand-to-hand captures in the whole battle. The scorpions shot over the river at
+  range 5 while the samurai could cross only at the fords. This is the shooting contest v0.3 was meant to end.
+- The scorpions have no quiver, so quivers of 3 limited the samurai's bows (12 shots, 5 kills) and not Rome's. Quivers
+  also took Rome v England to 92% (round 24).
+
+No notes.
+
 ## 9: Vikings v the Mongols on the river, 2026-12-23
 
 You: the Vikings. Enemy: the Mongols, Captain (depth 2), moving first. River map, lines of up to 3,

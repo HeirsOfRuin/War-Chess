@@ -25,6 +25,10 @@ const FORMATIONS = {
     { name: 'Shield wall', note: 'Bondi and hirdmen shoulder to shoulder across the front; bowmen and champions behind.', rows: ['_A_KCK_A__', 'A_BH__HB_A', 'BBBHBBHBBB'] },
     { name: 'Champions forward', note: 'A shorter wall with a gap for the champions; hirdmen and bowmen in the second rank.', rows: ['AB__C__BA_', 'HBAH__HABH', 'BBBK__KBBB'] },
   ],
+  CAR: [
+    { name: 'Elephants in front', note: 'Two elephants in the front rank, each with an empty lane behind it to run back through.', rows: ['____C___N_', 'NFS_F__SFN', 'GGGEGGEGGG'] },
+    { name: 'The bow at Cannae', note: 'Gauls forward in the centre, Africans on the wings, horse in the rear to ride round.', rows: ['N___CF__NN', 'FS_EGGE_SF', '__GGGGGG__'] },
+  ],
 };
 for (const army of Object.keys(FORMATIONS)) for (const f of FORMATIONS[army]) f.army = army;
 const LETTERS = {
@@ -33,6 +37,7 @@ const LETTERS = {
   JPN: { C: T.C, J: T.JM, R: T.RT, A: T.FA, G: T.GN },
   VIK: { C: T.C, H: T.VH, K: T.VC, A: T.VA, B: T.VB },
   ROM: { C: T.C, L: T.LG, X: T.AX, Q: T.EQ, S: T.SC },
+  CAR: { C: T.C, E: T.EL, N: T.NU, F: T.AF, S: T.SL, G: T.GA },
 };
 
 function deploy(board, side, formation, mirror) {
@@ -73,6 +78,7 @@ const ARMY = {
   JPN: { [T.C]: 1, [T.JM]: 4, [T.RT]: 5, [T.FA]: 2, [T.GN]: 7 },
   VIK: { [T.C]: 1, [T.VH]: 4, [T.VC]: 2, [T.VA]: 4, [T.VB]: 10 },
   ROM: { [T.C]: 1, [T.LG]: 8, [T.AX]: 6, [T.EQ]: 2, [T.SC]: 2 },
+  CAR: { [T.C]: 1, [T.EL]: 2, [T.NU]: 3, [T.AF]: 3, [T.SL]: 2, [T.GA]: 8 },
 };
 function checkArmy(board, side, army) {
   const got = {};
@@ -93,6 +99,7 @@ function terrainOk(t, q, side, zone, kind) {
   return !(kind === TER.MARSH && deployRow(r, side));
 }
 
+const OPEN_GROUND = new Set(['MON', 'CAR']); // armies that want room to ride: the Mongols, and Carthage with its elephants and Numidians
 // One tile for one side, by the test policy (a stand-in for a player's choice). The armies that stand and
 // fight on foot or shoot (England, the samurai, the Vikings) want woods or marsh on a flank; the Mongols
 // want a hill near the centre.
@@ -101,7 +108,7 @@ function terrainPick(t, side, rng, zone = 'mid', army = side === 0 ? 'ENG' : 'MO
   for (let tries = 0; tries < 50; tries++) {
     const r = 3 + Math.floor(rng() * 4);
     let c, kind;
-    if (army !== 'MON') { kind = rng() < 0.5 ? TER.WOODS : TER.MARSH; c = rng() < 0.5 ? Math.floor(rng() * 3) : 7 + Math.floor(rng() * 3); }
+    if (!OPEN_GROUND.has(army)) { kind = rng() < 0.5 ? TER.WOODS : TER.MARSH; c = rng() < 0.5 ? Math.floor(rng() * 3) : 7 + Math.floor(rng() * 3); }
     else { kind = rng() < 0.6 ? TER.HILL : TER.WOODS; c = 3 + Math.floor(rng() * 4); }
     if (!t[sq(r, c)]) { t[sq(r, c)] = kind; return sq(r, c); }
   }
@@ -113,7 +120,7 @@ function ownPick(t, side, rng, army) {
   const rel = (k) => (side === 0 ? k : 9 - k); // row counted from the side's own back edge
   for (let tries = 0; tries < 50; tries++) {
     let r, c, kind;
-    if (army !== 'MON') {
+    if (!OPEN_GROUND.has(army)) {
       if (rng() < 0.5) { kind = TER.WOODS; r = rel(2 + Math.floor(rng() * 3)); c = rng() < 0.5 ? Math.floor(rng() * 2) : 8 + Math.floor(rng() * 2); }
       else { kind = TER.HILL; r = rel(1 + Math.floor(rng() * 2)); c = Math.floor(rng() * 10); }
     } else { kind = rng() < 0.6 ? TER.HILL : TER.WOODS; const x = Math.floor(rng() * 3); r = side === 1 ? 5 + x : 4 - x; c = 2 + Math.floor(rng() * 6); }

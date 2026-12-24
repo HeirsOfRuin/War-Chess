@@ -31,7 +31,7 @@ function evaluate(s, rules) {
     if (sd === 0) v0 += val; else v1 += val;
     let pos = 0;
     const r = rowOf(q), c = colOf(q), adv = sd === 0 ? r : 9 - r;
-    if (ty === T.BM || ty === T.LI || ty === T.GN || ty === T.VB || ty === T.AX) pos += adv * 4;
+    if (ty === T.BM || ty === T.LI || ty === T.GN || ty === T.VB || ty === T.AX || ty === T.GA) pos += adv * 4;
     if (ty !== T.C) pos += (4.5 - Math.abs(4.5 - c)) * 2; // mild pull to the centre files
     // pressure on the enemy commander
     const ec = cmd[1 - sd];

@@ -91,6 +91,7 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
   <defs>
     <radialGradient id="enamelE" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#b23a2c"/><stop offset=".7" stop-color="#8f2a20"/><stop offset="1" stop-color="#6e1d16"/></radialGradient>
     <radialGradient id="enamelJ" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3a332d"/><stop offset=".7" stop-color="#221d19"/><stop offset="1" stop-color="#14110e"/></radialGradient>
+    <radialGradient id="enamelC" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3f9a94"/><stop offset=".7" stop-color="#1f6f6b"/><stop offset="1" stop-color="#114845"/></radialGradient>
     <radialGradient id="enamelR" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#6a3a63"/><stop offset=".7" stop-color="#4a2546"/><stop offset="1" stop-color="#321830"/></radialGradient>
     <radialGradient id="enamelV" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3f5a49"/><stop offset=".7" stop-color="#2b4234"/><stop offset="1" stop-color="#1c2d23"/></radialGradient>
     <radialGradient id="enamelM" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3563a0"/><stop offset=".7" stop-color="#24497a"/><stop offset="1" stop-color="#18355c"/></radialGradient>
@@ -197,6 +198,21 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
       </div>
     </div>
     <div class="units" id="unitsR"></div>
+  </section>
+
+  <section class="army" id="carthage">
+    <div class="army-head">
+      <div class="eyebrow">Carthage, Hannibal's army, 218–201 BC</div>
+      <h2>Punic coins and the stelae of Tanit</h2>
+      <p>Sea teal within a band of crescents and discs, the sign carved on Punic stelae. The date palm and the horse come from Carthage's coins. The Gauls carry their own long shield, painted in ochre. All of it is from memory and not yet checked.</p>
+      <div class="palette">
+        <span class="chip"><i style="background:#1f6f6b"></i>Sea teal</span>
+        <span class="chip"><i style="background:#f3ead2"></i>Ivory</span>
+        <span class="chip"><i style="background:#c9a24a"></i>Gold</span>
+        <span class="chip"><i style="background:#b5652c"></i>Gallic ochre</span>
+      </div>
+    </div>
+    <div class="units" id="unitsC"></div>
   </section>
 
   <div class="rule"></div>
@@ -496,10 +512,60 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
     },
   };
 
+  // Carthage, 218-201 BC: sea teal and ivory, the crescent and disc of Tanit's standards, after Punic coins and stelae.
+  const CA = {
+    C: () => { // a standard: crescent over disc on a ribboned staff
+      let s = `<path d="M50 99 V46" stroke="${DK}" stroke-width="6"/><path d="M50 99 V46" stroke="#7a5534" stroke-width="3.6"/>`;
+      s += `<path d="M50 62 C36 60 30 70 22 66 C28 78 40 74 50 70 Z M50 62 C64 60 70 70 78 66 C72 78 60 74 50 70 Z" fill="${PR}" stroke="${DK}" stroke-width="1.4"/>`;
+      s += `<circle cx="50" cy="38" r="15" fill="${GOLD}" stroke="${DK}" stroke-width="2.2"/><circle cx="50" cy="38" r="10.5" fill="none" stroke="${DK}" stroke-width="1" opacity=".6"/>`;
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; s += `<path d="M50 38 L${(50 + Math.cos(a) * 9).toFixed(1)} ${(38 + Math.sin(a) * 9).toFixed(1)}" stroke="${DK}" stroke-width="1.2" opacity=".65"/>`; }
+      return s + `<path d="M18 8 C20 36 80 36 82 8 C74 24 26 24 18 8 Z" fill="${IV}" stroke="${DK}" stroke-width="2"/>`;
+    },
+    EL: () => { // an African elephant's head, ears spread
+      let s = '';
+      for (const k of [-1, 1]) { const X = (v) => 50 + k * v;
+        s += `<path d="M${X(12)} 24 C${X(26)} 6 ${X(48)} 14 ${X(48)} 36 C${X(48)} 56 ${X(34)} 72 ${X(22)} 70 C${X(18)} 60 ${X(14)} 50 ${X(12)} 24 Z" fill="#8b8a86" stroke="${DK}" stroke-width="2.2"/>`;
+        s += `<path d="M${X(20)} 28 C${X(30)} 20 ${X(41)} 26 ${X(40)} 38 C${X(39)} 50 ${X(32)} 58 ${X(25)} 60" fill="none" stroke="#5f5e5b" stroke-width="2"/>`;
+        s += `<path d="M${X(11)} 58 C${X(18)} 74 ${X(30)} 80 ${X(37)} 72 C${X(32)} 90 ${X(14)} 86 ${X(6)} 66 Z" fill="${IV}" stroke="${DK}" stroke-width="1.6"/>`; }
+      s += `<path d="M32 26 C34 8 66 8 68 26 C70 44 62 56 59 66 C57 80 60 90 66 94 C58 100 46 98 43 84 C41 74 42 66 40 62 C36 52 30 44 32 26 Z" fill="#a3a19c" stroke="${DK}" stroke-width="2.2"/>`;
+      for (const y of [64, 71, 78, 85]) s += `<path d="M43 ${y} q7 4 14 0" stroke="#6d6b67" stroke-width="1.6" fill="none"/>`;
+      s += `<path d="M34 20 C40 8 60 8 66 20 L58 34 L50 28 L42 34 Z" fill="${PR}" stroke="${DK}" stroke-width="1.4"/><circle cx="50" cy="20" r="3.4" fill="${GOLD}" stroke="${DK}" stroke-width="1"/>`;
+      return s + `<circle cx="40" cy="42" r="2.4" fill="${DK}"/><circle cx="60" cy="42" r="2.4" fill="${DK}"/>`;
+    },
+    NU: () => { // a small horse with no bridle, only a neck rope, and two javelins
+      let s = '';
+      for (const d of [0, 11]) s += `<path d="M${10 + d} 92 L${66 + d} 6" stroke="${DK}" stroke-width="4.4"/><path d="M${10 + d} 92 L${66 + d} 6" stroke="${IV}" stroke-width="2.4"/><path d="M${61 + d} 9 L${71 + d} -3 L${70 + d} 13 Z" fill="${SV2}" stroke="${DK}" stroke-width="1"/>`;
+      s += `<path d="M30 97 C28 78 32 62 40 50 C36 42 36 30 42 22 L46 12 L51 22 C60 24 70 32 78 46 C83 55 80 62 74 63 C68 64 62 58 58 55 C57 70 62 84 66 97 Z" fill="#b98a58" stroke="${DK}" stroke-width="2.2"/>`;
+      s += `<path d="M42 20 C32 32 30 48 24 60 C28 62 32 58 34 56 C30 66 28 76 24 84 C32 82 38 64 41 52 C38 42 38 30 42 20 Z" fill="#4a2f1c" stroke="${DK}" stroke-width="1"/>`;
+      s += `<path d="M34 76 C42 82 52 82 60 76" stroke="${DK}" stroke-width="5.4" fill="none"/><path d="M34 76 C42 82 52 82 60 76" stroke="${GOLD}" stroke-width="3" fill="none"/>`;
+      return s + `<circle cx="57" cy="38" r="2.4" fill="${DK}"/><path d="M70 57 L78 54" stroke="${DK}" stroke-width="1.6"/><circle cx="75" cy="49" r="1.6" fill="${DK}"/>`;
+    },
+    AF: () => { // a round shield with a date palm, as on Punic coins, and a spear
+      let s = `<path d="M22 98 L78 2" stroke="${DK}" stroke-width="5"/><path d="M22 98 L78 2" stroke="#7a5534" stroke-width="3"/><path d="M71 6 L84 -6 L81 14 Z" fill="${SV2}" stroke="${DK}" stroke-width="1"/>`;
+      s += `<circle cx="48" cy="54" r="34" fill="${IV}" stroke="${DK}" stroke-width="2.4"/><circle cx="48" cy="54" r="30.5" fill="none" stroke="${BZ}" stroke-width="3"/>`;
+      s += `<path d="M46 78 C47 66 47 56 48 44" stroke="#7a5534" stroke-width="5" fill="none"/><path d="M36 79 H60" stroke="#7a5534" stroke-width="3"/>`;
+      for (const [x, y, u, v] of [[24, 50, 32, 36], [28, 36, 38, 30], [48, 28, 46, 34], [68, 36, 58, 30], [72, 50, 64, 36]]) s += `<path d="M48 45 Q${u} ${v} ${x} ${y} Q${(u + 48) / 2} ${v + 10} 48 45 Z" fill="#4f7a3a" stroke="${DK}" stroke-width="1"/>`;
+      return s + `<circle cx="43" cy="49" r="2.6" fill="${PR}"/><circle cx="53" cy="49" r="2.6" fill="${PR}"/>`;
+    },
+    SL: () => { // a loaded sling and lead shot
+      let s = `<path d="M24 6 C10 40 20 66 40 74 M34 4 C46 30 74 40 60 74" stroke="${DK}" stroke-width="5" fill="none"/><path d="M24 6 C10 40 20 66 40 74 M34 4 C46 30 74 40 60 74" stroke="#c9a878" stroke-width="2.8" fill="none"/>`;
+      s += `<path d="M24 6 q-8 6 -4 12 q6 -2 6 -10" fill="none" stroke="#c9a878" stroke-width="2.6"/>`;
+      s += `<path d="M34 70 C36 92 64 92 66 70 C58 76 42 76 34 70 Z" fill="#8a5a36" stroke="${DK}" stroke-width="2"/><ellipse cx="50" cy="70" rx="12" ry="8" fill="#9aa0a3" stroke="${DK}" stroke-width="1.8"/><ellipse cx="47" cy="67.5" rx="4" ry="2" fill="#fff" opacity=".6"/>`;
+      for (const [x, y] of [[76, 20], [84, 36], [70, 32]]) s += `<ellipse cx="${x}" cy="${y}" rx="8" ry="4.8" transform="rotate(-28 ${x} ${y})" fill="#9aa0a3" stroke="${DK}" stroke-width="1.6"/>`;
+      return s;
+    },
+    GA: () => { // the long oval Gallic shield with its spine and boss, a long sword behind
+      let s = `<path d="M22 10 L78 90" stroke="${DK}" stroke-width="8"/><path d="M27 17 L78 90" stroke="${SV2}" stroke-width="5"/><path d="M34 14 L20 24" stroke="${GOLD}" stroke-width="4"/>`;
+      s += `<path d="M50 6 C70 6 76 28 76 50 C76 72 70 94 50 94 C30 94 24 72 24 50 C24 28 30 6 50 6 Z" fill="#b5652c" stroke="${DK}" stroke-width="2.4"/><path d="M50 10 C66 10 72 30 72 50 C72 70 66 90 50 90 C34 90 28 70 28 50 C28 30 34 10 50 10 Z" fill="none" stroke="${IV}" stroke-width="1.6"/>`;
+      s += `<path d="M36 30 C36 20 48 20 48 28 C48 34 40 34 41 29 M64 30 C64 20 52 20 52 28 C52 34 60 34 59 29 M36 70 C36 80 48 80 48 72 C48 66 40 66 41 71 M64 70 C64 80 52 80 52 72 C52 66 60 66 59 71" fill="none" stroke="${IV}" stroke-width="2.2"/>`;
+      return s + `<path d="M50 14 C53 34 53 66 50 86 C47 66 47 34 50 14 Z" fill="#7a5534" stroke="${DK}" stroke-width="1.2"/><ellipse cx="50" cy="50" rx="13" ry="8" fill="${SV2}" stroke="${DK}" stroke-width="1.8"/><path d="M40 48 Q50 43 60 48" stroke="#fff" stroke-width="1.6" fill="none" opacity=".7"/>`;
+    },
+  };
+
   // ---------- the badge ----------
   function ornamentRing(side) {
     let s = '';
-    const n = side === 'E' ? 16 : side === 'J' ? 12 : side === 'V' ? 10 : side === 'R' ? 18 : 14, R = 41.5;
+    const n = side === 'E' ? 16 : side === 'J' ? 12 : side === 'V' ? 10 : side === 'R' ? 18 : side === 'C' ? 12 : 14, R = 41.5;
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2 - Math.PI / 2, x = 50 + Math.cos(a) * R, y = 50 + Math.sin(a) * R, deg = a * 180 / Math.PI + 90;
       if (side === 'E') { // quatrefoil
@@ -507,6 +573,8 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
           [[0, -1.6], [1.6, 0], [0, 1.6], [-1.6, 0]].map(([dx, dy]) => `<circle cx="${dx}" cy="${dy}" r="1.45" fill="${HI}"/>`).join('') + `<circle r=".8" fill="#5a1712"/></g>`;
       } else if (side === 'R') { // a laurel leaf, pointing round the ring
         s += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(deg + 90).toFixed(1)})"><path d="M-3.4 0 C-1.6 -1.8 1.6 -1.8 3.4 0 C1.6 1.8 -1.6 1.8 -3.4 0 Z" fill="${HI}"/><path d="M-3 0 H3" stroke="#2a1428" stroke-width=".5"/></g>`;
+      } else if (side === 'C') { // crescent and disc
+        s += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(1)})"><path d="M-3.4 -2.4 C-3 1.6 3 1.6 3.4 -2.4 C2 -.4 -2 -.4 -3.4 -2.4 Z" fill="${HI}"/><circle cy="2.2" r="1.3" fill="${HI}"/></g>`;
       } else if (side === 'V') { // a small interlaced knot, a ring through a loop
         s += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(1)})"><path d="M-3 0 C-3 -3 3 -3 3 0 C3 3 -3 3 -3 0 Z M0 -3.2 C2.6 -3.2 2.6 3.2 0 3.2 C-2.6 3.2 -2.6 -3.2 0 -3.2 Z" fill="none" stroke="${HI}" stroke-width="1.1"/></g>`;
       } else if (side === 'J') { // a small tomoe, Hachiman's comma
@@ -518,8 +586,8 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
     return s;
   }
   function badge(side, key) {
-    const field = `url(#enamel${side})`, band = { E: '#5a1712', M: '#122746', J: '#3a2a1c', V: '#3b2a1a', R: '#2a1428' }[side];
-    const em = { E, M, J, V, R: RO }[side][key]();
+    const field = `url(#enamel${side})`, band = { E: '#5a1712', M: '#122746', J: '#3a2a1c', V: '#3b2a1a', R: '#2a1428', C: '#0c3a3a' }[side];
+    const em = { E, M, J, V, R: RO, C: CA }[side][key]();
     return `<circle cx="50" cy="51.5" r="48" fill="#000" opacity=".22"/>
       <circle cx="50" cy="50" r="48" fill="${GOLD}"/><circle cx="50" cy="50" r="46.2" fill="${band}"/>
       ${ornamentRing(side)}
@@ -545,6 +613,9 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
     R: [['C', 'Commander', 'The aquila, the legion’s gold eagle, over a laurel wreath.'], ['LG', 'Legionaries', 'The curved scutum, painted with wings and thunderbolts, and a pilum. Throws it once a game, up to 2.'],
         ['AX', 'Auxilia', 'The auxiliary’s flat oval shield and spear.'], ['EQ', 'Cavalry', 'A cavalry horse in a bronze chamfron with a red plume.'],
         ['SC', 'Scorpions', 'The scorpio, a bolt-shooter with two torsion springs. Shoots 5.']],
+    C: [['C', 'Commander', 'A standard with the crescent and disc, as on Punic stelae.'], ['EL', 'Elephants', 'An African elephant’s head, ears spread, in a red headcloth. Breaks a formed line; panics when shot.'],
+        ['NU', 'Numidians', 'A small horse ridden without a bridle, only a neck rope, and two javelins.'], ['AF', 'African spearmen', 'A round shield with the date palm of Punic coins, and a spear.'],
+        ['SL', 'Slingers', 'A Balearic sling, loaded, with lead shot. Shoots 3.'], ['GA', 'Gauls', 'The long oval shield with its spine and iron boss, a long sword behind.']],
   };
 
   // ---------- terrain, in ink ----------
@@ -633,11 +704,11 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
   // register badges as symbols, so the board and the sheet share one drawing
   const defs = document.getElementById('symbols');
   let sym = '';
-  for (const side of ['E', 'M', 'J', 'V', 'R']) for (const [k] of UNITS[side]) sym += `<symbol id="b-${side}-${k}" viewBox="0 0 100 100">${badge(side, k)}</symbol>`;
+  for (const side of ['E', 'M', 'J', 'V', 'R', 'C']) for (const [k] of UNITS[side]) sym += `<symbol id="b-${side}-${k}" viewBox="0 0 100 100">${badge(side, k)}</symbol>`;
   defs.innerHTML = sym;
   const use = (side, k, cls, label) => `<svg class="${cls}" viewBox="0 0 100 100" role="img" aria-label="${label}"><use href="#b-${side}-${k}"/></svg>`;
 
-  for (const side of ['E', 'M', 'J', 'V', 'R']) {
+  for (const side of ['E', 'M', 'J', 'V', 'R', 'C']) {
     document.getElementById('units' + side).innerHTML = UNITS[side].map(([k, name, note]) =>
       `<div class="unit">${use(side, k, 'big', name)}<h3>${name}</h3><p>${note}</p><div class="small">${use(side, k, '', name + ' at board size')}<span>at board size</span></div></div>`).join('');
   }

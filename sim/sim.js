@@ -35,6 +35,7 @@ function playGame(seed, depth, rules) {
       else { stats.by[att] = (stats.by[att] || 0) + 1; stats.lost[vic] = (stats.lost[vic] || 0) + 1; }
     }
     if (s.struck) stats.struck++;
+    if (s.panic) { stats.panics = (stats.panics || 0) + 1; stats.trampled = (stats.trampled || 0) + s.panic.trampled.length; }
   }
   return { seed, first, winner: s.winner, reason: s.reason, plies: s.ply, left: [R.armyValue(s.b, 0), R.armyValue(s.b, 1)], stats };
 }
