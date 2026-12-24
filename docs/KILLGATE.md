@@ -874,3 +874,13 @@ Carthage goes from 10-15% (round 32, old roster) to 43% v Rome and v England wit
 each other's error, so the choice between them is a lean, not a proof. For the samurai the shorter bow evens Rome (48%), which a
 fourth rider removed did not (78%); against England it goes past even (37%), and the Vikings still lose to both (72%).
 None of this is adopted: the standard armies are unchanged.
+
+### Round 35: the two proposed fixes against the rest
+Same rules as round 34. Carthage with 3 slingers, 3 Africans, 5 Gauls, charge 4, slings 4; the samurai with four riders and `jmRange: 2`.
+
+| Battle | First side wins | Second side wins | Draw |
+|---|---|---|---|
+| CAR (3 slingers) v JPN (shorter bow) | Carthage 63% ±12 | Samurai 33% ±12 | 3% ±5 |
+| JPN (shorter bow) v MON | Samurai 48% ±13 | Mongols 52% ±13 | 0% ±0 |
+| CAR (3 slingers) v VIK | Carthage 63% ±12 | Vikings 37% ±12 | 0% ±0 |
+| CAR (3 slingers) v MON | Carthage 68% ±12 | Mongols 32% ±12 | 0% ±0 |
