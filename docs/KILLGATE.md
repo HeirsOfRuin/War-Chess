@@ -923,3 +923,60 @@ an arrow left, no enemy beside him). It acts only in England v the Vikings.
 
 About 3 shots a game are enough to move the battle 27 to 30 points. With both changes no Viking matchup is worse than 33% (the samurai)
 or better than 63% (the Mongols). Both adopted 2026-12-24 (`V04`).
+
+### Round 38: the Hussites (60 games a row, depth 2, V04)
+The army of `FRAME-hussites.md`, its rules as switches. Failure lines set beforehand: more than 20% of games undecided, fewer than 2
+wagon moves a game, fewer than 1 strike a game. "First" is the frame as agreed (crossbows 3, wagon value 4, 4 crossbowmen, 8 flailmen).
+"Boards": only a scorpion's bolt hurts a wagon. "Shelter": nor a man beside one. "Guns": wagons shoot into a shield wall. "Volley":
+two crossbowmen shoot into one. Every row from "no chain" to "no boards" has boards and crossbows at 4.
+
+| Version | Against | Hussites win | They lose | Undecided | Wagon moves | Strikes |
+|---|---|---|---|---|---|---|
+| first | ENG | 7% ±6 | 93% ±6 | 0% ±0 | 13.6 | 0.8 |
+| first | MON | 13% ±9 | 83% ±9 | 3% ±5 | 7.8 | 0.5 |
+| boards | ENG | 13% ±9 | 85% ±9 | 2% ±3 | 11.1 | 1.4 |
+| boards | MON | 22% ±10 | 73% ±11 | 5% ±6 | 6.3 | 0.6 |
+| boards | ROM | 13% ±9 | 82% ±10 | 5% ±6 | 13.0 | 1.7 |
+| boards, shelter | ENG | 22% ±10 | 47% ±13 | 32% ±12 | 12.2 | 1.8 |
+| boards, shelter | MON | 28% ±11 | 67% ±12 | 5% ±6 | 4.8 | 0.5 |
+| boards, shelter | ROM | 13% ±9 | 75% ±11 | 12% ±8 | 14.5 | 1.9 |
+| boards, crossbows 4 | ENG | 47% ±13 | 38% ±12 | 15% ±9 | 9.9 | 1.2 |
+| boards, crossbows 4 | ROM | 45% ±13 | 48% ±13 | 7% ±6 | 12.1 | 1.6 |
+| boards, crossbows 4 | MON | 45% ±13 | 52% ±13 | 3% ±5 | 5.8 | 0.4 |
+| boards, crossbows 4 | VIK | 13% ±9 | 83% ±9 | 3% ±5 | 6.5 | 1.6 |
+| boards, crossbows 4 | CAR | 23% ±11 | 77% ±11 | 0% ±0 | 5.7 | 1.4 |
+| boards, crossbows 4 | JPN | 38% ±12 | 53% ±13 | 8% ±7 | 6.3 | 1.6 |
+| no chain | ENG | 50% ±13 | 47% ±13 | 3% ±5 | 22.1 | 1.5 |
+| no chain | MON | 35% ±12 | 60% ±12 | 5% ±6 | 12.0 | 1.0 |
+| no strike | ENG | 43% ±13 | 53% ±13 | 3% ±5 | 9.8 | 0.0 |
+| no strike | MON | 20% ±10 | 78% ±10 | 2% ±3 | 5.2 | 0.0 |
+| no roll | ENG | 53% ±13 | 27% ±11 | 20% ±10 | 8.3 | 1.0 |
+| no roll | MON | 53% ±13 | 43% ±13 | 3% ±5 | 4.2 | 0.4 |
+| no boards | ENG | 27% ±11 | 70% ±12 | 3% ±5 | 11.4 | 0.6 |
+| no boards | MON | 27% ±11 | 73% ±11 | 0% ±0 | 6.9 | 0.6 |
+| guns | VIK | 8% ±7 | 80% ±10 | 12% ±8 | 8.5 | 1.9 |
+| guns, wagon 3, 5 crossbows, 9 flails | VIK | 23% ±11 | 70% ±12 | 7% ±6 | 6.5 | 1.8 |
+| guns, wagon 3, 5 crossbows, 9 flails | CAR | 42% ±12 | 48% ±13 | 10% ±8 | 7.1 | 1.3 |
+| guns, wagon 3, 5 crossbows, 9 flails | JPN | 73% ±11 | 22% ±10 | 5% ±6 | 7.1 | 1.8 |
+| guns, wagon 3, 5 crossbows, 9 flails | ENG | 57% ±13 | 33% ±12 | 10% ±8 | 8.5 | 0.8 |
+| guns, wagon 3, 5 crossbows, 9 flails | ROM | 62% ±12 | 30% ±12 | 8% ±7 | 10.7 | 1.4 |
+| guns, wagon 3, 5 crossbows, 9 flails | MON | 58% ±12 | 42% ±12 | 0% ±0 | 3.6 | 0.6 |
+| volley, 5 crossbows, 9 flails | VIK | 45% ±13 | 45% ±13 | 10% ±8 | 6.3 | 1.5 |
+| volley, 4 crossbows, 12 flails | VIK | 20% ±10 | 62% ±12 | 18% ±10 | 6.2 | 1.9 |
+| volley, 4 crossbows, 12 flails | JPN | 48% ±13 | 42% ±12 | 10% ±8 | 7.0 | 1.4 |
+| volley, 4 crossbows, 12 flails | CAR | 20% ±10 | 73% ±11 | 7% ±6 | 7.8 | 1.5 |
+| volley, 4 crossbows, 12 flails | ROM | 45% ±13 | 48% ±13 | 7% ±6 | 10.5 | 1.4 |
+| volley, 4 crossbows, 12 flails | ENG | 58% ±12 | 33% ±12 | 8% ±7 | 8.9 | 1.2 |
+| volley, 4 crossbows, 12 flails | MON | 45% ±13 | 52% ±13 | 3% ±5 | 5.0 | 0.6 |
+
+- **The frame as agreed failed, but not by stalling.** The wagons were shot apart from beyond their own reach: about half were gone by ply 40-80.
+- **Boards and crossbows at 4** brought England, Rome and the Mongols level. Shelter was dropped: 32% of games v England undecided.
+- **Guns** did nothing alone (8% v 13%) and were deleted with shelter.
+- **Kept: boards, crossbows 4, volley, wagon value 3, 5 crossbowmen, 9 flailmen.** Win rates 42-62%, except the samurai at 73%. Only the
+  Viking row was run with the volley and without the guns; the other five come from the "guns" rows, where neither rule can act (only the
+  Vikings have a shield wall).
+- Boards and the strike earn their place (without the strike, 20% v the Mongols against 45%). The chain is unproven: 50% v England and 35% v
+  the Mongols without it, both inside the error. The roll shows no gain (53% and 53% without it).
+- The strike is under the 1-a-game line v the Mongols (0.6) and England (0.8), yet removing it cost 25 points v the Mongols: the line was a poor test.
+
+**Open:** Hussites 73% ±11 v the samurai. With 4 crossbowmen and 12 flailmen that is 48%, but Carthage (20%) and the Vikings (20%) go wrong.

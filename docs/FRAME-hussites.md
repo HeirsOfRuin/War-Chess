@@ -1,7 +1,12 @@
 # Frame: the Hussites, about 1420-1434
 
-Status: **framed 2026-12-24, nothing built.** The seventh army. The author: "While that runs, start framing the Hussites
-as the next army." Everything below is a proposal; no number has been measured.
+Status: **rules built and measured 2026-12-24 (KILLGATE round 38); no art, not on the page.** The seventh army.
+
+**What the numbers changed** (this wins over the text below): only a scorpion's bolt hurts a wagon; crossbowmen shoot 4; two crossbowmen
+who could both shoot a man in a shield wall may do so; the wagon is worth 3; the army is a Commander, 4 wagons, 9 flailmen, 5 crossbowmen
+and 2 horse (12 + 9 + 15 + 6 = 42). No field guns.
+ The author: "While that runs, start framing the Hussites
+as the next army." Everything below is the proposal as first written.
 
 ## Why them
 Six armies fight by closing, by shooting, or by riding. None builds a place and makes the enemy come to it. The

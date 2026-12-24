@@ -30,8 +30,8 @@ const FORMATIONS = {
     { name: 'The bow at Cannae', note: 'Gauls forward in the centre, Africans on the wings, horse in the rear to ride round.', rows: ['N___CS__NN', 'FS_E__E_SF', '__GGFGGG__'] },
   ],
   HUS: [
-    { name: 'The fort', note: 'Four wagons chained across the centre, flailmen packed behind them, crossbows over their shoulders.', rows: ['_H_XC_X_H_', '_FXFFFFXF_', '__FWWWWF__'] },
-    { name: 'The road', note: 'Wagons in a column on one side, as on the march; horse on the other.', rows: ['_FWXCXF___', '_FWXF_XHH_', '_FWWFFF___'] },
+    { name: 'The fort', note: 'Four wagons chained across the centre, flailmen packed behind them, crossbows over their shoulders.', rows: ['_H_XCXX_H_', '_FXFFFFXF_', '_FFWWWWF__'] },
+    { name: 'The road', note: 'Wagons in a column on one side, as on the march; horse on the other.', rows: ['_FWXCXF___', '_FWXFXXHH_', '_FWWFFFF__'] },
   ],
 };
 for (const army of Object.keys(FORMATIONS)) for (const f of FORMATIONS[army]) f.army = army;
@@ -84,7 +84,7 @@ const ARMY = {
   VIK: { [T.C]: 1, [T.VH]: 4, [T.VC]: 2, [T.VA]: 4, [T.VB]: 10 },
   ROM: { [T.C]: 1, [T.LG]: 8, [T.AX]: 6, [T.EQ]: 2, [T.SC]: 2 },
   CAR: { [T.C]: 1, [T.EL]: 2, [T.NU]: 3, [T.AF]: 3, [T.SL]: 3, [T.GA]: 5 },
-  HUS: { [T.C]: 1, [T.WW]: 4, [T.FL]: 8, [T.XB]: 4, [T.HH]: 2 },
+  HUS: { [T.C]: 1, [T.WW]: 4, [T.FL]: 9, [T.XB]: 5, [T.HH]: 2 },
 };
 function checkArmy(board, side, army) {
   const got = {};

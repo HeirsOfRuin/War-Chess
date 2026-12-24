@@ -7,7 +7,7 @@
 const W = 10, SQ = 100;
 const T = { C: 1, LB: 2, MA: 3, HK: 4, BM: 5, KS: 6, HA: 7, HL: 8, LI: 9, JM: 10, RT: 11, FA: 12, GN: 13, VH: 14, VC: 15, VA: 16, VB: 17, LG: 18, AX: 19, EQ: 20, SC: 21, EL: 22, NU: 23, AF: 24, SL: 25, GA: 26, WW: 27, FL: 28, XB: 29, HH: 30 };
 const NAME = ['', 'Commander', 'Longbowmen', 'Men-at-arms', 'Household knights', 'Billmen', 'Keshig', 'Horse archers', 'Heavy lancers', 'Levied infantry', 'Mounted warriors', 'Retainers', 'Foot archers', 'Followers', 'Hirdmen', 'Champions', 'Bowmen', 'Bondi', 'Legionaries', 'Auxilia', 'Cavalry', 'Scorpions', 'Elephants', 'Numidians', 'African spearmen', 'Slingers', 'Gauls', 'War wagons', 'Flailmen', 'Crossbowmen', 'Hussite horse'];
-const VALUE = [0, 0, 3, 3, 3, 1, 7, 3.5, 4.5, 1, 4, 2.5, 3, 1, 3, 4, 3, 1, 2.5, 1, 3, 5, 5, 3, 3, 3, 1, 4, 1, 3, 3];
+const VALUE = [0, 0, 3, 3, 3, 1, 7, 3.5, 4.5, 1, 4, 2.5, 3, 1, 3, 4, 3, 1, 2.5, 1, 3, 5, 5, 3, 3, 3, 1, 3, 1, 3, 3];
 const CAVALRY = new Set([T.HK, T.KS, T.HA, T.HL, T.JM, T.EQ, T.NU, T.HH]); // elephants are not cavalry: formed foot does not stop them
 const TER = { NONE: 0, WOODS: 1, MARSH: 2, HILL: 3, PIT: 4, WALL: 5, RIVER: 6, FORD: 7, DITCH: 8 };
 const DIR8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
@@ -25,7 +25,7 @@ const typeOf = (p) => p & 31, sideOf = (p) => p >> 5;
 const V02 = { counter: 'BM', fireOverFriends: true, lbRange: 4 };
 const V03 = { fireOverFriends: true, lbRange: 4, wounds: true, shootCommander: false, formedFoot: true, advance: 3, lancer: 'ride', lancerCharge: 3, boltsPierce: true, hillTempo: 3 }; // formed foot replaces set bills
 // The standard since 2026-12-24: quivers for all, scorpions' bolts for good, and the round 34 numbers for the samurai and Carthage.
-const V04 = { ...V03, quiver: 3, quiverFor: 'all', refillBy: 'cmd', scRefill: false, jmRange: 2, slRange: 4, elCharge: 4, volley: true, vaRange: 3 }; // volley and the Vikings' longer bow: round 37
+const V04 = { ...V03, quiver: 3, quiverFor: 'all', refillBy: 'cmd', scRefill: false, jmRange: 2, slRange: 4, elCharge: 4, volley: true, vaRange: 3, xbRange: 4, wagonBoards: true, volleyXb: true }; // volley and the Vikings' longer bow: round 37; the last three are the Hussites': round 38
 const DEFAULT_RULES = {
   lbRange: 3, haRange: 2, hillBonus: 1,
   haStepAfterShot: true,
@@ -70,10 +70,8 @@ const DEFAULT_RULES = {
   xbRange: 3,           // Hussites: crossbowmen's shooting range
   wagonChain: true,     // Hussites: cavalry can't take a wagon with another wagon beside it on its row or column
   wagonStrike: true,    // Hussites: a flailman next to a wagon may take an enemy next to him without leaving his square
-  wagonBoards: false,   // Hussites: arrows, stones and pila don't hurt a wagon; only a scorpion's bolt does (under test, round 38)
-  wagonShelter: false,  // Hussites: a man with a wagon beside him on his row or column can't be shot, except by a scorpion (under test, round 38)
-  volleyXb: false,      // Hussites: the volley rule for crossbowmen too (needs `volley`; under test, round 38)
-  wagonGuns: false,     // Hussites: the handguns in a wagon wound a man in a shield wall (under test, round 38)
+  wagonBoards: false,   // Hussites: arrows, stones and pila don't hurt a wagon; only a scorpion's bolt does (round 38)
+  volleyXb: false,      // Hussites: the volley rule for crossbowmen too (needs `volley`; round 38)
   wagonRoll: true,      // Hussites: 2 or 3 wagons side by side on a row roll forward as one move (needs `advance`)
   volley: false,        // England: a longbow shot goes into a shield wall if a second longbowman could shoot the same man (round 37)
   boltsPierce: false,   // Rome: a scorpion's bolt wounds a man in a shield wall; false: the wall stops it too
@@ -205,18 +203,12 @@ function covered(s, q, rules) {
   if (!rules.volley || !shielded(s, q, rules) || s.t[q] === TER.WOODS) return false;
   const side = 1 - sideOf(s.b[q]), a = volleyOn(s, -1, q, side, rules); return a >= 0 && volleyOn(s, a, q, side, rules) >= 0;
 }
-// Behind boards: a war wagon (`wagonBoards`), or a man on foot or horseback with a wagon of his own beside him on his row or
-// column (`wagonShelter`). Only a scorpion's bolt gets through.
-function boarded(s, q, rules) {
-  const p = s.b[q]; if (!p || armyOf(rules, sideOf(p)) !== 'HUS') return false;
-  if (typeOf(p) === T.WW) return !!rules.wagonBoards;
-  if (!rules.wagonShelter) return false;
-  const r = rowOf(q), c = colOf(q); return DIR4.some(([dr, dc]) => onBoard(r + dr, c + dc) && s.b[sq(r + dr, c + dc)] === T.WW + SIDE * sideOf(p));
-}
+// Behind boards: a war wagon. Only a scorpion's bolt gets through.
+const boarded = (s, q, rules) => !!rules.wagonBoards && typeOf(s.b[q]) === T.WW;
 // Squares an archer at `from` can shoot: straight line, clear path, no woods or wall on the path or
 // target, not a man in a shield wall (unless `boltsPierce` and the shooter is a scorpion, or a `volley`). With `field`, every square the line reaches goes in `out`.
 function shotTargets(s, from, side, range, out, rules, field) {
-  const r = rowOf(from), c = colOf(from), bolt = rules.boltsPierce && typeOf(s.b[from]) === T.SC, gun = rules.wagonGuns && typeOf(s.b[from]) === T.WW, bow = rules.volley && volleys(s.b[from], rules);
+  const r = rowOf(from), c = colOf(from), bolt = rules.boltsPierce && typeOf(s.b[from]) === T.SC, bow = rules.volley && volleys(s.b[from], rules);
   for (const [dr, dc] of DIR8) {
     for (let k = 1; k <= range; k++) {
       const rr = r + dr * k, cc = c + dc * k;
@@ -224,7 +216,7 @@ function shotTargets(s, from, side, range, out, rules, field) {
       const q = sq(rr, cc);
       if (s.t[q] === TER.WOODS || s.t[q] === TER.WALL) break;
       const p = s.b[q];
-      if (p) { if (sideOf(p) !== side) { if ((bolt || !boarded(s, q, rules)) && (bolt || gun || !shielded(s, q, rules) || (bow && volleyOn(s, from, q, side, rules) >= 0)) && (rules.shootCommander !== false || typeOf(p) !== T.C)) out.push(q); break; } if (!rules.fireOverFriends) break; }
+      if (p) { if (sideOf(p) !== side) { if ((bolt || !boarded(s, q, rules)) && (bolt || !shielded(s, q, rules) || (bow && volleyOn(s, from, q, side, rules) >= 0)) && (rules.shootCommander !== false || typeOf(p) !== T.C)) out.push(q); break; } if (!rules.fireOverFriends) break; }
       else if (field) out.push(q);
     }
   }
