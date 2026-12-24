@@ -72,6 +72,7 @@ const DEFAULT_RULES = {
   wagonStrike: true,    // Hussites: a flailman next to a wagon may take an enemy next to him without leaving his square
   wagonBoards: false,   // Hussites: arrows, stones and pila don't hurt a wagon; only a scorpion's bolt does (under test, round 38)
   wagonShelter: false,  // Hussites: a man with a wagon beside him on his row or column can't be shot, except by a scorpion (under test, round 38)
+  volleyXb: false,      // Hussites: the volley rule for crossbowmen too (needs `volley`; under test, round 38)
   wagonGuns: false,     // Hussites: the handguns in a wagon wound a man in a shield wall (under test, round 38)
   wagonRoll: true,      // Hussites: 2 or 3 wagons side by side on a row roll forward as one move (needs `advance`)
   volley: false,        // England: a longbow shot goes into a shield wall if a second longbowman could shoot the same man (round 37)
@@ -187,13 +188,14 @@ function shielded(s, q, rules) {
 }
 // Volley: could a longbowman of `side`, other than the one at `from`, also shoot the man at q (in range, in line, an arrow
 // left, no enemy beside him)? Two archers dropping arrows on one man get past the shields.
-// Returns his square, or -1.
+// Returns his square, or -1. With `volleyXb` crossbowmen count too.
+const volleys = (p, rules) => typeOf(p) === T.LB || (rules.volleyXb && typeOf(p) === T.XB);
 function volleyOn(s, from, q, side, rules) {
   const r = rowOf(q), c = colOf(q);
-  for (const [dr, dc] of DIR8) for (let k = 1; k <= rules.lbRange + rules.hillBonus; k++) {
+  for (const [dr, dc] of DIR8) for (let k = 1; k <= Math.max(rules.lbRange, rules.volleyXb ? rules.xbRange : 0) + rules.hillBonus; k++) {
     const rr = r + dr * k, cc = c + dc * k; if (!onBoard(rr, cc)) break;
     const e = sq(rr, cc), p = s.b[e];
-    if (p) { if (sideOf(p) !== side) break; if (e !== from && typeOf(p) === T.LB && k <= rangeOf(s, e, rules) && !engaged(s, e, side)) return e; if (!rules.fireOverFriends) break; }
+    if (p) { if (sideOf(p) !== side) break; if (e !== from && volleys(p, rules) && k <= rangeOf(s, e, rules) && !engaged(s, e, side)) return e; if (!rules.fireOverFriends) break; }
     if (s.t[e] === TER.WOODS || s.t[e] === TER.WALL) break; // he may shoot out of woods, never through them
   }
   return -1;
@@ -214,7 +216,7 @@ function boarded(s, q, rules) {
 // Squares an archer at `from` can shoot: straight line, clear path, no woods or wall on the path or
 // target, not a man in a shield wall (unless `boltsPierce` and the shooter is a scorpion, or a `volley`). With `field`, every square the line reaches goes in `out`.
 function shotTargets(s, from, side, range, out, rules, field) {
-  const r = rowOf(from), c = colOf(from), bolt = rules.boltsPierce && typeOf(s.b[from]) === T.SC, gun = rules.wagonGuns && typeOf(s.b[from]) === T.WW, bow = rules.volley && typeOf(s.b[from]) === T.LB;
+  const r = rowOf(from), c = colOf(from), bolt = rules.boltsPierce && typeOf(s.b[from]) === T.SC, gun = rules.wagonGuns && typeOf(s.b[from]) === T.WW, bow = rules.volley && volleys(s.b[from], rules);
   for (const [dr, dc] of DIR8) {
     for (let k = 1; k <= range; k++) {
       const rr = r + dr * k, cc = c + dc * k;
