@@ -1,6 +1,6 @@
 // Builds the playtest page: play/page.html with the real rules engine, setup, bot and badge art inlined.
 // usage: node play/build.mjs   ->  dist/war-chess.html
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -32,4 +32,7 @@ for (const [k, v] of [['/*ENGINE*/', engine], ['/*ART*/', artJs], ['<!--DEFS-->'
 }
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist/war-chess.html'), page);
+// The 3D board's modules sit beside the page and load only when it is used.
+mkdirSync(join(root, 'dist/art3d/vendor'), { recursive: true });
+for (const f of ['table.js', 'kit.js', 'troops.js', 'ground.js', 'vendor/three.module.min.js', 'vendor/three-LICENSE']) copyFileSync(join(root, 'art3d', f), join(root, 'dist/art3d', f));
 console.log('dist/war-chess.html', (page.length / 1024).toFixed(0) + ' KB');

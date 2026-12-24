@@ -15,6 +15,10 @@ Mongols. Digital, played against an engine.
 
 | Date | Decision | The author's words |
 |---|---|---|
+| 2026-12-24 | The figures refined: narrow eyes in the shadow of the brow instead of beads; Rome's general in a plain cuirass with a sash, no moulded chest; tunics with folds and borders, laced boots, strap skirts, hooped and mail armour, draped cloaks. These hold for the four armies still to come | "the eyes look silly, the breastplate on the Roman commander looks like boobs, and I'd like armor or clothes to be a bit more refined" |
+| 2026-12-24 | The 3D look is approved and goes into the playtest page for Rome against Carthage, beside the flat board. Joints smoothed and the sling redrawn | "Yes, put the 3D board in with Rome and Carthage. It looks great! Though some slight polishing on the joints would likely be good. And the slingers sling looks ridiculous." |
+| 2026-12-24 | A second art style, so players can choose. Later: after this one is finished | "Once this one is done and figured out, I'd like to look at an alternative style, so players could choose which they preferred." |
+| 2026-12-24 | Test the balance of Carthage (round 30), and quivers of 3 for scorpions as well as archers (round 31). A switch (`quiverFor: 'all'`); no default changes until it is measured | "Begin testing balance of the new armies and the 3 quiver for the Scorpions as well" |
 | 2026-12-24 | The hill attacker has 40% more troops by default on the playtest page; equal armies stay a choice. After round 27 (holder's wins 50 to 67% with it and double turns) | "Yes, put +40% on the page and run both tests" |
 | 2026-12-24 | Carthage, Hannibal's army, as the sixth: the only army on the author's first list not yet built. Roster, envelopment, elephants that panic, and the art are taken on recommendation and the author's to change | "Also begin working on the next army" |
 | 2026-12-24 | The art goes to 3D: a detailed board, and stylized 3D tokens for troops, terrain and obstacles. Framed in `FRAME-art3d.md` with a sample to judge; not in the game until the look is approved | "frame out the concept and design for the a great upgrade to art. I want it to be 3D, with a detailed board with a stylized 3d token for terrain, troops, and obstacles" |
@@ -134,7 +138,8 @@ England gets pits instead. Pits at Crécy are from memory, not yet checked.
 **Quivers of 3 for every archer (under test, round 24).** Longbowmen, Viking bowmen, foot archers,
 mounted warriors and horse archers each carry 3 shots. An archer refills to 3 by ending a move
 (alone or in a line advance, not a step after a shot) beside its own Commander, and nowhere else.
-Empty, it moves but can't shoot. Scorpions have no quiver; a legionary still has its one pilum.
+Empty, it moves but can't shoot. Scorpions had no quiver in round 24; `quiverFor: 'all'` gives them one too, `'SC'`
+gives one to them alone (under test, round 31). A legionary still has its one pilum.
 
 **Quivers for horse archers only (round 4, superseded by the above).** Each horse archer carries a set number of shots
 (2 or 3 being measured). A shot spends one. It refills to full by ending a plain move in

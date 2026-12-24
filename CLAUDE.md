@@ -18,9 +18,10 @@
   terrain drawings sit between `// <pieces>` markers there; `npm run play` builds the
   playtest page (`play/page.html` -> `dist/war-chess.html`) with them and with the real
   `src/` rules and `sim/bot.js`. Never copy rules or art into the page by hand.
-- The 3D look sample is `art3d/` (`node art3d/build.mjs` -> `dist/art3d/`), framed in
-  `docs/FRAME-art3d.md`. It is not in the game until the author approves the look. Its figures
-  and ground are sculpted in code; `vendor/` is three.js 0.170 (MIT), unedited.
+- The 3D board is `art3d/table.js`, approved 2026-12-24 and framed in `docs/FRAME-art3d.md`. The
+  playtest page uses it for the armies in its `TROOPS` (Rome, Carthage); the rest play on the flat
+  board. It knows no rules: the page's `scene3()` tells it what to draw. `node art3d/build.mjs`
+  builds the look sample from the same file. Figures and ground are sculpted in code; `vendor/` is three.js 0.170 (MIT), unedited.
 - `src/setup.js` holds the formations and terrain placement for both the page and the
   sim. Moving it out of `sim/sim.js` replayed ten recorded games byte for byte.
 - Decisions go in the SPEC's dated table with the author's words quoted.

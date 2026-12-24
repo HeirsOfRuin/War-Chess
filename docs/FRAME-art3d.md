@@ -1,7 +1,8 @@
 # Frame: the 3D table (2026-12-24)
 
-Status: **proposed**, with a working sample of Rome and Carthage (`art3d/`, built by `node art3d/build.mjs` into
-`dist/art3d/`). Nothing here is in the playtest page yet.
+Status: **approved 2026-12-24, step 1 built**: the playtest page has the 3D board for Rome against Carthage, with a
+switch to the flat one. The author: "Yes, put the 3D board in with Rome and Carthage. It looks great!" The look
+sample (`node art3d/build.mjs` into `dist/art3d/`) draws with the same `art3d/table.js`.
 
 The author: "frame out the concept and design for the a great upgrade to art. I want it to be 3D, with a detailed
 board with a stylized 3d token for terrain, troops, and obstacles."
@@ -37,22 +38,31 @@ art, so the two versions are the same game.
 6. **Sculpted in code, no downloaded models.** Everything is built from simple shapes in `troops.js` and `ground.js`,
    so it stays in the repository, has no licences to track and is changed by editing a number.
 
+7. **No bead eyes and no moulded chests.** Eyes are narrow and lie in the shadow of the brow. The author on the first
+   figures: "the eyes look silly, the breastplate on the Roman commander looks like boobs".
+8. **Clothes are made, not coloured on.** A tunic has folds and a border, a boot has laces, armour has its hoops, rings
+   or straps. Joints share one round end, so an elbow or knee is a bend and not two parts touching.
+
 ## Known risks
 - **Hidden pieces.** At a low angle the front rank covers the second. The default angle and the plan view answer it;
   a game played only at the low angle would be hard to read.
-- **Phones.** The sample draws in about 60 calls and 230,000 triangles, shadows included. That should suit a recent
-  phone, but it has only been run on this machine's software renderer, never on a real phone.
-- **Size.** The 3D library adds about 700 KB to the page (now 154 KB).
+- **Phones.** The board draws in about 60 calls and 580,000 triangles, shadows included (230,000 before the figures
+  were refined). A recent phone should manage it, but it has only been run on this machine's software renderer, never on a real phone.
+- **Size.** The 3D library adds about 700 KB to the page (161 KB), loaded only when the 3D board is used.
 - The figures are from memory of the period, not checked against sources, like the 2D badges.
 
 ## Building it, if the look is approved
-1. **The 3D board in the playtest page**, as a choice beside the flat one: same rules, same taps, same saves.
-2. **Moves you can see:** a figure walks, a shot flies, a taken piece falls, an elephant runs.
+1. **Built.** The 3D board in the playtest page, as a choice beside the flat one: same rules, same taps, same saves.
+   A browser that can't start 3D gets the flat board and is told so.
+2. **Moves you can see** (a piece slides and a shot flies already). Still to do: a figure walks, a shot flies, a taken piece falls, an elephant runs.
 3. **The other four armies:** 20 more figures (England, the Mongols, the samurai, the Vikings). Each reuses the man, the
    horse and the shield already built.
 4. The 3D board becomes the default once a full game has been played on it without switching back.
 
-## For the author to decide
+5. **A second style** to choose from, once this one is finished (the author, 2026-12-24).
+
+## Decided by the look being approved
+Painted figures with large heads and shields, one to a token, Rome and Carthage first. The questions were:
 1. Is the look right: painted wooden figures, large heads and shields? Or closer to real proportions?
 2. One figure to a token (recommended: it reads at phone size), or a small group of three?
 3. Step 1 first with only Rome and Carthage (recommended), or all six armies before it goes in the game?

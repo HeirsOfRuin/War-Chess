@@ -33,7 +33,7 @@ const DEFAULT_RULES = {
   fireOverFriends: false,
   quiver: 0,        // horse-archer shots before refilling; 0 = unlimited (v0.1)
   refillRows: 2,    // a horse archer refills in its own back rows ...
-  quiverFor: 'HA',  // who carries a quiver: 'HA' horse archers only; 'bows' every archer (never scorpions or pila)
+  quiverFor: 'HA',  // who carries a quiver: 'HA' horse archers only; 'bows' every archer; 'all' every archer and the scorpions; 'SC' scorpions only (never pila)
   refillBy: 'rows', // 'rows': the back rows or beside the Commander; 'cmd': only beside the Commander
   // Set bills (under test): enemy cavalry that ends a move beside these English foot is struck down.
   counter: '',          // '' off; 'BM' billmen; 'BMMA' billmen and men-at-arms
@@ -105,7 +105,7 @@ function cloneState(s) {
 
 // Quivers: which pieces carry one under these rules.
 const BOWS = new Set([T.LB, T.FA, T.VA, T.JM, T.HA, T.SL]);
-const hasQuiver = (ty, rules) => rules.quiver > 0 && (ty === T.HA || (rules.quiverFor === 'bows' && BOWS.has(ty)));
+const hasQuiver = (ty, rules) => { if (!(rules.quiver > 0)) return false; const by = rules.quiverFor; return ty === T.SC ? by === 'all' || by === 'SC' : by !== 'SC' && (ty === T.HA || ((by === 'bows' || by === 'all') && BOWS.has(ty))); };
 // Army value standing on the hill, by side. The Commander is worth nothing here, as everywhere.
 function hillValue(s) {
   const v = [0, 0];
@@ -187,7 +187,7 @@ function shotTargets(s, from, side, range, out, rules, field) {
 // How far the piece at f shoots (0 if it doesn't), counting a hill under it.
 function rangeOf(s, f, rules) {
   const ty = typeOf(s.b[f]);
-  if (rules.quiverFor === 'bows' && hasQuiver(ty, rules) && s.a[f] <= 0) return 0; // an empty quiver
+  if (rules.quiverFor !== 'HA' && hasQuiver(ty, rules) && s.a[f] <= 0) return 0; // an empty quiver
   const base = { [T.LB]: rules.lbRange, [T.FA]: rules.faRange, [T.VA]: rules.vaRange, [T.JM]: rules.jmRange, [T.HA]: rules.haRange, [T.SC]: rules.scRange, [T.SL]: rules.slRange,
     [T.LG]: s.a[f] > 0 ? rules.pilumRange : 0 }[ty] || 0;
   // The hill adds range to bows and pila, not to the scorpion: a bolt-thrower's reach is the machine's.
@@ -303,7 +303,7 @@ function genMoves(s, rules) {
         const tg = []; shotTargets(s, f, side, rangeOf(s, f, rules), tg, rules);
         for (const q of tg) add({ k: 's', f, to: q, st: -1 }, cav);
       }
-      if (ty === T.HA && !engaged(s, f, side) && (!(rules.quiver > 0) || s.a[f] > 0)) {
+      if (ty === T.HA && !engaged(s, f, side) && (!hasQuiver(ty, rules) || s.a[f] > 0)) {
         const tg = []; shotTargets(s, f, side, rangeOf(s, f, rules), tg, rules);
         for (const q of tg) {
           add({ k: 's', f, to: q, st: -1 }, cav);

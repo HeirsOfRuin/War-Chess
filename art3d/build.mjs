@@ -17,7 +17,7 @@ function scene(map, plies, extra = {}) { // a real position: the test bot plays 
   S.deploy(b, 0, S.FORMATIONS.ROM[0], false); S.deploy(b, 1, S.FORMATIONS.CAR[0], true);
   let s = R.newState(b, t, 0, rules); const bot = BOT.makeSearch(rules, { depth: 1, seed: 5, noise: 30 });
   while (s.ply < plies && s.winner < 0) s = R.play(s, bot.choose(s).move, rules);
-  const pieces = []; for (let q = 0; q < 100; q++) if (s.b[q]) pieces.push({ q, side: R.sideOf(s.b[q]), key: KEY[R.typeOf(s.b[q])], name: R.NAME[R.typeOf(s.b[q])], w: s.w[q] });
+  const pieces = []; for (let q = 0; q < 100; q++) if (s.b[q]) pieces.push({ q, side: R.sideOf(s.b[q]), key: KEY[R.typeOf(s.b[q])] + (R.typeOf(s.b[q]) === R.T.LG && !s.a[q] ? "x" : ""), name: R.NAME[R.typeOf(s.b[q])], w: s.w[q] });
   for (const p of pieces) { const seen = new Map(); for (const m of R.genMoves(Object.assign({}, s, { side: p.side, bonus: -1 }), rules)) if (m.f === p.q && (m.k === 'm' || m.k === 's')) seen.set(m.to, m.k === 's' ? 2 : s.b[m.to] ? 1 : 0); p.moves = [...seen]; }
   return { t: Array.from(s.t), pieces, plies: s.ply };
 }
@@ -27,5 +27,5 @@ const scenes = { river: scene('river', 26, { 33: W.WOODS, 30: W.MARSH, 37: W.HIL
 const badges = {}; for (const [a, l] of Object.entries(LET)) for (const f of Object.values(R.T)) { const k = KEY[f]; if (S.FORMATIONS[a].length && ({ ROM: ['C', 'LG', 'AX', 'EQ', 'SC'], CAR: ['C', 'EL', 'NU', 'AF', 'SL', 'GA'] })[a].includes(k)) badges[a + k] = badge(l, k); }
 mkdirSync(join(out, 'vendor'), { recursive: true });
 writeFileSync(join(out, 'data.js'), `// Built by art3d/build.mjs from the real rules and badge art. Don't edit.\nexport const SCENES = ${JSON.stringify(scenes)};\nexport const DEFS = ${JSON.stringify(cut('<!-- <pieces-defs> -->', '<!-- </pieces-defs> -->'))};\nexport const BADGES = ${JSON.stringify(badges)};\n`);
-for (const f of ['index.html', 'main.js', 'kit.js', 'troops.js', 'ground.js', 'vendor/three.module.min.js', 'vendor/three-LICENSE']) copyFileSync(join(here, f), join(out, f));
+for (const f of ['index.html', 'main.js', 'table.js', 'kit.js', 'troops.js', 'ground.js', 'vendor/three.module.min.js', 'vendor/three-LICENSE']) copyFileSync(join(here, f), join(out, f));
 console.log('dist/art3d built:', scenes.river.pieces.length, 'and', scenes.hill.pieces.length, 'pieces');

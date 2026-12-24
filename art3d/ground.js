@@ -24,7 +24,7 @@ export function makeGround(t) {
     const hill = inside(u, v, [TER.HILL]); if (hill) h += .17 * smooth(0, .09, hill) + .13 * smooth(.09, .17, hill);
     const river = inside(u, v, [TER.RIVER, TER.FORD]); if (river) h -= .24 * smooth(.02, .24, river + wob);
     const ford = inside(u, v, [TER.FORD]); if (ford) h += .13 * smooth(0, .3, ford);
-    const ditch = inside(u, v, [TER.DITCH]); if (ditch) h -= .34 * smooth(.08, .34, ditch + wob * .4) - .05 * smooth(0, .05, ditch) * (1 - smooth(.05, .12, ditch));
+    const ditch = inside(u, v, [TER.DITCH]); if (ditch) h -= .24 * smooth(.01, .13, ditch + wob * .3);
     const marsh = inside(u, v, [TER.MARSH]); if (marsh) h -= (.05 + .05 * noise(u * 5, v * 5)) * smooth(0, .2, marsh);
     const pit = inside(u, v, [TER.PIT]); if (pit) { const d = Math.hypot((u % 1) - .5, (v % 1) - .5) + wob * .4; h -= .36 * (1 - smooth(.27, .37, d)); h += .05 * smooth(.3, .38, d) * (1 - smooth(.4, .48, d)); }
     return h;
@@ -38,7 +38,7 @@ export function makeGround(t) {
     C.copy((r + c) % 2 ? A : B).lerp(D.set('#b99f5c'), patch * .32).offsetHSL(0, 0, (nn - .5) * .07);
     if (k === TER.HILL) { C.lerp(D.set((r + c) % 2 ? '#c4ad60' : '#9c9449'), .65); const e = inside(u, v, [TER.HILL]); if (e < .16) C.lerp(D.set('#8a7450'), .75 - e); }
     if (water || k === TER.FORD) C.lerp(D.set(k === TER.FORD ? '#b9a878' : '#7c7352'), smooth(0, .16, inside(u, v, [TER.RIVER, TER.FORD])));
-    if (k === TER.DITCH) C.lerp(D.set('#5b432b'), smooth(0, .12, inside(u, v, [TER.DITCH])) * .9);
+    if (k === TER.DITCH) C.lerp(D.set('#5b432b'), smooth(0, .07, inside(u, v, [TER.DITCH])) * .9);
     if (k === TER.MARSH) C.lerp(D.set('#4a5433'), .9 * smooth(0, .15, inside(u, v, [TER.MARSH])));
     if (k === TER.WOODS) C.lerp(D.set('#5f6b36'), .55 * smooth(0, .25, inside(u, v, [TER.WOODS])));
     if (k === TER.PIT) C.lerp(D.set('#5b432b'), 1 - smooth(.34, .47, Math.hypot(u % 1 - .5, v % 1 - .5)));
@@ -49,7 +49,7 @@ export function makeGround(t) {
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = j * (n + 1) + i, b = a + 1, c = a + n + 1, d = c + 1; idx.push(a, b, d, a, d, c); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
 
-  const m = new Model(), water = [];
+  const m = new Model(true), water = [];
   const rnd = (r, c, i) => hash(r * 13.7 + i * 3.1, c * 9.3 + i * 7.7);
   const tree = (x, y, z, s, k) => m.at([x, y, z], [0, k * 6, 0], s, () => {
     if (k < .35) { m.rod([0, 0, 0], [0, .2, 0], .03, '#5b3d24'); for (let i = 0; i < 4; i++) m.cone([0, .25 + i * .135, 0], .2 - i * .042, .2, i % 2 ? '#3d5a35' : '#476a3b', [0, i, 0], false, 8); return; }
@@ -68,11 +68,11 @@ export function makeGround(t) {
       for (let i = 0; i < 6; i++) m.box([x - .41 + i * .164, .53, z], [.15, .05, .27], i % 2 ? '#beb49c' : '#a9a08c', [0, (rnd(i, c, 3) - .5) * .1, 0]); }
     if (k === TER.RIVER) { for (let i = 0; i < 2; i++) if (rnd(r, c, i) > .45) { const [a, b] = put(i, .38); stone(x + a, H(a, b), z + b, .035 + rnd(r, c, i + 4) * .04, rnd(r, c, i + 7)); } }
     if (k === TER.FORD) for (let i = 0; i < 12; i++) { const [a, b] = put(i, .12 + (i % 4) * .1); stone(x + a, H(a, b) + .012, z + b, .03 + rnd(r, c, i) * .03, rnd(r, c, i + 6)); }
-    if (k === TER.DITCH) for (let i = 0; i < 5; i++) stake(x - .4 + i * .2, H(-.4 + i * .2, -.24) - .02, z - .2, .75, 0, .24);
+    if (k === TER.DITCH) for (let i = 0; i < 5; i++) stake(x - .4 + i * .2, H(-.4 + i * .2, -.42) - .04, z - .4, .7, 0, .2);
     if (k === TER.NONE) for (let i = 0; i < 3; i++) if (rnd(r, c, i) > .3) { const a = (rnd(r, c, i + 2) - .5) * .86, b = (rnd(r, c, i + 4) - .5) * .86; if (Math.hypot(a, b) < .36) continue; for (let j = 0; j < 4; j++) m.cone([x + a + j * .014, H(a, b) + .03, z + b + (j % 2) * .014], .008, .075, j % 2 ? '#7d8a45' : '#a5a65b', [(j - 1.5) * .18, 0, (j - 1.5) * .2], false, 3); }
   }
   if (t.some((k) => k === TER.RIVER)) for (let r = 0; r < W; r++) for (let c = 0; c < W; c++) if ([TER.RIVER, TER.FORD].includes(at(r, c))) water.push([X(c), Z(r), .5, -.085]);
-  return { geometry: g, props: m, water, height: (r, c) => ({ [TER.HILL]: .3, [TER.FORD]: -.07, [TER.MARSH]: -.02 }[at(r, c)] ?? .006), };
+  return { geometry: g, props: m, water, height: (r, c) => ({ [TER.HILL]: .3, [TER.FORD]: -.07, [TER.MARSH]: -.02, [TER.DITCH]: -.225, [TER.PIT]: .05 }[at(r, c)] ?? .006), };
 }
 
 // The table edge: walnut rails with a brass line, brass corners, files and ranks cut in.
