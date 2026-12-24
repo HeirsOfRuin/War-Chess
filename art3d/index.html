@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>War Chess in 3D: look sample</title>
+<meta name="claude:search" content="A 3D look sample for War Chess, a chess-like war game with historical armies. A walnut and brass map table with sculpted ground, a river, a hill, woods, marsh, a wall, a pit and a ditch, and painted figures of Rome and Carthage standing on enamel bases. Drag to turn the table, tap a piece to see its moves, switch to a flat plan view.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#2a1c10;--paper:#f3ead6;--line:#b79f74;--brass:#8a6420}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:#cdbd9d;color:var(--ink);font:16px/1.4 Alegreya,Georgia,serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header{position:fixed;left:max(16px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));pointer-events:none}
+h1{font:700 clamp(24px,4vw,36px)/1.05 "Alegreya SC",Georgia,serif;margin:0}
+header p{margin:2px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:center;pointer-events:none}
+.bar>*{pointer-events:auto}
+.set{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+button{font:500 16px/1.1 Alegreya,Georgia,serif;color:var(--ink);background:none;border:0;min-height:44px;padding:8px 14px;cursor:pointer}
+.set button+button{border-left:1px solid var(--line)}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button:focus-visible{outline:3px solid var(--brass);outline-offset:-3px}
+#card{position:fixed;right:max(16px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:min(250px,46vw);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+#card b{font:700 20px/1.1 "Alegreya SC",Georgia,serif;display:block}
+#card[hidden]{display:none}
+#wait{position:fixed;inset:0;display:grid;place-items:center;font:500 20px "Alegreya SC",Georgia,serif;pointer-events:none;text-align:center;padding:24px}
+@media(max-width:600px){header p{display:none}button{padding:8px 11px}}
+</style></head>
+<body>
+<canvas id="view" aria-label="A 3D battlefield with Roman and Carthaginian figures"></canvas>
+<div id="wait">Setting the table</div>
+<header><h1>War Chess in 3D</h1><p>Drag to turn, pinch or scroll to zoom, tap a piece.</p></header>
+<div id="card" aria-live="polite" hidden></div>
+<div class="bar">
+  <div class="set" role="group" aria-label="Battlefield"><button data-map="river" aria-pressed="true">River</button><button data-map="hill" aria-pressed="false">The hill</button></div>
+  <div class="set" role="group" aria-label="View"><button data-view="table" aria-pressed="true">Table</button><button data-view="low" aria-pressed="false">Low</button><button data-view="plan" aria-pressed="false">Plan</button></div>
+  <div class="set" role="group" aria-label="Look at each troop"><button id="prev" aria-label="Previous troop">&#8249;</button><button id="next">Next troop &#8250;</button></div>
+</div>
+<script type="module" src="main.js"></script>
+</body></html>
