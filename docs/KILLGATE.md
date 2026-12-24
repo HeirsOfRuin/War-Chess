@@ -713,3 +713,31 @@ Open field, lines of 3, fixed bot, 60 games a row, depth 2, the same starts. Sco
 **Quivers hurt England everywhere, and break Rome v England.** Rome's scorpions keep shooting after
 England's bows are empty. Quivers stay off by default. The samurai v Mongols row without quivers: samurai
 35% ±12. The other rows were stopped: they used the old lancer (playtest 9).
+
+## Round 26 (2026-12-23): a shorter lancer, and bolts that pierce the shield wall
+
+Open field, v0.3, lines of 3, no quivers, 60 games a row, depth 2, the same starts. "Ride" is up to 2 squares
+straight to an empty square, no leaping, and it takes only by a charge.
+
+| Mongols win against | Old lancer (knight's move, charge 2 to 4) | Ride, charge 2 or 3 | Ride, charge 2 only |
+|---|---|---|---|
+| Vikings | 40% ±12 | 27% ±11 | 17% ±9 |
+| England | 68% ±12 | 62% ±12 | 45% ±13 |
+| Samurai | 63% ±12 | 45% ±13 | 32% ±12 |
+| Rome | 48% ±13 | 40% ±12 | 30% ±12 |
+| Mean of the four | 55% | 43% | 31% |
+
+The old-lancer rows against England and the samurai are round 24's.
+
+| Rome v Vikings | Rome | Vikings | Draw | Scorpion shots and pila a game |
+|---|---|---|---|---|
+| Shield wall stops bolts | 70% ±12 | 17% ±9 | 13% ±9 | 8.4 |
+| Bolts pierce it | 90% ±8 | 7% ±6 | 3% ±5 | 14.5 |
+
+### Findings
+1. **Charge 2 or 3 stays.** The Mongols fell in all four matchups. No single row's fall is clear of its error
+   by much, but all four point the same way. Charge 2 alone leaves them losing to three of the four armies.
+2. **Piercing bolts break Rome v Vikings, which was already lopsided.** The rule stays, at the author's word;
+   the matchup needs an answer elsewhere. Not tested yet: scorpion range 4 instead of 5 (`scRange`). A reload
+   turn for each scorpion would do little, since Rome has two and moves one unit a turn: they would alternate.
+3. Rome lost 78% to the samurai in round 22, so a cut to the scorpion has to be measured there too.
