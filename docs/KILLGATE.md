@@ -778,6 +778,14 @@ same moves, so the rows compare.
 
 Dropped: Rome was already losing to the samurai and England, and range 4 costs it more there. Range 5 stays.
 
+### Round 29: the hill with the attacker 55% stronger, Mongols attacking
+| Battle | First side wins | Second side wins | Draw | Shots |
+|---|---|---|---|---|
+| hill +0.55: ENG holds v MON | England 57% ±13 | Mongols 43% ±13 | 0% ±0 | 15.9 / 7.9 |
+| hill +0.55: VIK holds v MON | Vikings 50% ±13 | Mongols 50% ±13 | 0% ±0 | 4.9 / 5.5 |
+
+The Mongols won 33% at +40%. At +55% both hills are even, within the error. The other armies were not re-run at +55%.
+
 ### Round 30: Carthage, first measurement
 | Battle | First side wins | Second side wins | Draw | Shots |
 |---|---|---|---|---|
@@ -816,6 +824,11 @@ the Mongols win more. Over 12 games against each of four foes, the two elephants
 | all quivers, no refill: ROM v JPN | Rome 8% ±7 | Samurai 90% ±8 | 2% ±3 | 9.4 / 12.2 |
 | all quivers, no refill: ROM v MON | Rome 52% ±13 | Mongols 48% ±13 | 0% ±0 | 6.4 / 8.3 |
 | all quivers, no refill: ROM v CAR | Rome 88% ±8 | Carthage 8% ±7 | 3% ±5 | 9.0 / 3.6 |
+| scorpions only, no refill: ROM v ENG | Rome 8% ±7 | England 92% ±7 | 0% ±0 | 8.9 / 22.8 |
+| scorpions only, no refill: ROM v VIK | Rome 78% ±10 | Vikings 18% ±10 | 3% ±5 | 7.0 / 2.6 |
+| scorpions only, no refill: ROM v JPN | Rome 5% ±6 | Samurai 95% ±6 | 0% ±0 | 8.2 / 15.7 |
+| scorpions only, no refill: ROM v MON | Rome 50% ±13 | Mongols 50% ±13 | 0% ±0 | 6.7 / 10.1 |
+| scorpions only, no refill: ROM v CAR | Rome 87% ±9 | Carthage 8% ±7 | 5% ±6 | 9.1 / 4.7 |
 
 With quivers for everyone, taking the refill away moves Rome from 73% to 48% v England, 90% to 75% v the Vikings, 30% to
 8% v the samurai, 55% to 52% v the Mongols and 97% to 88% v Carthage. It makes Rome v England even. It leaves Rome
@@ -827,3 +840,11 @@ nothing against the samurai, whose archers do refill.
 | charge 4: CAR v ROM | Carthage 7% ±6 | Rome 93% ±6 | 0% ±0 | 4.8 / 16.5 |
 | slings 4: CAR v ROM | Carthage 3% ±5 | Rome 95% ±6 | 2% ±3 | 7.6 / 17.4 |
 | charge 4, slings 4: CAR v ROM | Carthage 13% ±9 | Rome 87% ±9 | 0% ±0 | 8.9 / 17.1 |
+| charge 4: CAR v ENG | Carthage 7% ±6 | England 92% ±7 | 2% ±3 | 3.8 / 22.1 |
+| slings 4: CAR v ENG | Carthage 8% ±7 | England 92% ±7 | 0% ±0 | 8.6 / 23.3 |
+| charge 4, slings 4: CAR v ENG | Carthage 15% ±9 | England 85% ±9 | 0% ±0 | 8.0 / 22.4 |
+| charge 4: CAR v JPN | Carthage 2% ±3 | Samurai 98% ±3 | 0% ±0 | 4.0 / 17.2 |
+| slings 4: CAR v JPN | Carthage 2% ±3 | Samurai 98% ±3 | 0% ±0 | 7.2 / 17.4 |
+| charge 4, slings 4: CAR v JPN | Carthage 10% ±8 | Samurai 90% ±8 | 0% ±0 | 7.4 / 16.8 |
+
+Both together help against all three and are still nowhere near enough: 10 to 15%. Neither switch is on by default.
