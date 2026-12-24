@@ -62,11 +62,12 @@ art, so the two versions are the same game.
 5. **A second style** to choose from, once this one is finished: carved wood or marble with light, faded paint on the
    accents (the author, 2026-12-24). Every shape is already coloured by name, so this is a second set of colours and
    surfaces on the same figures, with the grain or veining drawn in code.
-   **One piece** (2026-12-24). The first version only gave the assembled figures a wood or stone finish, and the author
-   wanted tokens carved from one block, as chess pieces are. `art3d/block.mjs` now carves them when the page is built: it
-   fuses each figure with its mount and a domed base, closes the gaps, and writes `dist/art3d/blocks/<ARMY>.js` (0.8 to 1 MB
-   an army, fetched only for a carved style). `carve.js` darkens the cuts and lightens the edges. In plan view the badges
-   show instead. If a carved file will not load, the assembled figures in the same finish are drawn. The first version was:
+   **Its own sculpts** (2026-12-24). A finish on the assembled figures, then those figures fused into blocks, both failed: the
+   painted men have limbs held out and too much detail, so in wood they came out ragged and mottled. `art3d/carved.js` is a
+   second, simpler set made as solid forms: arms on the body, legs closed, weapons against the shoulder, a plain turned base,
+   and one even wash of the army's colour on a shield, crest or cloth. `art3d/block.mjs` carves them at build time into
+   `dist/art3d/blocks/<ARMY>.js` (0.7 to 0.9 MB, fetched only for a carved style). In plan view the badges show instead. If a
+   file will not load, the painted figures are drawn in the finish below. The first version was:
    **Built** (`art3d/carve.js`), on the look page and as a choice on the playtest page: from each shape's paint colour it works out how much paint
    survives, so skin, iron and leather are bare and cloth and shields keep a worn coat. Drawn by software, marble
    takes about a third longer a frame than the painted style; not yet timed on a phone.

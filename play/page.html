@@ -156,7 +156,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
     [T.HA]: ['Up to 3 in a straight line, to empty squares', 'Shoot up to 2, then may step 1 square'],
     [T.HL]: ['Up to 2 in a straight line, to empty squares', 'Charge: 2 or 3 in a straight line through empty squares, taking at the end. It can\'t take a piece right beside it'],
     [T.LI]: ['1 forward', '1 diagonally forward'],
-    [T.JM]: ['Up to 2 in a straight line', 'The same, or shoot up to 3 (no step)'],
+    [T.JM]: ['Up to 2 in a straight line', 'The same, or shoot up to 2 (no step)'],
     [T.RT]: ['1 square, any direction', 'The same'],
     [T.FA]: ['1 square along a row or column, to an empty square', 'Shoot up to 2'],
     [T.GN]: ['1 forward', '1 diagonally forward'],
@@ -168,10 +168,10 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
     [T.AX]: ['1 square along a row or column, to an empty square', '1 diagonally forward'],
     [T.EQ]: ['Like a chess knight', 'The same'],
     [T.SC]: ['1 square along a row or column, to an empty square', 'Shoot up to 5 (a hill adds nothing). A shield wall doesn\'t stop its bolts'],
-    [T.EL]: ['1 or 2 along a row or column', 'The same, and formed foot doesn\'t stop it'],
+    [T.EL]: ['1 or 2 along a row or column', 'Up to 4 along a row or column, and formed foot doesn\'t stop it'],
     [T.NU]: ['Up to 3 in a straight line, to empty squares', '1 square, any direction'],
     [T.AF]: ['1 square, any direction', 'The same'],
-    [T.SL]: ['1 square along a row or column, to an empty square', 'Shoot up to 3'],
+    [T.SL]: ['1 square along a row or column, to an empty square', 'Shoot up to 4'],
     [T.GA]: ['1 forward', '1 diagonally forward'],
   };
   const isCav = (ty) => R.CAVALRY.has(ty);
@@ -209,7 +209,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   try { const saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && saved.phase) g = Object.assign(fresh(), saved.ver ? {} : { ver: 'v02' }, 'adv' in saved || saved.phase === 'muster' ? {} : { adv: 0 }, 'hw' in saved || saved.phase === 'muster' ? {} : { qall: false, hw: 'stand' }, 'lan' in saved || saved.phase === 'muster' ? {} : { lan: 'leap', bolt: false }, 'tempo' in saved || saved.phase === 'muster' ? {} : { tempo: 0 }, 'more' in saved || saved.phase === 'muster' ? {} : { more: 0 }, 'qsc' in saved || saved.phase === 'muster' ? {} : { qsc: false }, { dv: 1 }, saved); } catch (e) {}
   // The defaults changed on 2026-12-24 (quivers for all, scorpions' bolts for good, the Mongols' larger attack). A battle in
   // progress keeps the rules it began with; the next one, or a setup page not yet started, gets the new defaults.
-  const newDefaults = (o) => { if (o.dv !== 2) Object.assign(o, { quiver: 3, qall: true, qsc: 'once', more: 'std', dv: 2 }); return o; };
+  const newDefaults = (o) => { if (!(o.dv >= 2)) Object.assign(o, { quiver: 3, qall: true, qsc: 'once', more: 'std' }); o.dv = 3; return o; }; // 3: the samurai's shorter mounted bow, Carthage's longer slings and charge
   if (window.claude?.hot?.data?.g) g = Object.assign(fresh(), window.claude.hot.data.g);
   if (g.phase === 'muster') newDefaults(g);
   window.claude?.hot?.snapshot?.(() => ({ g }));
@@ -218,7 +218,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   const V3 = () => g.ver !== 'v02';
   const NEWLAN = () => V3() && g.lan === 'ride';
   const moreOf = () => g.more === 'std' ? (AR()[1] === 'MON' ? 0.55 : 0.4) : g.more || 0; // the Mongols need more to take a hill (round 29)
-  const rules = () => Object.assign({}, R.DEFAULT_RULES, { lbRange: g.lb, quiver: g.quiver, quiverFor: g.qall ? (g.qsc ? 'all' : 'bows') : 'HA', scRefill: g.qsc !== 'once', refillBy: g.qall ? 'cmd' : 'rows', hillWin: g.hw, fireOverFriends: g.over, counter: V3() ? '' : g.counter, bmMove: g.bm, haRange: g.ha, ownTiles: g.own, advance: V3() ? g.adv || 0 : 0, armies: AR(), map: g.map || 'open',
+  const rules = () => Object.assign({}, R.DEFAULT_RULES, { lbRange: g.lb, quiver: g.quiver, quiverFor: g.qall ? (g.qsc ? 'all' : 'bows') : 'HA', scRefill: g.qsc !== 'once', refillBy: g.qall ? 'cmd' : 'rows', hillWin: g.hw, fireOverFriends: g.over, counter: V3() ? '' : g.counter, bmMove: g.bm, haRange: g.ha, ownTiles: g.own, advance: V3() ? g.adv || 0 : 0, armies: AR(), map: g.map || 'open', ...(V3() && g.dv >= 3 ? { jmRange: R.V04.jmRange, slRange: R.V04.slRange, elCharge: R.V04.elCharge } : {}),
     wounds: V3(), shootCommander: !V3(), formedFoot: V3(), lancer: NEWLAN() ? 'ride' : 'leap', lancerCharge: NEWLAN() ? 3 : 4, boltsPierce: V3() && !!g.bolt, hillTempo: V3() ? g.tempo || 0 : 0, attackBonus: g.map === 'hill' && V3() ? moreOf() : 0 });
   function replay(n = g.moves.length) {
     const rl = rules();
@@ -642,7 +642,7 @@ onmessage = (ev) => {
     out.push('War Chess playtest record', `Date: ${date}`,
       `You: ${nm(g.player, 1)}. Enemy: ${nm(1 - g.player, 1)}, ${STRENGTH.find((x) => x[0] === g.depth)[1]} (depth ${g.depth}). First move: ${nm(g.firstSide, 1)}.`,
       `Battlefield: ${SETUP.MAPS[g.map || 'open'].name}${g.map === 'hill' ? ` (${nm(0, 1)} hold${nm(0, 3) === 'is' ? 's' : ''} it)` : ''}.`,
-      `Rules: ${V3() ? `v0.3 (shots wound, Commander can't be shot, formed foot); ` : 'v0.2; '}longbow range ${g.lb}; ${g.quiver ? 'quiver of ' + g.quiver + (g.qall ? ' for every archer' + (g.qsc === true ? ' and scorpion' : g.qsc ? '' : ', not scorpions') + ', refilled beside the Commander' + (g.qsc === 'once' ? '; scorpions have 3 bolts and no refill' : '') : ' for horse archers') : 'no quivers'}; archers ${g.over ? 'shoot over' : 'blocked by'} own troops; ${V3() ? 'formed foot instead of set bills' : g.counter ? 'set bills (' + (g.counter === 'BMMA' ? 'billmen and men-at-arms' : 'billmen') + ')' : 'no set bills'}; billmen move ${g.bm === 'line' ? '1 along a row or column' : '1 forward'}; horse bow range ${g.ha}; ${g.own ? '2 own-half tiles each' : 'middle tiles only'}${rules().advance ? '; foot may advance in lines of up to ' + g.adv : ''}${V3() ? '; lancers ' + (NEWLAN() ? 'ride 2, charge 2 or 3' : 'move as a knight, charge up to 4') + '; scorpion bolts ' + (g.bolt ? 'go into' : 'are stopped by') + ' a shield wall' : ''}${g.map === 'hill' ? '; the hill ' + (g.hw === 'value' ? 'goes to whoever has more army value on it after ' + rules().holdPlies + ' plies, level to the holder' : 'is held by surviving') + (rules().hillTempo ? '; the attacker moves twice every third turn' : '') + (rules().attackBonus ? `; the attacker has ${Math.round(rules().attackBonus * 100)}% more troops` : '') : ''}.`,
+      `Rules: ${V3() ? `v0.3 (shots wound, Commander can't be shot, formed foot); ` : 'v0.2; '}longbow range ${g.lb}; ${g.quiver ? 'quiver of ' + g.quiver + (g.qall ? ' for every archer' + (g.qsc === true ? ' and scorpion' : g.qsc ? '' : ', not scorpions') + ', refilled beside the Commander' + (g.qsc === 'once' ? '; scorpions have 3 bolts and no refill' : '') : ' for horse archers') : 'no quivers'}; archers ${g.over ? 'shoot over' : 'blocked by'} own troops; ${V3() ? 'formed foot instead of set bills' : g.counter ? 'set bills (' + (g.counter === 'BMMA' ? 'billmen and men-at-arms' : 'billmen') + ')' : 'no set bills'}; billmen move ${g.bm === 'line' ? '1 along a row or column' : '1 forward'}; horse bow range ${g.ha}; ${AR().includes('JPN') ? `mounted warriors shoot ${rules().jmRange}; ` : ''}${AR().includes('CAR') ? `slings ${rules().slRange}, elephants charge ${rules().elCharge}; ` : ''}${g.own ? '2 own-half tiles each' : 'middle tiles only'}${rules().advance ? '; foot may advance in lines of up to ' + g.adv : ''}${V3() ? '; lancers ' + (NEWLAN() ? 'ride 2, charge 2 or 3' : 'move as a knight, charge up to 4') + '; scorpion bolts ' + (g.bolt ? 'go into' : 'are stopped by') + ' a shield wall' : ''}${g.map === 'hill' ? '; the hill ' + (g.hw === 'value' ? 'goes to whoever has more army value on it after ' + rules().holdPlies + ' plies, level to the holder' : 'is held by surviving') + (rules().hillTempo ? '; the attacker moves twice every third turn' : '') + (rules().attackBonus ? `; the attacker has ${Math.round(rules().attackBonus * 100)}% more troops` : '') : ''}.`,
       `Terrain: ${terr.join(', ') || 'none'}.${pits.length ? ' Pits dug: ' + pits.join(', ') + '.' : ''}`,
       `Formations: ${nm(0, 1)}, ${fm(0)}; ${nm(1, 1)}, ${fm(1)}.`, '', 'Moves:');
     for (const [n, sd, t] of lines) { out.push(`${n}. ${nm(sd, 1)}: ${t}`); }

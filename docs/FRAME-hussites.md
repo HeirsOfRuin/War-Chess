@@ -75,7 +75,7 @@ Sources: [Medievalists.net, war wagons](https://www.medievalists.net/2019/01/wag
 [HistoryNet, Hussite Wars](https://historynet.com/hussite-wars/) ·
 [Wikipedia, Battle of Kutná Hora](https://en.wikipedia.org/wiki/Battle_of_Kutn%C3%A1_Hora)
 
-## Open for the author
-1. Does the wagon shoot 2 squares, or should crossbows give it 3? (Recommended: 2. At 3 there is little reason to come near.)
-2. Houfnice at all in the first version? (Recommended: leave them out of the first test and give their 6 points to two more
-   crossbowmen. One new idea at a time.)
+## Decided (2026-12-24, "Yes to all")
+1. The wagon shoots 2.
+2. The first test leaves out the houfnice: 4 crossbowmen, no field guns. One new idea at a time.
+3. The Vikings are strengthened first.

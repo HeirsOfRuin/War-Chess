@@ -24,6 +24,8 @@ const typeOf = (p) => p & 31, sideOf = (p) => p >> 5;
 // The rule sets the playtest page and the gate name. DEFAULT_RULES stays v0.1 so recorded games replay.
 const V02 = { counter: 'BM', fireOverFriends: true, lbRange: 4 };
 const V03 = { fireOverFriends: true, lbRange: 4, wounds: true, shootCommander: false, formedFoot: true, advance: 3, lancer: 'ride', lancerCharge: 3, boltsPierce: true, hillTempo: 3 }; // formed foot replaces set bills
+// The standard since 2026-12-24: quivers for all, scorpions' bolts for good, and the round 34 numbers for the samurai and Carthage.
+const V04 = { ...V03, quiver: 3, quiverFor: 'all', refillBy: 'cmd', scRefill: false, jmRange: 2, slRange: 4, elCharge: 4 };
 const DEFAULT_RULES = {
   lbRange: 3, haRange: 2, hillBonus: 1,
   haStepAfterShot: true,
@@ -451,4 +453,4 @@ function play(s, m, rules) {
   return n;
 }
 
-module.exports = { V02, V03, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play, refillSquare, hasQuiver, hillValue, doubleTurn, armyOf, SIDE, shielded, rangeOf, fieldOfFire, formed, surrounded };
+module.exports = { V02, V03, V04, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play, refillSquare, hasQuiver, hillValue, doubleTurn, armyOf, SIDE, shielded, rangeOf, fieldOfFire, formed, surrounded };

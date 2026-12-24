@@ -26,8 +26,8 @@ const FORMATIONS = {
     { name: 'Champions forward', note: 'A shorter wall with a gap for the champions; hirdmen and bowmen in the second rank.', rows: ['AB__C__BA_', 'HBAH__HABH', 'BBBK__KBBB'] },
   ],
   CAR: [
-    { name: 'Elephants in front', note: 'Two elephants in the front rank, each with an empty lane behind it to run back through.', rows: ['____C___N_', 'NFS_F__SFN', 'GGGEGGEGGG'] },
-    { name: 'The bow at Cannae', note: 'Gauls forward in the centre, Africans on the wings, horse in the rear to ride round.', rows: ['N___CF__NN', 'FS_EGGE_SF', '__GGGGGG__'] },
+    { name: 'Elephants in front', note: 'Two elephants in the front rank, each with an empty lane behind it to run back through.', rows: ['____C___N_', 'NFS_S__SFN', '_GGEFGEGG_'] },
+    { name: 'The bow at Cannae', note: 'Gauls forward in the centre, Africans on the wings, horse in the rear to ride round.', rows: ['N___CS__NN', 'FS_E__E_SF', '__GGFGGG__'] },
   ],
 };
 for (const army of Object.keys(FORMATIONS)) for (const f of FORMATIONS[army]) f.army = army;
@@ -78,7 +78,7 @@ const ARMY = {
   JPN: { [T.C]: 1, [T.JM]: 4, [T.RT]: 5, [T.FA]: 2, [T.GN]: 7 },
   VIK: { [T.C]: 1, [T.VH]: 4, [T.VC]: 2, [T.VA]: 4, [T.VB]: 10 },
   ROM: { [T.C]: 1, [T.LG]: 8, [T.AX]: 6, [T.EQ]: 2, [T.SC]: 2 },
-  CAR: { [T.C]: 1, [T.EL]: 2, [T.NU]: 3, [T.AF]: 3, [T.SL]: 2, [T.GA]: 8 },
+  CAR: { [T.C]: 1, [T.EL]: 2, [T.NU]: 3, [T.AF]: 3, [T.SL]: 3, [T.GA]: 5 },
 };
 function checkArmy(board, side, army) {
   const got = {};

@@ -1,9 +1,7 @@
-// Carves the figures: each one, sculpted from many shapes in troops.js, becomes a single solid block with its base, the
-// way a carved chess piece is one piece of wood. Run by the builds; the result is dist/art3d/blocks/<ARMY>.js.
-// How: the figure is measured into a grid of distances; the inside is filled; narrow gaps (between the legs, an arm and
-// the body, a shield and a shoulder) are closed to just below the surface, so they read as cuts, not holes; the figure
-// is melted onto a turned base; one skin is drawn round the lot. Each point also stores how deep in a cut it lies,
-// which is where a carver's stain gathers.
+// Carves the wood and marble set: each sculpt in carved.js becomes a single solid block with its base, the way a carved
+// chess piece is one piece of wood. Run by the builds; the result is dist/art3d/blocks/<ARMY>.js.
+// How: the shapes are measured into a grid of distances, melted onto a turned base, and one skin is drawn round the lot.
+// Each point also stores how deep in a cut it lies, which is where the shade gathers, and whether it takes the wash of colour.
 // usage: node art3d/block.mjs [ARMY ...]   (each army is carved by its own process)
 import { mkdirSync, writeFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { execFile } from 'node:child_process';
@@ -11,60 +9,31 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cpus } from 'node:os';
 const self = fileURLToPath(import.meta.url), here = dirname(self), out = join(here, '../dist/art3d/blocks');
-const { buildTroop, TROOPS } = await import('./troops.js');
+const { SCULPTS, Sculptor, RIDE, smin, outline } = await import('./carved.js');
 
-const H = .0066, STEP = 1.7, BAND = 4, THICK = .003, CLOTH = .0105, GAP = .08, INSET = .026, DEEP = 1.1, FACES = { foot: 10000, ride: 13500, EL: 14500 }; // grid, skin step (in grid cells), reach, thickness added, gap closed (half), how far below the surface the filling stops
-const RIDE = /^(EQ|NU|HK|KS|HA|HL|JM|EL)$/;
-const hash = (x, y, z) => { const s = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return s - Math.floor(s); };
-const noise = (x, y, z) => { const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), s = (t) => t * t * (3 - 2 * t), f = s(x - i), g = s(y - j), h = s(z - k), L = (a, b, t) => a + (b - a) * t; const e = (c) => L(L(hash(i, j, k + c), hash(i + 1, j, k + c), f), L(hash(i, j + 1, k + c), hash(i + 1, j + 1, k + c), f), g); return L(e(0), e(1), h); };
-const smin = (a, b, k) => { const h = Math.max(0, k - Math.abs(a - b)) / k; return Math.min(a, b) - h * h * k / 4; };
+const H = .0066, STEP = 1.7, REACH = .05, FACES = { foot: 9000, ride: 13000, EL: 13000 }, DYE = { ROM: '#93362b', CAR: '#2d6d67', ENG: '#33547f', MON: '#2f6b82', JPN: '#9c342a', VIK: '#8b3b2a' }; // grid, skin step (in grid cells), how far from a surface distances are kept, triangles, each army's one colour
 
-// distance to a closed outline [radius, height]; negative inside
-function outline(P, x, y) { let d = 1e9, s = 1; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [ax, ay] = P[i], [bx, by] = P[j], ex = bx - ax, ey = by - ay, wx = x - ax, wy = y - ay, t = Math.min(1, Math.max(0, (wx * ex + wy * ey) / (ex * ex + ey * ey))), dx = wx - ex * t, dy = wy - ey * t; d = Math.min(d, dx * dx + dy * dy);
-  const c1 = y >= ay, c2 = y < by, c3 = ex * wy > ey * wx; if ((c1 && c2 && c3) || (!c1 && !c2 && !c3)) s = -s; } return s * Math.sqrt(d); }
-// The turned base: a dome with a waist, a rope round its shoulder and a rough top for the feet.
+// The turned base: a deep plain dome, one bead, and a low mound for the feet.
 const arc = (r0, r1, y0, y1, n = 9) => Array.from({ length: n + 1 }, (_, i) => { const a = i / n * Math.PI / 2; return [r1 + (r0 - r1) * Math.cos(a), y0 + (y1 - y0) * Math.sin(a)]; });
-function base(wide) { const R = wide ? .405 : .372, T = wide ? .325 : .262, P = [[0, 0], [R - .02, 0], [R, .016], ...arc(R, T - .006, .034, .148), [T - .022, .156], [T - .022, .176], [0, .176]];
-  return { top: .19, f(x, y, z) { const r = Math.hypot(x, z), a = Math.atan2(z, x); let d = outline(P, r, y);
-    const rr = T - .006, tw = Math.sin(a * (wide ? 30 : 24) + Math.atan2(y - .172, r - rr)) * .0045; d = Math.min(d, Math.hypot(r - rr, y - .172) - .0215 - tw); // the rope
-    const mound = Math.max(r - (T - .02), y - .184 - (noise(x * 14, 3, z * 14) - .5) * .02 - .012 * (1 - r / T)); return smin(d, Math.max(mound, .15 - y), .008); } }; }
+function base(wide) { const R = wide ? .395 : .335, T = wide ? .325 : .262, P = [[0, 0], [R - .02, 0], [R, .016], ...arc(R, T - .03, .04, .154), [0, .154]]; // one bead stands on the dome
+  return { top: .196, f(x, y, z) { const r = Math.hypot(x, z), d = Math.min(outline(P, r, y), Math.hypot(Math.max(0, r - T + .026), y - .166) - .024), e = Math.hypot(r / (T - .012), (y - .172) / .04); return smin(d, (e - 1) * .04, .012); } }; }
 
 // exact squared distance (in cells) to the marked cells, one axis at a time (Felzenszwalb)
 function edt(mark, nx, ny, nz) { const INF = 1e12, D = new Float64Array(mark.length); for (let i = 0; i < D.length; i++) D[i] = mark[i] ? 0 : INF; const m = Math.max(nx, ny, nz), f = new Float64Array(m), v = new Int32Array(m), z = new Float64Array(m + 1);
   const line = (o, st, n) => { let any = false; for (let i = 0; i < n; i++) { f[i] = D[o + i * st]; if (f[i] < INF) any = true; } if (!any) return; let k = -1; for (let q = 0; q < n; q++) { if (f[q] >= INF) continue; let s = -Infinity; while (k >= 0) { s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]); if (s > z[k]) break; k--; } k++; v[k] = q; z[k] = k ? s : -Infinity; z[k + 1] = Infinity; } let j = 0; for (let q = 0; q < n; q++) { while (z[j + 1] < q) j++; D[o + q * st] = (q - v[j]) ** 2 + f[v[j]]; } };
   for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) line((k * ny + j) * nx, 1, nx); for (let k = 0; k < nz; k++) for (let i = 0; i < nx; i++) line(k * ny * nx + i, nx, ny); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) line(j * nx + i, nx * ny, nz); return D; }
 function blur(F, nx, ny, nz) { const G = new Float32Array(F.length); for (const st of [1, nx, nx * ny]) { G.set(F); for (let i = st; i < F.length - st; i++) F[i] = (G[i - st] + 2 * G[i] + G[i + st]) / 4; } return F; }
-function pointTri(p, a, b, c) { // squared distance from a point to a triangle
-  const S = (u, v) => [u[0] - v[0], u[1] - v[1], u[2] - v[2]], D = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2], ab = S(b, a), ac = S(c, a), ap = S(p, a), d1 = D(ab, ap), d2 = D(ac, ap); if (d1 <= 0 && d2 <= 0) return D(ap, ap);
-  const bp = S(p, b), d3 = D(ab, bp), d4 = D(ac, bp); if (d3 >= 0 && d4 <= d3) return D(bp, bp); const vc = d1 * d4 - d3 * d2; if (vc <= 0 && d1 >= 0 && d3 <= 0) { const t = d1 / (d1 - d3), q = [ap[0] - ab[0] * t, ap[1] - ab[1] * t, ap[2] - ab[2] * t]; return D(q, q); }
-  const cp = S(p, c), d5 = D(ab, cp), d6 = D(ac, cp); if (d6 >= 0 && d5 <= d6) return D(cp, cp); const vb = d5 * d2 - d1 * d6; if (vb <= 0 && d2 >= 0 && d6 <= 0) { const t = d2 / (d2 - d6), q = [ap[0] - ac[0] * t, ap[1] - ac[1] * t, ap[2] - ac[2] * t]; return D(q, q); }
-  const va = d3 * d6 - d5 * d4; if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) { const t = (d4 - d3) / ((d4 - d3) + (d5 - d6)), q = [bp[0] - (c[0] - b[0]) * t, bp[1] - (c[1] - b[1]) * t, bp[2] - (c[2] - b[2]) * t]; return D(q, q); }
-  const k = 1 / (va + vb + vc), v = vb * k, w = vc * k, q = [ap[0] - ab[0] * v - ac[0] * w, ap[1] - ab[1] * v - ac[1] * w, ap[2] - ab[2] * v - ac[2] * w]; return D(q, q); }
-
-// A sheet (cloth, a mail collar) has edges with nothing beyond them; a solid shape has none. Sheets are carved thicker.
-function open(p) { const c = new Map(), k = (o) => [0, 1, 2].map((a) => Math.round(p[o + a] * 2e4)).join(); for (let t = 0; t < p.length; t += 9) { const v = [k(t), k(t + 3), k(t + 6)]; for (let i = 0; i < 3; i++) { const a = v[i], b = v[(i + 1) % 3]; if (a === b) continue; const e = a < b ? a + '|' + b : b + '|' + a; c.set(e, (c.get(e) || 0) + 1); } } let n = 0; for (const x of c.values()) if (x === 1) n++; return n > 3; }
 export function carve(army, key) {
-  const ride = RIDE.test(key), B = base(ride), SC = ride ? .93 : .95, lift = B.top - .012, tris = [], cols = [], fat = [], pal = [];
-  const model = buildTroop(army, key, true); for (const part of ['paint', 'metal']) for (const [p, c] of model.parts[part]) { const hex = '#' + c.getHexString(); let i = pal.indexOf(hex); if (i < 0) i = pal.push(hex) - 1; const th = open(p) ? CLOTH : THICK; for (let t = 0; t < p.length; t += 9) { fat.push(th); tris.push([0, 3, 6].map((o) => [p[t + o] * SC, p[t + o + 1] * SC + lift, p[t + o + 2] * SC])); cols.push(i); } }
-  const wood = pal.push('base') - 1, lo = [-.5, -.03, -.5], hi = [.5, .3, .5]; for (const t of tris) for (const v of t) for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], v[a] - .1); hi[a] = Math.max(hi[a], v[a] + .1); } lo[1] = -.03;
-  const [nx, ny, nz] = [0, 1, 2].map((a) => Math.ceil((hi[a] - lo[a]) / H) + 1), N = nx * ny * nz, at = (i, j, k) => (k * ny + j) * nx + i, P = (i, a) => lo[a] + i * H;
-  const reach = BAND * H, d2 = new Float32Array(N).fill(reach * reach), skin = new Float32Array(N).fill(reach), tint = new Uint8Array(N).fill(wood);
-  tris.forEach(([a, b, c], n) => { const r = [0, 1, 2].map((x) => [Math.max(0, Math.floor((Math.min(a[x], b[x], c[x]) - reach - lo[x]) / H)), Math.min([nx, ny, nz][x] - 1, Math.ceil((Math.max(a[x], b[x], c[x]) + reach - lo[x]) / H))]);
-    for (let k = r[2][0]; k <= r[2][1]; k++) for (let j = r[1][0]; j <= r[1][1]; j++) for (let i = r[0][0]; i <= r[0][1]; i++) { const o = at(i, j, k), d = pointTri([P(i, 0), P(j, 1), P(k, 2)], a, b, c); if (d < d2[o]) d2[o] = d; const e = Math.sqrt(d) - fat[n]; if (e < skin[o]) { skin[o] = e; tint[o] = cols[n]; } } });
-  // what the air outside can reach is outside; all the rest is solid
-  const air = new Uint8Array(N), wall = (H * .52) ** 2, st = [0]; air[0] = 1; while (st.length) { const o = st.pop(), i = o % nx, j = ((o / nx) | 0) % ny, k = (o / nx / ny) | 0; for (const [q, ok] of [[o - 1, i > 0], [o + 1, i < nx - 1], [o - nx, j > 0], [o + nx, j < ny - 1], [o - nx * ny, k > 0], [o + nx * ny, k < nz - 1]]) if (ok && !air[q] && d2[q] > wall) { air[q] = 1; st.push(q); } }
-  // Inside, count from the outer skin, not from the seams where parts overlap: those would open as pits.
-  const deep = edt(air, nx, ny, nz), F = new Float32Array(N); for (let o = 0; o < N; o++) { const in_ = (Math.sqrt(deep[o]) - 1.3) * H; F[o] = air[o] ? skin[o] : in_ > H * .6 ? -Math.min(reach, Math.max(in_, Math.sqrt(d2[o]))) - THICK : d2[o] <= wall ? skin[o] : -Math.sqrt(d2[o]) - THICK; }
-  { const soft = Float32Array.from(F); for (let i = 0; i < 5; i++) blur(soft, nx, ny, nz); for (let o = 0; o < N; o++) if (Math.abs(F[o]) < reach * .8) F[o] += (F[o] - soft[o]) * DEEP; } // cut deeper: hollows sink and ridges stand, as a knife leaves them
-  if (ride) { // a carved support under the belly, as horses and camels have in carved sets
-    for (let k = 0; k < nz; k++) for (let i = 0; i < nx; i++) { const x = P(i, 0), z = P(k, 2), e = Math.hypot(x / .075, (z + .01) / (key === 'EL' ? .13 : .15)); if (e > 1.5) continue; let j = Math.ceil((B.top + .02 - lo[1]) / H); while (j < ny && F[at(i, j, k)] > 0) j++; if (j >= ny || P(j, 1) > .62) continue; for (let q = j; q >= 0; q--) { const y = P(q, 1), w = 1 + .28 * Math.abs((y - .33) / .15) + (noise(x * 16, y * 16, z * 16) - .5) * .3, o = at(i, q, k), d = (e - w) * .075; if (d < F[o]) { F[o] = d; tint[o] = wood; } } } }
-  for (let k = 0; k < nz; k++) for (let j = 0; j < ny && P(j, 1) < .3; j++) for (let i = 0; i < nx; i++) { const o = at(i, j, k), d = B.f(P(i, 0), P(j, 1), P(k, 2)); if (d < F[o]) tint[o] = wood; F[o] = smin(F[o], d, .02); }
-  // close the narrow gaps: swell the solid, then shrink it back; what stays filled was a gap
-  let S = new Uint8Array(N); for (let o = 0; o < N; o++) S[o] = F[o] < 0 ? 1 : 0; const D1 = edt(S, nx, ny, nz), g2 = (GAP / H) ** 2; for (let o = 0; o < N; o++) S[o] = D1[o] < g2 ? 0 : 1; const D2 = edt(S, nx, ny, nz), C = new Float32Array(N); for (let o = 0; o < N; o++) C[o] = GAP - Math.sqrt(D2[o]) * H + INSET; blur(blur(C, nx, ny, nz), nx, ny, nz);
-  for (const f of model.faces || []) { const q = [f[0] * SC, f[1] * SC + lift, f[2] * SC], R = .135, r = [0, 1, 2].map((a) => [Math.max(0, Math.floor((q[a] - R - lo[a]) / H)), Math.min([nx, ny, nz][a] - 1, Math.ceil((q[a] + R - lo[a]) / H))]); // a face stays open under its helmet
-    for (let k = r[2][0]; k <= r[2][1]; k++) for (let j = r[1][0]; j <= r[1][1]; j++) for (let i = r[0][0]; i <= r[0][1]; i++) { const d = Math.hypot(P(i, 0) - q[0], P(j, 1) - q[1], P(k, 2) - q[2]) / R; if (d < 1) C[at(i, j, k)] += .12 * (1 - d * d) ** 2; } }
-  for (let o = 0; o < N; o++) F[o] = smin(F[o], C[o], .012);
-  { const free = new Uint8Array(N); free[0] = 1; st.push(0); while (st.length) { const o = st.pop(), i = o % nx, j = ((o / nx) | 0) % ny, k = (o / nx / ny) | 0; for (const [q, ok] of [[o - 1, i > 0], [o + 1, i < nx - 1], [o - nx, j > 0], [o + nx, j < ny - 1], [o - nx * ny, k > 0], [o + nx * ny, k < nz - 1]]) if (ok && !free[q] && F[q] > 0) { free[q] = 1; st.push(q); } } for (let o = 0; o < N; o++) if (!free[o] && F[o] > 0) F[o] = -H; } // no air pockets inside
+  const ride = RIDE.has(key), B = base(ride), SC = ride ? 1.05 : 1.13, lift = B.top - .006, list = [], pal = ['base', DYE[army]];
+  SCULPTS[army][key](new Sculptor((s, soft, sub, tint) => list.push({ f: s.f, c: [s.c[0] * SC, s.c[1] * SC + lift, s.c[2] * SC], R: s.R * SC, soft, sub, tint })));
+  const lo = [-.46, -.03, -.46], hi = [.46, .3, .46], grid = (n, a) => Math.ceil((hi[a] - lo[a]) / H) + 1; hi[1] = 1.6; { const top = Math.max(...list.map((s) => s.c[1] + s.R)); hi[1] = Math.min(hi[1], top + .06); }
+  const [nx, ny, nz] = [0, 1, 2].map((a) => grid(0, a)), N = nx * ny * nz, at = (i, j, k) => (k * ny + j) * nx + i, P = (i, a) => lo[a] + i * H, st = [0];
+  const F = new Float32Array(N).fill(REACH), tint = new Uint8Array(N);
+  for (const { f, c, R, soft, sub, tint: t } of list) { const r = [0, 1, 2].map((a) => [Math.max(0, Math.floor((c[a] - R - REACH - lo[a]) / H)), Math.min([nx, ny, nz][a] - 1, Math.ceil((c[a] + R + REACH - lo[a]) / H))]);
+    for (let k = r[2][0]; k <= r[2][1]; k++) for (let j = r[1][0]; j <= r[1][1]; j++) for (let i = r[0][0]; i <= r[0][1]; i++) { const o = at(i, j, k), d = f(P(i, 0) / SC, (P(j, 1) - lift) / SC, P(k, 2) / SC) * SC; if (sub) { if (d < soft + REACH) F[o] = -smin(-F[o], d, soft); } else if (d < REACH) { if (d < F[o]) tint[o] = t; F[o] = smin(F[o], d, soft); } } }
+  for (let k = 0; k < nz; k++) for (let j = 0; j < ny && P(j, 1) < .3; j++) for (let i = 0; i < nx; i++) { const o = at(i, j, k), d = B.f(P(i, 0), P(j, 1), P(k, 2)); if (d < F[o]) tint[o] = 0; F[o] = smin(F[o], d, .014); }
+  blur(F, nx, ny, nz); // the last pass of the sandpaper
+  const S = new Uint8Array(N), wood = 0;
   for (let o = 0; o < N; o++) S[o] = F[o] < 0 ? 1 : 0; const D3 = edt(S, nx, ny, nz);
   const get = (A, x, y, z) => { const u = Math.min(nx - 1.001, Math.max(0, (x - lo[0]) / H)), v = Math.min(ny - 1.001, Math.max(0, (y - lo[1]) / H)), w = Math.min(nz - 1.001, Math.max(0, (z - lo[2]) / H)), i = u | 0, j = v | 0, k = w | 0, a = u - i, b = v - j, c = w - k, o = at(i, j, k), X = nx, Y = nx * ny, L = (p, q, t) => p + (q - p) * t; return L(L(L(A[o], A[o + 1], a), L(A[o + X], A[o + X + 1], a), b), L(L(A[o + Y], A[o + Y + 1], a), L(A[o + Y + X], A[o + Y + X + 1], a), b), c); };
   const grad = (x, y, z, e = H * .9) => { const g = [get(F, x + e, y, z) - get(F, x - e, y, z), get(F, x, y + e, z) - get(F, x, y - e, z), get(F, x, y, z + e) - get(F, x, y, z - e)], l = Math.hypot(...g) || 1; return [g[0] / l, g[1] / l, g[2] / l, l / 2 / e]; };
@@ -92,7 +61,7 @@ function thin(m, want) {
   for (let t = 0; t < nt; t++) { const [a, b, c] = [T[t * 3], T[t * 3 + 1], T[t * 3 + 2]]; for (const v of [a, b, c]) of[v].add(t); const N = nrm(pt(a), pt(b), pt(c)), l = Math.hypot(...N); if (l < 1e-14) continue; const [x, y, z] = N.map((v) => v / l), d = -(x * P[a * 3] + y * P[a * 3 + 1] + z * P[a * 3 + 2]), q = [x * x, x * y, x * z, x * d, y * y, y * z, y * d, z * z, z * d, d * d]; for (const v of [a, b, c]) for (let i = 0; i < 10; i++) Q[v * 10 + i] += q[i] * l; }
   const err = (a, b, p) => { const [x, y, z] = p, q = (i) => Q[a * 10 + i] + Q[b * 10 + i]; return q(0) * x * x + 2 * q(1) * x * y + 2 * q(2) * x * z + 2 * q(3) * x + q(4) * y * y + 2 * q(5) * y * z + 2 * q(6) * y + q(7) * z * z + 2 * q(8) * z + q(9); };
   const heap = []; const push = (e) => { let i = heap.push(e) - 1; while (i) { const j = (i - 1) >> 1; if (heap[j][0] <= e[0]) break; heap[i] = heap[j]; i = j; } heap[i] = e; }, pop = () => { const r = heap[0], e = heap.pop(); if (heap.length) { let i = 0; for (;;) { let c = i * 2 + 1; if (c >= heap.length) break; if (c + 1 < heap.length && heap[c + 1][0] < heap[c][0]) c++; if (heap[c][0] >= e[0]) break; heap[i] = heap[c]; i = c; } heap[i] = e; } return r; };
-  const edge = (a, b) => { const A = pt(a), B = pt(b), L = (A[0] - B[0]) ** 2 + (A[1] - B[1]) ** 2 + (A[2] - B[2]) ** 2, tint = m.tc[a] !== m.tc[b] ? 6e-9 : 0; let best = null; for (const p of [[(A[0] + B[0]) / 2, (A[1] + B[1]) / 2, (A[2] + B[2]) / 2], A, B]) { const e = err(a, b, p); if (!best || e < best[0]) best = [e, p]; } push([best[0] + L * L * 2e-4 + tint, a, b, ver[a], ver[b], best[1]]); };
+  const edge = (a, b) => { const A = pt(a), B = pt(b), L = (A[0] - B[0]) ** 2 + (A[1] - B[1]) ** 2 + (A[2] - B[2]) ** 2, tint = m.tc[a] !== m.tc[b] ? 4e-7 : 0; let best = null; for (const p of [[(A[0] + B[0]) / 2, (A[1] + B[1]) / 2, (A[2] + B[2]) / 2], A, B]) { const e = err(a, b, p); if (!best || e < best[0]) best = [e, p]; } push([best[0] + L * L * 2e-4 + tint, a, b, ver[a], ver[b], best[1]]); };
   const near = (v) => { const s = new Set(); for (const t of of[v]) for (let i = 0; i < 3; i++) if (T[t * 3 + i] !== v) s.add(T[t * 3 + i]); return s; };
   for (let v = 0; v < n; v++) for (const w of near(v)) if (w > v) edge(v, w);
   while (left > want && heap.length) { const [, a, b, va, vb, p] = pop(); if (ver[a] !== va || ver[b] !== vb || to[a] >= 0 || to[b] >= 0) continue; const na = near(a), nb = near(b); let both = 0; for (const w of na) if (nb.has(w)) both++; if (both !== 2) continue;
@@ -103,9 +72,8 @@ function thin(m, want) {
 // Packed small: 16-bit positions, 8-bit normals, cut depth and colour number.
 function pack(m) { const n = m.pts.length / 3, wide = n > 65535, buf = Buffer.alloc(n * 11 + m.ix.length * 2); if (wide) throw new Error('too many points'); let o = 0; for (let i = 0; i < n; i++) for (let a = 0; a < 3; a++) { buf.writeUInt16LE(Math.round((m.pts[i * 3 + a] - m.lo[a]) / (m.hi[a] - m.lo[a]) * 65535), o); o += 2; } for (const i of m.ix) { buf.writeUInt16LE(i, o); o += 2; } for (const v of m.nor) buf.writeInt8(Math.round(v * 127), o++); for (const v of m.ao) buf.writeUInt8(Math.round(v * 255), o++); for (const v of m.tc) buf.writeUInt8(v, o++); return { n, i: m.ix.length, lo: m.lo, hi: m.hi, pal: m.pal, d: buf.toString('base64') }; }
 
-const KEYS = { ROM: ['C', 'LG', 'LGx', 'AX', 'EQ', 'SC'] };
-export function carveArmy(army) { const R = {}, note = [], loose = []; for (const key of KEYS[army] || Object.keys(TROOPS[army])) { const m = carve(army, key); if (Object.values(m.crumbs || {}).some((c) => parseInt(c) > 100)) loose.push(`${army} ${key}: loose from the block (points, x y z, colour): ${Object.values(m.crumbs).join('; ')}`); R[key] = pack(m); note.push(`${key} ${(m.ix.length / 3000).toFixed(1)}k${m.lost ? ` (${m.lost} loose)` : ''}`); } if (loose.length) throw new Error(loose.join('\n')); mkdirSync(out, { recursive: true }); const t = `// Carved by art3d/block.mjs from the figures in troops.js. Don't edit.\nexport default ${JSON.stringify(R)};\n`; writeFileSync(join(out, army + '.js'), t); return `${army} ${(t.length / 1024).toFixed(0)} KB: ${note.join(', ')}`; }
+export function carveArmy(army) { const R = {}, note = [], loose = []; for (const key of Object.keys(SCULPTS[army])) { const m = carve(army, key); if (Object.values(m.crumbs || {}).some((c) => parseInt(c) > 100)) loose.push(`${army} ${key}: loose from the block (points, x y z, colour): ${Object.values(m.crumbs).join('; ')}`); R[key] = pack(m); note.push(`${key} ${(m.ix.length / 3000).toFixed(1)}k${m.lost ? ` (${m.lost} loose)` : ''}`); } if (loose.length) throw new Error(loose.join('\n')); mkdirSync(out, { recursive: true }); const t = `// Carved by art3d/block.mjs from the sculpts in carved.js. Don't edit.\nexport default ${JSON.stringify(R)};\n`; writeFileSync(join(out, army + '.js'), t); return `${army} ${(t.length / 1024).toFixed(0)} KB: ${note.join(', ')}`; }
 // Carve what is older than its sources. all: whatever the dates say.
-export async function carveAll(all = false, list = Object.keys(TROOPS)) { const src = Math.max(...['block.mjs', 'kit.js', 'parts.js', 'troops.js', 'troops2.js'].map((f) => statSync(join(here, f)).mtimeMs)), todo = list.filter((a) => all || !existsSync(join(out, a + '.js')) || statSync(join(out, a + '.js')).mtimeMs < src);
+export async function carveAll(all = false, list = Object.keys(SCULPTS)) { const src = Math.max(...['block.mjs', 'carved.js'].map((f) => statSync(join(here, f)).mtimeMs)), todo = list.filter((a) => all || !existsSync(join(out, a + '.js')) || statSync(join(out, a + '.js')).mtimeMs < src);
   const run = async () => { while (todo.length) { const a = todo.shift(); await new Promise((ok, no) => execFile(process.execPath, ['--no-warnings', self, '--one', a], (e, o) => { if (e) return no(new Error(String(e.stderr || e).match(/^Error: [^]*?(?=\n    at)/m)?.[0] || e)); process.stdout.write(o); ok(); })); } }; await Promise.all(Array.from({ length: Math.min(4, cpus().length) }, run)); }
 if (process.argv[1] === self) { const a = process.argv.slice(2); if (a[0] === '--one') console.log(carveArmy(a[1])); else await carveAll(true, a.length ? a : undefined); }

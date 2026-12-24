@@ -16,14 +16,14 @@ export function carveAttribute(g) { const a = g.attributes.color.array, n = a.le
 export function unpackBlock(b) {
   const s = atob(b.d), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); const v = new DataView(u.buffer), pos = new Float32Array(b.n * 3), nor = new Float32Array(b.n * 3), col = new Float32Array(b.n * 3), cut = new Float32Array(b.n * 3), ix = new Uint16Array(b.i); let o = 0;
   for (let i = 0; i < b.n * 3; i++, o += 2) pos[i] = b.lo[i % 3] + v.getUint16(o, true) / 65535 * (b.hi[i % 3] - b.lo[i % 3]); for (let i = 0; i < b.i; i++, o += 2) ix[i] = v.getUint16(o, true); for (let i = 0; i < b.n * 3; i++) nor[i] = v.getInt8(o++) / 127;
-  const pal = b.pal.map((h) => { if (h === 'base') return [1, 1, 1, 0, 1]; const k = new THREE.Color(h), a = [k.r, k.g, k.b]; return [...a, ...carveOf(...a)]; });
+  const k = new THREE.Color(b.pal[1]), pal = [0, 1].map((dyed) => [k.r, k.g, k.b, dyed, 1]); // bare, or the wash of colour
   for (let i = 0; i < b.n; i++) { const p = pal[u[o + b.n + i]]; col.set(p.slice(0, 3), i * 3); cut.set([p[3], p[4], u[o + i] / 255], i * 3); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('carve', new THREE.BufferAttribute(cut, 3)); g.setIndex(new THREE.BufferAttribute(ix, 1)); return g;
 }
 
 // Two blocks of each material, one a side: pale maple and toasted maple, white marble and grey.
 export const BLOCKS = {
-  maple: { name: 'Maple', wood: true, sides: [['#dcb27c', '#a8743f', '#f3d9ae'], ['#7a4d2b', '#3a2212', '#b98451']], land: ['#dcb988', '#a5764a'], dark: '.5, .4, .32', frame: ['#7a4b2a', '#4c2b16'], rough: .5, fade: .62 },
+  maple: { name: 'Maple', wood: true, sides: [['#dcb27c', '#a8743f', '#f3d9ae'], ['#65401f', '#331d0f', '#a87446']], land: ['#dcb988', '#a5764a'], dark: '.5, .4, .32', frame: ['#7a4b2a', '#4c2b16'], rough: .5, fade: .62 },
   marble: { name: 'Marble', wood: false, sides: [['#ece6da', '#8f8b84', '#ffffff'], ['#474c51', '#b4b8ba', '#8d9397']], land: ['#e6e0d4', '#a39e93'], dark: '.44, .5, .47', frame: ['#5c5f63', '#2c2e31'], rough: .27, fade: .55 },
 };
 const NOISE = `
@@ -49,10 +49,10 @@ export function carved(style, pair, o = {}) {
     s.fragmentShader = 'uniform vec3 uLight, uDeep, uRub; varying vec3 vCut;' + (attr ? 'varying vec3 vCarve;' : '') + NOISE + '\n' + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
 { ${cut} ${B.wood ? WOOD : STONE}
   float keep = ${attr ? 'vCarve.x' : (o.coat ?? .8).toFixed(2)}, tone = ${attr ? 'vCarve.y' : '1.'};
-  vec3 bare = mix(uLight, uDeep, m); ${o.land ? `bare *= mix(vec3(${B.dark}), vec3(1.), odd);` : ''} bare *= mix(vec3(.3, .27, .25), vec3(1.), smoothstep(.42, 1., tone));${o.block ? ` bare = mix(bare, bare * bare * 1.15, .35); keep *= ${o.paintLeft}; float open = smoothstep(.06, .47, vCarve.z), edge = smoothstep(.54, .86, vCarve.z); bare *= mix(${B.wood ? 'vec3(.13, .085, .06)' : 'vec3(.2, .18, .16)'}, vec3(1.), open); bare = mix(bare, uRub, edge * ${B.wood ? '.62' : '.4'}); keep *= 1. - edge * .7;` : ''}
+  vec3 bare = mix(uLight, uDeep, m); ${o.land ? `bare *= mix(vec3(${B.dark}), vec3(1.), odd);` : ''} bare *= mix(vec3(.3, .27, .25), vec3(1.), smoothstep(.42, 1., tone));${o.block ? ` float open = smoothstep(.02, .46, vCarve.z), edge = smoothstep(.56, .9, vCarve.z); bare = mix(uLight, bare, ${B.wood ? '.55' : '.5'}); bare *= mix(${B.wood ? 'vec3(.34, .27, .22)' : 'vec3(.46, .44, .42)'}, vec3(1.), open); bare = mix(bare, uRub, edge * .3);` : ''}
   vec3 coat = diffuseColor.rgb; float grey = dot(coat, vec3(.3, .59, .11)); coat = mix(vec3(grey), coat, .8) * 1.08 + ${B.wood ? '.012' : '.03'};
-  float left = 0.; if (keep > .01) { float wear = c2(vCut * ${o.land ? '3.' : '15.'} + 4.) + (cn(vCut * ${o.land ? '14.' : '46.'}) - .5) * ${o.land ? '.3' : '.42'}; left = keep * ${o.land ? 'mix(.34, 1., smoothstep(.28, .56, wear))' : attr ? 'mix(.5, 1., smoothstep(.24, .46, wear))' : 'mix(.72, 1., smoothstep(.24, .4, wear))'} * ${(o.land ? B.fade * .62 : attr ? B.fade + .2 : B.fade + .32).toFixed(2)}; }
-  diffuseColor.rgb = mix(bare, coat * mix(1., .72, m)${o.block ? ' * mix(.45, 1., open)' : ''}, left); }`);
+${o.block ? `  float left = keep * ${o.wash}; coat *= mix(.5, 1., open);` : `  float left = 0.; if (keep > .01) { float wear = c2(vCut * ${o.land ? '3.' : '15.'} + 4.) + (cn(vCut * ${o.land ? '14.' : '46.'}) - .5) * ${o.land ? '.3' : '.42'}; left = keep * ${o.land ? 'mix(.34, 1., smoothstep(.28, .56, wear))' : attr ? 'mix(.5, 1., smoothstep(.24, .46, wear))' : 'mix(.72, 1., smoothstep(.24, .4, wear))'} * ${(o.land ? B.fade * .62 : attr ? B.fade + .2 : B.fade + .32).toFixed(2)}; }`}
+  diffuseColor.rgb = mix(bare, coat * mix(1., .72, m), left); }`);
   };
   mat.customProgramCacheKey = () => [style, !!o.land, !!o.paint, !!o.map, o.coat, o.scale, !!o.block].join();
   return mat;

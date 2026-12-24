@@ -873,7 +873,7 @@ Carthage has charge 4 and slings 4 in every row. The third roster is 3 slingers,
 Carthage goes from 10-15% (round 32, old roster) to 43% v Rome and v England with the third roster. The three rosters are within
 each other's error, so the choice between them is a lean, not a proof. For the samurai the shorter bow evens Rome (48%), which a
 fourth rider removed did not (78%); against England it goes past even (37%), and the Vikings still lose to both (72%).
-None of this is adopted: the standard armies are unchanged.
+Adopted 2026-12-24: the third Carthage roster with charge 4 and slings 4, and the shorter mounted bow (`V04`).
 
 ### Round 35: the two proposed fixes against the rest
 Same rules as round 34. Carthage with 3 slingers, 3 Africans, 5 Gauls, charge 4, slings 4; the samurai with four riders and `jmRange: 2`.

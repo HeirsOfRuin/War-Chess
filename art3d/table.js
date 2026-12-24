@@ -57,7 +57,7 @@ export class Table {
     if (kind === 'gold') return c[id] = carved(st, pair, { paint: '#ffffff', coat: 0 }); // the rim is the bare block, so its colour says whose piece it is
     if (kind === 'empty') return c[id] = carved(st, pair, { paint: '#ffffff', coat: 0 });
     if (kind === 'base') return c[id] = carved(st, pair, { paint: ENAMEL[army], coat: .85 });
-    if (kind === 'block') return c[id] = carved(st, pair, { block: true, paintLeft: B.wood ? '.42' : '.6', rough: B.wood ? .4 : .24 });
+    if (kind === 'block') return c[id] = carved(st, pair, { block: true, wash: B.wood ? '.78' : '.68', rough: B.wood ? .42 : .26 });
     return c[id] = carved(st, pair, { facets: true });
   }
   // The carved boards use whole blocks (block.mjs), fetched an army at a time when first needed. If they can't be had,

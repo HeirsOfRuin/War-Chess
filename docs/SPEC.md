@@ -15,6 +15,9 @@ Mongols. Digital, played against an engine.
 
 | Date | Decision | The author's words |
 |---|---|---|
+| 2026-12-24 | The wood and marble pieces are their own sculpts (`art3d/carved.js`), simpler than the painted figures: arms on the body, tunics and cloaks closing the legs, weapons against the shoulder, plain bases, one even colour an army on a shield or crest | "Remember to make the wooden and marble pieces as a different model to the other pieces. The limbs should be close to their bodies, and everything should be more simple. Make sure they aren't so mottled that they look ugly." |
+| 2026-12-24 | The round 34 fixes are standard: Carthage with 3 slingers, 3 Africans and 5 Gauls, slings 4, elephants charge 4; the samurai's mounted bow shoots 2 (`V04`). Battles in progress keep their old rules | "Yes to all" |
+| 2026-12-24 | The Hussite war wagon shoots 2; the first Hussite test leaves out the field guns for two more crossbowmen; the Vikings are strengthened before the Hussites are built | "Yes to all" |
 | 2026-12-24 | The carved styles redone: each piece is one block, figure, mount and domed base together, like a chess piece, with dark stain in the cuts and only a trace of paint | "I do want to retry the wood and marble. They were meant to be a carved one piece token, like chess pieces are" |
 | 2026-12-24 | The Hussites framed as the seventh army (`docs/FRAME-hussites.md`). A proposal; nothing built | "While that runs, start framing the Hussites as the next army." |
 | 2026-12-24 | The playtest page's defaults: quivers of 3 for every archer, refilled beside the Commander, and scorpions with 3 bolts and no refill, always as a pair (round 33: limiting only the scorpions leaves Rome 8% ±7 v England). A battle in progress keeps the rules it began with | "Yes to all" |
@@ -175,7 +178,7 @@ not a claim. Both bows had long reach.
 | Unit | Count | Move | Attack | Value |
 |---|---|---|---|---|
 | Commander | 1 | 1 square any direction | Same | — |
-| Mounted warriors (cavalry) | 4 | Up to 2 in a straight line | Same, or shoot up to 3, no step | 4 |
+| Mounted warriors (cavalry) | 4 | Up to 2 in a straight line | Same, or shoot up to 2, no step (3 before round 34) | 4 |
 | Retainers (naginata) | 5 | 1 square any direction | Same | 2.5 |
 | Foot archers | 2 | 1 square along a row or column, to an empty square | Shoot up to 2 | 3 |
 | Followers | 7 | 1 forward | 1 diagonally forward | 1 |
@@ -246,11 +249,11 @@ long-standing idea about Roman fighting, argued over by historians. Scorpion val
 | Unit | Count | Move | Attack | Value |
 |---|---|---|---|---|
 | Commander | 1 | 1 square any direction | Same | — |
-| Elephants | 2 | 1 or 2 along a row or column | Same; formed foot doesn't stop it | 5 |
+| Elephants | 2 | 1 or 2 along a row or column | Up to 4 to take (2 before round 34); formed foot doesn't stop it | 5 |
 | Numidians (cavalry) | 3 | Up to 3 in a straight line, to empty squares | 1 square any direction | 3 |
 | African spearmen | 3 | 1 square any direction | Same | 3 |
-| Slingers (Balearic) | 2 | 1 square along a row or column, to an empty square | Shoot up to 3 | 3 |
-| Gauls | 8 | 1 forward | 1 diagonally forward | 1 |
+| Slingers (Balearic) | 3 (2 before round 34) | 1 square along a row or column, to an empty square | Shoot up to 4 (3 before) | 3 |
+| Gauls | 5 (8 before round 34) | 1 forward | 1 diagonally forward | 1 |
 
 **Doctrine: Envelopment** (`envelop`). An enemy between two Carthaginian pieces on opposite sides of it (row,
 column or diagonal) has no formation and no shield wall. The attacker counts as one of the two. So the Gauls
