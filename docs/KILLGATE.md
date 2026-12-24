@@ -741,3 +741,24 @@ The old-lancer rows against England and the samurai are round 24's.
    the matchup needs an answer elsewhere. Not tested yet: scorpion range 4 instead of 5 (`scRange`). A reload
    turn for each scorpion would do little, since Rome has two and moves one unit a turn: they would alternate.
 3. Rome lost 78% to the samurai in round 22, so a cut to the scorpion has to be measured there too.
+
+## Round 27 (2026-12-24): the hill, the attacker moving twice every third turn
+
+Hill decided by army value on it, lancer charge 2 or 3, piercing bolts, 60 games a row, depth 2.
+Holder's wins:
+
+| Holder v attacker | Equal, one move | Equal, double turns | +40%, double turns | +40%, one move (round 25) |
+|---|---|---|---|---|
+| England v Rome | 93% ±6 | 80% ±10 | **50% ±13** | 82% ±10 |
+| Rome v samurai | 100% | 87% ±9 | **57% ±13** | 97% ±5 |
+| England v Mongols | 92% ±7 | 85% ±9 | **67% ±12** | 82% ±10 (old lancer) |
+| Vikings v Mongols | 100% | 100% | **67% ±12** | 62% ±12 (old lancer) |
+
+### Findings
+1. **Double turns and +40% together bring the hill near even** (holder's mean 60%); neither does it alone.
+   Against foot attackers the double turn is what made the extra troops count: at +40% England v Rome went
+   82% to 50% and Rome v samurai 97% to 57%, clear of the error both times.
+2. **The Mongols are still behind as attackers**, 33% in both rows. Their round 25 rows had the old lancer,
+   so they do not show what the double turn did for them.
+3. **The hill is fought over now.** With one move a turn Rome held the samurai to time in 32 of 60 games;
+   with double turns 3, and at +40% 4.
