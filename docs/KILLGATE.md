@@ -884,3 +884,28 @@ Same rules as round 34. Carthage with 3 slingers, 3 Africans, 5 Gauls, charge 4,
 | JPN (shorter bow) v MON | Samurai 48% ±13 | Mongols 52% ±13 | 0% ±0 |
 | CAR (3 slingers) v VIK | Carthage 63% ±12 | Vikings 37% ±12 | 0% ±0 |
 | CAR (3 slingers) v MON | Carthage 68% ±12 | Mongols 32% ±12 | 0% ±0 |
+
+### Round 36: a stronger Viking army (the new standard, V04)
+"Bows 3" is `vaRange: 3`. "6 hirdmen" is 6 hirdmen, 2 champions, 4 bowmen and 4 bondi (value 42) in place of 4, 2, 4 and 10.
+
+| Battle | First side wins | Second side wins | Draw |
+|---|---|---|---|
+| bows 3: VIK v ROM | Vikings 40% ±12 | Rome 47% ±13 | 13% ±9 |
+| 6 hirdmen: VIK v ROM | Vikings 30% ±12 | Rome 67% ±12 | 3% ±5 |
+| 6 hirdmen, bows 3: VIK v ROM | Vikings 47% ±13 | Rome 37% ±12 | 17% ±9 |
+| bows 3: VIK v JPN | Vikings 33% ±12 | Samurai 57% ±13 | 10% ±8 |
+| 6 hirdmen: VIK v JPN | Vikings 28% ±11 | Samurai 72% ±11 | 0% ±0 |
+| 6 hirdmen, bows 3: VIK v JPN | Vikings 53% ±13 | Samurai 43% ±13 | 3% ±5 |
+| as they are: VIK v ENG | Vikings 68% ±12 | England 30% ±12 | 2% ±3 |
+| as they are: VIK v MON | Vikings 58% ±12 | Mongols 40% ±12 | 2% ±3 |
+| 6 hirdmen, bows 3: VIK v ENG | Vikings 83% ±9 | England 17% ±9 | 0% ±0 |
+| 6 hirdmen, bows 3: VIK v MON | Vikings 65% ±12 | Mongols 30% ±12 | 5% ±6 |
+| 6 hirdmen, bows 3: VIK v CAR | Vikings 75% ±11 | Carthage 22% ±10 | 3% ±5 |
+| only bows 3: VIK v ENG | Vikings 82% ±10 | England 13% ±9 | 5% ±6 |
+| only bows 3: VIK v MON | Vikings 63% ±12 | Mongols 37% ±12 | 0% ±0 |
+| only bows 3: VIK v CAR | Vikings 62% ±12 | Carthage 33% ±12 | 5% ±6 |
+
+The Vikings are not weak across the board, which is what the author was told after round 35: as they are they beat England 68% and
+lean ahead of the Mongols (58%); they lose badly to Rome (20%, round 33) and the samurai (23%, round 34). Every fix that helps
+there also widens England's loss (82-83%). The likely cause is the one the SPEC recorded before measuring: England's pits and
+formed foot act on cavalry, and the Vikings have none. So the fault is half England's. Nothing from this round is adopted.
