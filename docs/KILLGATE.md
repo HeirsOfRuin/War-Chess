@@ -998,3 +998,10 @@ Replayed on the engine, 69 of 69 moves. The Commander was taken after 54 plies b
 e10. The first half of turn 54 (foot archers f9 to f8) opened that line; a second move was in hand and went elsewhere (retainers h9 to h8).
 The page had marked the danger in between. The author was ahead in value, 47.5 of 59.5 to 29 of 41, but had no man on the hill at any
 count from turn 10 on, against 11.5 for the Mongols.
+
+### Playtest 13 (2026-12-24): the author's Carthage v the Vikings (depth 2, open field), lost by rout
+Replayed on the engine, 134 of 134 moves. Level at 26 v 26 after ply 91; ended 16 v 22 (Carthage breaks at 16.8). At 19 left, ply 133
+sent a Numidian to take the bowmen at d8 beside a hirdman; he was taken and the army broke. Six points went in the last four plies
+(131-134), for four. Both elephants were traded for 7 points (10 lost). The depth 2 bot marked ply 133 as losing at once.
+Two losses in a row (12 and 13) ended on the reply to one move the page let through without asking.
+**The bot dithers:** 31 of the Vikings' 67 moves were bowmen walking, many of them to and fro (c9, d9, c9). It neither attacked nor formed up.
