@@ -1024,4 +1024,20 @@ New bot against the old, depth 2, open field, four pairings with each army both 
 
 "Push" paid the bot for each step nearer an enemy. All five tries scored below half, two of them (42%, 40%) beyond the error, so it was deleted.
 The bot is no stronger, only less aimless. From the 67 Viking positions of playtest 13 the old bot walks back 15 times and the new one 3.
-Win rates between armies measured before this round used the old bot; they are being measured again.
+Win rates between armies measured before this round used the old bot; the table below replaces them.
+
+**The whole table with the new bot** (60 games a cell, depth 2, V04, open field; the row army's wins; undecided at most 3%):
+
+| | ENG | MON | JPN | VIK | ROM | CAR | HUS | All six |
+|---|---|---|---|---|---|---|---|---|
+| ENG | - | 42% ±12 | 43% ±13 | 32% ±12 | 47% ±13 | 30% ±12 | 42% ±12 | 39% ±5 |
+| MON | 57% ±13 | - | 48% ±13 | 32% ±12 | 47% ±13 | 37% ±12 | 27% ±11 | 41% ±5 |
+| JPN | 57% ±13 | 50% ±13 | - | 52% ±13 | 58% ±12 | 43% ±13 | 37% ±12 | 50% ±5 |
+| VIK | 65% ±12 | 65% ±12 | 47% ±13 | - | 45% ±13 | 65% ±12 | 57% ±13 | 57% ±5 |
+| ROM | 53% ±13 | 52% ±13 | 38% ±12 | 52% ±13 | - | 60% ±12 | 35% ±12 | 48% ±5 |
+| CAR | 70% ±12 | 63% ±12 | 53% ±13 | 35% ±12 | 38% ±12 | - | 50% ±13 | 52% ±5 |
+| HUS | 57% ±13 | 70% ±12 | 62% ±12 | 42% ±12 | 63% ±12 | 50% ±13 | - | 57% ±5 |
+
+No battle is worse than 70-27. England (39%) and the Mongols (41%) are the weak armies, the Vikings and the Hussites (57% each) the strong ones.
+Against the old bot's rows: samurai v Hussites closed (Hussites 73% to 62%), Mongols v Hussites opened (58% to 70%), England v Carthage
+turned over (Carthage 43% in round 34, 70% now; not separated from the rule changes made in between).
