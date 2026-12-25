@@ -116,10 +116,25 @@ function commits(s, m, cavFree) {
   return hillGain(m) > 0 || (m.k === 'm' && hillDist(m.f) <= 1);
 }
 
+// ---------- no walking back ----------
+// When nothing can be won, every quiet move scores about the same, and the bot used to let a random number choose
+// (up to 15 either way, when a good quiet step is worth 4 to 12): its men walked to and fro (playtest 13). So the random
+// number is small now (NOISE), and going back where he just came from costs BACK. Pulling the bot toward the enemy as well
+// was tried five ways and made it weaker each time (KILLGATE round 39).
+const NOISE = 8, BACK = 50;
+// Where the man at q has stood lately, from his side's last moves (newest last). A shot or a blow ends the trail: he had a reason.
+function trail(past, q) {
+  const out = []; let at = q;
+  for (let i = past.length - 1; i >= 0; i--) { const m = past[i]; if (!m || m === 'pass' || m.k === 'd') continue;
+    if (m.k === 's' || m.k === 'h') { if ((m.st >= 0 ? m.st : m.f) === at) break; continue; }
+    if (m.k === 'l') { if (at >= m.to && at < m.to + m.n) { at = m.f + at - m.to; out.push(at); } } else if (m.to === at) { at = m.f; out.push(at); } }
+  return out;
+}
 function makeSearch(rules, opts) {
+  const past = (opts.past || []).slice(-10), backCost = opts.back === undefined ? BACK : opts.back; // past: this side's own last moves
   const rng = mulberry32(opts.seed || 1);
   let nodes = 0, back = 0;
-  const noise = opts.noise || 0;
+  const noise = opts.noise === undefined ? NOISE : opts.noise;
   // Taken off a line advance for each man past the first. The evaluation pays every man for his step forward,
   // so a line of 3 was paid three times and walked off good ground: England won 21% v the Mongols, 38% with this.
   const lineCost = rules.lineCost === undefined ? 7 : rules.lineCost;
@@ -168,7 +183,8 @@ function makeSearch(rules, opts) {
     }
     return best;
   }
-  function choose(s) {
+  function choose(s) { const p = think(s); if (p) past.push(p.move); if (past.length > 10) past.shift(); return p; }
+  function think(s) {
     nodes = 0;
     let ms = moves(s, rules);
     if (!ms.length) return null;
@@ -189,6 +205,7 @@ function makeSearch(rules, opts) {
       let add = (rng() - 0.5) * noise;
       if (rate) add += (cav !== null && m.k !== 'l' && m.k !== 'd' && R.CAVALRY.has(typeOf(s.b[m.f])) ? cav : rate) * hillGain(m);
       if (m.k === 'l') add -= lineCost * (m.n - 1);
+      if (backCost && m.k === 'm' && !s.b[m.to] && typeOf(s.b[m.f]) !== T.C && trail(past, m.f).includes(m.to) && !(R.hasQuiver(typeOf(s.b[m.f]), rules) && s.a[m.f] === 0)) add -= backCost; // an empty archer may go back for arrows
       if (back && m.k !== 'd' && typeOf(s.b[m.f]) !== T.C) add += back * hillGain(m);
       const floor = best - add - 1e-6;
       const v = add + (c.side === s.side && c.winner < 0 ? search(c, opts.depth - 1, floor, Infinity) : -search(c, opts.depth - 1, -Infinity, -floor));
@@ -199,4 +216,4 @@ function makeSearch(rules, opts) {
   return { choose, rng };
 }
 
-module.exports = { makeSearch, evaluate, mulberry32, pass };
+module.exports = { makeSearch, evaluate, mulberry32, pass, trail, NOISE };

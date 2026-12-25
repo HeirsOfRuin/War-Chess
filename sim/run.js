@@ -17,5 +17,6 @@ Promise.all(jobs).then(parts => {
     (A.includes('CAR') ? ` | panics ${avg(x => x.stats.panics || 0)} trampled ${avg(x => x.stats.trampled || 0)}` : '') +
     (JSON.parse(over).volley ? ` | volleys ${avg(x => x.stats.volleys || 0)}` : '') +
     (A.includes('HUS') ? ` | wagon moves ${avg(x => x.stats.wagonMoves || 0)} rolls ${avg(x => x.stats.rolls || 0)} strikes ${avg(x => x.stats.strikes || 0)}` : '') +
+    ` | walking back ${[0, 1].map((k) => (100 * g.reduce((a, x) => a + x.stats.back[k], 0) / g.reduce((a, x) => a + x.stats.turns[k], 0)).toFixed(0) + '%').join(' ')}` +
     ` | first-mover wins ${pc(cnt(x => x.winner === x.first))}`);
 });

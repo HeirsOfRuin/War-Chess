@@ -1005,3 +1005,23 @@ sent a Numidian to take the bowmen at d8 beside a hirdman; he was taken and the 
 (131-134), for four. Both elephants were traded for 7 points (10 lost). The depth 2 bot marked ply 133 as losing at once.
 Two losses in a row (12 and 13) ended on the reply to one move the page let through without asking.
 **The bot dithers:** 31 of the Vikings' 67 moves were bowmen walking, many of them to and fro (c9, d9, c9). It neither attacked nor formed up.
+
+### Round 39: the bot stops dithering (2026-12-25)
+**Cause:** the bot added a random number of up to 15 either way to every move, and a good quiet step is worth 4 to 12. When nothing could be
+won, chance chose. **Fix:** the random number is now up to 4 either way, and a man walking back to a square he stood on in his side's last 10
+moves costs 50 (an empty archer going for arrows and the Commander are let off).
+New bot against the old, depth 2, open field, four pairings with each army both ways, 192 games a row. "Back" is the share of moves that walk back.
+
+| Version | New bot wins | Back, new | Back, old |
+|---|---|---|---|
+| push up to 30, random 15 | 42% ±7 | 1-3% | 6-13% |
+| no push, random 15 | 46% ±7 | 2.1% | 8.7% |
+| push up to 10 after 6 quiet moves, random 15 | 44% ±7 | 2.1% | 7.8% |
+| push up to 5, back 25, random 15 | 40% ±7 | 2.6% | 8.2% |
+| **no push, random 4 (kept)** | **48% ±7** | **2.3%** | **8.6%** |
+| push up to 8 after 4, random 4 | 45% ±7 | 2.5% | 7.9% |
+| push up to 15 after 10, random 4 | 45% ±7 | 2.0% | 7.8% |
+
+"Push" paid the bot for each step nearer an enemy. All five tries scored below half, two of them (42%, 40%) beyond the error, so it was deleted.
+The bot is no stronger, only less aimless. From the 67 Viking positions of playtest 13 the old bot walks back 15 times and the new one 3.
+Win rates between armies measured before this round used the old bot; they are being measured again.

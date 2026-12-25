@@ -2,7 +2,7 @@
 // usage: node sim.js <games> <seed0> <depth> [ruleOverridesJSON]
 'use strict';
 const R = require('../src/war.js');
-const { makeSearch, mulberry32, pass } = require('./bot.js');
+const { makeSearch, mulberry32, pass, trail } = require('./bot.js');
 
 const { FORMATIONS, deploy, checkArmy, placeTerrain, reinforce } = require('../src/setup.js');
 
@@ -17,12 +17,14 @@ function playGame(seed, depth, rules) {
   if (rules.map === 'hill' && rules.attackBonus > 0) reinforce(b, 1, A1, rules.attackBonus);
   const first = seed % 2; // alternate who moves first
   let s = R.newState(b, t, first, rules);
-  const bots = [makeSearch(rules, { depth, seed: seed * 3 + 1, noise: 30 }), makeSearch(rules, { depth, seed: seed * 3 + 2, noise: 30 })];
+  const old = rules.oldBot || [], bots = [0, 1].map((k) => makeSearch(rules, Object.assign({ depth, seed: seed * 3 + 1 + k }, old[k] ? { noise: 30, back: 0 } : {}))), hist = [[], []];
   const stats = { shots: [0, 0], digs: 0, tumen: 0, steps: 0, by: {}, lost: {}, struck: 0 };
   while (s.winner < 0) {
     const pick = bots[s.side].choose(s);
     if (!pick) { if (s.bonus >= 0) { s = pass(s); continue; } s.winner = 2; s.reason = 'stalemate'; break; }
-    const m = pick.move;
+    const m = pick.move, h = hist[s.side];
+    // Dithering: a quiet move back to a square the same man stood on within his side's last 10 moves.
+    stats.turns = stats.turns || [0, 0]; stats.back = stats.back || [0, 0]; stats.turns[s.side]++; if (m.k === 'm' && !s.b[m.to] && trail(h.slice(-10), m.f).includes(m.to)) stats.back[s.side]++; h.push(m);
     if (m.k === 's') { if (rules.volley && [R.T.LB, R.T.XB].includes(R.typeOf(s.b[m.f])) && R.shielded(s, m.to, rules)) stats.volleys = (stats.volleys || 0) + 1; stats.shots[s.side]++; if (m.st >= 0) stats.steps++; }
     if (m.k === 'h') stats.strikes = (stats.strikes || 0) + 1;
     if ((m.k === 'm' || m.k === 'l') && R.typeOf(s.b[m.f]) === R.T.WW) { stats.wagonMoves = (stats.wagonMoves || 0) + 1; if (m.k === 'l') stats.rolls = (stats.rolls || 0) + 1; }

@@ -69,6 +69,9 @@ Mongols. Digital, played against an engine.
 | 2026-12-22 | v0.2: set bills, longbow range 4 and shooting over own troops become the rules and the playtest defaults; the volley is removed; next round tests the mounted warrior at range 4 and the samurai with no walls | "1. Yes 2. Yes 3. Yes", to: make those the playtest defaults, remove the volley, run mounted warriors at range 4 and the wall ablation |
 | 2026-12-22 | The samurai as the third army: roster, the stone-wall doctrine and art after the Mongol Invasion Scrolls, taken on recommendation and the author's to change; any army may take either side; matchups England–Mongols, samurai–Mongols, England–samurai | "While the tests run, add the samurai as the third army" |
 | 2026-12-22 | Art: intricate and detailed. Each army drawn in its own period's art (England: Gothic manuscript and heraldry; Mongols: Ilkhanid Persian painting; samurai: the Mongol Invasion Scrolls), pieces as enamelled badges | "Also begin making it how you want the at to look. I think rather intricate and detailed should be fun" |
+| 2026-12-25 | No warning before a losing move | "No, warnings make the game less about skill. Chess doesn't." The marks already on the board stay. |
+| 2026-12-25 | The bot stops walking men to and fro | "But do fix the computer. That is getting annoying". KILLGATE round 39. |
+| 2026-12-25 | 3D board: drag moves it, blue and red rings say whose man, and men in reach carry a badge | "the 3D map is hard to see on. I can't always tell who I'm attacking or grabbing... it needs to be able to pan, not just rotate" |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 

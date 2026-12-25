@@ -39,6 +39,9 @@ p { margin: 0; }
 #board [data-q] { cursor: pointer; }
 #board[hidden], #board3[hidden], #viewbar[hidden] { display: none; }
 #board3 { width: 100%; aspect-ratio: 1 / .9; display: block; border-radius: 6px; background: #cdbd9d; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.cap3 { position: absolute; left: 8px; top: 8px; max-width: calc(100% - 16px); padding: 4px 10px; border-radius: 6px; background: rgba(34, 24, 14, .86); color: #f6ecd2; font-size: 16px; line-height: 1.35; pointer-events: none; }
+.cap3[hidden] { display: none; }
+.cap3.hot { background: #a02818; color: #fff; }
 .viewbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
 .viewbar .set { display: flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--panel); }
 .viewbar button { border: 0; border-radius: 0; padding: 8px 13px; }
@@ -112,7 +115,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
     <p class="sub">Playtest: England, the Mongols, the samurai, the Vikings, Rome, Carthage and the Hussites. Tell me what feels wrong.</p>
   </header>
   <div class="field">
-    <div class="boardbox"><canvas id="board3" hidden aria-label="The battlefield in 3D"></canvas><svg id="board" viewBox="0 0 1000 1000" role="img" aria-label="The battlefield"></svg><div class="viewbar" id="viewbar" hidden></div></div>
+    <div class="boardbox"><canvas id="board3" hidden aria-label="The battlefield in 3D"></canvas><div class="cap3" id="cap3" aria-live="polite" hidden></div><svg id="board" viewBox="0 0 1000 1000" role="img" aria-label="The battlefield"></svg><div class="viewbar" id="viewbar" hidden></div></div>
     <div class="panel" id="panel"></div>
   </div>
   <details>
@@ -282,12 +285,13 @@ const E = ENGINE();
 onmessage = (ev) => {
   const d = ev.data, rl = d.rules;
   let st = E.war.newState(Int8Array.from(d.b0), Int8Array.from(d.t), d.first, rl);
-  for (const m of d.moves) st = m === 'pass' ? E.bot.pass(st) : E.war.play(st, m, rl);
-  const pick = E.bot.makeSearch(rl, { depth: d.depth, seed: d.seed, noise: 30 }).choose(st);
+  const own = [[], []]; for (const m of d.moves) { own[st.side].push(m); st = m === 'pass' ? E.bot.pass(st) : E.war.play(st, m, rl); }
+  const pick = E.bot.makeSearch(rl, { depth: d.depth, seed: d.seed, past: own[st.side] }).choose(st);
   postMessage({ token: d.token, move: pick ? pick.move : null });
 };`;
   let worker = null;
   try { worker = new Worker(URL.createObjectURL(new Blob([workerSrc], { type: 'text/javascript' }))); } catch (e) { worker = null; }
+  const ownMoves = (side) => { let st = R.newState(Int8Array.from(g.b0), Int8Array.from(g.t), g.firstSide, rules()); const out = []; for (const m of g.moves) { if (st.side === side) out.push(m); st = m === 'pass' ? BOT.pass(st) : R.play(st, m, rules()); } return out; };
   function botMove() {
     if (thinking || !s || s.winner >= 0 || s.side === g.player || g.phase !== 'play') return;
     thinking = true; const my = ++token, t0 = Date.now();
@@ -297,7 +301,7 @@ onmessage = (ev) => {
       setTimeout(() => { if (my !== token) return; thinking = false; apply(move || 'pass'); }, Math.max(0, 450 - (Date.now() - t0)));
     };
     if (worker) { worker.onmessage = (ev) => done(ev.data.move); worker.postMessage(msg); }
-    else setTimeout(() => { const st = replay(); const p = BOT.makeSearch(msg.rules, { depth: g.depth, seed: msg.seed, noise: 30 }).choose(st); done(p ? p.move : null); }, 30);
+    else setTimeout(() => { const st = replay(); const p = BOT.makeSearch(msg.rules, { depth: g.depth, seed: msg.seed, past: ownMoves(st.side) }).choose(st); done(p ? p.move : null); }, 30);
     render();
   }
 
@@ -366,20 +370,20 @@ onmessage = (ev) => {
     if (t3state) return; t3state = 'loading';
     try {
       const m = await import('./art3d/table.js'), badges = {}; for (const a of HAS3) for (const [k] of ART.UNITS[LETA[a]]) badges[a + k] = ART.badge(LETA[a], k);
-      T3 = new m.Table(B3, { badges, defs: document.getElementById('pieceDefs').innerHTML, embed: true }); if (finish !== 'painted') T3.setStyle(finish); T3.onTap = tap3; T3.onView = (v) => { v3 = v; renderBar(); }; t3state = 'ready';
+      T3 = new m.Table(B3, { badges, defs: document.getElementById('pieceDefs').innerHTML, embed: true }); if (finish !== 'painted') T3.setStyle(finish); T3.onTap = tap3; T3.onHover = (...h) => { const q = pick3(...h); T3.aim(g.phase === 'play' ? q : -1); caption(q); }; T3.onView = (v) => { v3 = v; renderBar(); }; t3state = 'ready';
     } catch (e) { t3state = 'failed'; console.warn('3D board unavailable', e); }
     renderBoard();
   }
   function renderBar() {
     BAR.hidden = !AR().every((a) => HAS3.includes(a)); if (BAR.hidden) return;
     const b = (id, txt, on, label) => `<button id="${id}" ${on === null ? '' : `aria-pressed="${on}"`} ${label ? `aria-label="${label}"` : ''}>${txt}</button>`;
-    BAR.innerHTML = t3state === 'failed' ? '<p>The 3D board couldn\'t start here, so this is the flat one.</p>' : `<div class="set">${b('b3', '3D', on3())}${b('b2', 'Flat', !on3())}</div>` + (on3() ? `<div class="set" role="group" aria-label="Pieces">${Object.entries(FINISH).map(([k, n]) => b('f-' + k, n, finish === k)).join('')}</div><div class="set">${b('v-table', 'Table', v3 === 'table')}${b('v-low', 'Low', v3 === 'low')}${b('v-plan', 'Plan', v3 === 'plan')}</div><div class="set">${b('v-in', '+', null, 'Zoom in')}${b('v-out', '&minus;', null, 'Zoom out')}</div>` : '');
+    BAR.innerHTML = t3state === 'failed' ? '<p>The 3D board couldn\'t start here, so this is the flat one.</p>' : `<div class="set">${b('b3', '3D', on3())}${b('b2', 'Flat', !on3())}</div>` + (on3() ? `<div class="set" role="group" aria-label="Pieces">${Object.entries(FINISH).map(([k, n]) => b('f-' + k, n, finish === k)).join('')}</div><div class="set">${b('v-table', 'Table', v3 === 'table')}${b('v-low', 'Low', v3 === 'low')}${b('v-plan', 'Plan', v3 === 'plan')}</div><div class="set">${b('v-in', '+', null, 'Zoom in')}${b('v-out', '&minus;', null, 'Zoom out')}${b('v-left', '&#8634;', null, 'Turn the board left')}${b('v-right', '&#8635;', null, 'Turn the board right')}</div><p>Blue ring: yours. Red ring: theirs. Drag to move the board. Zoom in first on a phone. Two fingers, or the right mouse button, turn it.</p>` : '');
   }
   BAR.addEventListener('click', (ev) => {
     const b = ev.target.closest('button'); if (!b) return;
     if (b.id === 'b3' || b.id === 'b2') { look = b.id === 'b3' ? 'solid' : 'flat'; try { localStorage.setItem('war-chess-board', look); } catch (e) {} renderBoard(); document.getElementById(b.id)?.focus(); }
     else if (b.id.startsWith('f-')) { finish = b.id.slice(2); try { localStorage.setItem('war-chess-finish', finish); } catch (e) {} T3?.setStyle(finish); renderBar(); document.getElementById(b.id)?.focus(); }
-    else if (T3 && b.id === 'v-in') T3.zoom(.8); else if (T3 && b.id === 'v-out') T3.zoom(1.25); else if (T3) { const id = b.id; T3.view(id.slice(2)); document.getElementById(id)?.focus(); }
+    else if (T3 && b.id === 'v-in') T3.zoom(.8); else if (T3 && b.id === 'v-out') T3.zoom(1.25); else if (T3 && b.id === 'v-left') T3.turn(-.4); else if (T3 && b.id === 'v-right') T3.turn(.4); else if (T3) { const id = b.id; T3.view(id.slice(2)); document.getElementById(id)?.focus(); }
   });
   // What the flat board draws, as lists of squares and marks.
   function scene3() {
@@ -397,20 +401,35 @@ onmessage = (ev) => {
     if (ui.mode === 'line') { const ends = new Set(); for (const m of tg) { ends.add(m.f); ends.add(m.f + m.n - 1); } ends.delete(ui.sel); for (const q of ends) marks.push([q, 'end']); }
     else for (const m of tg) { if (m.k === 'd') marks.push([m.to, 'dig']); else if (ui.mode === 'step') marks.push([m.st, 'step']); else if (m.k === 's') marks.push([m.to, 'shot']); else if (m.k === 'x') marks.push([m.to, 'end']); else marks.push([m.to, s.b[m.to] ? 'take' : 'move']); }
     const step = g.phase === 'ground' ? SETUP.terrainSteps(rl)[g.tstep] : null; if (step && step.side === g.player) for (let q = 0; q < 100; q++) if (SETUP.terrainOk(g.t, q, g.player, step.zone, g.kind)) marks.push([q, 'place']);
-    return { t: live ? s.t : g.phase === 'muster' ? SETUP.mapTerrain(rl) : g.t, pieces, marks, lines, move, flip: flip(), veil: g.phase === 'array' };
+    return { t: live ? s.t : g.phase === 'muster' ? SETUP.mapTerrain(rl) : g.t, pieces, marks, lines, move, focus: live && ui.sel >= 0 && ui.mode !== 'line' ? { sel: ui.sel, near: new Set(ui.mode === 'step' || ui.mode === 'how' ? [ui.shotTo] : tg.filter((m) => s.b[m.to] && m.k !== 'd').map((m) => m.to)) } : null, flip: flip(), mine: g.player, veil: g.phase === 'array' };
   }
   // A tap reports the figure under it and the ground under it. A figure you can act on wins, then
   // another of your own men, then ground you can move to: a wrong selection costs nothing, a wrong move does.
   // A tap that passes over a man's head is for the square behind him, if that is marked or holds your own.
-  function tap3(fig, gnd, top) {
-    if (g.phase === 'ground' || g.phase !== 'play') { if (gnd >= 0) tapSquare(gnd); return; }
+  function tap3(fig, gnd, top) { const q = pick3(fig, gnd, top); if (q >= 0) tapSquare(q); caption(-1); }
+  function pick3(fig, gnd, top) {
+    if (g.phase !== 'play') return gnd;
     const tg = new Set(targets().flatMap((m) => ui.mode === 'step' ? [m.st] : ui.mode === 'line' ? [m.f, m.f + m.n - 1] : [m.to]));
     const own = (q) => q >= 0 && s.b[q] && sideOf(s.b[q]) === g.player;
-    const q = top && (tg.has(gnd) || own(gnd)) ? gnd : tg.has(fig) ? fig : tg.has(gnd) && !(own(fig) && fig !== ui.sel) ? gnd : own(gnd) && !own(fig) ? gnd : fig >= 0 ? fig : gnd; if (q >= 0) tapSquare(q);
+    return top && (tg.has(gnd) || own(gnd)) ? gnd : tg.has(fig) ? fig : tg.has(gnd) && !(own(fig) && fig !== ui.sel) ? gnd : own(gnd) && !own(fig) ? gnd : fig >= 0 ? fig : gnd;
+  }
+  // One line over the 3D board: who is picked up, and what a tap on the square under the finger would do.
+  const CAP = document.getElementById('cap3');
+  function caption(q) {
+    let t = '', hot = false; const who = (x) => `${R.NAME[typeOf(s.b[x])]} ${name(x)}`;
+    if (s && g.phase === 'play' && !B3.hidden) {
+      const m = q >= 0 && ui.sel >= 0 && ui.mode !== 'line' ? targets().find((m) => (ui.mode === 'step' ? m.st : m.to) === q) : null;
+      if (m && ui.mode === 'step') t = `Step to ${name(q)}`;
+      else if (m && s.b[q] && m.k !== 'x') { hot = true; t = `${who(ui.sel)}: ${m.k === 's' ? 'shoot' : 'take'} ${who(q)}${s.w[q] ? ' (wounded)' : ''}`; }
+      else if (m) t = `${who(ui.sel)} to ${name(q)}`;
+      else if (q >= 0 && s.b[q]) t = `${nm(sideOf(s.b[q]), 1)}: ${who(q)}${s.w[q] ? ' (wounded)' : ''}`;
+      else if (ui.sel >= 0) t = `${who(ui.sel)} picked up`;
+    }
+    CAP.hidden = !t; CAP.textContent = t; CAP.classList.toggle('hot', hot);
   }
   function renderBoard() {
     renderBar(); const solid = on3(); if (solid && !t3state) load3(); B3.hidden = !(solid && t3state === 'ready'); B.toggleAttribute('hidden', !B3.hidden);
-    if (!B3.hidden) { T3.update(scene3()); return; }
+    if (!B3.hidden) { T3.update(scene3()); T3.aim(-1); caption(-1); return; } CAP.hidden = true;
     let h = `<rect width="1000" height="1000" fill="#ece2c8"/>`;
     for (let q = 0; q < 100; q++) { const [x, y] = xy(q); if ((rowOf(q) + colOf(q)) % 2 === 0) h += `<rect x="${x}" y="${y}" width="100" height="100" fill="#e2d5b5"/>`; }
     // the four middle rows, where terrain goes, are marked while the ground is laid
