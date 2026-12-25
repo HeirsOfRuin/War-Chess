@@ -1024,7 +1024,8 @@ New bot against the old, depth 2, open field, four pairings with each army both 
 
 "Push" paid the bot for each step nearer an enemy. All five tries scored below half, two of them (42%, 40%) beyond the error, so it was deleted.
 The bot is no stronger, only less aimless. From the 67 Viking positions of playtest 13 the old bot walks back 15 times and the new one 3.
-Win rates between armies measured before this round used the old bot; the table below replaces them.
+Win rates between armies measured before this round used the old bot; the table below replaces them. **Round 40 re-measured the England and
+Mongol rows at 120 games: read those instead.** England v Carthage in particular was a low draw here (30%); it is 44% ±9.
 
 **The whole table with the new bot** (60 games a cell, depth 2, V04, open field; the row army's wins; undecided at most 3%):
 
@@ -1041,3 +1042,33 @@ Win rates between armies measured before this round used the old bot; the table 
 No battle is worse than 70-27. England (39%) and the Mongols (41%) are the weak armies, the Vikings and the Hussites (57% each) the strong ones.
 Against the old bot's rows: samurai v Hussites closed (Hussites 73% to 62%), Mongols v Hussites opened (58% to 70%), England v Carthage
 turned over (Carthage 43% in round 34, 70% now; not separated from the rule changes made in between).
+(Corrected in round 40: at 120 games Carthage beats England 56%, not 70%, so most of that turn was chance.)
+
+### Round 40: strengthening England and the Mongols (2026-12-25)
+Asked for by the author ("Go ahead"). Depth 2, V04, open field, new bot. The army's wins; draws at most 6%. Nothing here is in the standard rules yet.
+
+**Screening** (40 games a cell, about ±15; average of three hard foes): billmen moving any way in line 58%, longbow quiver 4 52%, seven longbows 67%,
+five men-at-arms 53% (England v Vikings, Carthage, samurai); Tumen every 3rd turn 33%, horse bow 3 squares 52%, seven horse archers at value 3 37%
+(Mongols v Vikings, Carthage, Hussites).
+
+**The two best, 120 games a cell, ±7 to 9:**
+
+| | VIK | CAR | JPN | ROM | HUS | MON / ENG | All six |
+|---|---|---|---|---|---|---|---|
+| ENG, unchanged | 36% | 44% | 48% | 48% | 38% | 49% | 44% ±4 |
+| **ENG, billmen `line`** | 48% | 60% | 61% | 57% | 53% | 55% | **56% ±4** |
+| MON, unchanged | 30% | 38% | 50% | 43% | 29% | 49% | 40% ±4 |
+| MON, horse bow 3 | 43% | 59% | 81% | 81% | 56% | 79% (v `line` billmen) | 67% ±4 |
+
+`line` billmen (`bmMove: 'line'`) lift England by 12 points and no pairing passes 61%. The horse bow at 3 squares was picked on the Mongols' three
+worst foes, where it looked right (53%); against the other three it wins about 80%. Judge a change on all six foes, not on the hard ones.
+
+**Smaller versions of the 3-square bow** (80 games a cell, ±9 to 11, against `line` billmen):
+
+| Version | v VIK | v JPN | v ENG |
+|---|---|---|---|
+| no step after a shot of 3 squares | 40% | 78% | 79% |
+| quiver of 2 | 41% | 73% | 69% |
+| 5 horse archers, 7 levies | 44% | 75% | 76% |
+
+None works: each still wins 69 to 79% against the samurai and England, while the Vikings, among the Mongols' worst foes, still beat them. Dropped.
