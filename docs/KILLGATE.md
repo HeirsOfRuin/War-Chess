@@ -1084,3 +1084,14 @@ None works: each still wins 69 to 79% against the samurai and England, while the
 
 More arrows and a longer ride away change nothing the error can see. The fifth levy is the best of three and so probably flattered; it goes to a
 120-game run against all six foes on fresh seeds before it is believed.
+
+**The fifth levy at full size** (120 games a cell on fresh seeds, ±8 to 9, against `line` billmen):
+
+| | VIK | CAR | HUS | JPN | ROM | ENG | All six |
+|---|---|---|---|---|---|---|---|
+| unchanged (ENG with old billmen) | 30% | 38% | 29% | 50% | 43% | 49% | 40% ±4 |
+| fifth levy | 29% | 26% | 48% | 53% | 48% | 55% | 43% ±4 |
+
+The gain against the Vikings (43% at 80 games) was luck: 29% here. Over all six the difference is 3 points, inside the error. It evens the points
+and does not cure the army. **Open:** the Mongols lose to the Vikings and Carthage. Against the Vikings they loose 3.4 arrows a battle out of
+18 carried (6 to 9 against the others). Check whether the bot can use them (depth 3) before touching the army again.
