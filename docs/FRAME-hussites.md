@@ -1,6 +1,6 @@
 # Frame: the Hussites, about 1420-1434
 
-Status: **rules built and measured 2026-12-24 (KILLGATE round 38); no art, not on the page.** The seventh army.
+Status: **rules built and measured 2026-12-24 (KILLGATE round 38); badges and painted figures made, on the playtest page. Carved blocks not made.** The seventh army.
 
 **What the numbers changed** (this wins over the text below): only a scorpion's bolt hurts a wagon; crossbowmen shoot 4; two crossbowmen
 who could both shoot a man in a shield wall may do so; the wagon is worth 3; the army is a Commander, 4 wagons, 9 flailmen, 5 crossbowmen

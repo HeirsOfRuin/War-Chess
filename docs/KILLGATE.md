@@ -980,3 +980,21 @@ two crossbowmen shoot into one. Every row from "no chain" to "no boards" has boa
 - The strike is under the 1-a-game line v the Mongols (0.6) and England (0.8), yet removing it cost 25 points v the Mongols: the line was a poor test.
 
 **Open:** Hussites 73% ±11 v the samurai. With 4 crossbowmen and 12 flailmen that is 48%, but Carthage (20%) and the Vikings (20%) go wrong.
+
+### The river with the Hussites (24 games a row, depth 2, V04, 2026-12-25)
+| Battle | First wins | Second wins | Undecided |
+|---|---|---|---|
+| Hussites v samurai | 13% ±13 | 0% | 88% ±13 |
+| Hussites v England | 21% ±16 | 4% ±8 | 75% ±17 |
+| Hussites v Mongols | 38% ±19 | 4% ±8 | 58% ±20 |
+| Rome v samurai | 4% ±8 | 0% | 96% ±8 |
+| England v samurai | 54% ±20 | 0% | 46% ±20 |
+| England v Mongols | 54% ±20 | 33% ±19 | 13% ±13 |
+
+The river stalls for most armies, not only the Hussites. Round 23 said it already: it needs an objective before its balance means anything.
+
+### Playtest 12 (2026-12-24): the author's samurai attack the Mongols' hill (depth 2), lost
+Replayed on the engine, 69 of 69 moves. The Commander was taken after 54 plies by the Keshig, four squares down the diagonal from i6 to
+e10. The first half of turn 54 (foot archers f9 to f8) opened that line; a second move was in hand and went elsewhere (retainers h9 to h8).
+The page had marked the danger in between. The author was ahead in value, 47.5 of 59.5 to 29 of 41, but had no man on the hill at any
+count from turn 10 on, against 11.5 for the Mongols.

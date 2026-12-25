@@ -5,7 +5,7 @@ import { buildTroop, TROOPS } from './troops.js';
 import { makeGround, makeFrame, X, Z } from './ground.js';
 import { BLOCKS, carved, carveAttribute, unpackBlock } from './carve.js';
 export const ARMIES = Object.keys(TROOPS); // the armies that have figures
-const ENAMEL = { ENG: '#962a1f', MON: '#24508c', JPN: '#2a231e', VIK: '#2f4d3c', ROM: '#5a2a55', CAR: '#1b6763' }, BG = '#cdbd9d', BASE = .1, MAX = 72, ease = (t) => t * t * (3 - 2 * t);
+const ENAMEL = { ENG: '#962a1f', MON: '#24508c', JPN: '#2a231e', VIK: '#2f4d3c', ROM: '#5a2a55', CAR: '#1b6763', HUS: '#a06a18' }, BG = '#cdbd9d', BASE = .1, MAX = 72, ease = (t) => t * t * (3 - 2 * t);
 const row = (q) => Math.floor(q / 10), col = (q) => q % 10;
 const VIEWS = { table: { x: 0, z: .3, y: 0, a: 0, t: .82, d: .92 }, low: { x: 0, z: .4, y: .2, a: .5, t: 1.27, d: .62 }, plan: { x: 0, z: 0, y: 0, a: 0, t: .001, d: 1 } };
 
@@ -104,7 +104,7 @@ export class Table {
     if (a && a.shot) { const k = Math.min(1, now / 300); this.bolt.visible = k < 1 && this.v !== 'plan'; if (k < 1) { busy = true; const A = new THREE.Vector3(...spot(a.shot[0])), B = new THREE.Vector3(...spot(a.shot[1])); A.y += .55; B.y += .4; this.bolt.position.lerpVectors(A, B, k); this.bolt.position.y += Math.sin(k * Math.PI) * .25; this.bolt.lookAt(B); } } else this.bolt.visible = false;
     if (a && !busy) this.anim = null;
     // Your own men stand three-quarters on, so their shields can be seen from behind; riders a little more, to show the horse.
-    const face = (p) => { const own = this.flip ? p.side === 1 : p.side === 0, ride = /^(EQ|NU|HK|KS|HA|HL|JM)/.test(p.key); return (own ? Math.PI - .85 - (ride ? .5 : 0) : .28 + (ride ? .75 : 0)) + (this.flip ? Math.PI : 0) + ((p.q * 37) % 10 - 5) * .012; };
+    const face = (p) => { if (p.key === 'WW') return ((this.flip ? p.side === 1 : p.side === 0) ? Math.PI : 0) + (this.flip ? Math.PI : 0) + ((p.q * 37) % 10 - 5) * .006; /* broadside on, so two side by side make a wall */ const own = this.flip ? p.side === 1 : p.side === 0, ride = /^(EQ|NU|HK|KS|HA|HL|JM)/.test(p.key); return (own ? Math.PI - .85 - (ride ? .5 : 0) : .28 + (ride ? .75 : 0)) + (this.flip ? Math.PI : 0) + ((p.q * 37) % 10 - 5) * .012; };
     const kinds = {}; for (const p of L) (kinds[p.army + p.key] ||= []).push(p);
     for (const k of new Set([...Object.keys(kinds), ...Object.keys(this.built ||= {})])) { this.built[k] ||= this.parts(buildTroop(k.slice(0, 3), k.slice(3))); const list = kinds[k] || [], one = list.length && BLOCKS[this.style] ? this.block(k.slice(0, 3), k.slice(3)) : false; for (const p of list) p.whole = one !== false; if (one) this.put(k + 'block', one, this.surface('block', list[0].side), list, face, 0, this.figures); else if (this.inst[k + 'block']) this.inst[k + 'block'].visible = false;
       const plain = one === false ? list : []; for (const [m, g] of this.built[k]) this.put(k + m, g, this.surface(m, list[0]?.side), plain, face, BASE, this.figures); this.put(k + 'badge', this.geo.top, this.badgeMat(k.replace(/x$/, ''), list[0]?.side), this.v === 'plan' ? list : plain, this.flip ? () => Math.PI : null, BASE * .905, this.tokens, false); }

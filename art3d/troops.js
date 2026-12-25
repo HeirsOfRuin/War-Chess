@@ -1,4 +1,4 @@
-// The troops of Rome and Carthage; the other four armies are in troops2.js. A unit's outline has to be known from
+// The troops of Rome and Carthage; the other five armies are in troops2.js. A unit's outline has to be known from
 // above and behind at the size of a phone square: shield, spear, horse, elephant, machine.
 import { THREE, Model } from './kit.js';
 import { STEEL, IRON, BRONZE, GOLD, WOOD, SKIN, SKIN2, HAIR, RED, LINEN, TEAL, LEATHER, OCHRE, shade, straps, man, cape, strap, mail, spear, oval, discGeo, galea, corselet, horse, rider } from './parts.js';

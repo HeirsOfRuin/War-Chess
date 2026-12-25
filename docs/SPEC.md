@@ -15,6 +15,7 @@ Mongols. Digital, played against an engine.
 
 | Date | Decision | The author's words |
 |---|---|---|
+| 2026-12-24 | The Hussites get badges and painted 3D figures and go on the playtest page. No carved blocks yet: in maple and marble the painted figures stand in | "Yes, make the badges and figures and add the Hussites" |
 | 2026-12-24 | The Hussite rules and roster built and measured (round 38). Changed on the numbers, the author's to overrule: wagons proof against arrows, crossbows 4, two crossbowmen into a shield wall, wagon value 3, 5 crossbowmen and 9 flailmen | "then start building the Hussites" |
 | 2026-12-24 | Standard, together: the volley (two longbowmen shoot into a shield wall) and Viking bowmen at range 3 (round 37). The page marks the Vikings' men that two longbowmen have covered. Battles in progress keep their old rules | "Yes, make both standard, then start building the Hussites" |
 | 2026-12-24 | The wood and marble pieces are their own sculpts (`art3d/carved.js`), simpler than the painted figures: arms on the body, tunics and cloaks closing the legs, weapons against the shoulder, plain bases, one even colour an army on a shield or crest | "Remember to make the wooden and marble pieces as a different model to the other pieces. The limbs should be close to their bodies, and everything should be more simple. Make sure they aren't so mottled that they look ugly." |

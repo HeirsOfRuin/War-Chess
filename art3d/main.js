@@ -1,7 +1,7 @@
 // The look sample: three positions the test bot reached, to look at and turn. The game itself is play/page.html.
 import { Table } from './table.js';
 import { SCENES, DEFS, BADGES } from './data.js';
-const $ = (s) => document.querySelector(s), NAME = { ENG: 'England', MON: 'The Mongols', JPN: 'The samurai', VIK: 'The Vikings', ROM: 'Rome', CAR: 'Carthage' };
+const $ = (s) => document.querySelector(s), NAME = { ENG: 'England', MON: 'The Mongols', JPN: 'The samurai', VIK: 'The Vikings', ROM: 'Rome', CAR: 'Carthage', HUS: 'The Hussites' };
 let T, S, sel = null, tour = -1; try { T = new Table($('#view'), { badges: BADGES, defs: DEFS }); } catch (e) { $('#wait').textContent = 'This browser can\'t show 3D here.'; throw e; }
 function draw() {
   T.update({ t: S.t, pieces: S.pieces.map((p) => ({ ...p, army: S.armies[p.side] })), marks: sel ? [[sel.q, 'sel'], ...sel.moves.map(([to, k]) => [to, ['move', 'take', 'shot'][k]])] : [] });

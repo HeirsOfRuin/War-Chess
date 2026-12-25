@@ -1,4 +1,4 @@
-// The troops of England, the Mongols, the samurai and the Vikings. From memory of the period, like the badges.
+// The troops of England, the Mongols, the samurai, the Vikings and the Hussites. From memory of the period, like the badges.
 import { THREE, PLATE, MAIL } from './kit.js';
 import { STEEL, IRON, BRONZE, GOLD, WOOD, SKIN, HAIR, LINEN, LEATHER, shade, man, cape, strap, mail, spear, discGeo, horse, rider } from './parts.js';
 const PI = Math.PI, RED = '#b03022', BLUE = '#2b4f94', LAPIS = '#2f5fa0', LAC = '#29231f', VERM = '#c5402a', GREEN = '#3f6a50', FUR = '#6d5138', SKIN3 = '#c48f62';
@@ -69,6 +69,15 @@ function trapper(m, c, border, neck = c) { m.sheet((u, v) => { const f = Math.si
 function chanfron(m, metal = PLATE) { m.limb([0, .715, .312], [0, .605, .432], .056, metal, .036).cone([0, .705, .365], .012, .06, GOLD, [1.0, 0, 0], true); for (const k of [-1, 1]) m.ball([k * .052, .672, .36], [.007, .011, .014], '#17110d'); }
 function barding(m, color, lace) { for (let i = 0; i < 6; i++) m.sheet((u, v) => { const g = .0045 * i + .009 * v, [x, z] = plan(u, .137 + g, .25 + g * 1.6); return [x, .465 - .043 * i - .046 * v, z]; }, 44, 2, i % 2 ? color : shade(color, .86), lace, .16); back(m, color, .138, .25, .464); for (let i = 0; i < 6; i++) m.wrap([0, .45, .14], [0, .67, .287], i / 5, .108 - i * .007, .017, i % 2 ? color : shade(color, .85)); }
 function tassel(m, p, c, n = 8, h = .1, r = .03) { for (let i = 0; i < n; i++) { const a = i / n * PI * 2; m.limb(p, [p[0] + Math.sin(a) * r, p[1] - h, p[2] + Math.cos(a) * r], .008, c, .005); } }
+
+// ---------- the Hussites ----------
+const OCH = '#b27a2c';
+// the chalice, their sign: h is its height, centred
+function chalice(m, h, c) { m.slab([[-.3, .5], [.3, .5], [.27, .2], [.12, .02], [.05, -.05], [.05, -.3], [.24, -.42], [.24, -.5], [-.24, -.5], [-.24, -.42], [-.05, -.3], [-.05, -.05], [-.12, .02], [-.27, .2]].map(([x, y]) => [x * h, y * h]), .007, c); }
+function hood(m, c) { m.ball([0, .742, -.018], [.089, .092, .093], c).limb([0, .76, -.07], [0, .7, -.15], .048, c, .014).turn([[.18, .555], [.17, .588], [.122, .632], [.078, .665]], c, .86); }
+// a crossbow, level, aimed at +z from the hand under the stock
+function crossbow(m, p, rot, k) { m.at(p, rot, k, () => { m.box([0, 0, -.02], [.03, .034, .4], WOOD).box([0, .019, .02], [.012, .008, .3], '#4b2f1a'); for (const s of [-1, 1]) m.limb([0, .004, .17], [s * .1, .004, .155], .015, STEEL, .012).limb([s * .1, .004, .155], [s * .19, .004, .1], .012, STEEL, .007).rod([s * .19, .004, .1], [0, .022, -.03], .004, LINEN);
+  m.ring([0, -.002, .21], .028, .006, IRON, [0, 0, 0], true).rod([0, .028, -.03], [0, .028, .2], .007, '#d8c39a').cone([0, .028, .22], .013, .05, STEEL, [PI / 2, 0, 0], true, 5); }); }
 
 export const MORE = {
   ENG: {
@@ -178,6 +187,45 @@ export const MORE = {
     VB(m) { // a free farmer: the painted round shield, a spear
       man(m, { tunic: '#9a7a4a', trim: '#8f3a2a', legs: '#4d5544', wraps: '#c4b186', long: true, l: [-.13, .4, .18], r: [.24, .43, .08], skirt: [.38, .21, .17] }); m.band(.385, .115, .014, LEATHER, .84).turn([[.16, .565], [.135, .6], [.09, .64]], GREEN, .8); beard(m, '#c79a4a', .02); helm(m, IRON);
       round(m, [-.1, .4, .225], [0, -.15, PI / 4], .205, [RED, '#d9a93f', RED, '#d9a93f'], LEATHER); for (let i = 0; i < 12; i++) { const a = i / 12 * PI * 2; m.ball([-.1 + Math.cos(a) * .185 * .99, .4 + Math.sin(a) * .185, .238 + Math.cos(a) * .028], .007, BRONZE, true); } spear(m, .24, .08, 1.04);
+    },
+  },
+  HUS: {
+    C(m) { // the captain: one eye bandaged, a fur-collared coat, a mace, the black banner with the red chalice
+      cape(m, '#4a3a2a', FUR); man(m, { tunic: OCH, trim: '#5a3a18', legs: '#4a4038', sleeve: OCH, long: true, shoe: '#3a2718', skirt: [.38, .24, .165], l: [-.24, .45, .16], r: [.27, .5, .06] }); quilt(m, OCH);
+      m.band(.38, .128, .014, LEATHER, .84).ball([0, .38, .118], [.022, .018, .01], GOLD, true); for (let i = 0; i < 13; i++) { const a = i / 13 * PI * 2; m.ball([Math.sin(a) * .115, .615, Math.cos(a) * .088], [.04, .028, .036], i % 2 ? FUR : shade(FUR, 1.15)); }
+      m.ball([0, .755, -.006], [.088, .066, .09], '#5a2a20').band(.742, .09, .02, FUR, 1.03); m.at([0, .722, .004], [.12, 0, .32], 1, () => m.band(0, .083, .011, '#1d1712', 1.02)); m.ball([.03, .713, .078], [.022, .016, .01], '#1d1712');
+      for (const k of [-1, 1]) m.limb([k * .006, .69, .086], [k * .045, .672, .075], .011, '#7a6a58', .007).limb([k * .045, .672, .075], [k * .056, .64, .07], .007, '#7a6a58', .004);
+      m.rod([-.24, .32, .13], [-.25, .72, .22], .013, WOOD).ball([-.252, .75, .227], .036, IRON, true); for (let i = 0; i < 6; i++) { const a = i / 6 * PI * 2; m.at([-.252, .75, .227], [.22, a, 0], 1, () => m.box([0, 0, .036], [.01, .07, .036], STEEL, [0, 0, 0], true)); }
+      m.rod([.27, 0, .06], [.27, 1.2, .06], .015, WOOD).cone([.27, 1.24, .06], .022, .09, STEEL, [0, 0, 0], true, 6).slab([[0, .27], [-.33, .27], [-.25, .135], [-.33, 0], [0, 0]], .012, '#1f1a17', [.265, .9, .054]);
+      for (const z of [-1, 1]) m.at([.15, 1.03, .06 + z * .008], [0, z < 0 ? PI : 0, 0], 1, () => chalice(m, .2, '#c5331f'));
+    },
+    WW(m) { // the war wagon, broadside on: high planked boards with loopholes, two men over the top, a chain at each end
+      const P = '#8a6238', P2 = '#765230', D = '#2a1c10'; m.box([0, .17, 0], [.72, .04, .3], P2);
+      for (const z of [-1, 1]) m.at([0, .17, z * .165], [z * .13, 0, 0], 1, () => { for (let i = 0; i < 4; i++) m.box([0, .035 + i * .07, 0], [.76 - (i % 2) * .008, .066, .024], i % 2 ? P : P2); for (const x of [-.36, -.12, .12, .36]) m.box([x, .14, z * .016], [.032, .3, .02], shade(P2, .8)); for (const x of [-.24, .24]) for (const y of [.03, .24]) m.ball([x, y, z * .014], .009, IRON, true);
+        if (z > 0) for (const x of [-.24, 0, .24]) m.box([x, .15, .013], [.06, .062, .006], D); });
+      for (const x of [-.35, .35]) { for (let i = 0; i < 3; i++) m.box([x, .21 + i * .075, 0], [.022, .07, .33], i % 2 ? P : P2); }
+      m.box([0, .09, .175], [.4, .1, .016], shade(P2, .85)); // the board that hangs under the bed
+      for (const x of [-.25, .25]) { m.rod([x, .125, -.2], [x, .125, .2], .016, D); for (const z of [-1, 1]) { m.ring([x, .125, z * .205], .108, .017, shade(WOOD, .8), [0, 0, 0], false).ring([x, .125, z * .205], .122, .006, IRON, [0, 0, 0], true).ball([x, .125, z * .215], [.026, .026, .022], IRON, true); for (let i = 0; i < 4; i++) { const a = i * PI / 4 + .3, c = Math.cos(a) * .1, s = Math.sin(a) * .1; m.rod([x - c, .125 - s, z * .205], [x + c, .125 + s, z * .205], .009, P); } } }
+      for (const k of [-1, 1]) for (let i = 0; i < 4; i++) m.at([k * (.375 + i * .03), .2 - i * .022, .06], [0, i % 2 ? PI / 2 : 0, k * -.6], 1, () => m.ring([0, 0, 0], .017, .006, IRON, [0, 0, 0], true, PI * 2, 10));
+      m.at([-.17, .13, -.01], [0, .1, 0], .72, () => { man(m, { tunic: OCH, trim: '#5a3a18', long: true, l: [-.07, .555, .25], r: [.09, .54, .1] }); quilt(m, OCH); kettle(m); m.rod([.06, .575, -.04], [-.03, .59, .2], .017, WOOD).rod([-.02, .592, .17], [-.09, .61, .42], .024, IRON, .024, true).ball([-.09, .61, .42], .026, D); });
+      m.at([.17, .13, -.01], [0, -.1, 0], .72, () => { man(m, { tunic: '#6f5a44', trim: LINEN, long: true, l: [-.05, .55, .24], r: [.09, .55, .06] }); hood(m, '#8c3324'); crossbow(m, [.02, .585, .16], [0, -.12, 0], .8); });
+    },
+    FL(m) { // a farmer in a quilted jack, the threshing flail swung up, its head studded with nails
+      const A = [-.14, .5, .19], B = [.2, .62, .1]; man(m, { tunic: '#b98d4a', trim: '#5a3a18', legs: '#5f4a36', wraps: '#cbb88e', long: true, l: A, r: B, skirt: [.38, .22, .155] }); quilt(m, '#b98d4a'); m.band(.378, .124, .012, LEATHER, .84); kettle(m); beard(m, '#6a4a2c');
+      const top = along(A, B, 1.95); m.rod(along(A, B, -.35), top, .016, WOOD); for (let i = 0; i < 3; i++) m.at([top[0] + .012 * i, top[1] - .008 + i * .004, top[2] + .025 * (i + .6)], [i % 2 ? PI / 2 : 0, .4, 0], 1, () => m.ring([0, 0, 0], .015, .0055, IRON, [0, 0, 0], true, PI * 2, 10));
+      const h0 = [top[0] + .03, top[1] - .01, top[2] + .08], h1 = [top[0] + .07, top[1] - .17, top[2] + .27]; m.limb(h0, h1, .03, '#6b4326', .037); for (const t of [.12, .9]) m.wrap(h0, h1, t, .034, .008, IRON, true);
+      for (let i = 0; i < 12; i++) { const a = i * 2.4, c = along(h0, h1, .22 + (i % 4) * .19); m.ball([c[0] + Math.cos(a) * .038, c[1] + Math.sin(a) * .03, c[2] + Math.sin(a) * .018], .0105, STEEL, true); }
+      m.at([.125, .36, -.02], [.2, 0, -.15], 1, () => m.box([0, -.07, 0], [.026, .15, .012], LEATHER)); // a knife at his belt
+    },
+    XB(m) { // a crossbowman behind a standing pavise painted with the chalice
+      m.at([.05, 0, -.07], [0, 0, 0], 1, () => { man(m, { tunic: '#7a3a26', trim: OCH, legs: '#4a4038', sleeve: '#7a3a26', long: true, l: [-.05, .6, .26], r: [.1, .6, .07], skirt: [.38, .24, .15] }); quilt(m, '#7a3a26'); m.band(.375, .124, .012, LEATHER, .84); hood(m, OCH); crossbow(m, [.025, .64, .18], [0, -.1, 0], 1); arrows(m, [.16, .3, -.06], [.2, 0, -.2], 6, LEATHER, '#e8dcc0'); });
+      m.at([-.07, .015, .245], [-.1, -.08, 0], 1, () => { const W = .145, H = .5, f = (o, z) => (u, v) => { const x = (u * 2 - 1), rib = Math.exp(-x * x * 26) * .032; return [x * (W + o), -o + v * (H + o * 2), z - x * x * .03 + rib]; }; m.sheet(f(.012, -.008), 20, 3, '#33230f').sheet(f(0, 0), 20, 8, OCH, null); for (const x of [-1, 1]) m.limb([x * .15, 0, -.035], [x * .15, .5, -.035], .011, '#4a3018').ball([0, 0, 0], .001, OCH); m.limb([-.15, .5, -.035], [.15, .5, -.035], .011, '#4a3018'); m.at([0, .27, .034], [0, 0, 0], 1, () => chalice(m, .23, '#8f1f16')); m.rod([0, .36, -.03], [0, .0, -.17], .012, WOOD); });
+    },
+    HH(m) { // light horse: a kettle hat, a padded coat, a lance with a black pennon
+      horse(m, '#8f8a80', '#4b4640', { walk: true, cloth: '#3a2f28', bridle: LEATHER });
+      saddle(m, () => { rider(m, { tunic: OCH, trim: '#5a3a18', long: true, legs: '#5f4a36', r: [.21, .22, .08], l: [-.15, .16, .15] }); seat(m, () => { quilt(m, OCH, .96); kettle(m); beard(m, '#4a3422'); });
+        m.at([-.19, .14, .15], [0, -.9, 0], .74, () => { const S = [[-.13, .16], [0, .175], [.13, .16], [.125, -.04], [.07, -.16], [0, -.19], [-.07, -.16], [-.125, -.04]]; m.slab(S.map(([x, y]) => [x * 1.08, y * 1.06]), .01, '#4a3018', [0, 0, -.006]).slab(S, .012, '#1f1a17'); m.at([0, .01, .013], [0, 0, 0], 1, () => chalice(m, .19, '#c5331f')); });
+        m.at([.21, .22, .08], [.3, 0, 0], 1, () => { m.rod([0, -.26, 0], [0, .54, 0], .014, WOOD, .01).cone([0, .58, 0], .021, .09, STEEL, [0, 0, 0], true, 6).slab([[0, .52], [0, .4], [-.18, .46]], .008, '#1f1a17', [0, 0, -.004]); }); });
     },
   },
 };

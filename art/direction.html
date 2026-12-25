@@ -92,6 +92,7 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
     <radialGradient id="enamelE" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#b23a2c"/><stop offset=".7" stop-color="#8f2a20"/><stop offset="1" stop-color="#6e1d16"/></radialGradient>
     <radialGradient id="enamelJ" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3a332d"/><stop offset=".7" stop-color="#221d19"/><stop offset="1" stop-color="#14110e"/></radialGradient>
     <radialGradient id="enamelC" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3f9a94"/><stop offset=".7" stop-color="#1f6f6b"/><stop offset="1" stop-color="#114845"/></radialGradient>
+    <radialGradient id="enamelH" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#cf9433"/><stop offset=".7" stop-color="#a06a18"/><stop offset="1" stop-color="#6b430d"/></radialGradient>
     <radialGradient id="enamelR" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#6a3a63"/><stop offset=".7" stop-color="#4a2546"/><stop offset="1" stop-color="#321830"/></radialGradient>
     <radialGradient id="enamelV" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3f5a49"/><stop offset=".7" stop-color="#2b4234"/><stop offset="1" stop-color="#1c2d23"/></radialGradient>
     <radialGradient id="enamelM" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3563a0"/><stop offset=".7" stop-color="#24497a"/><stop offset="1" stop-color="#18355c"/></radialGradient>
@@ -213,6 +214,23 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
       </div>
     </div>
     <div class="units" id="unitsC"></div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section>
+    <div>
+      <div class="eyebrow">The Hussites, about 1420–1434</div>
+      <h2>The chalice, on a farmer's cart</h2>
+      <p>Ochre within a band of small chalices, the sign the Hussites carried on black. Their arms were farm tools and carts before they were weapons, so the badges show them plainly: planks, nails, a threshing flail. All of it is from memory and not yet checked.</p>
+      <div class="palette">
+        <span class="chip"><i style="background:#a06a18"></i>Ochre</span>
+        <span class="chip"><i style="background:#1f1a17"></i>Black</span>
+        <span class="chip"><i style="background:#cf3a24"></i>Chalice red</span>
+        <span class="chip"><i style="background:#c9a24a"></i>Gold</span>
+      </div>
+    </div>
+    <div class="units" id="unitsH"></div>
   </section>
 
   <div class="rule"></div>
@@ -562,6 +580,47 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
     },
   };
 
+  // The Hussites, about 1420-34: ochre and black, the chalice they were allowed at last to drink from, after the Jena
+  // Codex and later chronicle pictures.
+  const OH = '#d9a441', BK = '#1f1a17';
+  const chal = (x, y, k, c) => `<path transform="translate(${x} ${y}) scale(${k})" d="M-15 -25 H15 C15 -9 10 -1 3 1 V13 C9 15 13 18 13 23 H-13 C-13 18 -9 15 -3 13 V1 C-10 -1 -15 -9 -15 -25 Z" fill="${c}" stroke="${DK}" stroke-width="${(1.6 / k).toFixed(2)}" stroke-linejoin="round"/>`;
+  const HU = {
+    C: () => { // the black banner with the red chalice
+      let s = `<path d="M22 99 V6" stroke="${DK}" stroke-width="6"/><path d="M22 99 V6" stroke="#7a5534" stroke-width="3.6"/><path d="M22 -4 L17 10 H27 Z" fill="${SV2}" stroke="${DK}" stroke-width="1.2"/>`;
+      s += `<path d="M24 14 H94 L80 43 L94 72 H24 Z" fill="${BK}" stroke="${GOLD}" stroke-width="2.4" stroke-linejoin="round"/>`;
+      return s + chal(52, 43, .98, '#cf3a24') + `<path d="M41 22 H63" stroke="${GOLD}" stroke-width="2.2"/>`;
+    },
+    WW: () => { // a war wagon, broadside on, with loopholes and big wheels
+      let s = '';
+      for (const [x, c] of [[34, '#8c3324'], [64, SV2]]) s += `<path d="M${x - 9} 34 C${x - 9} 22 ${x + 9} 22 ${x + 9} 34 V42 H${x - 9} Z" fill="#c99470" stroke="${DK}" stroke-width="1.6"/><path d="M${x - 14} 29 C${x - 10} 10 ${x + 10} 10 ${x + 14} 29 Z" fill="${c}" stroke="${DK}" stroke-width="1.8"/>`;
+      s += `<path d="M72 34 L98 26" stroke="${DK}" stroke-width="6"/><path d="M72 34 L97 26.4" stroke="#8b9196" stroke-width="3.4"/>`;
+      s += `<path d="M4 38 H96 L90 74 H10 Z" fill="#a87843" stroke="${DK}" stroke-width="2.4" stroke-linejoin="round"/><path d="M5.5 50 H94.5 M7.6 62 H92.4" stroke="${DK}" stroke-width="1.6"/>`;
+      for (const x of [22, 50, 78]) s += `<rect x="${x - 6}" y="45" width="12" height="12" fill="${BK}" stroke="${DK}" stroke-width="1"/>`;
+      s += `<path d="M36 40 V73 M64 40 V73" stroke="#6b4a2b" stroke-width="4"/>`;
+      for (const x of [26, 74]) { s += `<circle cx="${x}" cy="80" r="16" fill="none" stroke="${DK}" stroke-width="7"/><circle cx="${x}" cy="80" r="16" fill="none" stroke="#7a5534" stroke-width="4"/>`; for (let i = 0; i < 4; i++) { const a = i * Math.PI / 4; s += `<path d="M${(x - Math.cos(a) * 14).toFixed(1)} ${(80 - Math.sin(a) * 14).toFixed(1)} L${(x + Math.cos(a) * 14).toFixed(1)} ${(80 + Math.sin(a) * 14).toFixed(1)}" stroke="#d9b98a" stroke-width="2.4"/>`; } s += `<circle cx="${x}" cy="80" r="4" fill="${SV2}" stroke="${DK}" stroke-width="1.2"/>`; }
+      return s;
+    },
+    FL: () => { // the farmer's flail, its head studded with nails
+      let s = `<path d="M14 94 L58 20" stroke="${DK}" stroke-width="8.4" stroke-linecap="round"/><path d="M14 94 L58 20" stroke="#8a6238" stroke-width="5.4" stroke-linecap="round"/><path d="M48 28 L62 36" stroke="${SV2}" stroke-width="4"/>`;
+      for (const [x, y] of [[62, 13], [70, 14], [76, 20]]) s += `<circle cx="${x}" cy="${y}" r="4.6" fill="none" stroke="${DK}" stroke-width="4"/><circle cx="${x}" cy="${y}" r="4.6" fill="none" stroke="${SV2}" stroke-width="2"/>`;
+      const nails = [[70, 36], [88, 34], [69, 48], [89, 46], [68, 60], [89, 59], [68, 72], [89, 71]];
+      for (const [x, y] of nails) s += `<path d="M79 ${y} L${x < 79 ? x - 4 : x + 4} ${y}" stroke="${DK}" stroke-width="5.6"/><path d="M79 ${y} L${x < 79 ? x - 3 : x + 3} ${y}" stroke="${SV2}" stroke-width="3"/>`;
+      return s + `<rect x="71" y="24" width="17" height="58" rx="6" fill="#8a5a36" stroke="${DK}" stroke-width="2.2"/><path d="M71 32 H88 M71 74 H88" stroke="${SV2}" stroke-width="4"/>` + [[79, 42], [79, 53], [79, 64]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="${SV2}" stroke="${DK}" stroke-width="1"/>`).join('');
+    },
+    XB: () => { // a crossbow over a pavise painted with the chalice
+      let s = `<path d="M26 12 C40 6 60 6 74 12 V90 C60 95 40 95 26 90 Z" fill="${IV}" stroke="${DK}" stroke-width="2.4"/><path d="M45 9 H55 V93 H45 Z" fill="#e0cfa6" stroke="${DK}" stroke-width="1"/>` + chal(50, 66, .86, '#b3271a');
+      s += `<path d="M4 44 C14 22 34 16 50 16 C66 16 86 22 96 44" fill="none" stroke="${DK}" stroke-width="8.4" stroke-linecap="round"/><path d="M4 44 C14 22 34 16 50 16 C66 16 86 22 96 44" fill="none" stroke="#aab1b5" stroke-width="5" stroke-linecap="round"/>`;
+      s += `<path d="M4 44 L50 38 L96 44" stroke="${DK}" stroke-width="3" fill="none"/><path d="M4 44 L50 38 L96 44" stroke="#fff7df" stroke-width="1.5" fill="none"/><path d="M46.5 10 H53.5 V46 H46.5 Z" fill="#7a5534" stroke="${DK}" stroke-width="1.6"/><path d="M50 40 V2" stroke="${DK}" stroke-width="3.4"/><path d="M50 -8 L45 5 H55 Z" fill="${SV2}" stroke="${DK}" stroke-width="1.2"/>`;
+      return s;
+    },
+    HH: () => { // a grey horse's head and a lance with a black pennon
+      let s = `<path d="M16 98 L34 0" stroke="${DK}" stroke-width="5"/><path d="M16 98 L34 0" stroke="#a87843" stroke-width="3"/><path d="M35 -8 L29 6 L38 7 Z" fill="${SV2}" stroke="${DK}" stroke-width="1"/><path d="M33 8 L2 18 L29 30 Z" fill="${BK}" stroke="${GOLD}" stroke-width="1.6"/>`;
+      s += `<path d="M36 97 C34 78 38 62 46 50 C42 42 42 30 48 22 L52 12 L57 22 C66 24 76 32 84 46 C89 55 86 62 80 63 C74 64 68 58 64 55 C63 70 68 84 72 97 Z" fill="#b9b4a8" stroke="${DK}" stroke-width="2.2"/>`;
+      s += `<path d="M48 20 C38 32 36 48 30 60 C34 62 38 58 40 56 C36 66 34 76 30 86 C38 82 44 64 47 52 C44 42 44 30 48 20 Z" fill="#57514a" stroke="${DK}" stroke-width="1"/>`;
+      return s + `<path d="M62 55 L70 30 M66 42 L86 48 M66 42 L48 70" stroke="#5e3a20" stroke-width="3" fill="none"/><circle cx="66" cy="42" r="2.6" fill="${GOLD}" stroke="${DK}" stroke-width=".8"/><circle cx="63" cy="37" r="2.4" fill="${DK}"/><path d="M76 57 L84 54" stroke="${DK}" stroke-width="1.6"/><circle cx="81" cy="50" r="1.6" fill="${DK}"/>`;
+    },
+  };
+
   // ---------- the badge ----------
   function ornamentRing(side) {
     let s = '';
@@ -575,6 +634,8 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
         s += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(deg + 90).toFixed(1)})"><path d="M-3.4 0 C-1.6 -1.8 1.6 -1.8 3.4 0 C1.6 1.8 -1.6 1.8 -3.4 0 Z" fill="${HI}"/><path d="M-3 0 H3" stroke="#2a1428" stroke-width=".5"/></g>`;
       } else if (side === 'C') { // crescent and disc
         s += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(1)})"><path d="M-3.4 -2.4 C-3 1.6 3 1.6 3.4 -2.4 C2 -.4 -2 -.4 -3.4 -2.4 Z" fill="${HI}"/><circle cy="2.2" r="1.3" fill="${HI}"/></g>`;
+      } else if (side === 'H') { // a small chalice
+        s += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(1)})"><path d="M-2.4 -3 H2.4 C2.4 -.6 1.4 .4 .6 .6 V1.8 L2 3 H-2 L-.6 1.8 V.6 C-1.4 .4 -2.4 -.6 -2.4 -3 Z" fill="${HI}"/></g>`;
       } else if (side === 'V') { // a small interlaced knot, a ring through a loop
         s += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(1)})"><path d="M-3 0 C-3 -3 3 -3 3 0 C3 3 -3 3 -3 0 Z M0 -3.2 C2.6 -3.2 2.6 3.2 0 3.2 C-2.6 3.2 -2.6 -3.2 0 -3.2 Z" fill="none" stroke="${HI}" stroke-width="1.1"/></g>`;
       } else if (side === 'J') { // a small tomoe, Hachiman's comma
@@ -586,8 +647,8 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
     return s;
   }
   function badge(side, key) {
-    const field = `url(#enamel${side})`, band = { E: '#5a1712', M: '#122746', J: '#3a2a1c', V: '#3b2a1a', R: '#2a1428', C: '#0c3a3a' }[side];
-    const em = { E, M, J, V, R: RO, C: CA }[side][key]();
+    const field = `url(#enamel${side})`, band = { E: '#5a1712', M: '#122746', J: '#3a2a1c', V: '#3b2a1a', R: '#2a1428', C: '#0c3a3a', H: '#2a1d10' }[side];
+    const em = { E, M, J, V, R: RO, C: CA, H: HU }[side][key]();
     return `<circle cx="50" cy="51.5" r="48" fill="#000" opacity=".22"/>
       <circle cx="50" cy="50" r="48" fill="${GOLD}"/><circle cx="50" cy="50" r="46.2" fill="${band}"/>
       ${ornamentRing(side)}
@@ -616,6 +677,9 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
     C: [['C', 'Commander', 'A standard with the crescent and disc, as on Punic stelae.'], ['EL', 'Elephants', 'An African elephant’s head, ears spread, in a red headcloth. Breaks a formed line; panics when shot.'],
         ['NU', 'Numidians', 'A small horse ridden without a bridle, only a neck rope, and two javelins.'], ['AF', 'African spearmen', 'A round shield with the date palm of Punic coins, and a spear.'],
         ['SL', 'Slingers', 'A Balearic sling, loaded, with lead shot. Shoots 3.'], ['GA', 'Gauls', 'The long oval shield with its spine and iron boss, a long sword behind.']],
+    H: [['C', 'Commander', 'The black banner with the red chalice.'], ['WW', 'War wagons', 'A planked wagon, broadside on, men over the boards. Shoots 2; chained to its neighbour, horse can’t break it.'],
+        ['FL', 'Flailmen', 'A threshing flail, its head studded with nails.'], ['XB', 'Crossbowmen', 'A steel crossbow over a pavise painted with the chalice. Shoots 4.'],
+        ['HH', 'Hussite horse', 'A grey horse and a lance with a black pennon.']],
   };
 
   // ---------- terrain, in ink ----------
@@ -704,11 +768,11 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
   // register badges as symbols, so the board and the sheet share one drawing
   const defs = document.getElementById('symbols');
   let sym = '';
-  for (const side of ['E', 'M', 'J', 'V', 'R', 'C']) for (const [k] of UNITS[side]) sym += `<symbol id="b-${side}-${k}" viewBox="0 0 100 100">${badge(side, k)}</symbol>`;
+  for (const side of ['E', 'M', 'J', 'V', 'R', 'C', 'H']) for (const [k] of UNITS[side]) sym += `<symbol id="b-${side}-${k}" viewBox="0 0 100 100">${badge(side, k)}</symbol>`;
   defs.innerHTML = sym;
   const use = (side, k, cls, label) => `<svg class="${cls}" viewBox="0 0 100 100" role="img" aria-label="${label}"><use href="#b-${side}-${k}"/></svg>`;
 
-  for (const side of ['E', 'M', 'J', 'V', 'R', 'C']) {
+  for (const side of ['E', 'M', 'J', 'V', 'R', 'C', 'H']) {
     document.getElementById('units' + side).innerHTML = UNITS[side].map(([k, name, note]) =>
       `<div class="unit">${use(side, k, 'big', name)}<h3>${name}</h3><p>${note}</p><div class="small">${use(side, k, '', name + ' at board size')}<span>at board size</span></div></div>`).join('');
   }
