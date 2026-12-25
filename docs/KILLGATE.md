@@ -1072,3 +1072,15 @@ worst foes, where it looked right (53%); against the other three it wins about 8
 | 5 horse archers, 7 levies | 44% | 75% | 76% |
 
 None works: each still wins 69 to 79% against the samurai and England, while the Vikings, among the Mongols' worst foes, still beat them. Dropped.
+
+**Mongol changes that keep the 2-square bow** (80 games a cell, ±10 to 11, against the standard armies; unchanged row at 120 games):
+
+| Version | v VIK | v HUS | v JPN |
+|---|---|---|---|
+| unchanged | 30% | 29% | 50% |
+| a fifth levy (41 points to 42, like everyone else) | 43% | 41% | 51% |
+| horse archers' quiver 4 | 33% | 35% | 45% |
+| ride up to 2 after a shot | 26% | 38% | 50% |
+
+More arrows and a longer ride away change nothing the error can see. The fifth levy is the best of three and so probably flattered; it goes to a
+120-game run against all six foes on fresh seeds before it is believed.
