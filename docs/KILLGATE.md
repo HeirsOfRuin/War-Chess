@@ -1286,3 +1286,20 @@ As round 48 with `garrison: 14`; 24 games a cell (one cell alone is ±20; a row'
 Mean 60%; 15 cells over 70%, 7 under 30%. The attacker got in 98% of the time and the gate fell in 88%. Townsmen bring the Mongols and Carthage to 44%.
 Rome, the Hussites and England hold too well; England, Vikings, Carthage and Hussites storm worst. Tried next, on fresh seeds: a besieger's army
 sized to the pairing (`siegeBonus`, +35% to +70% in place of +40%).
+
+### Round 50: a besieger sized to the pairing (2026-12-26)
+As round 49 with `siegeBonus` in place of +40%, on fresh seeds; 24 games a cell (a cell ±20, a row's mean about ±8). The defender's wins, %:
+
+| Town | ENG | MON | JPN | VIK | ROM | CAR | HUS | Mean |
+|---|---|---|---|---|---|---|---|---|
+| ENG | - | 33 | 54 | 42 | 46 | 54 | 83 | 52 |
+| MON | 54 | - | 25 | 13 | 33 | 46 | 75 | 41 |
+| JPN | 67 | 13 | - | 63 | 42 | 63 | 63 | 52 |
+| VIK | 79 | 54 | 42 | - | 50 | 54 | 71 | 58 |
+| ROM | 75 | 42 | 67 | 79 | - | 75 | 100 | 73 |
+| CAR | 42 | 58 | 58 | 33 | 42 | - | 75 | 51 |
+| HUS | 67 | 50 | 71 | 46 | 63 | 75 | - | 62 |
+
+Mean 56%; 11 cells over 70% (15 before), 3 under 30% (7 before). Left: Rome holds 73%, and the Hussites take only 22% of the towns they storm.
+Eight games of Rome v Vikings: 20 stones a battle, and 5 kills by pila, which gained a square from the wall. Changed for the next run: a town has 8
+stones; a pilum gains no range from the wall; the Hussites storm with +15 points more (+50% to +70% became +65% to +85%).

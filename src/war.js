@@ -83,7 +83,7 @@ const DEFAULT_RULES = {
   lancer: 'leap',       // heavy lancers: 'leap' a knight's move, taking or not; 'ride' up to 2 in a straight line to empty squares, taking only by the charge
   lancerCharge: 4,      // the charge: 2 to this many squares in a straight line, capturing at the end
   maxPlies: 300,
-  gateBlows: 3, ladders: 4, ramHits: 3, stones: true, // the siege: a first guess, being measured
+  gateBlows: 3, ladders: 4, ramHits: 3, stones: 8, // the siege: a first guess, being measured
 };
 // ... or on a square beside its own Commander, by ending a plain move there.
 
@@ -112,14 +112,14 @@ function newState(board, terrain, firstSide, rules) {
     tempo: rules.map === 'hill' || rules.map === 'siege' ? rules.hillTempo || 0 : 0, // the hill attacker's turns until its double turn (1 = this one)
     start: [armyValue(board, 0), armyValue(board, 1)],
     quiet: 0,
-    gate: rules.map === 'siege' ? rules.gateBlows : 0, ladders: rules.map === 'siege' ? rules.ladders : 0, // blows the gate still stands, ladders not yet raised
+    gate: rules.map === 'siege' ? rules.gateBlows : 0, ladders: rules.map === 'siege' ? rules.ladders : 0, stones: rules.map === 'siege' ? rules.stones : 0, // blows the gate still stands, ladders not yet raised, stones not yet dropped
     winner: -1, reason: '',
   };
 }
 
 function cloneState(s) {
   return { a: s.a.slice(), w: s.w ? s.w.slice() : new Int8Array(SQ), b: s.b.slice(), t: s.t.slice(), side: s.side, ply: s.ply, digs: s.digs.slice(), tumenCd: s.tumenCd.slice(),
-    bonus: s.bonus, bonusN: s.bonusN, any: s.any, tempo: s.tempo, gate: s.gate, ladders: s.ladders, start: s.start, struck: 0, wounded: 0, panic: null, quiet: s.quiet, winner: s.winner, reason: s.reason };
+    bonus: s.bonus, bonusN: s.bonusN, any: s.any, tempo: s.tempo, gate: s.gate, ladders: s.ladders, stones: s.stones, start: s.start, struck: 0, wounded: 0, panic: null, quiet: s.quiet, winner: s.winner, reason: s.reason };
 }
 
 // Quivers: which pieces carry one under these rules.
@@ -282,7 +282,7 @@ function rangeOf(s, f, rules) {
   const base = { [T.LB]: rules.lbRange, [T.FA]: rules.faRange, [T.VA]: rules.vaRange, [T.JM]: rules.jmRange, [T.HA]: rules.haRange, [T.SC]: rules.scRange, [T.SL]: rules.slRange, [T.WW]: rules.wagonRange, [T.XB]: rules.xbRange,
     [T.LG]: s.a[f] > 0 && !testudo(s, f, rules) ? rules.pilumRange : 0 }[ty] || 0;
   // The hill adds range to bows and pila, not to the scorpion: a bolt-thrower's reach is the machine's.
-  return base ? base + ((s.t[f] === TER.HILL || onWall(s.t[f])) && ty !== T.SC ? rules.hillBonus : 0) : 0;
+  return base ? base + ((s.t[f] === TER.HILL || (onWall(s.t[f]) && ty !== T.LG)) && ty !== T.SC ? rules.hillBonus : 0) : 0;
 }
 // For the screen: the squares the piece at f can shoot into, empty or not.
 function fieldOfFire(s, f, rules) { const out = []; const n = rangeOf(s, f, rules); if (n) shotTargets(s, f, sideOf(s.b[f]), n, out, rules, true); return out; }
@@ -464,7 +464,7 @@ function genMoves(s, rules) {
     if (side === 1) { if (s.ladders > 0 && s.t[up] === TER.RAMPART && foot(at)) out.push({ k: 'w', act: 'raise', f: at, to: up }); continue; }
     if (!onWall(s.t[up]) || !foot(up)) continue;
     if (s.t[up] === TER.LADDER) out.push({ k: 'w', act: 'push', f: up, to: up });
-    if (rules.stones && isEnemy(b[at]) && typeOf(b[at]) !== T.C) out.push({ k: 's', drop: 1, f: up, to: at, st: -1 });
+    if (s.stones > 0 && isEnemy(b[at]) && typeOf(b[at]) !== T.C) out.push({ k: 's', drop: 1, f: up, to: at, st: -1 });
   }
   if (rules.advance >= 2 && (!bonus || second)) for (let f = 0; f < SQ; f++) {
     for (let n = 1; n <= rules.advance && colOf(f) + n <= W && canAdvance(s, f + n - 1, side, rules) && (typeOf(b[f]) === T.WW) === (typeOf(b[f + n - 1]) === T.WW) && !(second && moved(f + n - 1)); n++) {
@@ -509,6 +509,7 @@ function play(s, m, rules) {
     if (typeOf(n.b[m.to]) === T.RM && n.w[m.to] < rules.ramHits - 1) { n.w[m.to]++; n.wounded = 1; }
     else if (rules.wounds && !n.w[m.to]) { n.w[m.to] = 1; n.wounded = 1; } // a first shot wounds
     else { captured = n.b[m.to]; n.b[m.to] = 0; n.a[m.to] = 0; n.w[m.to] = 0; }
+    if (m.drop) n.stones--;
     if (!m.drop && (hasQuiver(typeOf(n.b[m.f]), rules) || typeOf(n.b[m.f]) === T.LG)) n.a[m.f]--;
     if (m.st >= 0) { n.b[m.st] = n.b[m.f]; n.b[m.f] = 0; n.a[m.st] = n.a[m.f]; n.a[m.f] = 0; n.w[m.st] = n.w[m.f]; n.w[m.f] = 0; }
   } else {

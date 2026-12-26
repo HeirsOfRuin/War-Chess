@@ -105,7 +105,7 @@ function evaluate(s, rules) {
 const GATE_SQ = 34;
 // From the town's side. The works count for what they are worth to whoever has them; men inside count more as relief draws near.
 function siegeEval(s, rules, left0) {
-  let e = 60 * s.gate - 15 * s.ladders - 300 * (1 - left0);
+  let e = 60 * s.gate - 15 * s.ladders + 8 * s.stones - 300 * (1 - left0);
   for (let c = 0; c < 10; c++) { const q = 30 + c, p = s.b[q];
     if (s.t[q] === R.TER.LADDER) e -= p && sideOf(p) === 0 ? 15 : 50;
     if (R.onWall(s.t[q]) && p && sideOf(p) === 0) e += R.rangeOf(s, q, rules) > 0 ? 45 : 25; }

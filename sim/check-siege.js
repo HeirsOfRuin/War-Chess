@@ -51,6 +51,8 @@ s = pos({ d4: T.LB }, { d9: T.VC, d5: T.VH }, 0); ok('an enemy at the foot does 
 s = pos({ d3: T.LB }, { d6: T.VC }, 0); ok('nobody shoots through the wall from the ground', !hits(s, 'd3', 'd6'));
 s = pos({ f4: T.LB }, { h4: T.VC }, 0); ok('but along the top he does', hits(s, 'f4', 'h4'));
 s = pos({ e3: T.LB }, { e6: T.VC }, 0); ok('nor through a shut gate', !hits(s, 'e3', 'e6')); s.t[at('e4')] = TER.NONE; ok('through a broken one, yes', hits(s, 'e3', 'e6'));
+s = pos({ d4: T.LG }, { d7: T.LB, g7: T.LB }, 0, rules(['ROM', 'ENG'])); ok('a pilum goes no further from the wall', R.rangeOf(s, at('d4'), rules()) === 2);
+s = pos({ d4: T.MA }, { d5: T.VH }, 0); s.stones = 1; s = R.play(s, R.genMoves(s, rules()).find((x) => x.drop), rules()); s.side = 0; ok('the stones run out', !R.genMoves(s, rules()).some((x) => x.drop));
 // relief
 s = pos({ b2: T.MA }, { c2: T.VC, j9: T.VH }, 1); s.ply = 159; z = R.play(s, gen(s, 'j9').find((x) => x.to === at('i9')), rules()); ok('more inside when relief comes takes the town', z.winner === 1 && z.reason === 'taken');
 s = pos({ b2: T.VC }, { c2: T.VC, j9: T.VH }, 1); s.ply = 159; z = R.play(s, gen(s, 'j9').find((x) => x.to === at('i9')), rules()); ok('level goes to the town', z.winner === 0 && z.reason === 'held');
