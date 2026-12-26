@@ -1,11 +1,13 @@
 // The table: the 3D board both the game and the look sample use. It knows no rules. It is told what stands where and
 // what to mark, draws it, and says which square was tapped.
+import { makeRig, pose, stand } from './rig.js';
 import { THREE } from './kit.js';
 import { buildTroop, TROOPS } from './troops.js';
 import { makeGround, makeFrame, X, Z } from './ground.js';
 import { BLOCKS, carved, carveAttribute, unpackBlock } from './carve.js';
 export const ARMIES = Object.keys(TROOPS); // the armies that have figures
 const ENAMEL = { ENG: '#962a1f', MON: '#24508c', JPN: '#2a231e', VIK: '#2f4d3c', ROM: '#5a2a55', CAR: '#1b6763', HUS: '#a06a18' }, BG = '#24150c', BASE = .1, MAX = 72, ease = (t) => t * t * (3 - 2 * t);
+const MOUNTED = /^(EQ|NU|HK|KS|HA|HL|JM|HH|EL)/;
 const row = (q) => Math.floor(q / 10), col = (q) => q % 10;
 const VIEWS = { table: { x: 0, z: .3, y: 0, a: 0, t: .82, d: .92 }, low: { x: 0, z: .4, y: .2, a: .5, t: 1.27, d: .62 }, plan: { x: 0, z: 0, y: 0, a: 0, t: .001, d: 1 }, hero: { x: -.4, z: 1.7, y: .4, a: .5, t: 1.14, d: .36 }, foe: { x: 0, z: -2.6, y: .4, a: -.45, t: 1.1, d: .4 }, field: { x: 0, z: .1, y: 0, a: .42, t: .8, d: .74 } }; // hero, foe and field are the setup screen's: your army, the enemy's, the ground
 
@@ -119,15 +121,26 @@ export class Table {
     let o = this.inst[key]; if (!o) { o = this.inst[key] = new THREE.InstancedMesh(geo, mat, MAX); o.castShadow = cast; o.receiveShadow = true; o.frustumCulled = false; group.add(o); } o.material = mat;
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(), ax = new THREE.Vector3(), lean = new THREE.Quaternion(), n = Math.min(MAX, list.length);
     for (let i = 0; i < n; i++) { const p = list[i]; q.setFromAxisAngle(up, turn ? turn(p) : 0); const an = group === this.figures ? Math.hypot(p.tx || 0, p.tz || 0) : 0; if (an > .0005) q.premultiply(lean.setFromAxisAngle(ax.set(p.tz / an, 0, -p.tx / an), an)); one.setScalar(Math.max(.001, size * (p.sc === undefined ? 1 : p.sc))); o.setMatrixAt(i, m.compose(new THREE.Vector3(p.x + (p.ox || 0), p.y + dy, p.z + (p.oz || 0)), q, one)); o.setColorAt(i, p.dim ? DIM : LIT); } if (o.instanceColor) o.instanceColor.needsUpdate = true; o.count = n; o.visible = n > 0; o.instanceMatrix.needsUpdate = true; }
+  // Draw the men who are moving their limbs, each from a jointed copy of his model (rig.js).
+  actors(list, face) {
+    const pool = this.acting ||= {}; for (const k in pool) for (const g of pool[k]) g.visible = false;
+    const n = {}, up = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion(), l = new THREE.Quaternion(), ax = new THREE.Vector3();
+    for (const p of list) { const k = p.army + p.key, rig = (this.rigs ||= {})[k] ||= this.rigOf(k), i = n[k] = (n[k] || 0) + 1; let g = (pool[k] ||= [])[i - 1];
+      if (!g) { g = new THREE.Group(); for (const x of rig.meshes) { const o = new THREE.Mesh(x.geometry); o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; o.userData = { bone: x.bone, kind: x.kind }; g.add(o); } this.figures.add(g); pool[k].push(g); }
+      g.visible = true; for (const o of g.children) o.material = this.surface(o.userData.kind, p.side);
+      q.setFromAxisAngle(up, face(p)); const an = Math.hypot(p.tx || 0, p.tz || 0); if (an > .0005) q.premultiply(l.setFromAxisAngle(ax.set(p.tz / an, 0, -p.tx / an), an));
+      stand(g, rig, new THREE.Matrix4().compose(new THREE.Vector3(p.x, p.y + BASE, p.z), q, new THREE.Vector3().setScalar(this.grow(p.key) * (p.sc === undefined ? 1 : p.sc))), pose(rig, p.pose)); }
+  }
+  rigOf(k) { const r = makeRig(buildTroop(k.slice(0, 3), k.slice(3)), k.slice(3).replace(/x$/, '')); for (const x of r.meshes) x.geometry = carveAttribute(x.geometry); return r; }
   // ---------- a move, played out ----------
   // The camera goes first if it has to; then the man walks up, strikes, the loser goes down and the winner steps in. All times in ms.
   start(m, before) {
     const far = ([a, b]) => Math.max(Math.abs(col(a) - col(b)), Math.abs(row(a) - row(b))), slides = m.slides || [], late = m.late || [], now = new Map(this.pieces.map((p) => [p.q, p])), old = new Map(before.map((p) => [p.q, p])), from = new Set(slides.concat(late).map((v) => v[0]));
     const same = (p, o) => o && o.side === p.side && o.key.replace(/x$/, '') === p.key.replace(/x$/, ''), ghosts = before.filter((p) => !from.has(p.q) && !same(p, now.get(p.q))).map((p) => ({ ...p, max: 0 }));
     const seen = this.followOn === false ? 0 : this.follow([...slides.flat(), ...(m.shot || []), ...(m.hit || []), ...late.flat()]); if (this.still) return;
-    const A = { ghosts, old, slides, late, shot: m.shot, hit: m.hit, lead: seen ? 480 : 0 }, D = Math.max(0, ...slides.map(far)), walk = D ? 260 + 190 * D : 0;
+    const A = { ghosts, old, slides, late, shot: m.shot, hit: m.hit, lead: seen ? 480 : 0 }, D = Math.max(0, ...slides.map(far)), ridden = slides.some((v) => MOUNTED.test((now.get(v[1]) || {}).key)), walk = D ? 260 + (ridden ? 230 : 330) * D : 0; // a man on foot takes two steps to a square, and they have to be seen
     if (m.shot) { A.loose = A.lead + 260; A.struck = A.loose + 150 + 65 * far(m.shot); A.go = A.struck + 180; A.arrive = A.go + walk; }
-    else { A.go = A.lead; A.arrive = A.go + walk; A.take = m.hit || (slides.length === 1 && ghosts.some((p) => p.q === slides[0][1]) ? slides[0] : null); A.struck = A.arrive + (A.take ? 230 : 0); }
+    else { A.go = A.lead; A.arrive = A.go + walk; A.take = m.hit || (slides.length === 1 && ghosts.some((p) => p.q === slides[0][1]) ? slides[0] : null); A.struck = A.arrive + (A.take ? 380 : 0); }
     A.run = (m.shot ? A.struck + 220 : A.arrive); A.end = Math.max(A.arrive, A.struck + (A.take ? 640 : 260), late.length ? A.run + 320 + 170 * Math.max(...late.map(far)) : 0, ghosts.length ? A.struck + 640 : 0); A.at = performance.now();
     for (const p of ghosts) { p.falls = A.struck; for (const [a, b] of late) if (p.q !== (m.shot || [])[1]) p.falls = A.run + (A.end - A.run) * Math.min(1, far([a, p.q]) / (far([a, b]) || 1)) * .8; A.end = Math.max(A.end, p.falls + 640); }
     this.anim = A;
@@ -154,19 +167,22 @@ export class Table {
     const lean = (o, x, z, an) => { o.tx = (o.tx || 0) + x * an; o.tz = (o.tz || 0) + z * an; }, turnTo = (o, x, z, w) => { o.yaw = Math.atan2(x, z); o.turned = w; };
     // a blow: draw back, throw the weight forward, recover
     const blow = (o, dx, dz, t0) => { lean(o, dx, dz, -.2 * hump(t0, t0 + 200) + .42 * hump(t0 + 150, t0 + 400)); const k = .16 * hump(t0 + 150, t0 + 400); o.x += dx * k; o.z += dz * k; };
+    const strike = (o) => { if (!carved) (o.pose ||= {}).hit = t < a.struck ? (t < a.struck - 120 ? part(a.struck - 380, a.struck - 120) : 1 + part(a.struck - 120, a.struck)) : 2 + part(a.struck + 90, a.struck + 400); };
     const L = this.pieces.map((p) => { const [x, y, z] = spot(p.q), f = this.focus, o = Object.assign({}, p, { x, y: y + (f && f.sel === p.q ? .13 : 0), z, dim: !!f && f.sel !== p.q && !f.near.has(p.q) }); if (!a) return o;
       const hurt = a.shot && t < a.struck && (p.q === a.shot[1] || a.late.some((v) => v[1] === p.q && v[0] === a.shot[1])); if (hurt) o.w = !!(a.old.get(a.shot[1]) || p).w; // the wound shows when the shot lands
       const sl = a.slides.find((v) => v[1] === p.q), run = !sl && a.late.find((v) => v[1] === p.q);
       if (sl || run) { const v = sl || run, [dx, dz, len] = dir(...v), b = spot(v[0]), t0 = sl ? a.go : a.run, t1 = sl ? a.arrive : a.end, k = part(t0, t1), stop = a.take && sl ? Math.max(0, 1 - .78 / len) : 1; let e = ease(k) * stop; if (stop < 1) e += (1 - stop) * ease(part(a.struck + 330, a.struck + 620));
         o.x = b[0] + (x - b[0]) * e; o.z = b[2] + (z - b[2]) * e; o.y = b[1] + (y - b[1]) * e;
-        const steps = Math.max(1, Math.round(len)), ride = /^(EQ|NU|HK|KS|HA|HL|JM|EL)/.test(p.key), leap = Math.abs(Math.abs(dx) - Math.abs(dz)) > .01 && Math.abs(dx * dz) > .01, going = k > 0 && k < 1;
+        const steps = Math.max(1, Math.round(len)), ride = MOUNTED.test(p.key), leap = Math.abs(Math.abs(dx) - Math.abs(dz)) > .01 && Math.abs(dx * dz) > .01, going = k > 0 && k < 1;
         if (carved) o.y += Math.sin(Math.PI * Math.min(1, e)) * .24; // a carved piece is lifted and set down, as a hand would
-        else if (going) { const ph = k * steps * Math.PI * (ride ? 2 : 3); if (p.key !== 'WW') { if (ride) lean(o, dx, dz, .11 * Math.sin(ph)); else { lean(o, -dz, dx, .1 * Math.sin(ph)); lean(o, dx, dz, .07); } o.y += Math.abs(Math.sin(ph)) * (ride ? .055 : .035); } if (leap) o.y += hump(t0, t1) * .4; }
+        else { o.pose = { go: e * len, amt: Math.min(1, 5 * k, 5 * (1 - k)) * (going ? 1 : 0), back: dx < 0 }; if (going && p.key !== 'WW') lean(o, dx, dz, ride ? .03 : .07); if (stop < 1 && t > a.struck + 330) { const m = part(a.struck + 330, a.struck + 620); o.pose.amt = Math.sin(Math.PI * m); } if (leap) o.y += hump(t0, t1) * .4; }
         if (!carved) turnTo(o, dx, dz, Math.min(part(t0 - 140, t0 + 60), 1 - part(a.end - 180, a.end)));
         if (a.slides.length === 2 && a.slides[0][0] === a.slides[1][1]) { o.x -= dz * .24 * hump(t0, t1); o.z += dx * .24 * hump(t0, t1); } // two men changing places pass by the right
-        if (sl && a.take) blow(o, dx, dz, a.struck - 230); }
-      if (a.hit && p.q === a.hit[0]) { const [dx, dz] = dir(...a.hit); blow(o, dx, dz, a.struck - 230); turnTo(o, dx, dz, Math.min(part(a.go, a.go + 120), 1 - part(a.end - 180, a.end))); }
+        if (sl && a.take) { blow(o, dx, dz, a.struck - 230); strike(o); } }
+      if (a.hit && p.q === a.hit[0]) { const [dx, dz] = dir(...a.hit); blow(o, dx, dz, a.struck - 230); strike(o); turnTo(o, dx, dz, Math.min(part(a.go, a.go + 120), 1 - part(a.end - 180, a.end))); }
       const bow = a.shot && (a.slides.length ? sl && sl[0] === a.shot[0] : p.q === a.shot[0]);
+      if (bow && !carved && t < a.go) { o.pose ||= {}; o.pose.aim = part(a.lead, a.lead + 230); o.pose.kick = part(a.loose, a.loose + 260);
+        if (/^(LG|NU|SL)/.test(p.key)) o.pose.hit = t < a.loose ? (t < a.loose - 90 ? part(a.lead, a.loose - 90) : 1 + part(a.loose - 90, a.loose)) : 2 + part(a.loose + 40, a.loose + 300); } // thrown, not loosed
       if (bow && t < a.go) { const [dx, dz] = dir(...a.shot); turnTo(o, dx, dz, part(a.lead, a.lead + 160)); lean(o, dx, dz, -.13 * hump(a.lead + 60, a.loose + 60)); } else if (bow && !a.slides.length) turnTo(o, ...dir(...a.shot).slice(0, 2), 1 - part(a.end - 180, a.end));
       if (a.shot && p.q === a.shot[1]) { const [dx, dz] = dir(...a.shot); lean(o, dx, dz, .24 * hump(a.struck, a.struck + 260)); }
       return o; });
@@ -175,10 +191,11 @@ export class Table {
     if (a && t >= a.end) { this.anim = null; this.settle(); return this.place(); }
     // Your own men stand three-quarters on, so their shields can be seen from behind; riders a little more, to show the horse.
     const face = (p) => { if (p.key === 'RM') return 0; /* the ram points at the gate */ const y0 = stance(p); if (!p.turned || p.key === 'WW') return y0; let d = (p.yaw - y0) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return y0 + d * ease(p.turned); };
-    const stance = (p) => { if (p.key === 'WW') return ((this.flip ? p.side === 1 : p.side === 0) ? Math.PI : 0) + (this.flip ? Math.PI : 0) + ((p.q * 37) % 10 - 5) * .006; /* broadside on, so two side by side make a wall */ const own = this.flip ? p.side === 1 : p.side === 0, ride = /^(EQ|NU|HK|KS|HA|HL|JM)/.test(p.key); return (own ? Math.PI - .85 - (ride ? .5 : 0) : .28 + (ride ? .75 : 0)) + (this.flip ? Math.PI : 0) + ((p.q * 37) % 10 - 5) * .012; };
+    const stance = (p) => { if (p.key === 'WW') return ((this.flip ? p.side === 1 : p.side === 0) ? Math.PI : 0) + (this.flip ? Math.PI : 0) + ((p.q * 37) % 10 - 5) * .006; /* broadside on, so two side by side make a wall */ const own = this.flip ? p.side === 1 : p.side === 0, ride = /^(EQ|NU|HK|KS|HA|HL|JM|HH)/.test(p.key); return (own ? Math.PI - .85 - (ride ? .5 : 0) : .28 + (ride ? .75 : 0)) + (this.flip ? Math.PI : 0) + ((p.q * 37) % 10 - 5) * .012; };
     const kinds = {}; for (const p of L) (kinds[p.army + p.key] ||= []).push(p);
     for (const k of new Set([...Object.keys(kinds), ...Object.keys(this.built ||= {})])) { this.built[k] ||= this.parts(buildTroop(k.slice(0, 3), k.slice(3))); const list = kinds[k] || [], one = list.length && BLOCKS[this.style] ? this.block(k.slice(0, 3), k.slice(3)) : false; for (const p of list) p.whole = one !== false; if (one) this.put(k + 'block', one, this.surface('block', list[0].side), list, face, 0, this.figures, true, this.grow(k.slice(3), true)); else if (this.inst[k + 'block']) this.inst[k + 'block'].visible = false;
-      const plain = one === false ? list : []; for (const [m, g] of this.built[k]) this.put(k + m, g, this.surface(m, list[0]?.side), plain, face, BASE, this.figures, true, this.grow(k.slice(3))); this.put(k + 'badge', this.geo.top, this.badgeMat(k.replace(/x$/, ''), list[0]?.side), this.v === 'plan' ? list : plain, this.flip ? () => Math.PI : null, BASE * .905, this.tokens, false); }
+      const all = one === false ? list : [], plain = this.v === 'plan' ? all : all.filter((p) => !p.pose); for (const [m, g] of this.built[k]) this.put(k + m, g, this.surface(m, list[0]?.side), plain, face, BASE, this.figures, true, this.grow(k.slice(3))); this.put(k + 'badge', this.geo.top, this.badgeMat(k.replace(/x$/, ''), list[0]?.side), this.v === 'plan' ? list : all, this.flip ? () => Math.PI : null, BASE * .905, this.tokens, false); }
+    this.actors(this.v === 'plan' || carved ? [] : L.filter((p) => p.pose && p.whole === false), face);
     const disc = (p) => !p.whole || this.v === 'plan'; // a block has its own base; seen from straight above, every piece shows its badge
     for (const ar of ARMIES) { const list = L.filter((p) => p.army === ar && disc(p)); this.put('base' + ar, this.geo.base, this.surface('base', list[0]?.side, ar), list, null, BASE * .45, this.tokens); }
     // Two armies can have bases of nearly one colour (Carthage's teal, the Vikings' green), so a flat band says whose man it is.

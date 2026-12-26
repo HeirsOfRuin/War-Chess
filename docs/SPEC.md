@@ -260,6 +260,8 @@ century). The broad "Dane axe" on the hirdmen's badge is more 11th century than 
 | Legionaries | 8 | 1 square any direction | Same, or throw a pilum up to 2, once a game | 2.5 |
 | Auxilia | 6 | 1 square along a row or column, to an empty square | 1 diagonally forward | 1 |
 | Cavalry | 2 | Up to 2 along a row or column (until 2026-12-26: a knight's move) | Same | 3 |
+| 2026-12-26 | "start drawing the siege wall and gate". Drawn in 3D and flat (`art3d/works.js`). Off the page until the siege numbers pass. |
+| 2026-12-26 | "I was more thinking of having the actual tokens move like walking and swinging their weapons, not just a single token moving like a solid piece". Painted figures have joints (`art3d/rig.js`): legs walk, horses gallop, elephants step, wheels turn; spears are levelled and thrust, swords and axes swung, slings whirled. A Commander strikes with his left hand and keeps his standard up. Walking takes 330 ms a square, riding 230. The marble and maple boards keep solid pieces, since those are meant to be one carved token. |
 | Scorpions | 2 | 1 square along a row or column, to an empty square | Shoot up to 5; a hill adds nothing; a shield wall doesn't stop it | 5 |
 
 The pilum may be thrown with an enemy beside the legionary (it was thrown just before contact),

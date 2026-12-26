@@ -8,7 +8,10 @@ const UP = new THREE.Vector3(0, 1, 0);
 
 export class Model {
   // flat: facets, for trees and stones. Otherwise each shape keeps its own smooth normals, so joints blend.
-  constructor(flat = false) { this.flat = flat; this.parts = { paint: [], metal: [] }; this.stack = [new THREE.Matrix4()]; }
+  constructor(flat = false) { this.flat = flat; this.parts = { paint: [], metal: [] }; this.stack = [new THREE.Matrix4()]; this.bone = null; this.joints = {}; this.hands = {}; }
+  // Everything added inside fn belongs to one bone, which turns about p on its own left-right axis. up: the bone it hangs from.
+  as(bone, p, fn, up) { const was = this.bone; if (p) { const m = this.stack.at(-1); this.joints[bone] = { p: V(p).applyMatrix4(m).toArray(), x: new THREE.Vector3(1, 0, 0).transformDirection(m).toArray(), up }; } this.bone = bone; fn(); this.bone = was; return this; }
+  hand(bone, p) { this.hands[bone] = V(p).applyMatrix4(this.stack.at(-1)).toArray(); }
   // Everything added inside fn is moved, turned (radians, xyz) and scaled together.
   at(pos, rot, scale, fn) {
     const s = Array.isArray(scale) ? scale : [scale, scale, scale];
@@ -18,7 +21,7 @@ export class Model {
   add(geo, color, pos = [0, 0, 0], rot = [0, 0, 0], scale = 1, metal = false) {
     this.at(pos, rot, scale, () => {
       const g = (geo.index ? geo.toNonIndexed() : geo.clone()).applyMatrix4(this.stack.at(-1));
-      this.parts[metal || METALS.has(color) ? 'metal' : 'paint'].push([g.attributes.position.array, new THREE.Color(color), g.attributes.normal.array]);
+      this.parts[metal || METALS.has(color) ? 'metal' : 'paint'].push([g.attributes.position.array, new THREE.Color(color), g.attributes.normal.array, this.bone]);
     });
     return this;
   }
