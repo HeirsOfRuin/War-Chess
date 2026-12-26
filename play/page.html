@@ -1,5 +1,5 @@
-<title>War Chess playtest</title>
-<meta name="claude:search" content="A playtest of War Chess, a chess-like war game on a 10 by 10 board with historical armies: 14th-century England, the 13th-century Mongols, Kamakura samurai, 10th-century Vikings, 2nd-century Rome, Hannibal's Carthage and the Hussites with their war wagons. Place terrain, choose a formation, then play against a computer opponent. Pieces are enamelled heraldic badges on a campaign map drawn in ink on vellum. Keeps a game record and playtest notes to copy.">
+<title>Campus Martius playtest</title>
+<meta name="claude:search" content="A playtest of Campus Martius, a chess-like war game on a 10 by 10 board with historical armies: 14th-century England, the 13th-century Mongols, Kamakura samurai, 10th-century Vikings, 2nd-century Rome, Hannibal's Carthage and the Hussites with their war wagons. Place terrain, choose a formation, then play against a computer opponent. Pieces are enamelled heraldic badges on a campaign map drawn in ink on vellum. Keeps a game record and playtest notes to copy.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -151,7 +151,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
 
 <div id="app">
 <div class="wrap" id="muster">
-  <header><h1>War Chess</h1></header>
+  <header><h1>Campus Martius</h1></header>
   <div class="panel" id="setup"></div>
   <details id="rulesHome">
     <summary>Rules</summary>
@@ -790,7 +790,7 @@ onmessage = (ev) => {
     const pits = []; if (s) for (let q = 0; q < 100; q++) if (s.t[q] === TER.PIT) pits.push(name(q));
     const fm = (sd) => { const i = sd === g.player ? g.form : g.eform, mi = sd === g.player ? g.mirror : g.emirror; return SETUP.FORMATIONS[AR()[sd]][i].name + (mi ? ' (mirrored)' : ''); };
     const lines = logLines(); let out = [];
-    out.push('War Chess playtest record', `Date: ${date}`,
+    out.push('Campus Martius playtest record', `Date: ${date}`,
       `You: ${nm(g.player, 1)}. Enemy: ${nm(1 - g.player, 1)}, ${STRENGTH.find((x) => x[0] === g.depth)[1]} (depth ${g.depth}). First move: ${nm(g.firstSide, 1)}.`,
       `Battlefield: ${SETUP.MAPS[g.map || 'open'].name}${g.map === 'hill' ? ` (${nm(0, 1)} hold${nm(0, 3) === 'is' ? 's' : ''} it)` : ''}.`,
       `Rules: ${V3() ? `v0.3 (shots wound, Commander can't be shot, formed foot); ` : 'v0.2; '}longbow range ${g.lb}; ${g.quiver ? 'quiver of ' + g.quiver + (g.qall ? ' for every archer' + (g.qsc === true ? ' and scorpion' : g.qsc ? '' : ', not scorpions') + ', refilled beside the Commander' + (g.qsc === 'once' ? '; scorpions have 3 bolts and no refill' : '') : ' for horse archers') : 'no quivers'}; archers ${g.over ? 'shoot over' : 'blocked by'} own troops; ${V3() ? 'formed foot instead of set bills' : g.counter ? 'set bills (' + (g.counter === 'BMMA' ? 'billmen and men-at-arms' : 'billmen') + ')' : 'no set bills'}; billmen move ${g.bm === 'line' ? '1 along a row or column' : '1 forward'}; horse bow range ${g.ha}; ${AR().includes('JPN') ? `mounted warriors shoot ${rules().jmRange}; ` : ''}${AR().includes('CAR') ? `slings ${rules().slRange}, elephants charge ${rules().elCharge}; ` : ''}${AR().includes('HUS') ? 'crossbows 4, wagons proof against arrows, ' + (AR().includes('VIK') && rules().volley ? 'two crossbowmen shoot into a shield wall, ' : '') + 'flailmen strike beside wagons; ' : ''}${AR().includes('VIK') ? `Viking bows ${rules().vaRange}${rules().volley && AR().includes('ENG') ? ', two longbowmen shoot into a shield wall' : ''}; ` : ''}${AR().includes('ROM') && rules().testudo ? 'four legionaries in a square are a testudo; ' : ''}${g.own ? '2 own-half tiles each' : 'middle tiles only'}${rules().advance ? '; foot may advance in lines of up to ' + g.adv : ''}${V3() ? '; lancers ' + (NEWLAN() ? 'ride 2, charge 2 or 3' : 'move as a knight, charge up to 4') + '; scorpion bolts ' + (g.bolt ? 'go into' : 'are stopped by') + ' a shield wall' : ''}${g.map === 'hill' ? '; the hill ' + (g.hw === 'value' ? 'goes to whoever has more army value on it after ' + rules().holdPlies + ' plies, level to the holder' : 'is held by surviving') + (rules().hillTempo ? '; the attacker moves twice every third turn' : '') + (rules().attackBonus ? `; the attacker has ${Math.round(rules().attackBonus * 100)}% more troops` : '') : ''}.`,

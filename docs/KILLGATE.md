@@ -1,4 +1,4 @@
-# War Chess: kill gate
+# Campus Martius: kill gate
 
 Stage 2. Bot against bot on the same seeds, numbers only. Bot: fixed-depth negamax
 with capture search, small random noise, deployment from two templates per army,

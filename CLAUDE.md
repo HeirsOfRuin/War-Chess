@@ -1,4 +1,4 @@
-# War Chess (working title): working rules
+# Campus Martius (the repo and files still say war-chess): working rules
 
 - Read `docs/SPEC.md` first in every new session (the rules and every decision in the
   author's words), then `docs/KILLGATE.md` (what the numbers showed). Do not re-derive
