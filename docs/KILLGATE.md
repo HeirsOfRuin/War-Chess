@@ -1105,3 +1105,26 @@ Replayed on the engine, 139 of 139 moves. Ended 15 v 25 (the Hussites break at 1
 - **The wagons never shot.** One had a target on 10 of the author's 69 turns and took none. Both wagons lost had gone forward to f4 and were
   taken by foot. Is it known that they shoot? Ask before changing anything.
 - Third loss in a row by rout (12, 13, 14), each on the reply to a move that left a man hanging at the edge of breaking.
+
+### Mongols v the Vikings at depth 3 (2026-12-26)
+Both sides looking three moves ahead, 80 games: Mongols 26% ±10, 4.6 arrows a battle (depth 2, 120 games: 30% ±8, 3.4 arrows). Looking
+further does not help them, so in this pairing the fault is the army's, as far as depth 3 can tell. Carthage at depth 3 is still running.
+
+### Round 41: two horse archers into a shield wall, and a testudo (2026-12-26)
+Depth 2, V04, open field, fresh seeds.
+
+**Two horse archers** (`volleyHa`, the longbowmen's volley given to horse archers), 120 games against the Vikings: Mongols 28% ±8 (30% ±8
+without). 0.9 shots into the wall a battle: two riders at range 2 are seldom in line on one man. It changes nothing, so it is removed.
+
+**Testudo** (`testudo`: four legionaries in a square can't be shot but by a scorpion, can't throw, and don't count as formed against horse).
+80 games a cell, both rows on the same seeds, Rome's wins:
+
+| | ENG | MON | HUS | JPN | CAR | VIK | All six |
+|---|---|---|---|---|---|---|---|
+| without | 41% ±11 | 53% ±11 | 25% ±9 | 44% ±11 | 56% ±11 | 65% ±10 | 47% ±4 |
+| with | 48% ±11 | 56% ±11 | 45% ±11 | 51% ±11 | 53% ±11 | 57% ±11 | 52% ±4 |
+
+1. **Rome is not made too strong.** The average moves 4 points, inside the error.
+2. **It mends Rome's one bad pairing,** the Hussites and their crossbows (25% to 45%, beyond the error), and no pairing is worse than 57-43.
+3. **Watch the draws:** 14% ±8 against the Hussites, from 1%; most are the turn limit. A square stands on 80% of the turns there.
+4. The bot is paid 20 a man for standing in a square, so how often it forms one says little about how often a person would.

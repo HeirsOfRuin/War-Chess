@@ -73,7 +73,6 @@ const DEFAULT_RULES = {
   wagonBoards: false,   // Hussites: arrows, stones and pila don't hurt a wagon; only a scorpion's bolt does (round 38)
   volleyXb: false,      // Hussites: the volley rule for crossbowmen too (needs `volley`; round 38)
   wagonRoll: true,      // Hussites: 2 or 3 wagons side by side on a row roll forward as one move (needs `advance`)
-  volleyHa: false,      // Mongols: the volley rule for horse archers too (needs `volley`; round 41)
   testudo: false,       // Rome: four legionaries in a square can't be shot, but don't count as formed and can't throw (round 41)
   volley: false,        // England: a longbow shot goes into a shield wall if a second longbowman could shoot the same man (round 37)
   boltsPierce: false,   // Rome: a scorpion's bolt wounds a man in a shield wall; false: the wall stops it too
@@ -203,7 +202,7 @@ function testudo(s, q, rules) {
 // Volley: could a longbowman of `side`, other than the one at `from`, also shoot the man at q (in range, in line, an arrow
 // left, no enemy beside him)? Two archers dropping arrows on one man get past the shields.
 // Returns his square, or -1. With `volleyXb` crossbowmen count too.
-const volleys = (p, rules) => typeOf(p) === T.LB || (rules.volleyXb && typeOf(p) === T.XB) || (rules.volleyHa && typeOf(p) === T.HA);
+const volleys = (p, rules) => typeOf(p) === T.LB || (rules.volleyXb && typeOf(p) === T.XB);
 function volleyOn(s, from, q, side, rules) {
   const r = rowOf(q), c = colOf(q);
   for (const [dr, dc] of DIR8) for (let k = 1; k <= Math.max(rules.lbRange, rules.volleyXb ? rules.xbRange : 0) + rules.hillBonus; k++) {
