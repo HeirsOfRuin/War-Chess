@@ -64,3 +64,25 @@ export function ramModel(m, cloth) {
   m.rod([0, .25, -.4], [0, .25, .42], .058, '#5b3d24', .062).rod([0, .25, .4], [0, .25, .47], .07, '#4b4a48', .06, true).ball([0, .25, .475], [.06, .06, .045], '#4b4a48', true); for (const z of [-.3, .12]) m.ring([0, .25, z], .062, .008, '#3c3a38', [0, 0, 0], true);
   m.rod([0, .58, -.36], [0, .9, -.36], .01, P2).slab([[0, 0], [0, .13], [-.2, .065]], .008, cloth, [0, .76, -.364], [0, Math.PI / 2, 0]);
 }
+
+// The siege tower: a timber frame on four wheels, hides nailed over the front and sides, a fighting deck level with the wall and a bridge
+// at the front, held upright until it lands. It points toward +z, at the town. `down`: standing at the wall with the bridge across the battlements.
+export function towerModel(m, cloth, down = false) {
+  const P = ['#8a6238', '#7a5532', '#96703f'], P2 = '#5f4126', HIDE = ['#8c7358', '#7a6148', '#997f62'], w = .33, d = .34, H = WALK;
+  for (const x of [-1, 1]) { for (const z of [-1, 1]) m.box([x * w, H * .5 + .08, z * d], [.055, H - .1, .055], P2); // corner posts
+    for (const y of [.12, H - .035]) m.box([x * w, y, 0], [.05, .05, d * 2 + .06], P2);
+    m.rod([x * (w + .015), .15, -d], [x * (w + .015), H - .05, d], .016, P[2]);
+    for (let i = 0; i < 4; i++) m.box([x * (w + .032), .3 + (i % 2) * .008, -.26 + i * .174], [.016, .3, .165], HIDE[(i + (x > 0 ? 1 : 0)) % 3], [0, 0, x * .02]); // hides
+    for (const z of [-.22, .22]) m.cyl([x * (w + .07), .1, z], .1, .1, .045, P[0], [0, 0, Math.PI / 2], false, 16).cyl([x * (w + .078), .1, z], .103, .103, .014, '#3c3a38', [0, 0, Math.PI / 2], true, 16).ball([x * (w + .1), .1, z], [.018, .026, .026], '#3c3a38', true);
+    if (down) continue; // the rail would stand up through the base of the man on the deck
+    m.box([x * w, H + .16, -.03], [.035, .035, d * 2 - .02], P2); for (const z of [-d, 0, d - .06]) m.box([x * w, H + .08, z], [.04, .17, .04], P2); // the deck's rail
+    for (let i = 0; i < 4; i++) m.box([x * (w + .002), H + .085, -.27 + i * .15], [.02, .13, .125], P[i % 3]); }
+  for (let i = 0; i < 5; i++) m.box([-.26 + i * .13, .3, d + .032], [.124, .31, .018], HIDE[(i * 2) % 3]).box([0, H - .012, -.27 + i * .135], [w * 2, .024, .13], P[i % 3]);
+  for (const z of [-.22, .22]) m.rod([-w - .08, .1, z], [w + .08, .1, z], .018, P2);
+  for (const k of [-1, 1]) m.rod([k * .1, .02, -d - .16], [k * .1, H + .06, -d - .02], .014, P[2]); for (let i = 1; i < 7; i++) { const t = i / 7; m.rod([-.1, .02 + t * (H + .04), -d - .16 + t * .14], [.1, .02 + t * (H + .04), -d - .16 + t * .14], .01, '#c39a63'); } // the way up, at the back
+  const L = down ? .4 : .42; m.at([0, H + .005, d + .015], [down ? -.86 : -Math.PI / 2 + .06, 0, 0], 1, () => { // the bridge, hinged at the deck
+    for (let i = 0; i < 5; i++) m.box([-.24 + i * .12, 0, L / 2], [.114, .024, L], P[(i + 1) % 3]); for (const z of [.07, L - .06]) m.box([0, .018, z], [.6, .016, .04], P2);
+    for (const k of [-1, 1]) m.box([k * .24, 0, L + .02], [.03, .03, .07], '#3c3a38', [0, 0, 0], true); });
+  for (const k of [-1, 1]) { const e = down ? [k * .29, H + .29, d + .27] : [k * .29, H + .38, d + .03]; m.rod([k * w, down ? H : H + .17, -.1], e, .008, '#cbb88e'); }
+  m.rod([-w, H, -d], [-w, H + .52, -d], .012, P2).slab([[0, 0], [0, .15], [-.24, .075]], .008, cloth, [-w, H + .36, -d], [0, Math.PI / 2, 0]);
+}

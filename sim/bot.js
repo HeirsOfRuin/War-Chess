@@ -109,7 +109,7 @@ function siegeEval(s, rules, left0) {
   for (let c = 0; c < 10; c++) { const q = 30 + c, p = s.b[q];
     if (s.t[q] === R.TER.LADDER) e -= p && sideOf(p) === 0 ? 15 : 50;
     if (R.onWall(s.t[q]) && p && sideOf(p) === 0) e += R.rangeOf(s, q, rules) > 0 ? 45 : 25; }
-  for (let q = 40; q < SQ; q++) if (s.b[q] === T.RM + 32) e -= 50 * (rules.ramHits - s.w[q]);
+  for (let q = 40; q < SQ; q++) if (s.b[q] === T.RM + 32) e -= 50 * (rules.ramHits - s.w[q]); else if (s.t[q] === R.TER.BRIDGE) e -= s.b[q] && sideOf(s.b[q]) === 0 ? 100 : 170;
   const v = R.insideValue(s), u = Math.min(1, s.ply / rules.holdPlies);
   return e - Math.min(12, v[1]) * (15 + 40 * u * u) + Math.max(-8, Math.min(8, v[0] - v[1])) * 30 * u * u;
 }
@@ -117,20 +117,23 @@ function siegeEval(s, rules, left0) {
 function siegeDist(s, q, horse) {
   const r = rowOf(q), c = colOf(q); if (r <= 3) return 0;
   let d = 99; for (let k = 0; k < 10; k++) if ((!horse && s.t[30 + k] === R.TER.LADDER) || (30 + k === GATE_SQ && s.t[GATE_SQ] === R.TER.NONE)) d = Math.min(d, Math.max(r - 3, Math.abs(c - k)));
+  if (!horse) for (let k = 0; k < 10; k++) if (s.t[40 + k] === R.TER.BRIDGE) d = Math.min(d, 1 + Math.max(r - 4, Math.abs(c - k)));
   return d < 99 ? d : horse ? 0 : r - 3;
 }
 function siegeGain(s, m) {
-  if (m.k === 'w') return m.act === 'blow' ? 3 : 2;
+  if (m.k === 'w') return m.act === 'blow' || m.act === 'land' ? 3 : 2;
   if (m.k === 'l') { let g = 0; for (let i = 0; i < m.n; i++) g += siegeDist(s, m.f + i) - siegeDist(s, m.to + i); return g; }
   const to = m.k === 'm' ? m.to : m.k === 's' ? m.st : -1; if (to < 0) return 0;
-  const p = s.b[m.f], ram = s.b.indexOf(T.RM + 32);
+  const p = s.b[m.f];
+  if (R.isTower(s, m.f)) return 3 * (rowOf(m.f) - rowOf(to));
   if (typeOf(p) === T.RM) { const d = (q) => Math.abs(colOf(q) - 4) + rowOf(q) - 4; return 2 * (d(m.f) - d(to)); }
   const horse = R.CAVALRY.has(typeOf(p)) || typeOf(p) === T.EL || typeOf(p) === T.WW;
   let g = siegeDist(s, m.f, horse) - siegeDist(s, to, horse);
-  if (ram >= 0 && !horse) { // somebody has to work the ram
+  if (!horse) for (let ram = 40; ram < SQ; ram++) if (s.b[ram] === T.RM + 32) { // somebody has to work the ram, and two men the tower
+    const need = R.isTower(s, ram) ? 2 : 1;
     const by = (q) => Math.max(Math.abs(rowOf(q) - rowOf(ram)), Math.abs(colOf(q) - colOf(ram))) <= 1; let n = 0;
     for (const dr of [-1, 0, 1]) for (const dc of [-1, 0, 1]) { const r = rowOf(ram) + dr, c = colOf(ram) + dc; if (r < 4 || r > 9 || c < 0 || c > 9) continue; const o = s.b[r * 10 + c]; if (o && sideOf(o) === 1 && r * 10 + c !== ram && !R.CAVALRY.has(typeOf(o)) && ![T.C, T.EL, T.WW].includes(typeOf(o))) n++; }
-    if (by(m.f) && !by(to) && n <= 1) g -= 2.5; else if (!by(m.f) && by(to) && n === 0) g += 2;
+    if (by(m.f) && !by(to) && n <= need) g -= 2.5; else if (!by(m.f) && by(to) && n < need) g += 2;
   }
   return g;
 }

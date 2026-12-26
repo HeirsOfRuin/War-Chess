@@ -53,6 +53,18 @@ s = pos({ f4: T.LB }, { h4: T.VC }, 0); ok('but along the top he does', hits(s, 
 s = pos({ e3: T.LB }, { e6: T.VC }, 0); ok('nor through a shut gate', !hits(s, 'e3', 'e6')); s.t[at('e4')] = TER.NONE; ok('through a broken one, yes', hits(s, 'e3', 'e6'));
 s = pos({ d4: T.LG }, { d7: T.LB, g7: T.LB }, 0, rules(['ROM', 'ENG'])); ok('a pilum goes no further from the wall', R.rangeOf(s, at('d4'), rules()) === 2);
 s = pos({ d4: T.MA }, { d5: T.VH }, 0); s.stones = 1; s = R.play(s, R.genMoves(s, rules()).find((x) => x.drop), rules()); s.side = 0; ok('the stones run out', !R.genMoves(s, rules()).some((x) => x.drop));
+// siege tower
+const tw = rules(['ENG', 'VIK'], { siegeTower: 1 });
+s = pos({}, { g7: T.RM, e7: T.RM, f8: T.VB }, 1, tw); ok('the tower is told from the ram', R.isTower(s, at('g7')) && !R.isTower(s, at('e7'))); ok('one man cannot push it', !gen(s, 'g7', tw).length); ok('one man works the ram', gen(s, 'e7', tw).length > 0);
+s = pos({}, { g7: T.RM, f8: T.VB, h7: T.VB }, 1, tw); ok('two can, straight ahead only', gen(s, 'g7', tw).length === 1 && goes(s, 'g7', 'g6', tw));
+s = R.play(s, gen(s, 'g7', tw)[0], tw); ok('it is still a tower when it has moved', R.isTower(s, at('g6')));
+s = pos({ d2: T.HK }, { g5: T.RM, f5: T.VH, h5: T.VC }, 1, tw); m = act(s, 'land', tw); ok('at the wall it lets the bridge down', m && m.to === at('g4')); ok('a tower strikes no gate', gen(s, 'g5', tw).length === 1);
+s = R.play(s, m, tw); ok('the machine becomes a way up', s.t[at('g5')] === TER.BRIDGE && !s.b[at('g5')] && !s.a[at('g5')]); s.side = 1;
+ok('foot go in', goes(s, 'f5', 'g5', tw) && goes(s, 'h5', 'g5', tw)); ok('but not straight onto the wall', !goes(s, 'f5', 'g4', tw)); s = R.play(s, gen(s, 'f5', tw).find((x) => x.k === 'm' && x.to === at('g5')), tw); s.side = 1;
+ok('and out onto any of three squares', ['f4', 'g4', 'h4'].every((q) => goes(s, 'g5', q, tw))); z = R.play(s, gen(s, 'g5', tw).find((x) => x.to === at('g4')), tw); ok('unwounded', z.w[at('g4')] === 0);
+s = pos({ g4: T.MA, f4: T.MA }, { g5: T.VH }, 0, tw); s.t[at('g5')] = TER.BRIDGE; ok('men on the wall can take him there', goes(s, 'g4', 'g5', tw) && goes(s, 'f4', 'g5', tw)); ok('but drop no stones on him', !R.genMoves(s, tw).some((x) => x.drop));
+s = pos({}, { g5: T.RM, f5: T.VH, g6: T.EQ, h6: T.SC }, 1, tw); s.b[at('g5')] = 0; s.a[at('g5')] = 0; s.t[at('g5')] = TER.BRIDGE; ok('no horse or scorpion in the tower', !goes(s, 'g6', 'g5', tw) && !goes(s, 'h6', 'g5', tw));
+s = pos({ g4: T.BM }, { g5: T.RM, f5: T.VH, h5: T.VH }, 0, tw); for (let i = 0; i < 3; i++) { ok('the tower stands ' + i + ' stones', !!s.b[at('g5')]); s = R.play(s, R.genMoves(s, tw).find((x) => x.drop && x.to === at('g5')), tw); s.side = 0; } ok('three bring it down', !s.b[at('g5')]);
 // relief
 s = pos({ b2: T.MA }, { c2: T.VC, j9: T.VH }, 1); s.ply = 159; z = R.play(s, gen(s, 'j9').find((x) => x.to === at('i9')), rules()); ok('more inside when relief comes takes the town', z.winner === 1 && z.reason === 'taken');
 s = pos({ b2: T.VC }, { c2: T.VC, j9: T.VH }, 1); s.ply = 159; z = R.play(s, gen(s, 'j9').find((x) => x.to === at('i9')), rules()); ok('level goes to the town', z.winner === 0 && z.reason === 'held');
@@ -61,14 +73,14 @@ console.log(n + ' rule checks passed');
 // Random play: no horse on the wall, no shut gate with an attacker in it, nobody inside without a way in, counts that add up.
 const A = Object.keys(S.FORMATIONS); let plies = 0, ends = {};
 for (let g = 0; g < (+process.argv[2] || 200); g++) {
-  const rng = mulberry32(g + 1), pair = [A[Math.floor(rng() * 7)], A[Math.floor(rng() * 7)]], rl = rules(pair, { hillTempo: 3 }), b = new Int8Array(100);
-  S.deploy(b, 0, S.FORMATIONS[pair[0]][0], false); S.deploy(b, 1, S.FORMATIONS[pair[1]][1], true); S.placeRam(b); S.reinforce(b, 1, pair[1], .4);
+  const rng = mulberry32(g + 1), pair = [A[Math.floor(rng() * 7)], A[Math.floor(rng() * 7)]], rl = rules(pair, { hillTempo: 3, siegeTower: g % 2 }), b = new Int8Array(100);
+  S.deploy(b, 0, S.FORMATIONS[pair[0]][0], false); S.deploy(b, 1, S.FORMATIONS[pair[1]][1], true); S.placeRam(b, rl.siegeTower); S.reinforce(b, 1, pair[1], .4);
   let s = R.newState(b, S.mapTerrain(rl), g % 2, rl), ways = false;
   while (s.winner < 0) {
     const ms = R.genMoves(s, rl); if (!ms.length) break;
     const go = ms.filter((m) => m.k === 'w' || m.drop || (m.k === 'm' && s.side === 1 && m.to < m.f)); const list = go.length && rng() < .6 ? go : ms, m = list[Math.floor(rng() * list.length)];
     const w = R.play(s, m, rl); plies++;
-    if (w.ladders < 4 || w.t[34] !== TER.GATE) ways = true;
+    if (w.ladders < 4 || w.t[34] !== TER.GATE || w.t.includes(TER.BRIDGE)) ways = true;
     for (let q = 0; q < 100; q++) { const p = w.b[q]; if (!p) continue; const ty = R.typeOf(p);
       if (R.onWall(w.t[q])) assert(!R.CAVALRY.has(ty) && ![T.C, T.EL, T.WW, T.RM].includes(ty) && (ty !== T.SC || w.t[q] === TER.TOWER), R.NAME[ty] + ' on the wall');
       if (q < 40 && R.sideOf(p) === 1) assert(ways, 'inside without a way in: ' + pair + ' ' + JSON.stringify(m) + R.NAME[ty] + q); if (w.t[q] === TER.GATE) assert(R.sideOf(p) === 0, 'attacker in a shut gate'); if (ty === T.RM) assert(!R.outside(q) === false, 'ram inside'); }

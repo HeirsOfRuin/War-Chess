@@ -19,7 +19,7 @@ Promise.all(jobs).then(parts => {
     (JSON.parse(over).testudo ? ` | testudo stands ${avg(x => 100 * (x.stats.testudo || 0) / x.plies)}% of turns` : '') +
     (JSON.parse(over).map === 'village' ? ` | houses held ${avg(x => 100 * (x.stats.held || 0) / x.plies)}% of turns` : '') +
     (A.includes('HUS') ? ` | wagon moves ${avg(x => x.stats.wagonMoves || 0)} rolls ${avg(x => x.stats.rolls || 0)} strikes ${avg(x => x.stats.strikes || 0)}` : '') +
-    (JSON.parse(over).map === 'siege' ? ` | siege ${['raise', 'push', 'blow', 'stone', 'ladder', 'gate', 'out', 'ram', 'open', 'entered'].map((k) => k + ' ' + avg(x => ((x.stats.siege || {})[k] || 0) * (['ram', 'open', 'entered'].includes(k) ? 100 : 1))).join(', ')}` : '') +
+    (JSON.parse(over).map === 'siege' ? ` | siege ${['raise', 'push', 'blow', 'stone', 'ladder', 'gate', 'out', 'ram', 'open', 'entered', 'land', 'bridge', 'tower'].map((k) => k + ' ' + avg(x => ((x.stats.siege || {})[k] || 0) * (['ram', 'open', 'entered', 'land', 'tower'].includes(k) ? 100 : 1))).join(', ')}` : '') +
     ` | walking back ${[0, 1].map((k) => (100 * g.reduce((a, x) => a + x.stats.back[k], 0) / g.reduce((a, x) => a + x.stats.turns[k], 0)).toFixed(0) + '%').join(' ')}` +
     ` | first-mover wins ${pc(cnt(x => x.winner === x.first))}`);
 });

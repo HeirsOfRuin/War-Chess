@@ -228,6 +228,8 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   const LETS = () => AR().map((a) => LETA[a]);
   const FILES = 'abcdefghij';
   const TNAME = ['', 'woods', 'marsh', 'hill', 'pit', 'wall', 'river', 'ford', 'ditch', 'rocks', 'mud', 'house', 'cart', 'wall', 'wall tower', 'gate', 'wall with a ladder'], TKEY = [...TNAME.slice(0, 13), 'rampart', 'tower', 'gate', 'ladder'];
+  TNAME[20] = 'siege tower'; TKEY[20] = 'bridge';
+  const keyAt = (q, p) => s && typeOf(p) === T.RM && s.a[q] === 1 ? 'TW' : KEY[typeOf(p)]; // the ram and the siege tower are one kind of piece in the rules
   const STRENGTH = [[1, 'Sergeant', 'Looks one move ahead'], [2, 'Captain', 'Looks two moves ahead; the test bot'], [3, 'Marshal', 'Looks three ahead; slower']];
   const INFO = {
     [T.C]: ['1 square, any direction', 'The same'],
@@ -267,7 +269,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
 
   // ---------- symbols ----------
   let sym = '';
-  for (const side of ['E', 'M', 'J', 'V', 'R', 'C', 'H']) for (const [k] of [...ART.UNITS[side], ['RM']]) sym += `<symbol id="b-${side}-${k}" viewBox="0 0 100 100">${ART.badge(side, k)}</symbol>`;
+  for (const side of ['E', 'M', 'J', 'V', 'R', 'C', 'H']) for (const [k] of [...ART.UNITS[side], ['RM'], ['TW']]) sym += `<symbol id="b-${side}-${k}" viewBox="0 0 100 100">${ART.badge(side, k)}</symbol>`;
   document.getElementById('defs').innerHTML = sym;
   const badgeSvg = (p, cls = '') => `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><use href="#b-${LETS()[sideOf(p)]}-${KEY[typeOf(p)]}"/></svg>`;
   const armyBadge = (a) => `<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#b-${LETA[a]}-C"/></svg>`;
@@ -474,7 +476,7 @@ onmessage = (ev) => {
   async function load3() {
     if (t3state) return; t3state = 'loading';
     try {
-      const m = await import('./art3d/table.js'), badges = {}; for (const a of HAS3) for (const [k] of [...ART.UNITS[LETA[a]], ['RM']]) badges[a + k] = ART.badge(LETA[a], k);
+      const m = await import('./art3d/table.js'), badges = {}; for (const a of HAS3) for (const [k] of [...ART.UNITS[LETA[a]], ['RM'], ['TW']]) badges[a + k] = ART.badge(LETA[a], k);
       T3 = new m.Table(B3, { badges, defs: document.getElementById('pieceDefs').innerHTML, embed: true, full: true }); if (finish !== 'painted') T3.setStyle(finish); T3.setRings(rings); T3.setFollow(chase === 'on'); T3.onTap = tap3; T3.onHover = (...h) => { const q = pick3(...h); T3.aim(g.phase === 'play' ? q : -1); caption(q); }; T3.onView = (v) => { v3 = v; renderBar(); }; t3state = 'ready';
     } catch (e) { t3state = 'failed'; console.warn('3D board unavailable', e); }
     renderBoard();
@@ -502,7 +504,7 @@ onmessage = (ev) => {
     const live = s && (g.phase === 'play' || g.phase === 'over'), marks = [], lines = [], tg = targets(), rl = rules(); let move = null, b = null;
     if (g.phase === 'array') { b = new Int8Array(100); SETUP.deploy(b, g.player, formOf(g.player), mirrorOf(g.player)); if (g.player === 1 && rl.attackBonus) SETUP.reinforce(b, 1, AR()[1], rl.attackBonus); } else if (live) b = s.b;
     if (g.phase === 'muster') { b = new Int8Array(100); for (const sd of [0, 1]) SETUP.deploy(b, sd, SETUP.FORMATIONS[AR()[sd]][0], false); }
-    const pieces = []; if (b) for (let q = 0; q < 100; q++) if (b[q]) { const ty = typeOf(b[q]), quiv = live && R.hasQuiver(ty, rl); pieces.push({ q, side: sideOf(b[q]), army: AR()[sideOf(b[q])], key: KEY[ty] + (live && ty === T.LG && !s.a[q] ? 'x' : ''), w: !!(live && s.w[q]), ammo: quiv ? s.a[q] : 0, max: quiv ? g.quiver : 0 }); }
+    const pieces = []; if (b) for (let q = 0; q < 100; q++) if (b[q]) { const ty = typeOf(b[q]), quiv = live && R.hasQuiver(ty, rl); pieces.push({ q, side: sideOf(b[q]), army: AR()[sideOf(b[q])], key: keyAt(q, b[q]) + (live && ty === T.LG && !s.a[q] ? 'x' : ''), w: !!(live && s.w[q]), ammo: quiv ? s.a[q] : 0, max: quiv ? g.quiver : 0 }); }
     if (live && lastMove && lastMove !== 'pass') { const m = lastMove, id = g.seed + ':' + g.moves.length;
       const run = m.k === 'd' ? [] : m.k === 'l' ? Array.from({ length: m.n }, (_, i) => [m.f + i, m.to + i]) : m.k === 'h' ? [] : m.k === 'x' ? [[m.f, m.to], [m.to, m.f]] : m.k === 's' ? (m.st >= 0 ? [[m.f, m.st]] : []) : [[m.f, m.to]];
       for (const q of new Set(m.k === 'd' ? [m.to] : m.k === 's' || m.k === 'h' ? [m.f, m.to].concat(run.flat()) : run.flat())) marks.push([q, 'last']); if (m.k === 's') lines.push([m.f, m.to, 'last']); if (s.panic) lines.push([s.panic.f, s.panic.to, 'panic']);
@@ -579,7 +581,7 @@ onmessage = (ev) => {
     if (board) for (let q = 0; q < 100; q++) {
       const p = board[q]; if (!p) continue;
       const [x, y] = xy(q);
-      h += `<use href="#b-${LETS()[sideOf(p)]}-${KEY[typeOf(p)]}" x="${x + 6}" y="${y + 6}" width="88" height="88"/>`;
+      h += `<use href="#b-${LETS()[sideOf(p)]}-${keyAt(q, p)}" x="${x + 6}" y="${y + 6}" width="88" height="88"/>`;
       if (s && g.phase === 'play' && s.w && s.w[q]) h += `<g transform="translate(${x + 80} ${y + 20})"><circle r="15" fill="#c2482b" stroke="#2a160e" stroke-width="2.5"/><path d="M-6 -6 L6 6 M6 -6 L-6 6" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></g>`;
       if (s && typeOf(p) === T.LG && s.a[q] > 0 && g.phase === 'play') h += `<path d="M${x + 16} ${y + 92} L${x + 34} ${y + 74}" stroke="#2a160e" stroke-width="5" stroke-linecap="round"/><path d="M${x + 16} ${y + 92} L${x + 34} ${y + 74}" stroke="#c9a24a" stroke-width="2.6" stroke-linecap="round"/>`;
       if (s && g.quiver > 0 && R.hasQuiver(typeOf(p), rules()) && g.phase !== 'array') {

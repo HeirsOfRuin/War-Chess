@@ -158,8 +158,9 @@ function ownPick(t, side, rng, army) {
 // Hold the hill (a scenario): side 0 holds a hill (rows 2-3, files c-h) behind a ditch (row 4, files c-h; narrowed from b-i after round 17)
 // and wins if it still stands after rules.holdPlies plies; side 1 must rout it or take its Commander.
 const GATE_FILE = 4;
-// The attacker's ram starts in front of his line, on the gate's file. It is no part of the army's count or value.
-function placeRam(board) { board[sq(6, GATE_FILE)] = R.T.RM + R.SIDE; }
+// The attacker's ram starts in front of his line, on the gate's file, and his siege tower two files along. They are no part of the army's count or value.
+const TOWER_FILE = 6;
+function placeRam(board, tower, noRam) { if (!noRam) board[sq(6, GATE_FILE)] = R.T.RM + R.SIDE; if (tower) board[sq(6, TOWER_FILE)] = R.T.RM + R.SIDE; }
 // Townsmen: a defender with too few foot to man the wall (the Mongols have 4, Carthage 11, everyone else 14 to 16) gets
 // more of its own 1-point foot, on the free squares nearest the wall, until it has `men`.
 const TOWNSMEN = { ENG: T.BM, MON: T.LI, JPN: T.GN, VIK: T.VB, ROM: T.AX, CAR: T.GA, HUS: T.FL };

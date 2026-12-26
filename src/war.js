@@ -9,7 +9,7 @@ const T = { C: 1, LB: 2, MA: 3, HK: 4, BM: 5, KS: 6, HA: 7, HL: 8, LI: 9, JM: 10
 const NAME = ['', 'Commander', 'Longbowmen', 'Men-at-arms', 'Household knights', 'Billmen', 'Keshig', 'Horse archers', 'Heavy lancers', 'Levied infantry', 'Mounted warriors', 'Retainers', 'Foot archers', 'Followers', 'Hirdmen', 'Champions', 'Bowmen', 'Bondi', 'Legionaries', 'Auxilia', 'Cavalry', 'Scorpions', 'Elephants', 'Numidians', 'African spearmen', 'Slingers', 'Gauls', 'War wagons', 'Flailmen', 'Crossbowmen', 'Hussite horse', 'Ram'];
 const VALUE = [0, 0, 3, 3, 3, 1, 7, 3.5, 4.5, 1, 4, 2.5, 3, 1, 3, 4, 3, 1, 2.5, 1, 3, 5, 5, 3, 3, 3, 1, 3, 1, 3, 3, 0]; // the ram is worth nothing to the rout: it is a machine
 const CAVALRY = new Set([T.HK, T.KS, T.HA, T.HL, T.JM, T.EQ, T.NU, T.HH]); // elephants are not cavalry: formed foot does not stop them
-const TER = { NONE: 0, WOODS: 1, MARSH: 2, HILL: 3, PIT: 4, WALL: 5, RIVER: 6, FORD: 7, DITCH: 8, ROCK: 9, MUD: 10, VILLAGE: 11, CART: 12, RAMPART: 13, TOWER: 14, GATE: 15, LADDER: 16 };
+const TER = { NONE: 0, WOODS: 1, MARSH: 2, HILL: 3, PIT: 4, WALL: 5, RIVER: 6, FORD: 7, DITCH: 8, ROCK: 9, MUD: 10, VILLAGE: 11, CART: 12, RAMPART: 13, TOWER: 14, GATE: 15, LADDER: 16, BRIDGE: 20 }; // 17 to 19 are drawn only (art3d/ground.js)
 const DIR8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
 const DIR4 = DIR8.slice(0, 4);
 const KNIGHT = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
@@ -83,6 +83,7 @@ const DEFAULT_RULES = {
   lancer: 'leap',       // heavy lancers: 'leap' a knight's move, taking or not; 'ride' up to 2 in a straight line to empty squares, taking only by the charge
   lancerCharge: 4,      // the charge: 2 to this many squares in a straight line, capturing at the end
   maxPlies: 300,
+  siegeTower: 0, // 1 = the attacker also has a siege tower, on file g
   gateBlows: 3, ladders: 4, ramHits: 3, stones: 8, // the siege: a first guess, being measured
 };
 // ... or on a square beside its own Commander, by ending a plain move there.
@@ -101,6 +102,8 @@ function newState(board, terrain, firstSide, rules) {
   const a = new Int8Array(SQ);
   if (rules.quiver > 0) for (let q = 0; q < SQ; q++) if (hasQuiver(typeOf(board[q]), rules)) a[q] = rules.quiver;
   for (let q = 0; q < SQ; q++) if (typeOf(board[q]) === T.LG) a[q] = 1; // one pilum each
+  // The siege tower is a second machine of the ram's kind (piece numbers stop at 31), told from it by a 1 here. It starts off the gate's file.
+  if (rules.map === 'siege' && rules.siegeTower) for (let q = 0; q < SQ; q++) if (typeOf(board[q]) === T.RM && colOf(q) !== 4) a[q] = 1;
   return {
     a,                              // arrows left (horse archers) or pilum left (legionaries), by square; moves with the piece
     w: new Int8Array(SQ),           // 1 where the piece is wounded (moves with the piece)
@@ -164,7 +167,7 @@ function passable(t, cav) { return t !== TER.WALL && t !== TER.RIVER && t !== TE
 
 // A war wagon keeps to flat ground.
 // No shot passes these. A man in woods can't be shot at all; a man in a village only by a scorpion.
-const blocksShot = (t) => t === TER.WOODS || t === TER.WALL || t === TER.ROCK || t === TER.VILLAGE;
+const blocksShot = (t) => t === TER.WOODS || t === TER.WALL || t === TER.ROCK || t === TER.VILLAGE || t === TER.BRIDGE;
 // Horses and elephants stop on entering these.
 const halts = (t) => t === TER.WOODS || t === TER.MUD;
 const wagonMayEnter = (t) => t === TER.NONE || t === TER.FORD;
@@ -174,11 +177,14 @@ const wagonMayEnter = (t) => t === TER.NONE || t === TER.FORD;
 const onWall = (t) => t === TER.RAMPART || t === TER.TOWER || t === TER.LADDER;
 const outside = (q) => rowOf(q) >= 4;
 // Two squares side by side that the wall parts: one on top of it, the other at its foot outside, and no ladder between.
-const parted = (s, a, b) => (onWall(s.t[a]) && s.t[a] !== TER.LADDER && outside(b)) || (onWall(s.t[b]) && s.t[b] !== TER.LADDER && outside(a));
+// Nor a siege tower: BRIDGE is the square of one that has let its bridge down, level with the top.
+const cut = (s, up, out) => onWall(s.t[up]) && s.t[up] !== TER.LADDER && outside(out) && s.t[out] !== TER.BRIDGE;
+const parted = (s, a, b) => cut(s, a, b) || cut(s, b, a);
 // Can this piece go from one square to the next, as far as the wall and the gate are concerned?
 function wallStep(s, from, to, p) {
   const t = s.t[to];
-  if (onWall(t)) return !!isFoot(p) && (typeOf(p) !== T.SC || t === TER.TOWER) && (!outside(from) || t === TER.LADDER);
+  if (t === TER.BRIDGE) return !!isFoot(p) && typeOf(p) !== T.SC; // up through the tower, or out onto its bridge from the wall
+  if (onWall(t)) return !!isFoot(p) && (typeOf(p) !== T.SC || t === TER.TOWER) && (!outside(from) || t === TER.LADDER || s.t[from] === TER.BRIDGE);
   if (t === TER.GATE) return sideOf(p) === 0 || !outside(from) || !!s.b[to]; // shut to the attacker, unless a man stands in it or he comes from inside
   return !(onWall(s.t[from]) && outside(to)); // nobody jumps down in front
 }
@@ -192,8 +198,9 @@ function secondArcher(s, from, q, side, rules) {
   }
   return false;
 }
-// The ram has a crew while one of its own foot stands beside it outside the wall.
-const crewed = (s, q) => DIR8.some(([dr, dc]) => { const r = rowOf(q) + dr, c = colOf(q) + dc; return onBoard(r, c) && r >= 4 && isFoot(s.b[sq(r, c)]) && sideOf(s.b[sq(r, c)]) === sideOf(s.b[q]); });
+// The ram has a crew while one of its own foot stands beside it outside the wall; the tower needs two.
+const isTower = (s, q) => typeOf(s.b[q]) === T.RM && s.a[q] === 1;
+const crewed = (s, q) => DIR8.filter(([dr, dc]) => { const r = rowOf(q) + dr, c = colOf(q) + dc; return onBoard(r, c) && r >= 4 && isFoot(s.b[sq(r, c)]) && sideOf(s.b[sq(r, c)]) === sideOf(s.b[q]); }).length >= (isTower(s, q) ? 2 : 1);
 function insideValue(s) { const v = [0, 0]; for (let q = 0; q < 40; q++) if (s.b[q]) v[sideOf(s.b[q])] += VALUE[typeOf(s.b[q])]; return v; }
 
 function engaged(s, from, side) {
@@ -445,8 +452,9 @@ function genMoves(s, rules) {
       }
     } else if (ty === T.RM) { // the ram: with a man beside it, 1 forward or sideways, or a blow at the gate
       if (crewed(s, f)) {
-        for (const [dr, dc] of [[fwd, 0], [0, 1], [0, -1]]) { const rr = r + dr, cc = c + dc; if (!onBoard(rr, cc) || rr < 4) continue; const q = sq(rr, cc); if (!b[q] && passable(s.t[q], false)) add({ k: 'm', f, to: q }, false); }
-        if (r === 4 && s.t[sq(3, c)] === TER.GATE) add({ k: 'w', act: 'blow', f, to: sq(3, c) }, false);
+        for (const [dr, dc] of isTower(s, f) ? [[fwd, 0]] : [[fwd, 0], [0, 1], [0, -1]]) { const rr = r + dr, cc = c + dc; if (!onBoard(rr, cc) || rr < 4) continue; const q = sq(rr, cc); if (!b[q] && s.t[q] !== TER.BRIDGE && passable(s.t[q], false)) add({ k: 'm', f, to: q }, false); }
+        if (isTower(s, f)) { if (r === 4 && onWall(s.t[sq(3, c)])) add({ k: 'w', act: 'land', f, to: sq(3, c) }, false); }
+        else if (r === 4 && s.t[sq(3, c)] === TER.GATE) add({ k: 'w', act: 'blow', f, to: sq(3, c) }, false);
       }
     } else if (ty === T.BM || ty === T.LI || ty === T.GN || ty === T.VB || ty === T.AX || ty === T.GA || ty === T.FL) {
       const rr = r + fwd;
@@ -461,10 +469,10 @@ function genMoves(s, rules) {
   // The siege's own turns: raise a ladder from the foot of the wall, push one off, drop stones on whoever stands below.
   if (siege && (!bonus || second)) for (let c = 0; c < W; c++) {
     const up = sq(3, c), at = sq(4, c), foot = (q) => b[q] && sideOf(b[q]) === side && isFoot(b[q]) && typeOf(b[q]) !== T.SC && !(second && moved(q));
-    if (side === 1) { if (s.ladders > 0 && s.t[up] === TER.RAMPART && foot(at)) out.push({ k: 'w', act: 'raise', f: at, to: up }); continue; }
+    if (side === 1) { if (s.ladders > 0 && s.t[up] === TER.RAMPART && s.t[at] !== TER.BRIDGE && foot(at)) out.push({ k: 'w', act: 'raise', f: at, to: up }); continue; }
     if (!onWall(s.t[up]) || !foot(up)) continue;
     if (s.t[up] === TER.LADDER) out.push({ k: 'w', act: 'push', f: up, to: up });
-    if (s.stones > 0 && isEnemy(b[at]) && typeOf(b[at]) !== T.C) out.push({ k: 's', drop: 1, f: up, to: at, st: -1 });
+    if (s.stones > 0 && isEnemy(b[at]) && typeOf(b[at]) !== T.C && s.t[at] !== TER.BRIDGE) out.push({ k: 's', drop: 1, f: up, to: at, st: -1 });
   }
   if (rules.advance >= 2 && (!bonus || second)) for (let f = 0; f < SQ; f++) {
     for (let n = 1; n <= rules.advance && colOf(f) + n <= W && canAdvance(s, f + n - 1, side, rules) && (typeOf(b[f]) === T.WW) === (typeOf(b[f + n - 1]) === T.WW) && !(second && moved(f + n - 1)); n++) {
@@ -502,6 +510,7 @@ function play(s, m, rules) {
   } else if (m.k === 'd') { n.t[m.to] = armyOf(rules, side) === 'JPN' ? TER.WALL : TER.PIT; n.digs[side]--; }
   else if (m.k === 'w') {
     if (m.act === 'raise') { n.t[m.to] = TER.LADDER; n.ladders--; } else if (m.act === 'push') n.t[m.to] = TER.RAMPART;
+    else if (m.act === 'land') { n.t[m.f] = TER.BRIDGE; n.b[m.f] = 0; n.w[m.f] = 0; n.a[m.f] = 0; } // the tower stays where it stands; foot go up through it
     else if (--n.gate <= 0) { n.t[m.to] = TER.NONE; n.b[m.f] = 0; n.w[m.f] = 0; } // the gate falls, and the ram has done its work: off the board, out of the gateway
   }
   else if (m.k === 'h') { captured = n.b[m.to]; n.b[m.to] = 0; n.a[m.to] = 0; n.w[m.to] = 0; }
@@ -515,7 +524,7 @@ function play(s, m, rules) {
   } else {
     captured = n.b[m.to]; n.b[m.to] = n.b[m.f]; n.b[m.f] = 0; n.a[m.to] = n.a[m.f]; n.a[m.f] = 0; n.w[m.to] = n.w[m.f]; n.w[m.f] = 0;
     if (hasQuiver(typeOf(n.b[m.to]), rules) && refillSquare(n, m.to, side, rules)) n.a[m.to] = rules.quiver;
-    if (side === 1 && rules.map === 'siege') { if (n.t[m.to] === TER.LADDER && outside(m.f)) n.w[m.to] = 1; else if (n.t[m.to] === TER.GATE) { n.t[m.to] = TER.NONE; n.gate = 0; } } // up a ladder he arrives wounded; in the gateway he throws it open
+    if (side === 1 && rules.map === 'siege') { if (n.t[m.to] === TER.LADDER && outside(m.f) && n.t[m.f] !== TER.BRIDGE) n.w[m.to] = 1; else if (n.t[m.to] === TER.GATE) { n.t[m.to] = TER.NONE; n.gate = 0; } } // up a ladder he arrives wounded; in the gateway he throws it open
   }
   n.quiet = captured || n.wounded || m.k === 'w' ? 0 : n.quiet + 1;
   if (captured && typeOf(captured) === T.C) { n.winner = side; n.reason = 'commander'; n.side = 1 - side; return n; }
@@ -580,4 +589,4 @@ function play(s, m, rules) {
   return n;
 }
 
-module.exports = { V02, V03, V04, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play, refillSquare, hasQuiver, hillValue, doubleTurn, armyOf, SIDE, shielded, testudo, covered, rangeOf, fieldOfFire, chained, onWall, outside, insideValue, crewed, byWagon, boarded, formed, surrounded };
+module.exports = { V02, V03, V04, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play, refillSquare, hasQuiver, hillValue, doubleTurn, armyOf, SIDE, shielded, testudo, covered, rangeOf, fieldOfFire, chained, onWall, outside, insideValue, crewed, isTower, byWagon, boarded, formed, surrounded };

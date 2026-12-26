@@ -1,11 +1,15 @@
 # Frame: the siege (2026-12-26)
 
-Status: **step 1 is in the rules and being measured; off the page, nothing drawn.** Differences from the text below, as built: no tiles yet; the
+Status: **steps 1 and 2 are in the rules and being measured; drawn, but off the page.** Differences from the text below, as built: no tiles yet; the
 Commander keeps off the wall; a man climbs with his own ordinary move, straight or slanting, from the three squares at a ladder's foot; an
 attacker may take a man standing in the gateway, and so gets in; an attacker who reaches the gate from inside opens it; the ram leaves the board when the gate falls,
 so it doesn't block the way; stones can't be dropped from the gateway.
 The works are drawn, in 3D and flat (`art3d/works.js`, `art/direction.html`): wall, towers, gate whole, struck once, struck twice and broken, ladder, and one ram for every
-army under its own pennon. Not yet reachable from the page. Every number below is a first guess to be measured.
+army under its own pennon. Not yet reachable from the page.
+The siege tower, as built (`rules.siegeTower`, off until measured): it starts at g7, two files from the ram, and goes 1 forward with two of its own foot beside it. At the
+wall its turn is to let the bridge down, and it stays there for good. Foot climb into it from outside, one at a time, and step out unwounded onto any of the three
+squares of wall before it. A man in it stands level with the wall: men on the wall can take him, archers can shoot him as anyone in the open, stones can't reach him.
+The town stops it by taking it, by three stones or bolts, or by shooting the men who push. Every number below is a first guess to be measured.
 
 The author: "Eventually, I also think a siege would be fun, with adding things like rams, ladders, and siege towers, etc."
 
