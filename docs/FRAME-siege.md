@@ -1,6 +1,9 @@
 # Frame: the siege (2026-12-26)
 
-Status: **proposal, nothing built.** Waits on the author's word. Every number below is a first guess to be measured.
+Status: **step 1 is in the rules and being measured; off the page, nothing drawn.** Differences from the text below, as built: no tiles yet; the
+Commander keeps off the wall; a man climbs with his own ordinary move, straight or slanting, from the three squares at a ladder's foot; an
+attacker may take a man standing in the gateway, and so gets in; an attacker who reaches the gate from inside opens it; the ram leaves the board when the gate falls,
+so it doesn't block the way; stones can't be dropped from the gateway. Every number below is a first guess to be measured.
 
 The author: "Eventually, I also think a siege would be fun, with adding things like rams, ladders, and siege towers, etc."
 

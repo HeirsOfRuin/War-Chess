@@ -157,12 +157,16 @@ function ownPick(t, side, rng, army) {
 // no square on one bank touches a square on the other, even corner to corner.
 // Hold the hill (a scenario): side 0 holds a hill (rows 2-3, files c-h) behind a ditch (row 4, files c-h; narrowed from b-i after round 17)
 // and wins if it still stands after rules.holdPlies plies; side 1 must rout it or take its Commander.
+const GATE_FILE = 4;
+// The attacker's ram starts in front of his line, on the gate's file. It is no part of the army's count or value.
+function placeRam(board) { board[sq(6, GATE_FILE)] = R.T.RM + R.SIDE; }
 const MAPS = {
   open: { name: 'Open field', note: 'Each side places 2 tiles in the middle.' },
   river: { name: 'River, two fords', test: true, note: 'Two fords 2 squares wide; off the page since round 43, it stalls.' },
   ford: { name: 'River', note: 'A river bends across the middle, crossed at one ford in the centre, 3 squares wide on each bank. Each side then places 2 tiles.' },
   river1: { name: 'River, narrow fords', test: true, note: 'The first river, two fords 1 square wide; replaced 2026-12-26.' },
   hill: { name: 'Hold the hill', note: 'A scenario: the bottom army holds a hill behind a ditch for 60 turns each; the ditch covers only the hill’s front. No tiles.' },
+  siege: { name: 'The siege', test: true, note: 'The bottom army holds a walled town for 80 turns each. The other has a ram and four ladders. No tiles.' },
   village: { name: 'The village', test: true, note: 'A house stands on each flank and two supply carts in the centre. Each side then places 2 tiles.' },
 };
 function mapTerrain(rules) {
@@ -176,6 +180,9 @@ function mapTerrain(rules) {
     // houses on the flanks, carts in the middle: with the houses at e5 and f6 (round 42) whoever reached the centre held everything
     if (rules.villageAt === 'centre') { t[sq(4, 4)] = t[sq(5, 5)] = TER.VILLAGE; t[sq(4, 8)] = t[sq(5, 1)] = TER.CART; }
     else { t[sq(4, 2)] = t[sq(5, 7)] = TER.VILLAGE; t[sq(4, 5)] = t[sq(5, 4)] = TER.CART; }
+  } else if (map === 'siege') { // a stone wall right across row 4: a gate at e, towers at c and h
+    for (let c = 0; c < 10; c++) t[sq(3, c)] = TER.RAMPART;
+    t[sq(3, 2)] = t[sq(3, 7)] = TER.TOWER; t[sq(3, GATE_FILE)] = TER.GATE;
   } else if (map === 'hill') {
     for (let r = 1; r <= 2; r++) for (let c = 2; c <= 7; c++) t[sq(r, c)] = TER.HILL;
     for (let c = 2; c <= 7; c++) t[sq(3, c)] = TER.DITCH;
@@ -186,7 +193,7 @@ function mapTerrain(rules) {
 // tiles in its own half, taking turns again.
 const TERRAIN_ORDER = [0, 1, 0, 1];
 function terrainSteps(rules) {
-  if (rules && rules.map === 'hill') return []; // the scenario's ground is fixed
+  if (rules && (rules.map === 'hill' || rules.map === 'siege')) return []; // the scenario's ground is fixed
   const steps = TERRAIN_ORDER.map((side) => ({ side, zone: 'mid' }));
   for (let i = 0; i < ((rules && rules.ownTiles) || 0); i++) steps.push({ side: 0, zone: 'own' }, { side: 1, zone: 'own' });
   return steps;
@@ -198,4 +205,4 @@ function placeTerrain(t, rng, rules) {
   terrainSteps(rules).forEach((st, i) => { const k = (rules && rules.tiles) || '', f = !k || i < 2 || i > 3 ? 0 : k === 'rock' ? TER.ROCK : k === 'mud' ? TER.MUD : rng() < 0.5 ? TER.ROCK : TER.MUD; terrainPick(t, st.side, rng, st.zone, armies[st.side], f); });
 }
 
-module.exports = { copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
+module.exports = { placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };

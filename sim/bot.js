@@ -97,7 +97,51 @@ function evaluate(s, rules) {
     const hv = R.hillValue(s), u = Math.min(1, s.ply / rules.holdPlies);
     e += Math.max(-8, Math.min(8, hv[0] - hv[1])) * (8 + 40 * u * u); // a stronger pull made the holder lose more (round 44)
   }
+  if (rules.map === 'siege') e += siegeEval(s, rules, left0);
   return e;
+}
+
+// ---------- the siege ----------
+const GATE_SQ = 34;
+// From the town's side. The works count for what they are worth to whoever has them; men inside count more as relief draws near.
+function siegeEval(s, rules, left0) {
+  let e = 60 * s.gate - 15 * s.ladders - 300 * (1 - left0);
+  for (let c = 0; c < 10; c++) { const q = 30 + c, p = s.b[q];
+    if (s.t[q] === R.TER.LADDER) e -= p && sideOf(p) === 0 ? 15 : 50;
+    if (R.onWall(s.t[q]) && p && sideOf(p) === 0) e += R.rangeOf(s, q, rules) > 0 ? 45 : 25; }
+  for (let q = 40; q < SQ; q++) if (s.b[q] === T.RM + 32) e -= 50 * (rules.ramHits - s.w[q]);
+  const v = R.insideValue(s), u = Math.min(1, s.ply / rules.holdPlies);
+  return e - Math.min(12, v[1]) * (15 + 40 * u * u) + Math.max(-8, Math.min(8, v[0] - v[1])) * 30 * u * u;
+}
+// How far a man outside has to go: to the nearest ladder or the broken gate, or to the foot of the wall if there is neither.
+function siegeDist(s, q, horse) {
+  const r = rowOf(q), c = colOf(q); if (r <= 3) return 0;
+  let d = 99; for (let k = 0; k < 10; k++) if ((!horse && s.t[30 + k] === R.TER.LADDER) || (30 + k === GATE_SQ && s.t[GATE_SQ] === R.TER.NONE)) d = Math.min(d, Math.max(r - 3, Math.abs(c - k)));
+  return d < 99 ? d : horse ? 0 : r - 3;
+}
+function siegeGain(s, m) {
+  if (m.k === 'w') return m.act === 'blow' ? 3 : 2;
+  if (m.k === 'l') { let g = 0; for (let i = 0; i < m.n; i++) g += siegeDist(s, m.f + i) - siegeDist(s, m.to + i); return g; }
+  const to = m.k === 'm' ? m.to : m.k === 's' ? m.st : -1; if (to < 0) return 0;
+  const p = s.b[m.f], ram = s.b.indexOf(T.RM + 32);
+  if (typeOf(p) === T.RM) { const d = (q) => Math.abs(colOf(q) - 4) + rowOf(q) - 4; return 2 * (d(m.f) - d(to)); }
+  const horse = R.CAVALRY.has(typeOf(p)) || typeOf(p) === T.EL || typeOf(p) === T.WW;
+  let g = siegeDist(s, m.f, horse) - siegeDist(s, to, horse);
+  if (ram >= 0 && !horse) { // somebody has to work the ram
+    const by = (q) => Math.max(Math.abs(rowOf(q) - rowOf(ram)), Math.abs(colOf(q) - colOf(ram))) <= 1; let n = 0;
+    for (const dr of [-1, 0, 1]) for (const dc of [-1, 0, 1]) { const r = rowOf(ram) + dr, c = colOf(ram) + dc; if (r < 4 || r > 9 || c < 0 || c > 9) continue; const o = s.b[r * 10 + c]; if (o && sideOf(o) === 1 && r * 10 + c !== ram && !R.CAVALRY.has(typeOf(o)) && ![T.C, T.EL, T.WW].includes(typeOf(o))) n++; }
+    if (by(m.f) && !by(to) && n <= 1) g -= 2.5; else if (!by(m.f) && by(to) && n === 0) g += 2;
+  }
+  return g;
+}
+// Storming: take, shoot, work the engines, or come closer. Horsemen and the Commander's own safety are left to the search.
+function storms(s, m) {
+  if (m.k === 's' || m.k === 'h' || m.k === 'w') return true;
+  if (m.k === 'd') return false;
+  if (m.k === 'm' && s.b[m.to]) return true;
+  const ty = typeOf(s.b[m.f]); if (ty === T.C) return false;
+  if (R.CAVALRY.has(ty) || ty === T.EL || ty === T.WW || rowOf(m.f) <= 4) return true;
+  return siegeGain(s, m) > 0;
 }
 
 // Hold the hill, the attacker's side: squares from the hill (rows 1-2 on the board, files c-h).
@@ -130,7 +174,7 @@ const NOISE = 8, BACK = 50;
 // Where the man at q has stood lately, from his side's last moves (newest last). A shot or a blow ends the trail: he had a reason.
 function trail(past, q) {
   const out = []; let at = q;
-  for (let i = past.length - 1; i >= 0; i--) { const m = past[i]; if (!m || m === 'pass' || m.k === 'd') continue;
+  for (let i = past.length - 1; i >= 0; i--) { const m = past[i]; if (!m || m === 'pass' || m.k === 'd' || m.k === 'w') continue;
     if (m.k === 's' || m.k === 'h') { if ((m.st >= 0 ? m.st : m.f) === at) break; continue; }
     if (m.k === 'l') { if (at >= m.to && at < m.to + m.n) { at = m.f + at - m.to; out.push(at); } } else if (m.to === at) { at = m.f; out.push(at); } }
   return out;
@@ -150,7 +194,7 @@ function makeSearch(rules, opts) {
     const e = evaluate(s, rules);
     return s.side === 0 ? e : -e;
   }
-  function isCapture(s, m) { return m.k !== 'd' && s.b[m.to] && sideOf(s.b[m.to]) !== s.side; }
+  function isCapture(s, m) { return m.k !== 'd' && m.k !== 'w' && s.b[m.to] && sideOf(s.b[m.to]) !== s.side; }
   function order(s, ms) {
     return ms.map(m => [m, isCapture(s, m) ? 1000 + VALUE[typeOf(s.b[m.to])] * 10 + (typeOf(s.b[m.to]) === T.C ? 5000 : 0) : (m.tu ? 1 : 0)])
       .sort((a, b) => b[1] - a[1]).map(x => x[0]);
@@ -195,10 +239,10 @@ function makeSearch(rules, opts) {
     if (!ms.length) return null;
     ms = order(s, ms);
     const rate = rules.hillCommit === undefined ? 60 : rules.hillCommit;
-    const attack = rules.map === 'hill' && s.side === 1 && rate > 0;
+    const siege = rules.map === 'siege', attack = (siege || rules.map === 'hill') && s.side === 1 && rate > 0;
     // The holder goes back to the hill as the clock runs, while its lead on it is thin.
     if (rules.map === 'hill' && rules.hillWin === 'value' && s.side === 0) { const hv = R.hillValue(s); back = hv[0] - hv[1] < 4 ? 40 * Math.min(1, s.ply / rules.holdPlies) : 0; } else back = 0;
-    if (attack) { const go = ms.filter((m) => commits(s, m, cav !== null)); if (go.length) { const r = pick(s, go, rate); if (r.score > -WIN / 2) return Object.assign(r, { nodes }); } }
+    if (attack) { const go = ms.filter((m) => siege ? storms(s, m) : commits(s, m, cav !== null)); if (go.length) { const r = pick(s, go, rate); if (r.score > -WIN / 2) return Object.assign(r, { nodes }); } }
     return Object.assign(pick(s, ms, 0), { nodes });
   }
   function pick(s, ms, rate) {
@@ -208,7 +252,7 @@ function makeSearch(rules, opts) {
       // What is added to the searched score. A move whose score can't beat the best even with it is cut off early:
       // the same moves are chosen, in less time.
       let add = (rng() - 0.5) * noise;
-      if (rate) add += (cav !== null && m.k !== 'l' && m.k !== 'd' && R.CAVALRY.has(typeOf(s.b[m.f])) ? cav : rate) * hillGain(m);
+      if (rate) add += (cav !== null && m.k !== 'l' && m.k !== 'd' && R.CAVALRY.has(typeOf(s.b[m.f])) ? cav : rate) * (rules.map === 'siege' ? siegeGain(s, m) : hillGain(m));
       if (m.k === 'l') add -= lineCost * (m.n - 1);
       if (backCost && m.k === 'm' && !s.b[m.to] && typeOf(s.b[m.f]) !== T.C && trail(past, m.f).includes(m.to) && !(R.hasQuiver(typeOf(s.b[m.f]), rules) && s.a[m.f] === 0)) add -= backCost; // an empty archer may go back for arrows
       if (back && m.k !== 'd' && typeOf(s.b[m.f]) !== T.C) add += back * hillGain(m);

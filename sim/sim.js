@@ -4,7 +4,7 @@
 const R = require('../src/war.js');
 const { makeSearch, mulberry32, pass, trail } = require('./bot.js');
 
-const { FORMATIONS, deploy, checkArmy, placeTerrain, reinforce } = require('../src/setup.js');
+const { FORMATIONS, deploy, checkArmy, placeTerrain, reinforce, placeRam } = require('../src/setup.js');
 
 function playGame(seed, depth, rules) {
   const rng = mulberry32(seed * 7919 + 13);
@@ -14,7 +14,8 @@ function playGame(seed, depth, rules) {
   deploy(b, 0, FORMATIONS[A0][Math.floor(rng() * FORMATIONS[A0].length)], rng() < 0.5);
   deploy(b, 1, FORMATIONS[A1][Math.floor(rng() * FORMATIONS[A1].length)], rng() < 0.5);
   checkArmy(b, 0, A0); checkArmy(b, 1, A1);
-  if (rules.map === 'hill' && rules.attackBonus > 0) reinforce(b, 1, A1, rules.attackBonus);
+  if (rules.map === 'siege') placeRam(b);
+  if ((rules.map === 'hill' || rules.map === 'siege') && rules.attackBonus > 0) reinforce(b, 1, A1, rules.attackBonus);
   const first = seed % 2; // alternate who moves first
   let s = R.newState(b, t, first, rules);
   const old = rules.oldBot || [], bots = [0, 1].map((k) => makeSearch(rules, Object.assign({ depth, seed: seed * 3 + 1 + k }, old[k] ? { noise: 30, back: 0 } : {}))), hist = [[], []];
@@ -35,10 +36,19 @@ function playGame(seed, depth, rules) {
     if (m.tu) stats.tumen++;
     const before = s;
     s = R.play(s, m, rules);
-    if (m.k !== 'd' && before.b[m.to] && R.sideOf(before.b[m.to]) !== before.side) {
+    if (m.k !== 'd' && m.k !== 'w' && before.b[m.to] && R.sideOf(before.b[m.to]) !== before.side) {
       const att = R.NAME[R.typeOf(before.b[m.f])] + (m.k === 's' ? ' (shot)' : ''), vic = R.NAME[R.typeOf(before.b[m.to])];
       if (s.wounded) { stats.wounds = (stats.wounds || 0) + 1; }
       else { stats.by[att] = (stats.by[att] || 0) + 1; stats.lost[vic] = (stats.lost[vic] || 0) + 1; }
+    }
+    if (rules.map === 'siege') {
+      const g = stats.siege = stats.siege || { raise: 0, push: 0, blow: 0, stone: 0, ladder: 0, gate: 0, out: 0, ram: 0, entered: 0, open: 0 };
+      if (m.k === 'w') g[m.act]++; if (m.drop) g.stone++;
+      const inn = (x) => { let n = 0; for (let q = 0; q < 40; q++) if (x.b[q] && R.sideOf(x.b[q]) === 1) n++; return n; };
+      if (m.k === 'm' && before.side === 1 && R.outside(m.f) && !R.outside(m.to)) { g[before.t[m.to] === R.TER.LADDER ? 'ladder' : 'gate']++; g.entered = 1; }
+      if (m.k === 'm' && before.side === 0 && !R.outside(m.f) && R.outside(m.to)) g.out++;
+      if (before.gate > 0 && s.gate <= 0) g.open = 1;
+      if (before.b.includes(R.T.RM + 32) && !s.b.includes(R.T.RM + 32) && m.act !== 'blow') g.ram = 1; // the ram lost before it did its work
     }
     if (s.struck) stats.struck++;
     if (s.panic) { stats.panics = (stats.panics || 0) + 1; stats.trampled = (stats.trampled || 0) + s.panic.trampled.length; }

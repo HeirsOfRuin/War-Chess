@@ -27,7 +27,11 @@ p { margin: 0; }
 #muster { max-width: none; gap: 0; }
 body:has(#muster:not([hidden])) { padding-top: 0; }
 #hero { position: relative; height: clamp(150px, 25dvh, 340px); margin: 0 calc(-1 * max(16px, env(safe-area-inset-right, 0px))) 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); background: #24150c; border-bottom: 2px solid var(--brass); overflow: hidden; }
-#hero canvas { pointer-events: none; }
+.herobar { position: absolute; z-index: 1; left: 8px; right: 8px; bottom: 8px; display: flex; gap: 8px; align-items: center; justify-content: flex-end; pointer-events: none; }
+.herobar span { margin-right: auto; padding: 3px 10px; border-radius: 99px; background: rgba(29, 17, 10, .78); color: var(--ink); font-size: 14px; white-space: nowrap; }
+.herobar button { pointer-events: auto; min-height: 44px; padding: 4px 14px; font-size: 15px; }
+@media (max-width: 899px) and (min-height: 560px) { #hero { position: sticky; top: 0; z-index: 3; } #hero.big { height: 58dvh; } }
+@media (min-width: 900px), (max-height: 559px) { #heroBig { display: none; } }
 #muster .side { display: grid; gap: 14px; padding-top: 14px; }
 #muster h1 { font-family: var(--font-title); color: var(--gold); text-align: center; }
 #setup { display: grid; gap: 14px; }
@@ -182,7 +186,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
 
 <div id="app">
 <div class="wrap" id="muster">
-  <div id="hero" aria-hidden="true"></div>
+  <div id="hero" hidden><div class="herobar"><span id="heroHint">Drag to turn, pinch to zoom</span><button id="heroBack" hidden>Reset view</button><button id="heroBig" aria-expanded="false">Bigger</button></div></div>
   <div class="side">
   <h1>Campus Martius</h1>
   <div id="setup"></div>
@@ -534,10 +538,11 @@ onmessage = (ev) => {
     }
     CAP.hidden = !t; CAP.textContent = t; CAP.classList.toggle('hot', hot);
   }
+  const HEROES = ['hero', 'foe', 'field']; // the setup screen's three looks
   function renderBoard() {
     const muster = g.phase === 'muster', place = muster ? $('hero') : B.parentNode; if (B3.parentNode !== place) place.prepend(B3);
-    if (muster) { const solid = on3(); if (solid && !t3state) load3(); $('hero').hidden = !can3() || !solid; B3.hidden = !(solid && t3state === 'ready'); if (!B3.hidden) { T3.update(scene3()); if (T3.v !== 'hero') T3.view('hero', true); } return; }
-    if (T3 && T3.v === 'hero') T3.view('table', true);
+    if (muster) { const solid = on3(); if (solid && !t3state) load3(); $('hero').hidden = !can3() || !solid; B3.hidden = !(solid && t3state === 'ready'); if (!B3.hidden) { T3.orbit = true; T3.update(scene3()); if (!HEROES.includes(T3.v)) T3.view('hero', true); } return; }
+    if (T3) { T3.orbit = false; if (HEROES.includes(T3.v)) T3.view('table', true); }
     renderBar(); const solid = on3(); if (solid && !t3state) load3(); B3.hidden = !(solid && t3state === 'ready'); B.toggleAttribute('hidden', !B3.hidden);
     if (!B3.hidden) { T3.update(scene3()); T3.aim(-1); caption(-1); return; } CAP.hidden = true;
     let h = `<rect width="1000" height="1000" fill="#ece2c8"/>`;
@@ -804,6 +809,13 @@ onmessage = (ev) => {
   // The drawer stands on the dock, whatever its height.
   new ResizeObserver(() => { $('stage').style.setProperty('--dock', $('dock').offsetHeight + 'px'); $('stage').style.setProperty('--top', $('top').offsetHeight + 'px'); }).observe($('dock'));
 
+  // The setup screen's board: yours to turn, and it goes to look at whatever you just chose.
+  const heroMoved = (on) => { $('heroBack').hidden = !on; if (on) $('heroHint').hidden = true; };
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) $('heroHint').textContent = 'Drag to turn, scroll to zoom, right-drag to move';
+  const heroLook = (v) => { if (T3 && !B3.hidden) { T3.view(v); heroMoved(false); } };
+  for (const ev of ['pointermove', 'wheel']) B3.addEventListener(ev, () => { if (g.phase === 'muster' && T3?.moved) heroMoved(true); }, { passive: true });
+  $('heroBack').addEventListener('click', () => heroLook(HEROES.includes(T3?.v) ? T3.v : 'hero'));
+  $('heroBig').addEventListener('click', () => { const on = $('hero').classList.toggle('big'); $('heroBig').textContent = on ? 'Smaller' : 'Bigger'; $('heroBig').setAttribute('aria-expanded', on); });
   P.addEventListener('change', (ev) => {
     const el = ev.target; if (!el.name) return;
     const v = el.value;
@@ -813,7 +825,7 @@ onmessage = (ev) => {
     else if (el.name === 'kind') g.kind = +v;
     else if (el.name === 'counter') g.counter = v; else if (el.name === 'bm') g.bm = v;
     else if (el.name === 'ha') g.ha = +v; else if (el.name === 'own') g.own = +v; else if (el.name === 'adv') g.adv = +v; else if (el.name === 'hw') g.hw = v; else if (el.name === 'form') { ui.sel = -1; if (+v === OWN) { const a = AR()[g.player]; keepOwn(SETUP.layoutOk(layouts[a], a) ? layouts[a] : SETUP.copyLayout(formOf(g.player), mirrorOf(g.player))); } else g.form = +v; }
-    save(); render();
+    save(); render(); const at = { mine: 'hero', foe: 'foe', map: 'field', role: 'hero' }[el.name]; if (at && g.phase === 'muster') heroLook(at);
   });
   P.addEventListener('input', (ev) => { if (ev.target.id === 'notes') { g.notes = ev.target.value; save(); } });
   P.addEventListener('click', (ev) => {

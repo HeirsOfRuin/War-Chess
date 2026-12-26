@@ -7,7 +7,7 @@ import { BLOCKS, carved, carveAttribute, unpackBlock } from './carve.js';
 export const ARMIES = Object.keys(TROOPS); // the armies that have figures
 const ENAMEL = { ENG: '#962a1f', MON: '#24508c', JPN: '#2a231e', VIK: '#2f4d3c', ROM: '#5a2a55', CAR: '#1b6763', HUS: '#a06a18' }, BG = '#24150c', BASE = .1, MAX = 72, ease = (t) => t * t * (3 - 2 * t);
 const row = (q) => Math.floor(q / 10), col = (q) => q % 10;
-const VIEWS = { table: { x: 0, z: .3, y: 0, a: 0, t: .82, d: .92 }, low: { x: 0, z: .4, y: .2, a: .5, t: 1.27, d: .62 }, plan: { x: 0, z: 0, y: 0, a: 0, t: .001, d: 1 }, hero: { x: -.4, z: 1.7, y: .4, a: .5, t: 1.14, d: .36 } };
+const VIEWS = { table: { x: 0, z: .3, y: 0, a: 0, t: .82, d: .92 }, low: { x: 0, z: .4, y: .2, a: .5, t: 1.27, d: .62 }, plan: { x: 0, z: 0, y: 0, a: 0, t: .001, d: 1 }, hero: { x: -.4, z: 1.7, y: .4, a: .5, t: 1.14, d: .36 }, foe: { x: 0, z: -2.6, y: .4, a: -.45, t: 1.1, d: .4 }, field: { x: 0, z: .1, y: 0, a: .42, t: .8, d: .74 } }; // hero, foe and field are the setup screen's: your army, the enemy's, the ground
 
 const DIM = new THREE.Color(.3, .3, .34), LIT = new THREE.Color(1, 1, 1); // while a man is picked up, those not concerned go dark
 
@@ -182,6 +182,7 @@ export class Table {
     const disc = (p) => !p.whole || this.v === 'plan'; // a block has its own base; seen from straight above, every piece shows its badge
     for (const ar of ARMIES) { const list = L.filter((p) => p.army === ar && disc(p)); this.put('base' + ar, this.geo.base, this.surface('base', list[0]?.side, ar), list, null, BASE * .45, this.tokens); }
     // Two armies can have bases of nearly one colour (Carthage's teal, the Vikings' green), so a flat band says whose man it is.
+    if (this.mine < 0) for (const k of ['own', 'foe']) if (this.inst['team' + k]) this.inst['team' + k].visible = false; // no side is yours on the setup screen: the last battle's rings must go
     if (this.mine >= 0) { this.team ||= { geo: new THREE.RingGeometry(.4, .5, 40).rotateX(-Math.PI / 2), own: new THREE.MeshBasicMaterial({ toneMapped: false }), foe: new THREE.MeshBasicMaterial({ toneMapped: false }) }; const [own, foe, sel] = RINGS[this.rings] || RINGS.blue; this.team.own.color.set(own); this.team.foe.color.set(foe); this.marksKit.sel[1].color.set(sel);
       for (const k of ['own', 'foe']) this.put('team' + k, this.team.geo, this.team[k], L.filter((p) => (p.side === this.mine) === (k === 'own')), null, .028, this.tokens, false); }
     for (const sd of [0, 1]) for (const n of ['gold', 'hurt']) { const l = L.filter((p) => p.side === sd && !!p.w === (n === 'hurt') && (disc(p) || n === 'hurt')); this.put('rim' + n + sd, this.geo.rim, this.surface(n, sd), l.filter(disc), null, BASE * .84, this.tokens); this.put('low' + n + sd, this.geo.low, this.surface(n, sd), l, null, .018, this.tokens); }
@@ -216,7 +217,7 @@ export class Table {
   input() { const el = this.el, ptr = new Map(); let moved = 0, turning = false;
     const hover = (e) => { if (this.onHover) this.onHover(...(e ? this.hit(e.clientX, e.clientY) : [-1, -1, false])); };
     el.addEventListener('contextmenu', (e) => e.preventDefault());
-    el.addEventListener('pointerdown', (e) => { el.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); if (ptr.size === 1) { moved = 0; turning = e.button === 2 || e.shiftKey; hover(e); } else { moved = 99; hover(null); } });
+    el.addEventListener('pointerdown', (e) => { el.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); if (ptr.size === 1) { moved = 0; turning = (e.button === 2 || e.shiftKey) !== !!this.orbit; /* on the setup screen one finger turns the board */ hover(e); } else { moved = 99; hover(null); } });
     el.addEventListener('pointermove', (e) => { const p = ptr.get(e.pointerId); if (!p) { if (e.pointerType === 'mouse') hover(e); return; } const [x0, y0] = p, x = e.clientX, y = e.clientY, dx = x - x0, dy = y - y0;
       if (ptr.size === 2) { const o = [...ptr].find(([id]) => id !== e.pointerId)[1], u = [x0 - o[0], y0 - o[1]], w = [x - o[0], y - o[1]], g0 = Math.hypot(...u), g1 = Math.hypot(...w); this.pan((x0 + o[0]) / 2, (y0 + o[1]) / 2, (x + o[0]) / 2, (y + o[1]) / 2);
         if (g0 > 20 && g1 > 20) { this.zoom(g0 / g1); let a = Math.atan2(w[1], w[0]) - Math.atan2(u[1], u[0]); if (a > Math.PI) a -= 2 * Math.PI; if (a < -Math.PI) a += 2 * Math.PI; this.c1.a += a; Object.assign(this.c0, { a: this.c1.a, d: this.c1.d }); } ptr.set(e.pointerId, [x, y]); return; }
