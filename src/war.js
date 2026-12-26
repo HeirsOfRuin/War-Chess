@@ -25,7 +25,7 @@ const typeOf = (p) => p & 31, sideOf = (p) => p >> 5;
 const V02 = { counter: 'BM', fireOverFriends: true, lbRange: 4 };
 const V03 = { fireOverFriends: true, lbRange: 4, wounds: true, shootCommander: false, formedFoot: true, advance: 3, lancer: 'ride', lancerCharge: 3, boltsPierce: true, hillTempo: 3 }; // formed foot replaces set bills
 // The standard since 2026-12-24: quivers for all, scorpions' bolts for good, and the round 34 numbers for the samurai and Carthage.
-const V04 = { ...V03, quiver: 3, quiverFor: 'all', refillBy: 'cmd', scRefill: false, jmRange: 2, slRange: 4, elCharge: 4, volley: true, vaRange: 3, xbRange: 4, wagonBoards: true, volleyXb: true, bmMove: 'line' }; // volley and the Vikings' longer bow: round 37; the next three are the Hussites': round 38; billmen in line: round 40
+const V04 = { ...V03, quiver: 3, quiverFor: 'all', refillBy: 'cmd', scRefill: false, jmRange: 2, slRange: 4, elCharge: 4, volley: true, vaRange: 3, xbRange: 4, wagonBoards: true, volleyXb: true, bmMove: 'line', testudo: true }; // volley and the Vikings' longer bow: round 37; the next three are the Hussites': round 38; billmen in line: round 40
 const DEFAULT_RULES = {
   lbRange: 3, haRange: 2, hillBonus: 1,
   haStepAfterShot: true,
@@ -54,7 +54,7 @@ const DEFAULT_RULES = {
   elephantFear: true,   // Carthage: cavalry can't take an elephant
   elephantPanic: 3,     // Carthage: a shot that wounds an elephant sends it this far straight back toward its own edge, trampling anyone in the way; 0 off
   envelop: true,        // Carthage: an enemy between two Carthaginian pieces on opposite sides of it has no formation and no shield wall
-  map: 'open',          // 'open'; 'river' (a river with two fords across the middle); 'hill' (hold the hill)
+  map: 'open',          // 'open'; 'river' (a river across the middle, two fords two squares wide), 'ford' (the same river, one wide ford in the middle); 'hill' (hold the hill)
   attackBonus: 0,       // 'hill': the attacker gets this much more army value (0.4 = 40%), set up by setup.reinforce
   advance: 0,           // advance the line: up to this many foot side by side step forward together as one move (0 = off)
   holdPlies: 120,       // 'hill': the battle ends after this many plies

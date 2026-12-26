@@ -23,7 +23,7 @@ export function makeGround(t) {
     const wob = (noise(u * 2.3 + 9, v * 2.3) - .5) * .05;
     const hill = inside(u, v, [TER.HILL]); if (hill) h += .17 * smooth(0, .09, hill) + .13 * smooth(.09, .17, hill);
     const river = inside(u, v, [TER.RIVER, TER.FORD]); if (river) h -= .24 * smooth(.02, .24, river + wob);
-    const ford = inside(u, v, [TER.FORD]); if (ford) h += .13 * smooth(0, .3, ford);
+    const ford = inside(u, v, [TER.FORD]); if (ford) h += .185 * smooth(0, .2, ford);
     const ditch = inside(u, v, [TER.DITCH]); if (ditch) h -= .24 * smooth(.01, .13, ditch + wob * .3);
     const marsh = inside(u, v, [TER.MARSH]); if (marsh) h -= (.05 + .05 * noise(u * 5, v * 5)) * smooth(0, .2, marsh);
     const pit = inside(u, v, [TER.PIT]); if (pit) { const d = Math.hypot((u % 1) - .5, (v % 1) - .5) + wob * .4; h -= .36 * (1 - smooth(.27, .37, d)); h += .05 * smooth(.3, .38, d) * (1 - smooth(.4, .48, d)); }
@@ -37,7 +37,7 @@ export function makeGround(t) {
     const nn = noise(u * 7, v * 7), patch = noise(u * 1.4 + 5, v * 1.4);
     C.copy((r + c) % 2 ? A : B).lerp(D.set('#b99f5c'), patch * .32).offsetHSL(0, 0, (nn - .5) * .07);
     if (k === TER.HILL) { C.lerp(D.set((r + c) % 2 ? '#c4ad60' : '#9c9449'), .65); const e = inside(u, v, [TER.HILL]); if (e < .16) C.lerp(D.set('#8a7450'), .75 - e); }
-    if (water || k === TER.FORD) C.lerp(D.set(k === TER.FORD ? '#b9a878' : '#7c7352'), smooth(0, .16, inside(u, v, [TER.RIVER, TER.FORD])));
+    if (water || k === TER.FORD) C.lerp(D.set(k === TER.FORD ? '#d8c48c' : '#7c7352'), smooth(0, .16, inside(u, v, [TER.RIVER, TER.FORD])));
     if (k === TER.DITCH) C.lerp(D.set('#5b432b'), smooth(0, .07, inside(u, v, [TER.DITCH])) * .9);
     if (k === TER.MARSH) C.lerp(D.set('#4a5433'), .9 * smooth(0, .15, inside(u, v, [TER.MARSH])));
     if (k === TER.WOODS) C.lerp(D.set('#5f6b36'), .55 * smooth(0, .25, inside(u, v, [TER.WOODS])));
@@ -67,7 +67,7 @@ export function makeGround(t) {
     if (k === TER.WALL) { for (let y = 0; y < 5; y++) { let a = -.49 + (y % 2) * .05; while (a < .47) { const w = Math.min(.1 + rnd(y, a * 9, c) * .1, .5 - a), d = .3 - y * .026; if (w > .03) m.box([x + a + w / 2, .055 + y * .098, z + (rnd(y, c, a * 7) - .5) * .02], [w - .012, .09, d], ['#a79f8d', '#958d7c', '#b8ae97', '#898273'][Math.floor(rnd(y, a * 11, r) * 4)], [0, (rnd(a * 3, y, 2) - .5) * .06, 0]); a += w; } }
       for (let i = 0; i < 6; i++) m.box([x - .41 + i * .164, .53, z], [.15, .05, .27], i % 2 ? '#beb49c' : '#a9a08c', [0, (rnd(i, c, 3) - .5) * .1, 0]); }
     if (k === TER.RIVER) { for (let i = 0; i < 2; i++) if (rnd(r, c, i) > .45) { const [a, b] = put(i, .38); stone(x + a, H(a, b), z + b, .035 + rnd(r, c, i + 4) * .04, rnd(r, c, i + 7)); } }
-    if (k === TER.FORD) for (let i = 0; i < 12; i++) { const [a, b] = put(i, .12 + (i % 4) * .1); stone(x + a, H(a, b) + .012, z + b, .03 + rnd(r, c, i) * .03, rnd(r, c, i + 6)); }
+    if (k === TER.FORD) for (let i = 0; i < 12; i++) { const [a, b] = put(i, .12 + (i % 4) * .1); stone(x + a, H(a, b) + .016, z + b, .04 + rnd(r, c, i) * .04, rnd(r, c, i + 6)); }
     if (k === TER.DITCH) for (let i = 0; i < 5; i++) stake(x - .4 + i * .2, H(-.4 + i * .2, -.42) - .04, z - .4, .7, 0, .2);
     if (k === TER.NONE) for (let i = 0; i < 3; i++) if (rnd(r, c, i) > .3) { const a = (rnd(r, c, i + 2) - .5) * .86, b = (rnd(r, c, i + 4) - .5) * .86; if (Math.hypot(a, b) < .36) continue; for (let j = 0; j < 4; j++) m.cone([x + a + j * .014, H(a, b) + .03, z + b + (j % 2) * .014], .008, .075, j % 2 ? '#7d8a45' : '#a5a65b', [(j - 1.5) * .18, 0, (j - 1.5) * .2], false, 3); }
   }

@@ -1128,3 +1128,8 @@ without). 0.9 shots into the wall a battle: two riders at range 2 are seldom in 
 2. **It mends Rome's one bad pairing,** the Hussites and their crossbows (25% to 45%, beyond the error), and no pairing is worse than 57-43.
 3. **Watch the draws:** 14% ±8 against the Hussites, from 1%; most are the turn limit. A square stands on 80% of the turns there.
 4. The bot is paid 20 a man for standing in a square, so how often it forms one says little about how often a person would.
+
+### Playtest 15 (2026-12-26): England v the Hussites on the river, a draw at the turn limit (no record copied)
+The author: "No one really wants to cross the river, and between their crossbows and their wagons, crossing is suicide without trees as
+protection." The army was "1 or 2 captures away from losing" when a billman took a horse and the 300-ply limit ended it. The bot said the
+same on 2026-12-25: 75% of this pairing's river battles were undecided. Fords widened; round 43 measures them.

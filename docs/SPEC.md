@@ -79,6 +79,8 @@ Mongols. Digital, played against an engine.
 | 2026-12-26 | Four kinds of ground to build and measure, off until they pass: rocks (no one enters, no shot passes), mud (cavalry stop; a man in it neither has nor gives a formation, shield wall or testudo), a village (foot only, not the Commander; stops shots; a man inside is shot only by a scorpion) and supply carts (any archer of either side refills beside one). Rocks and mud are tiles to place; the village and two carts are a battlefield of their own | "I also want to add more terrain types or obstacles"; "Go ahead, I like it" |
 | 2026-12-26 | A Roman testudo to measure: four legionaries in a square can't be shot, except by a scorpion, but cavalry can take them and they can't throw pila | "don't the Romans get a shield wall? Or what about a testudo?" |
 | 2026-12-26 | **Later, framed in `docs/FRAME-siege.md`, waiting on the author's word:** a siege, with rams, ladders and siege towers. The hill scenario's clock, larger attacker and double moves are the start of it | "Eventually, I also think a siege would be fun, with adding things like rams, ladders, and siege towers, etc." |
+| 2026-12-26 | The testudo is standard for Rome (round 41), marked in blue on the board; battles in progress keep their rules | "Yes, make the testudo standard for Rome" |
+| 2026-12-26 | The river's fords are widened, and there are two rivers to choose from: two fords 2 squares wide, or one in the centre 3 wide on each bank. The first river (two fords 1 wide) leaves the page. Both are being measured (round 43); if one is plainly better the other goes | "turning the river into 2 Ford's 2 tiles wide or 1 center one that is 3 tiles wide is more useful as a map. It encourages more melee troops getting involved rather than acting as shields for the ranged units" |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 
@@ -290,7 +292,7 @@ winter in Italy, so elephants beside the Cannae line is a game choice.
 
 - **Open field** (as before): each side places 2 tiles in the middle, then own-half tiles if chosen.
 - **River.** A river bends across the middle (row 5, files a-f; row 6, files e-j), the same from
-  either side, with fords at b5 and i6. No piece enters the river except at a ford; shots cross
+  either side, with fords at b5-c5 and h6-i6, or (the second river, from 2026-12-26) one at d5-f5 and e6-g6. (Until then the fords were b5 and i6 alone.) No piece enters the river except at a ford; shots cross
   it. The bend is drawn so no square on one bank touches the other, even corner to corner (a
   diagonal step across the bend was the leak). Knights (and lancers, before playtest 9) may still leap it, as a chess
   knight jumps. Then each side places its tiles as usual.
