@@ -148,8 +148,8 @@ function ownPick(t, side, rng, army) {
 // and wins if it still stands after rules.holdPlies plies; side 1 must rout it or take its Commander.
 const MAPS = {
   open: { name: 'Open field', note: 'Each side places 2 tiles in the middle.' },
-  river: { name: 'River, two fords', note: 'A river bends across the middle, crossed at two fords, each 2 squares wide. Each side then places 2 tiles.' },
-  ford: { name: 'River, one wide ford', note: 'A river bends across the middle, crossed at one ford in the centre, 3 squares wide on each bank. Each side then places 2 tiles.' },
+  river: { name: 'River, two fords', test: true, note: 'Two fords 2 squares wide; off the page since round 43, it stalls.' },
+  ford: { name: 'River', note: 'A river bends across the middle, crossed at one ford in the centre, 3 squares wide on each bank. Each side then places 2 tiles.' },
   river1: { name: 'River, narrow fords', test: true, note: 'The first river, two fords 1 square wide; replaced 2026-12-26.' },
   hill: { name: 'Hold the hill', note: 'A scenario: the bottom army holds a hill behind a ditch for 60 turns each; the ditch covers only the hill’s front. No tiles.' },
   village: { name: 'The village', test: true, note: 'Two houses stand in the centre and a supply cart on each flank. Each side then places 2 tiles.' },
