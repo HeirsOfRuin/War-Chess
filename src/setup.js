@@ -152,7 +152,7 @@ const MAPS = {
   ford: { name: 'River', note: 'A river bends across the middle, crossed at one ford in the centre, 3 squares wide on each bank. Each side then places 2 tiles.' },
   river1: { name: 'River, narrow fords', test: true, note: 'The first river, two fords 1 square wide; replaced 2026-12-26.' },
   hill: { name: 'Hold the hill', note: 'A scenario: the bottom army holds a hill behind a ditch for 60 turns each; the ditch covers only the hill’s front. No tiles.' },
-  village: { name: 'The village', test: true, note: 'Two houses stand in the centre and a supply cart on each flank. Each side then places 2 tiles.' },
+  village: { name: 'The village', test: true, note: 'A house stands on each flank and two supply carts in the centre. Each side then places 2 tiles.' },
 };
 function mapTerrain(rules) {
   const t = new Int8Array(100), map = (rules && rules.map) || 'open';
@@ -162,7 +162,9 @@ function mapTerrain(rules) {
     // Fords by their squares on row 5 (index 4); row 6 is the same seen from the other side.
     for (const c of { river1: [1], river: [1, 2], ford: [3, 4, 5] }[map]) t[sq(4, c)] = t[sq(5, 9 - c)] = TER.FORD;
   } else if (map === 'village') { // the same seen from either side
-    t[sq(4, 4)] = t[sq(5, 5)] = TER.VILLAGE; t[sq(4, 8)] = t[sq(5, 1)] = TER.CART;
+    // houses on the flanks, carts in the middle: with the houses at e5 and f6 (round 42) whoever reached the centre held everything
+    if (rules.villageAt === 'centre') { t[sq(4, 4)] = t[sq(5, 5)] = TER.VILLAGE; t[sq(4, 8)] = t[sq(5, 1)] = TER.CART; }
+    else { t[sq(4, 2)] = t[sq(5, 7)] = TER.VILLAGE; t[sq(4, 5)] = t[sq(5, 4)] = TER.CART; }
   } else if (map === 'hill') {
     for (let r = 1; r <= 2; r++) for (let c = 2; c <= 7; c++) t[sq(r, c)] = TER.HILL;
     for (let c = 2; c <= 7; c++) t[sq(3, c)] = TER.DITCH;

@@ -73,6 +73,8 @@ const DEFAULT_RULES = {
   wagonBoards: false,   // Hussites: arrows, stones and pila don't hurt a wagon; only a scorpion's bolt does (round 38)
   volleyXb: false,      // Hussites: the volley rule for crossbowmen too (needs `volley`; round 38)
   wagonRoll: true,      // Hussites: 2 or 3 wagons side by side on a row roll forward as one move (needs `advance`)
+  hkLine: 0,            // household knights ride up to this many squares in a straight line, taking at the end; 0 is a chess knight's move (round 45)
+  eqLine: 0,            // the same for Rome's cavalry
   testudo: false,       // Rome: four legionaries in a square can't be shot, but don't count as formed and can't throw (round 41)
   volley: false,        // England: a longbow shot goes into a shield wall if a second longbowman could shoot the same man (round 37)
   boltsPierce: false,   // Rome: a scorpion's bolt wounds a man in a shield wall; false: the wall stops it too
@@ -331,7 +333,7 @@ function genMoves(s, rules) {
         const tg = []; shotTargets(s, f, side, rangeOf(s, f, rules), tg, rules);
         for (const q of tg) add({ k: 's', f, to: q, st: -1 }, false);
       }
-    } else if (ty === T.HK || ty === T.HL || ty === T.EQ) {
+    } else if ((ty === T.HL) || (ty === T.HK && !rules.hkLine) || (ty === T.EQ && !rules.eqLine)) {
       if (ty === T.HL && rules.lancer === 'ride') {
         for (const [dr, dc] of DIR8) for (let k = 1; k <= 2; k++) {
           const rr = r + dr * k, cc = c + dc * k; if (!onBoard(rr, cc)) break;
@@ -352,13 +354,13 @@ function genMoves(s, rules) {
           if (halts(s.t[q])) break;
         }
       }
-    } else if (ty === T.KS || ty === T.HA || ty === T.JM) {
-      const lim = ty === T.KS ? 4 : ty === T.JM ? 2 : 3;
+    } else if (ty === T.KS || ty === T.HA || ty === T.JM || ty === T.HK || ty === T.EQ) {
+      const lim = ty === T.HK ? rules.hkLine : ty === T.EQ ? rules.eqLine : ty === T.KS ? 4 : ty === T.JM ? 2 : 3;
       for (const [dr, dc] of DIR8) for (let k = 1; k <= lim; k++) {
         const rr = r + dr * k, cc = c + dc * k; if (!onBoard(rr, cc)) break;
         const q = sq(rr, cc);
         if (!passable(s.t[q], true)) break;
-        if (b[q]) { if ((ty === T.KS || ty === T.JM) && isEnemy(b[q])) add({ k: 'm', f, to: q }, cav); break; }
+        if (b[q]) { if (ty !== T.HA && isEnemy(b[q])) add({ k: 'm', f, to: q }, cav); break; }
         add({ k: 'm', f, to: q }, cav);
         if (halts(s.t[q])) break; // cavalry stop on entering woods
       }

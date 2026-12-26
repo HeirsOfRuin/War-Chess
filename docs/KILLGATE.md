@@ -1185,3 +1185,15 @@ Each ±9 to 11; most draws 9% ±6 (Mongols v Vikings, village).
 2. **The village is fought over, not sat in:** houses held 27% to 49% of the turns, draws 0% to 9%. But three pairings move by 20 points or more,
    and it is the Mongols' worst ground. Off until that is mended.
 3. **Mud does not help the Mongols,** which was the hope.
+
+### Round 44: a stronger pull toward the hill (2026-12-26), dropped
+The bot counts a lead on the hill up to 8 points; raised to 30, with the pull 20 or 40 a point instead of 8. Attacker +40%, depth 2, 60 games
+a cell, same seeds. The holder's wins:
+
+| | As it is | 30, pull 20 | 30, pull 40 |
+|---|---|---|---|
+| England holds against the Vikings | 20% ±10 | 13% ±9 | 13% ±9 |
+| Rome holds against the Hussites | 77% ±11 | 65% ±12 | 75% ±11 |
+
+Holding men on the hill does not make the holder win more, so the idea is dropped. Two things stay open: England is weak on the hill against the
+Vikings, and in playtest 16 the author lost a side the bot wins 77% of the time against a depth 2 attacker (his was depth 3).
