@@ -1365,6 +1365,21 @@ The last two again on new games (seeds 70000, 120 a cell, ±9), then both runs t
 The second Keshig is what helps. Recommended: two Keshig that ride 3. It is level overall and has a full army; the 37-point army is strong while five points short of
 everyone else. Left: weak against the Vikings (38%), strong against the samurai (64%). The standard army is unchanged until the author says.
 
+### Round 53: the siege tower, and each engine taken away in turn (2026-12-26)
+Seven pairings, each army once in the town and once outside; the same seeds (40000) in every row, 40 games a cell (±15), a mean of 280 (±6). The town's wins, %:
+
+| Engines | ENG-MON | MON-JPN | JPN-VIK | VIK-ROM | ROM-CAR | CAR-HUS | HUS-ENG | Mean | Entries by ladder / gate / tower |
+|---|---|---|---|---|---|---|---|---|---|
+| Ladders, ram, tower | 30 | 20 | 48 | 10 | 65 | 73 | 73 | 46 | 39 / 41 / 20% |
+| No tower | 48 | 23 | 53 | 30 | 63 | 73 | 78 | 53 | 50 / 50 / 0% |
+| No ram | 75 | 33 | 45 | 10 | 93 | 88 | 60 | 58 | 48 / 22 / 30% |
+| No ladders | 45 | 18 | 75 | 15 | 60 | 70 | 63 | 49 | 0 / 66 / 34% |
+
+1. **No way in makes more than 60% of the entries with all three on the board: passed.** The tower lets its bridge down in 85% of battles and is lost in 8%.
+2. **Taking one away must move the result by more than the error (about ±8 between two means).** The ram does (12 points). The tower (7) and the ladders (4) are
+   not shown to. Run again with 80 more games a cell before deciding.
+3. The Mongols land the tower in only 23% of battles: they have too few foot to spare two for pushing.
+
 ### Playtest 19 (2026-12-26): the author's Carthage against the Vikings on the wide ford (depth 3), lost by rout
 His own layout. Replayed 108 of 108 moves; 16 left of 42 against 27.
 1. **The last move was the rout.** At 21 points, with the break at 16.8, an elephant (5) took a bowman (3) beside the Viking Commander, who took it back. The
