@@ -94,6 +94,8 @@ Mongols. Digital, played against an engine.
 | 2026-12-26 | Siege step 1 begun: wall, gate, ram, ladders and stones in the rules, off the page (`map: 'siege'`, checked by `sim/check-siege.js`); the attacker wins by having more men inside when relief comes, as the frame recommends | "While that runs, start on the siege walls and gate" |
 | 2026-12-26 | Moves are played out: men walk, strike and fall, and a zoomed-in camera goes to the action first | "Is there anyway to add animations when the tokens walk or strike? ... slowing down the movement or attack to allow the camera to pan slightly to see it better" |
 | 2026-12-26 | The siege works are drawn in 3D and flat (`art3d/works.js`). Off the page until the siege numbers pass | "start drawing the siege wall and gate" |
+| 2026-12-26 | The Mongols' standard army: two Keshig that ride 3, four horse archers, two lancers, five levy, 42 points (`ksRide: 3` in V04). Mean 52% over six foes against 35% before, 200 games a cell, ±7 (round 47). Older saved battles keep the old ride and army | "Yes, make the Mongols standard" |
+| 2026-12-26 | The village is drawn, in 3D and flat, and can be played, marked "in testing": its numbers have not passed (round 42, and the re-measure after its houses moved) | "draw the village" |
 | 2026-12-26 | The siege tower is in the rules and drawn, off until measured: two men push it, it lets a bridge down at the wall, foot come out unwounded on any of three squares (`docs/FRAME-siege.md`) | "start on the siege tower" |
 | 2026-12-26 | Painted figures move their own limbs (`art3d/rig.js`): men walk, horses gallop, elephants step, wheels turn, spears thrust, swords and axes swing, slings whirl. A Commander strikes with his left hand and keeps his standard up. Walking takes 330 ms a square, riding 230. Marble and maple stay solid pieces, since those are meant to be one carved token | "I was more thinking of having the actual tokens move like walking and swinging their weapons, not just a single token moving like a solid piece" |
 | 2026-12-26 | **Docket, after the base game:** a campaign of 4 or 5 historical battles with one army, following a famous general or ruler, against the enemies they really fought; the army may be upgraded on the way | "A campaign mode where you fight through a story of 4 or 5 battles thought history with your chosen army... Add that to the docket once we get the base game down." |
@@ -172,15 +174,15 @@ the same man: in line, in range, an arrow left, no enemy beside him. England's o
 History note: the stakes in front of English archers are Agincourt (1415), so 14th-century
 England gets pits instead. Pits at Crécy are from memory, not yet checked.
 
-### Mongols, 13th century (army value 41)
+### Mongols, 13th century (army value 42)
 
 | Unit | Count | Move | Attack | Value |
 |---|---|---|---|---|
 | Commander | 1 | 1 square any direction | Same | — |
-| Keshig (cavalry) | 1 | Up to 4 in a straight line | Same | 7 |
-| Horse archers (cavalry) | 6 | Up to 3 in a straight line, to empty squares | Shoot up to 2, then may step 1 square | 3.5 |
+| Keshig (cavalry) | 2 | Up to 3 in a straight line (4 until round 47, when there was one) | Same | 7 |
+| Horse archers (cavalry) | 4 | Up to 3 in a straight line, to empty squares | Shoot up to 2, then may step 1 square | 3.5 |
 | Heavy lancers (cavalry) | 2 | Up to 2 in a straight line, to empty squares | **Charge** only: 2 or 3 in a straight line through empty squares, capturing at the end; never a piece right beside it. (Until playtest 9: a knight's move, or a charge of up to 4) | 4.5 |
-| Levied infantry | 4 | 1 forward | 1 diagonally forward | 1 |
+| Levied infantry | 5 | 1 forward | 1 diagonally forward | 1 |
 
 **Quivers of 3 for every archer (under test, round 24).** Longbowmen, Viking bowmen, foot archers,
 mounted warriors and horse archers each carry 3 shots. An archer refills to 3 by ending a move

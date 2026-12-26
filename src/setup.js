@@ -10,8 +10,8 @@ const FORMATIONS = {
     { name: 'Archers in the second line', note: 'Longbowmen behind a front of bills and men-at-arms.', rows: ['_K__C___K_', 'MLLL__LLLM', 'BB_BMMB_BB'] },
   ],
   MON: [
-    { name: 'Horse archers forward', note: 'Horse archers in the front rank, lancers on the wings.', rows: ['____C_____', 'HA__S__AH_', 'II_AAAA_II'] },
-    { name: 'Keshig at the Commander', note: 'The guard beside the Commander, horse archers on both wings.', rows: ['___SC_____', 'AH______HA', 'AA_IIII_AA'] },
+    { name: 'Riders behind the levy', note: 'The Keshig and horse archers behind a thin line of foot, lancers on the wings.', rows: ['____C_____', 'HAAS__SAAH', 'II__I___II'] },
+    { name: 'Keshig at the Commander', note: 'The guard on either side of the Commander, horse archers on both wings.', rows: ['___SCS____', 'AH______HA', 'A__IIIII_A'] },
   ],
   JPN: [
     { name: 'Riders at the centre', note: 'Mounted warriors at the centre, ready to ride out; retainers and archers beside them.', rows: ['_J_RC__J__', 'AR_JRRJ_RA', 'G_GG_GGG_G'] },
@@ -90,7 +90,7 @@ function reinforce(board, side, army, frac) {
 
 const ARMY = {
   ENG: { [T.C]: 1, [T.LB]: 6, [T.MA]: 4, [T.HK]: 2, [T.BM]: 6 },
-  MON: { [T.C]: 1, [T.KS]: 1, [T.HA]: 6, [T.HL]: 2, [T.LI]: 4 },
+  MON: { [T.C]: 1, [T.KS]: 2, [T.HA]: 4, [T.HL]: 2, [T.LI]: 5 },
   JPN: { [T.C]: 1, [T.JM]: 4, [T.RT]: 5, [T.FA]: 2, [T.GN]: 7 },
   VIK: { [T.C]: 1, [T.VH]: 4, [T.VC]: 2, [T.VA]: 4, [T.VB]: 10 },
   ROM: { [T.C]: 1, [T.LG]: 8, [T.AX]: 6, [T.EQ]: 2, [T.SC]: 2 },
@@ -161,7 +161,7 @@ const GATE_FILE = 4;
 // The attacker's ram starts in front of his line, on the gate's file, and his siege tower two files along. They are no part of the army's count or value.
 const TOWER_FILE = 6;
 function placeRam(board, tower, noRam) { if (!noRam) board[sq(6, GATE_FILE)] = R.T.RM + R.SIDE; if (tower) board[sq(6, TOWER_FILE)] = R.T.RM + R.SIDE; }
-// Townsmen: a defender with too few foot to man the wall (the Mongols have 4, Carthage 11, everyone else 14 to 16) gets
+// Townsmen: a defender with too few foot to man the wall (the Mongols have 5, Carthage 11, everyone else 14 to 16) gets
 // more of its own 1-point foot, on the free squares nearest the wall, until it has `men`.
 const TOWNSMEN = { ENG: T.BM, MON: T.LI, JPN: T.GN, VIK: T.VB, ROM: T.AX, CAR: T.GA, HUS: T.FL };
 function garrison(board, army, men) {
@@ -179,7 +179,7 @@ const MAPS = {
   river1: { name: 'River, narrow fords', test: true, note: 'The first river, two fords 1 square wide; replaced 2026-12-26.' },
   hill: { name: 'Hold the hill', note: 'A scenario: the bottom army holds a hill behind a ditch for 60 turns each; the ditch covers only the hill’s front. No tiles.' },
   siege: { name: 'The siege', test: true, note: 'The bottom army holds a walled town for 80 turns each. The other has a ram and four ladders. No tiles.' },
-  village: { name: 'The village', test: true, note: 'A house stands on each flank and two supply carts in the centre. Each side then places 2 tiles.' },
+  village: { name: 'Village (in testing)', trial: true, note: 'Not yet balanced: horse armies do badly here. A house stands on each flank and two supply carts in the centre. Each side then places 2 tiles.' },
 };
 function mapTerrain(rules) {
   const t = new Int8Array(100), map = (rules && rules.map) || 'open';

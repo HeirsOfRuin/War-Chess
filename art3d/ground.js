@@ -1,8 +1,8 @@
 // The board: one carved surface. Every kind of ground is a shape in the same land, so a river cuts it, a hill
 // rises from it and squares read by a shallow groove. Props (trees, reeds, stones, stakes) are models on top.
 import { THREE, Model } from './kit.js';
-import { works, towerModel, WALK, TOWER_WALK } from './works.js';
-export const TER = { NONE: 0, WOODS: 1, MARSH: 2, HILL: 3, PIT: 4, WALL: 5, RIVER: 6, FORD: 7, DITCH: 8, ROCK: 9, MUD: 10, RAMPART: 13, TOWER: 14, GATE: 15, LADDER: 16, GATE1: 17, GATE2: 18, BREACH: 19, BRIDGE: 20 }; // 17 to 19 are only drawn: a gate struck once, twice, and broken
+import { works, towerModel, cottage, supplyCart, WALK, TOWER_WALK } from './works.js';
+export const TER = { NONE: 0, WOODS: 1, MARSH: 2, HILL: 3, PIT: 4, WALL: 5, RIVER: 6, FORD: 7, DITCH: 8, ROCK: 9, MUD: 10, VILLAGE: 11, CART: 12, RAMPART: 13, TOWER: 14, GATE: 15, LADDER: 16, GATE1: 17, GATE2: 18, BREACH: 19, BRIDGE: 20 }; // 17 to 19 are only drawn: a gate struck once, twice, and broken
 const N = 16, W = 10;
 const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
 const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g); return (hash(i, j) * (1 - u) + hash(i + 1, j) * u) * (1 - v) + (hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u) * v; };
@@ -48,6 +48,7 @@ export function makeGround(t) {
     if (k === TER.WOODS) C.lerp(D.set('#5f6b36'), .55 * smooth(0, .25, inside(u, v, [TER.WOODS])));
     if (k === TER.PIT) C.lerp(D.set('#5b432b'), 1 - smooth(.34, .47, Math.hypot(u % 1 - .5, v % 1 - .5)));
     if (k === TER.WALL) C.lerp(D.set('#a4946c'), .4);
+    if (k === TER.VILLAGE || k === TER.CART) C.lerp(D.set('#a08a5e'), .75 * smooth(0, .3, inside(u, v, [k]))); // trodden earth
     if (k >= TER.RAMPART) C.lerp(D.set('#8f8573'), .8);
     if (groove) C.multiplyScalar(.52);
     col.push(C.r, C.g, C.b);
@@ -81,13 +82,14 @@ export function makeGround(t) {
     if (k === TER.RAMPART || k === TER.LADDER) town.rampart(x, z, (r + c) % 2); if (k === TER.LADDER) town.ladder(x, z); if (k === TER.TOWER) town.tower(x, z, (r + c) % 2);
     if (k === TER.GATE || (k >= TER.GATE1 && k <= TER.BREACH)) town.gate(x, z, k === TER.GATE ? 0 : k - TER.LADDER);
     if (k === TER.RIVER) { for (let i = 0; i < 2; i++) if (rnd(r, c, i) > .45) { const [a, b] = put(i, .38); stone(x + a, H(a, b), z + b, .035 + rnd(r, c, i + 4) * .04, rnd(r, c, i + 7)); } }
+    if (k === TER.VILLAGE) cottage(m, x, z, rnd); if (k === TER.CART) supplyCart(m, x, z);
     if (k === TER.BRIDGE) m.at([x, 0, z], [0, 0, 0], 1, () => towerModel(m, '#b03022', true)); // a siege tower at the wall
     if (k === TER.FORD) for (let i = 0; i < 12; i++) { const [a, b] = put(i, .12 + (i % 4) * .1); stone(x + a, H(a, b) + .016, z + b, .04 + rnd(r, c, i) * .04, rnd(r, c, i + 6)); }
     if (k === TER.DITCH) for (let i = 0; i < 5; i++) stake(x - .4 + i * .2, H(-.4 + i * .2, -.42) - .04, z - .4, .7, 0, .2);
     if (k === TER.NONE) for (let i = 0; i < 3; i++) if (rnd(r, c, i) > .3) { const a = (rnd(r, c, i + 2) - .5) * .86, b = (rnd(r, c, i + 4) - .5) * .86; if (Math.hypot(a, b) < .36) continue; for (let j = 0; j < 4; j++) m.cone([x + a + j * .014, H(a, b) + .03, z + b + (j % 2) * .014], .008, .075, j % 2 ? '#7d8a45' : '#a5a65b', [(j - 1.5) * .18, 0, (j - 1.5) * .2], false, 3); }
   }
   if (t.some((k) => k === TER.RIVER)) for (let r = 0; r < W; r++) for (let c = 0; c < W; c++) if ([TER.RIVER, TER.FORD].includes(at(r, c))) water.push([X(c), Z(r), .5, -.085]);
-  return { geometry: g, props: m, water, height: (r, c) => ({ [TER.HILL]: .3, [TER.FORD]: -.07, [TER.MARSH]: -.02, [TER.DITCH]: -.225, [TER.MUD]: -.035, [TER.PIT]: .05, [TER.RAMPART]: WALK + .006, [TER.LADDER]: WALK + .006, [TER.TOWER]: TOWER_WALK + .006, [TER.BRIDGE]: WALK + .006, [TER.GATE]: .022, [TER.GATE1]: .022, [TER.GATE2]: .022, [TER.BREACH]: .022 }[at(r, c)] ?? .006), };
+  return { geometry: g, props: m, water, height: (r, c) => ({ [TER.VILLAGE]: .024, [TER.HILL]: .3, [TER.FORD]: -.07, [TER.MARSH]: -.02, [TER.DITCH]: -.225, [TER.MUD]: -.035, [TER.PIT]: .05, [TER.RAMPART]: WALK + .006, [TER.LADDER]: WALK + .006, [TER.TOWER]: TOWER_WALK + .006, [TER.BRIDGE]: WALK + .006, [TER.GATE]: .022, [TER.GATE1]: .022, [TER.GATE2]: .022, [TER.BREACH]: .022 }[at(r, c)] ?? .006), };
 }
 
 // The table edge: walnut rails with a brass line, brass corners, files and ranks cut in.

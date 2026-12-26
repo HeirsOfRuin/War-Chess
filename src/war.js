@@ -25,7 +25,7 @@ const typeOf = (p) => p & 31, sideOf = (p) => p >> 5;
 const V02 = { counter: 'BM', fireOverFriends: true, lbRange: 4 };
 const V03 = { fireOverFriends: true, lbRange: 4, wounds: true, shootCommander: false, formedFoot: true, advance: 3, lancer: 'ride', lancerCharge: 3, boltsPierce: true, hillTempo: 3 }; // formed foot replaces set bills
 // The standard since 2026-12-24: quivers for all, scorpions' bolts for good, and the round 34 numbers for the samurai and Carthage.
-const V04 = { ...V03, quiver: 3, quiverFor: 'all', refillBy: 'cmd', scRefill: false, jmRange: 2, slRange: 4, elCharge: 4, volley: true, vaRange: 3, xbRange: 4, wagonBoards: true, volleyXb: true, bmMove: 'line', testudo: true, hkLine: 2, eqLine: 2, cavCross: true }; // volley and the Vikings' longer bow: round 37; the next three are the Hussites': round 38; billmen in line: round 40; knights and Rome's cavalry ride along rows and columns: round 46
+const V04 = { ...V03, quiver: 3, quiverFor: 'all', refillBy: 'cmd', scRefill: false, jmRange: 2, slRange: 4, elCharge: 4, volley: true, vaRange: 3, xbRange: 4, wagonBoards: true, volleyXb: true, bmMove: 'line', testudo: true, hkLine: 2, eqLine: 2, cavCross: true, ksRide: 3 }; // volley and the Vikings' longer bow: round 37; the next three are the Hussites': round 38; billmen in line: round 40; knights and Rome's cavalry ride along rows and columns: round 46; two Keshig that ride 3: round 47
 const DEFAULT_RULES = {
   lbRange: 3, haRange: 2, hillBonus: 1,
   haStepAfterShot: true,
@@ -75,6 +75,7 @@ const DEFAULT_RULES = {
   wagonRoll: true,      // Hussites: 2 or 3 wagons side by side on a row roll forward as one move (needs `advance`)
   hkLine: 0,            // household knights ride up to this many squares in a straight line, taking at the end; 0 is a chess knight's move (round 45)
   eqLine: 0,            // the same for Rome's cavalry
+  ksRide: 4,            // how far the Keshig rides; 3 since the Mongols have two of them (round 47)
   cavCross: false,      // those two ride along rows and columns only, not diagonals (round 46)
   rideWounded: false,   // Mongol lancers and Keshig may take a wounded man in formation: the bow opens the line for the lance (round 47)
   testudo: false,       // Rome: four legionaries in a square can't be shot, but don't count as formed and can't throw (round 41)
@@ -403,7 +404,7 @@ function genMoves(s, rules) {
         }
       }
     } else if (ty === T.KS || ty === T.HA || ty === T.JM || ty === T.HK || ty === T.EQ) {
-      const lim = ty === T.HK ? rules.hkLine : ty === T.EQ ? rules.eqLine : ty === T.KS ? 4 : ty === T.JM ? 2 : 3;
+      const lim = ty === T.HK ? rules.hkLine : ty === T.EQ ? rules.eqLine : ty === T.KS ? rules.ksRide : ty === T.JM ? 2 : 3;
       for (const [dr, dc] of rules.cavCross && (ty === T.HK || ty === T.EQ) ? DIR4 : DIR8) for (let k = 1; k <= lim; k++) {
         const rr = r + dr * k, cc = c + dc * k; if (!onBoard(rr, cc)) break;
         const q = sq(rr, cc);

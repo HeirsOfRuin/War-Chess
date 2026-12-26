@@ -86,3 +86,33 @@ export function towerModel(m, cloth, down = false) {
   for (const k of [-1, 1]) { const e = down ? [k * .29, H + .29, d + .27] : [k * .29, H + .38, d + .03]; m.rod([k * w, down ? H : H + .17, -.1], e, .008, '#cbb88e'); }
   m.rod([-w, H, -d], [-w, H + .52, -d], .012, P2).slab([[0, 0], [0, .15], [-.24, .075]], .008, cloth, [-w, H + .36, -d], [0, Math.PI / 2, 0]);
 }
+
+// The village: a cottage whose roof has gone, so the man who holds it can be seen from above, and a loaded supply cart. rnd as in works().
+export function cottage(m, x, z, rnd) {
+  const DAUB = ['#d9c7a0', '#cdb98f', '#e0d0ac'], P = '#5f4126', FOOT = ['#9a917e', '#8a8171', '#aaa18d'], S = .455;
+  for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) m.box([x - .36 + i * .18, .008, z - .36 + j * .18], [.172, .02, .172], ['#a98f63', '#9d8358', '#b39a6d'][Math.floor(rnd(i, j, 1) * 3)]);
+  // side by side: a gap for a door toward each army, a window in each end wall
+  const wall = (len, h, at, turn, door) => m.at(at, [0, turn, 0], 1, () => { const n = Math.round(len / .115);
+    for (let i = 0; i < n; i++) { const a = -len / 2 + (i + .5) * len / n, mid = Math.abs(a) < .13, broken = rnd(i, at[0] * 9, at[2] * 7) * .09; if (door && mid) continue; m.box([a, .045, 0], [len / n - .006, .09, .085], FOOT[i % 3]);
+      const t = !door && mid ? .1 : h - broken; m.box([a, .09 + t / 2, 0], [len / n + .001, t, .055], DAUB[(i + n) % 3]); }
+    for (const a of door ? [-len / 2 + .02, -.14, .14, len / 2 - .02] : [-len / 2 + .02, -.13, .13, len / 2 - .02]) m.box([a, .2, 0], [.035, .4, .07], P); if (!door) m.box([0, .2, 0], [.27, .025, .072], P);
+    for (const k of [-1, 1]) m.rod([k * .17, .1, .036], [k * (len / 2 - .05), .1 + h * .8, .036], .011, P).rod([k * .17, .1, -.036], [k * (len / 2 - .05), .1 + h * .8, -.036], .011, P); });
+  wall(.93, .24, [x, 0, z - S], 0, true); wall(.93, .24, [x, 0, z + S], 0, true); wall(.9, .3, [x - S, 0, z], Math.PI / 2, false); wall(.9, .3, [x + S, 0, z], Math.PI / 2, false);
+  for (let y = 0; y < 8; y++) for (const [a, b] of [[-.055, -.05], [.055, -.05], [-.055, .05], [.055, .05]]) m.box([x + .435 + a, .05 + y * .095, z - .435 + b], [.112, .088, .1], FOOT[(y + (a > 0 ? 1 : 0) + (b > 0 ? 1 : 0)) % 3]); m.box([x + .435, .815, z - .435], [.25, .03, .23], FOOT[0]).box([x + .435, .835, z - .435], [.12, .012, .11], '#2a1d12'); // the chimney
+  m.rod([x - .455, .38, z - .47], [x - .455, .38, z + .47], .02, P).rod([x + .455, .38, z - .3], [x + .455, .38, z + .47], .02, P); // the plates the roof stood on
+  for (let i = 0; i < 9; i++) { const a = rnd(i, 3, 3), b = rnd(i, 5, 5); m.rod([x - .47 - a * .03, .39 + (i % 3) * .015, z + .46 - i * .055], [x - .3 - b * .08, .46 + (i % 2) * .02, z + .44 - i * .055], .024, ['#c9a85c', '#b8964b', '#d6b86f'][i % 3], .014); } // what is left of the thatch
+}
+export function supplyCart(m, x, z) {
+  const P = ['#8a6238', '#7a5532', '#96703f'], P2 = '#5f4126';
+  m.at([x, .02, z], [0, .5, 0], 1.12, () => {
+    for (let i = 0; i < 5; i++) m.box([-.2 + i * .1, .2, 0], [.094, .028, .66], P[i % 3]);
+    for (const k of [-1, 1]) { for (const y of [.25, .32]) m.box([k * .25, y, 0], [.022, .055, .68], P[y > .3 ? 0 : 1]); for (const q of [-.3, 0, .3]) m.box([k * .266, .27, q], [.022, .19, .03], P2);
+      m.cyl([k * .315, .155, -.02], .155, .155, .032, P2, [0, 0, Math.PI / 2], false, 18).cyl([k * .315, .155, -.02], .128, .128, .036, '#b39a6d', [0, 0, Math.PI / 2], false, 18).cyl([k * .33, .155, -.02], .032, .032, .04, P2, [0, 0, Math.PI / 2], false, 10);
+      for (let i = 0; i < 4; i++) { const a = i * Math.PI / 4; m.rod([k * .336, .155 - Math.sin(a) * .13, -.02 - Math.cos(a) * .13], [k * .336, .155 + Math.sin(a) * .13, -.02 + Math.cos(a) * .13], .011, P2); }
+      m.rod([k * .17, .19, .3], [k * .13, .05, .66], .018, P2); }
+    m.rod([-.33, .155, -.02], [.33, .155, -.02], .018, P2).box([0, .275, -.335], [.5, .12, .022], P[2]).box([0, .275, .335], [.5, .12, .022], P[2]);
+    for (const [a, b] of [[-.13, -.2], [.12, -.2]]) { m.cyl([a, .31, b], .09, .09, .2, '#8a5f36', [0, 0, 0], false, 14).cyl([a, .31, b], .098, .098, .05, '#9a6c3f', [0, 0, 0], false, 14); for (const y of [.25, .37]) m.cyl([a, y, b], .1, .1, .014, '#4b4a48', [0, 0, 0], true, 14); } // casks
+    for (let s = 0; s < 5; s++) { const a = -.17 + s * .085, y = .3 + (s % 2) * .07; m.at([a, y, .12], [0, (s - 2) * .06, 0], 1, () => { for (let i = 0; i < 5; i++) { const u = Math.cos(i * 1.257) * .021, v = Math.sin(i * 1.257) * .021; m.rod([u, v, -.18], [u, v, .15], .0065, '#d8bd8a').box([u, v, .13], [.004, .028, .06], i % 2 ? '#ece0c4' : '#b03022'); } m.ring([0, 0, -.04], .031, .006, '#6b4326', [0, 0, 0], false); }); } // sheaves of arrows
+    m.ball([-.02, .34, -.02], [.17, .07, .1], '#cdb98f').rod([-.2, .3, -.03], [.2, .3, -.01], .012, '#6b4326');
+  });
+}

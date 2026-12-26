@@ -1415,3 +1415,11 @@ His own layout. Replayed 108 of 108 moves; 16 left of 42 against 27.
    depth 2 bot had a move that kept the battle alive. Playtests 12 to 14, 16 and 18 ended in the same way.
 2. Viking bowmen shot 11 of the 26 points Carthage lost; the slingers, 3 of 15 going the other way.
 3. The largest single error by the bot's count was ply 43 (Gauls g5 to g6 left the wounded Numidians on d5 to the next arrow): 4.6 points.
+
+### Playtest 20 (2026-12-26): the author's Hussites against the Vikings on the open field (depth 3), in progress
+His own layout. Replayed 106 of 106 moves; 25 left of 42 against 34 when the record was made. No notes.
+1. **Even until ply 85 (36 against 35), then 11 points gone for 1 in seven plies of trades from 86 to 98.** One Champion took a flailman, a crossbowman, a war wagon
+   and another flailman, 8 points in five moves (plies 90 to 98).
+2. **The bot's largest disagreements are both in that stretch:** ply 93 (the wagon shot the Bondi on j6 while a Champion stood by the crossbowmen; it wanted the
+   crossbowmen on f1 to shoot the Champion on j5: 5.8 points) and ply 95 (the wagon shot the Champion beside it instead of rolling away to g4: 5.3).
+3. Flailmen took 6 of the Vikings' 8 points lost; the crossbows and wagons shot 2.
