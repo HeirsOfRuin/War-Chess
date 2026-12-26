@@ -78,7 +78,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-26 | On an upright phone the 3D figures stand about half as large again as on a desktop (foot 1.55, riders 1.42, elephants and wagons 1.1, carved pieces 1.18), seen from further off so the far ranks shrink less | "make the 3D figures bigger on phones" |
 | 2026-12-26 | Four kinds of ground to build and measure, off until they pass: rocks (no one enters, no shot passes), mud (cavalry stop; a man in it neither has nor gives a formation, shield wall or testudo), a village (foot only, not the Commander; stops shots; a man inside is shot only by a scorpion) and supply carts (any archer of either side refills beside one). Rocks and mud are tiles to place; the village and two carts are a battlefield of their own | "I also want to add more terrain types or obstacles"; "Go ahead, I like it" |
 | 2026-12-26 | A Roman testudo to measure: four legionaries in a square can't be shot, except by a scorpion, but cavalry can take them and they can't throw pila | "don't the Romans get a shield wall? Or what about a testudo?" |
-| 2026-12-26 | **Later, not framed:** a siege, with rams, ladders and siege towers. The hill scenario's clock, larger attacker and double moves are the start of it | "Eventually, I also think a siege would be fun, with adding things like rams, ladders, and siege towers, etc." |
+| 2026-12-26 | **Later, framed in `docs/FRAME-siege.md`, waiting on the author's word:** a siege, with rams, ladders and siege towers. The hill scenario's clock, larger attacker and double moves are the start of it | "Eventually, I also think a siege would be fun, with adding things like rams, ladders, and siege towers, etc." |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 
