@@ -1161,3 +1161,10 @@ Replayed 92 of 92 moves. Routed after 79 plies, 16 left of 42 against 38 of 60. 
    wagon. Ply 42, three wounded and fresh men to row 3 in front of a flailman: the largest slip of the game by the depth 2 bot, 4.9 points.
 4. The testudo stood only at the start (c1, d1, c2, d2), until d2 stepped out on ply 10; two of the six legionaries lost were shot, four cut down.
 5. Rome against the Hussites on the hill has not been measured. Queued after round 42.
+
+### Playtest 17 (2026-12-26): the author's Vikings take the hill from England (depth 3, attacker +40%), won
+Replayed 99 of 99 moves. England routed after 84 plies, 15 left of 42 against 37 of 58. The author's first win on record against Marshal on the hill.
+1. One champion, from g7, made six of the thirteen captures by hand (10 points of 27), with bondi making the other seven (17 points).
+2. **The computer defends badly.** England had a shot open on 39 turns and took 7. It sent its billmen across its own ditch from ply 10, and
+   the army value it had on the hill (11 at ply 29) did not hold them: the bot counts a lead on the hill only up to 8 points, so past
+   that a man may leave for nothing. Round 44 tests a stronger pull.

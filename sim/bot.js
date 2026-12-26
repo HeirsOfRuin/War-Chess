@@ -95,7 +95,8 @@ function evaluate(s, rules) {
   // The hill counts at the end (hillWin 'value'): army value on it is worth more as the clock runs.
   if (rules.map === 'hill' && rules.hillWin === 'value') {
     const hv = R.hillValue(s), u = Math.min(1, s.ply / rules.holdPlies);
-    e += Math.max(-8, Math.min(8, hv[0] - hv[1])) * (8 + 40 * u * u);
+    const top = rules.holdTop || 8, base = rules.holdBase || 8; // round 44 measures a stronger pull
+    e += Math.max(-top, Math.min(top, hv[0] - hv[1])) * (base + 40 * u * u);
   }
   return e;
 }

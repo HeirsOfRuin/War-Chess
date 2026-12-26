@@ -46,7 +46,7 @@ p { margin: 0; }
 .cap3.hot { background: #a02818; color: #fff; }
 #top { grid-area: top; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: 4px 20px; align-items: center; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--rule); }
 #top .status { text-align: center; }
-#top .status small { display: block; font: 14px/1.25 var(--font-body); color: var(--ink-soft); }
+#top .status small { display: block; min-height: 2.5em; font: 14px/1.25 var(--font-body); color: var(--ink-soft); } /* two lines kept for the hill clock: when the bar changes height the board jumps */
 .dock { grid-area: dock; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 16px; align-items: center; padding: 8px 14px; background: var(--panel); border-top: 1px solid var(--rule); }
 .unit { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center; height: 62px; width: 100%; padding: 0 6px; border: 0; text-align: left; font-size: 15px; line-height: 1.25; }
 .unit.plain { grid-template-columns: minmax(0, 1fr); }
@@ -98,7 +98,7 @@ select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .status { font: 500 19px/1.3 var(--font-display); }
 #top .status.hot { color: var(--verm); }
 .status.ENG { color: var(--eng); } .status.MON { color: var(--mon); } .status.JPN { color: var(--ink); }
-.thinking::after { content: ''; display: inline-block; width: 1.2em; text-align: left; animation: dots 1.2s steps(4) infinite; }
+.thinking { white-space: nowrap; } .thinking::after { content: ''; display: inline-block; width: 1.2em; margin-right: -1.2em; text-align: left; animation: dots 1.2s steps(4) infinite; }
 @keyframes dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
 @media (prefers-reduced-motion: reduce) { .thinking::after { animation: none; content: '...'; } }
 .group { display: grid; gap: 8px; }
@@ -627,10 +627,10 @@ onmessage = (ev) => {
     return t;
   }
   function statusHtml() {
-    const me = AR()[g.player]; let t, cls = me;
+    const me = AR()[g.player]; let t, cls = me, dots = false;
     if (g.phase === 'ground') t = 'The ground'; else if (g.phase === 'array') t = 'Form up';
     else if (g.phase === 'over') t = result();
-    else if (thinking || s.side !== g.player) { t = `${nm(s.side, 1)} ${nm(s.side, 3)} moving`; cls = AR()[s.side] + ' thinking'; }
+    else if (thinking || s.side !== g.player) { t = `${nm(s.side, 1)} ${nm(s.side, 3)} moving`; cls = AR()[s.side]; dots = true; }
     else if (ui.mode === 'step') t = 'Step 1 square after the shot, or stay';
     else if (ui.mode === 'dig') t = `Choose where to ${me === 'JPN' ? 'build the wall' : 'dig'}`;
     else if (ui.mode === 'line') t = ui.sel < 0 ? 'Tap the man at one end of the line' : 'Now tap the man at the other end';
@@ -641,7 +641,7 @@ onmessage = (ev) => {
     else if (s.bonus >= 0) t = 'Tumen: move a second cavalry piece';
     else t = 'Your move';
     const c = g.phase === 'play' ? clock() : '';
-    return `<p class="status ${cls}" aria-live="polite">${esc(t)}${c ? `<small>${esc(c)}</small>` : ''}</p>`;
+    return `<p class="status ${cls}" aria-live="polite"><span${dots ? ' class="thinking"' : ''}>${esc(t)}</span>${c ? `<small>${esc(c)}</small>` : ''}</p>`;
   }
   const result = () => s.winner === 2 ? 'Drawn' : s.winner === g.player ? 'Victory' : 'Defeat';
   function strip(sd) {
@@ -681,7 +681,13 @@ onmessage = (ev) => {
     const l = logLines().slice(-2);
     return `<div class="unit plain"><span>${l.length ? l.map(([, sd, t]) => `<b class="status ${AR()[sd]}" style="font-size:15px">${nm(sd, 1)}:</b> ${esc(t)}`).join('<br>') : 'Tap one of your pieces to see where it can go.'}</span></div>`;
   }
+  // While the enemy moves, your buttons stay where they were, greyed: taking them away and putting them back flickers.
+  let myActs = '';
   function actsHtml() {
+    if (g.phase === 'play' && s && (thinking || s.side !== g.player)) return myActs.replace(/<button (?!disabled)/g, '<button disabled ').replace(/ class="on"/g, '');
+    const h = actsNow(); myActs = g.phase === 'play' && !ui.mode ? h : g.phase === 'play' ? myActs : ''; return h;
+  }
+  function actsNow() {
     if (g.phase === 'ground') return `<div class="choices">${[TER.WOODS, TER.MARSH, TER.HILL].map((k) => radio('kind', k, g.kind, TNAME[k][0].toUpperCase() + TNAME[k].slice(1))).join('')}</div>`;
     if (g.phase === 'array') return `<div class="choices">${SETUP.FORMATIONS[AR()[g.player]].map((f, i) => radio('form', i, g.form, i ? 'Second' : 'First')).join('')}</div><button id="mirror">Mirror</button>`;
     let c = ''; if (g.phase !== 'play' || s.side !== g.player || thinking) return c; const ms = legal(), me = AR()[g.player];
@@ -730,7 +736,7 @@ onmessage = (ev) => {
   addEventListener('keydown', (ev) => { if (ev.key !== 'Escape' || g.phase === 'muster') return; if (drawer) shut(); else if (ui.sel >= 0 || ui.mode) { ui = { sel: -1, mode: '', shotTo: -1, tumen: ui.tumen }; render(); } });
   function renderPanel() {
     const setup = g.phase === 'muster', was = $('stage').hidden; $('muster').hidden = !setup; $('stage').hidden = setup;
-    if (setup) { renderMuster(); if (!was) scrollTo(0, 0); return; }
+    if (setup) { myActs = ''; renderMuster(); if (!was) scrollTo(0, 0); return; }
     if (g.phase === 'ground' || g.phase === 'array') s = null;
     put($('top'), strip(g.player) + statusHtml() + strip(1 - g.player)); put($('unit'), unitHtml()); put($('acts'), actsHtml()); put($('tools'), toolsHtml());
     if (drawer === 'unit' && !(s && ui.sel >= 0 && s.b[ui.sel])) shut(); else if (['armies', 'moves', 'unit'].includes(drawer)) fill(drawer);
