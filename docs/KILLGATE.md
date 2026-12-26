@@ -1197,3 +1197,10 @@ a cell, same seeds. The holder's wins:
 
 Holding men on the hill does not make the holder win more, so the idea is dropped. Two things stay open: England is weak on the hill against the
 Vikings, and in playtest 16 the author lost a side the bot wins 77% of the time against a depth 2 attacker (his was depth 3).
+
+### Playtest 18 (2026-12-26): the author's Rome against the samurai on the wide ford (depth 3), lost
+Replayed 191 of 191 moves. 16.5 left of 42 against 18.5 of 41.5, with the samurai 2 points from breaking.
+1. **The last trade broke Rome.** Ply 190: a wounded horseman (3) took a follower (1) beside a mounted warrior and was taken. e6 kept the battle alive.
+   Playtests 14 and 16 also ended on a move that could have kept it alive.
+2. Mounted warriors took 18.5 of the 25.5 points Rome lost, 16 of them by riding.
+3. The ford was fought over and the battle finished, which the old river seldom managed.

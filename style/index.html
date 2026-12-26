@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Campus Martius style</title>
+<meta name="claude:search" content="A style review and two worked examples for Campus Martius, a chess-like war game with painted 3D figures on a map table. Shows today's screens, what works and what doesn't, then the title, battle and victory screens in two styles: walnut and brass, and a painted campaign map. Also called a style guide, look book or art direction.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Cinzel:wght@500;700&family=IM+Fell+English+SC&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1d110a;--walnut:#3a2213;--rail:#5a3820;--brass:#dba93c;--pale:#f0d68e;--ink:#f4e9d0;--soft:#cdb893}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Alegreya,Georgia,serif;overflow-x:clip}
+img{max-width:100%;display:block}h1,h2,h3,p,ul,figure{margin:0}
+h1{font:700 clamp(34px,6vw,52px)/1.05 Cinzel,Georgia,serif}h2{font:700 clamp(27px,4vw,38px)/1.1 Cinzel,Georgia,serif}h3{font:700 21px/1.2 "Alegreya SC",Georgia,serif}
+.in{max-width:1180px;margin:0 auto;padding:clamp(34px,5vw,64px) max(5vw,16px);display:grid;gap:26px}.in>p{max-width:68ch}
+.hero{position:relative;min-height:min(78vh,680px);display:grid;align-items:start;background:#24150c url(img/table-hero.jpg) center 78%/cover}
+.hero div{padding:clamp(22px,4vw,48px) max(5vw,16px) 90px;background:linear-gradient(#1d110af7,#1d110ae0 68%,transparent)}.hero p{max-width:58ch;margin-top:12px;font-size:19px}
+nav{display:flex;gap:6px 24px;flex-wrap:wrap;margin-top:16px}a{color:var(--pale);text-underline-offset:4px}nav a{padding:10px 0}
+.rail{background:var(--walnut);border-block:2px solid var(--brass)}
+.review{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:36px;align-items:start}.now{display:grid;grid-template-columns:1fr 1fr;gap:12px}.now img{border-radius:10px}.now figcaption{grid-column:1/-1;color:var(--soft);font-size:15px}
+.finds{display:grid;gap:18px}.finds div{display:grid;gap:3px;border-top:1px solid #8c6428;padding-top:14px}.finds p+p{color:var(--pale)}
+.phones{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;margin:-24px -20px -14px;padding:24px 20px 24px;scroll-padding:20px}.phones figure{flex:0 0 300px;scroll-snap-align:start;display:grid;gap:8px;margin:auto}.phones figcaption{font-size:15px;color:inherit;opacity:.85}
+.ph{width:300px;height:620px;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 14px 34px #0009;font-size:15px;line-height:1.3}
+.ph .pic{flex:1;background-size:cover;background-position:center;position:relative}.ph .bar,.ph .dock{padding:10px 12px;display:grid;gap:8px;position:relative}
+.ph .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.army{display:grid;grid-template-columns:30px 1fr;gap:3px 7px;align-items:center}.army img{grid-row:span 2;width:30px}.army b{display:flex;justify-content:space-between;font:700 14px/1.1 "Alegreya SC",Georgia,serif}.hp{height:8px;border-radius:4px;position:relative;overflow:hidden}.hp i{position:absolute;inset:0 auto 0 0}.hp u{position:absolute;inset:0 auto 0 40%;width:2px}
+.turn{text-align:center;font:700 18px/1.2 "Alegreya SC",Georgia,serif}.card{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:center}.card img{width:42px}
+.row{display:flex;gap:7px}.row span{flex:1;display:grid;place-items:center;min-height:44px;padding:4px;border-radius:6px;text-align:center}
+.crest{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.crest span{display:grid;justify-items:center;gap:3px;font-size:13px;padding:6px 2px;border-radius:6px}.crest img{width:36px}
+.seal{position:absolute;inset:auto 16px 18px;padding:18px 16px;text-align:center;border-radius:8px;display:grid;gap:8px;justify-items:center}.seal img{width:62px;margin-top:-52px}.seal strong{font-size:29px;line-height:1.05}.seal .row{width:100%}
+/* example one */
+.t1{background:#2b190e;color:#f4e9d0}.t1 .bar,.t1 .dock,.t1 .seal{background:repeating-linear-gradient(1deg,#0000 0 5px,#0002 5px 6px),linear-gradient(#5a3820,#432710)}.t1 .bar{border-bottom:2px solid #dba93c;box-shadow:0 3px 0 #2a170b}.t1 .dock{border-top:2px solid #dba93c;box-shadow:0 -3px 0 #2a170b}
+.t1 .name{font:700 31px/1.05 Cinzel,serif;color:#f0d68e;text-align:center}.t1 .turn,.t1 .seal strong{color:#f0d68e;font-family:Cinzel,serif}.t1 .row span{background:#2b190e;border:1px solid #a27a35}.t1 .row .go{background:linear-gradient(#efcf7e,#c08a35);border-color:#f6e2a6;color:#2a170b;font-weight:700}.t1 .hp{background:#1d110a}.t1 .hp u{background:#f4e9d0}.t1 .crest .on{background:#1d110a;outline:2px solid #dba93c}.t1 .seal{border:2px solid #dba93c;box-shadow:0 8px 24px #000a}
+/* example two */
+.t2{background:#e6dab5;color:#2d2417}.t2 .bar,.t2 .dock,.t2 .seal{background:#eee4c6}.t2 .bar{border-bottom:3px double #57462b}.t2 .dock{border-top:3px double #57462b}
+.t2 .name{font:400 35px/1 "IM Fell English SC",serif;text-align:center}.t2 .turn,.t2 .seal strong{font-family:"IM Fell English SC",serif;font-weight:400;font-size:21px}.t2 .seal strong{font-size:33px}.t2 .row span{background:#f7f0da;border:1.5px solid #57462b;border-radius:2px}.t2 .row .go{background:#a8321f;border-color:#6f1d10;color:#fff6e2;font-weight:700}.t2 .hp{background:#cbbb8d}.t2 .hp u{background:#2d2417}.t2 .crest .on{background:#f7f0da;outline:2px solid #a8321f}.t2 .seal{border:3px double #57462b;border-radius:2px}
+.map{background:#d3c69b;color:#2d2417}.map a{color:#7a2114}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:28px}.say ul,.std ul{padding-left:20px;display:grid;gap:6px}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);border-radius:8px;overflow:hidden}.sw span{min-height:82px;padding:10px;display:flex;align-items:end;font-size:14px;line-height:1.2}
+.std{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 34px}.std section{display:grid;gap:8px;align-content:start}
+ol{margin:0;padding-left:22px;display:grid;gap:10px;max-width:72ch}
+@media(max-width:860px){.review,.say,.std{grid-template-columns:minmax(0,1fr)}.phones figure{margin:0}.sw{grid-template-columns:repeat(3,1fr)}.hero{background-position:60% 100%;background-size:auto 72%;background-repeat:no-repeat}}
+</style></head><body>
+<header class="hero"><div><h1>The game should look like the table it's played on</h1>
+<p>The painted board is the best thing in Campus Martius. The screens around it still look like a web form. Here are two ways to close that gap, both built on the real board. I recommend the first, walnut and brass.</p>
+<nav><a href="#review">Review</a><a href="#walnut">Walnut and brass</a><a href="#map">Campaign map</a><a href="#standard">The standard</a></nav></div></header>
+
+<div class="in" id="review"><h2>What the game looks like now</h2><div class="review">
+<figure class="now"><img src="img/now-setup.jpg" alt="Today's setup screen: a cream page of boxed buttons"><img src="img/now-battle.jpg" alt="Today's battle screen: the painted board between two cream bars"><figcaption>Setup and battle on a phone today.</figcaption></figure>
+<div class="finds" id="finds"></div></div></div>
+
+<div class="rail" id="walnut"><div class="in"><h2>Example one: walnut and brass</h2>
+<p>You are the commander at the map table. Every bar is a rail of the same walnut frame that holds the board, with the same brass line. A button you should press is a brass plate. Everything else is cut into the wood.</p>
+<div class="phones" tabindex="0" id="p1"></div><div class="sw" id="s1"></div>
+<div class="say"><div><h3>Why it works</h3><ul><li>The board, its frame and the screen become one object.</li><li>Dark surroundings make the painted figures the brightest thing in view.</li><li>It suits all seven armies, because the table belongs to none of them.</li></ul></div>
+<div><h3>What to watch</h3><ul><li>Wood and brass can turn into clutter. One brass line per bar, and one brass button per screen.</li><li>Long rules text is tiring on dark wood, so rules go on an ivory card.</li></ul></div></div></div></div>
+
+<div class="map" id="map"><div class="in"><h2>Example two: the campaign map</h2>
+<p>The board sits on a large painted map, and the screens are that map's margins: linen, ink borders, engraved lettering, a red wax colour for the one thing to press.</p>
+<div class="phones" tabindex="0" id="p2"></div><div class="sw" id="s2"></div>
+<div class="say"><div><h3>Why it works</h3><ul><li>Bright, easy to read outdoors, and closest to what you have now.</li><li>It could grow into a campaign screen, with armies moving between battles.</li></ul></div>
+<div><h3>What to watch</h3><ul><li>The figures stand out less against pale linen.</li><li>Old-map lettering is common in history games, and this engraved style is centuries later than most of these armies.</li></ul></div></div></div></div>
+
+<div class="in" id="standard"><h2>The standard, whichever you choose</h2>
+<div class="std" id="std"></div></div>
+
+<div class="rail"><div class="in"><h2>If you choose walnut and brass</h2>
+<ol><li><b>Battle screen first.</b> Rails, brass line, army badges, one brass button. This is where you spend your time.</li><li><b>Rings under the figures.</b> Test brass and black against today's blue and red on your phone, starting with the samurai and Hussites. If you can't tell sides at a glance, today's rings stay.</li><li><b>Title and setup.</b> Your chosen army stands on the table while you pick.</li><li><b>Victory and defeat.</b> The board stays in view, with the winner's badge on a brass-edged plaque.</li><li><b>Rules and records.</b> Ivory cards, for reading.</li></ol></div></div>
+<script>{
+const $=i=>document.getElementById(i),b=a=>`<img src="img/badge-${a}.png" alt="">`,
+phones=(t,x)=>`<figure><div class="ph ${t}"><div class="pic" style="background-image:url(img/${x}-title.jpg)"></div><div class="dock"><div class="name">Campus Martius</div><div class="crest">${[['ROM','Rome'],['CAR','Carthage'],['VIK','Vikings'],['MON','Mongols']].map(([k,n],i)=>`<span class="${i?'':'on'}">${b(k)}${n}</span>`).join('')}</div><div class="row"><span class="go">Quick battle</span></div><div class="row"><span>Choose the ground</span><span>Rules</span></div></div></div><figcaption>Title. The figures sell the game, and one button starts it.</figcaption></figure>
+<figure><div class="ph ${t}"><div class="bar"><div class="two">${[['ROM','Rome','36','#6a2c62',86],['CAR','Carthage','31','#1f7d74',74]].map(([k,n,v,c,w])=>`<div class="army">${b(k)}<b>${n}<span>${v}</span></b><div class="hp"><i style="width:${w}%;background:${c}"></i><u></u></div></div>`).join('')}</div><div class="turn">Your move</div></div><div class="pic" style="background-image:url(img/${x}-battle.jpg)"></div><div class="dock"><div class="card">${b('ROM')}<span><b>Legionaries, e4.</b> In a testudo: arrows can't touch them, cavalry can.</span></div><div class="row"><span class="go">Advance a line</span></div><div class="row"><span>Undo</span><span>Armies</span><span>Moves</span><span>Menu</span></div></div></div><figcaption>Battle. Same controls as today, fewer competing boxes.</figcaption></figure>
+<figure><div class="ph ${t}"><div class="pic" style="background-image:url(img/${x}-title.jpg)"></div><div style="height:120px" class="dock"></div><div class="seal">${b('ROM')}<strong>Rome holds the field</strong><span>Carthage broke on turn 47</span><div class="row"><span class="go">Fight again</span><span>Review</span></div></div></div><figcaption>Victory. The board stays, and the winner's badge takes the credit.</figcaption></figure>`,
+sw=a=>a.map(([c,n,d])=>`<span style="background:${c};color:${d?'#2a170b':'#f4e9d0'}">${n}<br>${c}</span>`).join('');
+$('p1').innerHTML=phones('t1','table');$('p2').innerHTML=phones('t2','map');
+$('s1').innerHTML=sw([['#24150c','Tabletop'],['#432710','Walnut'],['#5a3820','Rail'],['#dba93c','Brass',1],['#f0d68e','Polished brass',1],['#f4e9d0','Ivory',1]]);
+$('s2').innerHTML=sw([['#eee4c6','Linen',1],['#d3c69b','Map ground',1],['#57462b','Ink line'],['#2d2417','Ink'],['#56808c','River'],['#a8321f','Wax red']]);
+$('finds').innerHTML=[['Keep: the board and figures','Walnut, brass, painted ground and enamel bases already make a strong, consistent look.','Everything else should borrow from it.'],
+['Keep: the badges','The badge on each base is the same one used in the menus, so a player learns it once.','Use it bigger, and everywhere an army is named.'],
+['Fix: two worlds on one screen','Cream panels with thin borders meet a carved wooden frame. Neither looks like it belongs to the other.','Make the bars part of the table.'],
+['Fix: the first screen hides the game','Setup opens on 13 army boxes and not one soldier.','Put the painted figures on the title screen, with one button to start.'],
+['Fix: rings that fight the army colours','Your men get a blue ring and the enemy a red one, whatever the army. Red England therefore stands on blue, and green Vikings on red.','Try brass for yours and black for theirs. The samurai and Hussites already wear black and gold, so test it on them first.'],
+['Fix: every button looks equal','On a phone, seven outlined boxes sit under the board with the same weight.','One bright button for the main action. The rest stay quiet.'],
+['Fix: victory feels like a form','Winning opens a box with a notes field.','Show the board and the winning badge first. Notes move into the menu.']].map(([h,a,c])=>`<div><h3>${h}</h3><p>${a}</p><p>${c}</p></div>`).join('');
+$('std').innerHTML=[['Materials',['Painted figures, enamel badges, walnut, brass and ivory','No glass, neon, plastic or plain web panels','Light comes from the upper left, always']],
+['Colour',['An army\'s colour marks that army and nothing else','Brass means you can act on it','Red means danger: a shot, a capture, a threatened Commander']],
+['Lettering',['Cinzel, after Roman carved capitals, for the game\'s name, screen titles and whose turn it is','Alegreya for everything you read, never under 15px in the game','Everything but Cinzel is in sentence case']],
+['Figures',['Known by outline first: shield, spear, horse, elephant','One figure per base, turned three-quarters to the player','Gear is checked against its period before the art is final']],
+['Ground',['Terrain is carved and painted into the board, never laid on as an icon','Only rocks, walls, woods and hills stand tall, because they change shots','A mark on the ground always means a rule']],
+['Words and motion',['Say what happened, plainly: "Carthage broke on turn 47"','Pieces slide, strike and stop. Nothing bounces or flashes','The screen never moves unless you move it']]].map(([h,l])=>`<section><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('');
+}</script></body></html>

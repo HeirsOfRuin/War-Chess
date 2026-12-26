@@ -84,6 +84,9 @@ Mongols. Digital, played against an engine.
 | 2026-12-26 | One river: the wide ford in the centre. The two-ford one leaves the page (round 43: 29% ±6 draws against 2% ±2, 200 games each) | "Yes, keep only the wide ford" |
 | 2026-12-26 | The game is called Campus Martius, Rome's Field of Mars, where the army mustered (from memory, unchecked). The repository, file names and saved games keep the old name so nothing breaks | "Yes, put Campus Martius on the page" |
 | 2026-12-26 | Rocks and mud passed (round 42) and can be placed; the computer uses them for a third of its second tiles each. The village and carts stay off: they swing three pairings in five | "Go ahead, I like it" (to adding only the kinds that pass) |
+| 2026-12-26 | Cavalry in straight lines: only household knights and Rome's cavalry still move as a chess knight. Riding up to 2 or 3 is being measured (round 45) | "I think all cavalry should move in straight lines honestly" |
+| 2026-12-26 | The village's houses move to the flanks and its carts to the centre; being re-measured, still off | "move the village houses off the centre" |
+| 2026-12-26 | A house style, in draft with two examples (`docs/STYLE.md`); waits on the author's choice | "Something that builds off of the painted 3d map and tokens" |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 

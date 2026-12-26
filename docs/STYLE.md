@@ -1,0 +1,27 @@
+# Style: draft standard (2026-12-26)
+
+Status: **two examples for the author to choose from; nothing in the game has changed.** The page is `style/index.html`, its pictures rendered from the
+real board. The author: "a style design review and write up a couple examples of what style this whole game should have as it's format and
+standard... Something that builds off of the painted 3d map and tokens."
+
+**Recommended: walnut and brass.** The screen is the commander's map table. Bars are rails of the board's own walnut frame with one brass line; the one
+thing to press is a brass plate; the rest is cut into the wood. Tabletop #24150c, walnut #432710, rail #5a3820, brass #dba93c, polished brass #f0d68e,
+ivory #f4e9d0.
+**The other: the campaign map.** The board lies on a painted linen map and the screens are its margins: ink borders, engraved lettering, wax red for the
+one thing to press. Linen #eee4c6, map ground #d3c69b, ink line #57462b, ink #2d2417, river #56808c, wax red #a8321f.
+
+## What the review found
+Keep the board, the figures and the badges. Fix: cream web panels round a carved frame; a first screen with 13 army boxes and no soldier; blue and red
+rings that fight the army colours; seven buttons of equal weight; a victory screen that is a notes form.
+
+## The standard, whichever is chosen
+- **Materials.** Painted figures, enamel badges, walnut, brass, ivory. No glass, neon, plastic or plain web panels. Light from the upper left.
+- **Colour.** An army's colour marks that army and nothing else. Brass: you can act on it. Red: danger (a shot, a capture, a threatened Commander).
+- **Lettering.** Cinzel for the name, screen titles and whose turn it is. Alegreya for all reading, never under 15px in the game.
+- **Figures.** Known by outline first. One to a base, three-quarters to the player. Gear checked against its period before the art is final.
+- **Ground.** Carved and painted into the board. Only rocks, walls, woods and hills stand tall. A mark on the ground always means a rule.
+- **Words and motion.** Say what happened, plainly. Pieces slide, strike and stop. The screen never moves unless the player moves it.
+
+## Order, if walnut and brass
+Battle screen; rings (brass and black tested against blue and red on the samurai and Hussites, who wear black and gold); title and setup; victory;
+rules and records on ivory cards.
