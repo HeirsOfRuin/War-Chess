@@ -1366,7 +1366,7 @@ The second Keshig is what helps. Recommended: two Keshig that ride 3. It is leve
 everyone else. Left: weak against the Vikings (38%), strong against the samurai (64%). The standard army is unchanged until the author says.
 
 ### Round 53: the siege tower, and each engine taken away in turn (2026-12-26)
-Seven pairings, each army once in the town and once outside; the same seeds (40000) in every row, 40 games a cell (±15), a mean of 280 (±6). The town's wins, %:
+Seven pairings, each army once in the town and once outside; the same seeds (1000 on) in every row, 40 games a cell (±15), a mean of 280 (±6). The town's wins, %:
 
 | Engines | ENG-MON | MON-JPN | JPN-VIK | VIK-ROM | ROM-CAR | CAR-HUS | HUS-ENG | Mean | Entries by ladder / gate / tower |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1380,7 +1380,11 @@ Seven pairings, each army once in the town and once outside; the same seeds (400
    not shown to. Run again with 80 more games a cell before deciding.
 3. The Mongols land the tower in only 23% of battles: they have too few foot to spare two for pushing.
 
-Run again on new games (seeds 50000, 80 a cell), and both runs together (120 a cell, 840 a row, ±3.4; ±4.8 between two rows):
+**Corrected the same day.** This was written up as a second run on new games, 840 a row together. It was not: the runner in the repo ignored the seed it was given, so
+the second run played the first run's 40 games a cell again and 40 more. Only the 80-game run counts: 560 a row, ±4.2, about ±5.9 between two rows. Rounds 47 and 49 to 52
+used a runner that read the seed, and stand. The runner now reads it and prints it on every line.
+
+The town's mean over 560 games: 45.1 with all engines, 51.4 without the tower, 45.9 without ladders. (The cells below mix the two runs and are kept only as the record.)
 
 | Engines | ENG-MON | MON-JPN | JPN-VIK | VIK-ROM | ROM-CAR | CAR-HUS | HUS-ENG | New games | Together |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1388,11 +1392,11 @@ Run again on new games (seeds 50000, 80 a cell), and both runs together (120 a c
 | No tower | 49 | 22 | 53 | 32 | 59 | 73 | 75 | 51 | **51.8** |
 | No ladders | 44 | 15 | 66 | 14 | 59 | 67 | 65 | 46 | **47.0** |
 
-**The tower passes (6.5 points). The ladders don't (1.7):** they make 4 entries in 10, but the men who go up them could as well have gone another way. Two changes are
+**The tower is on the edge (6.3 points against an error of 5.9), not yet passed. The ladders don't count (0.8):** they make 4 entries in 10, but the men who go up them could as well have gone another way. Two changes are
 measured next: a ladder can't be pushed off while one of the attacker's foot holds its base, and a climber who arrives unwounded.
 
 ### Round 54: two changes to the ladders (2026-12-26)
-Round 53's pairings with all three engines, seeds 50000, 80 games a cell (±11), 560 a row (±4.2; about ±5.9 between two rows). The town's wins, %:
+Round 53's pairings with all three engines, seeds 1000 on (the same games as round 53, not new ones), 80 games a cell (±11), 560 a row (±4.2; about ±5.9 between two rows). The town's wins, %:
 
 | Ladders | ENG-MON | MON-JPN | JPN-VIK | VIK-ROM | ROM-CAR | CAR-HUS | HUS-ENG | Mean | Entries by ladder / gate / tower |
 |---|---|---|---|---|---|---|---|---|---|
