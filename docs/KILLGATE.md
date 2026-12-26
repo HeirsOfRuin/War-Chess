@@ -1391,6 +1391,20 @@ Run again on new games (seeds 50000, 80 a cell), and both runs together (120 a c
 **The tower passes (6.5 points). The ladders don't (1.7):** they make 4 entries in 10, but the men who go up them could as well have gone another way. Two changes are
 measured next: a ladder can't be pushed off while one of the attacker's foot holds its base, and a climber who arrives unwounded.
 
+### Round 54: two changes to the ladders (2026-12-26)
+Round 53's pairings with all three engines, seeds 50000, 80 games a cell (±11), 560 a row (±4.2; about ±5.9 between two rows). The town's wins, %:
+
+| Ladders | ENG-MON | MON-JPN | JPN-VIK | VIK-ROM | ROM-CAR | CAR-HUS | HUS-ENG | Mean | Entries by ladder / gate / tower |
+|---|---|---|---|---|---|---|---|---|---|
+| None | 43 | 13 | 61 | 13 | 59 | 66 | 66 | 46 | 0 / 67 / 33% |
+| As they were | 38 | 16 | 48 | 14 | 61 | 68 | 71 | 45 | 39 / 42 / 19% |
+| Can't be pushed off while a man holds the base | 44 | 13 | 36 | 10 | 50 | 65 | 66 | 41 | 45 / 38 / 18% |
+| Climbers arrive unwounded | 40 | 9 | 28 | 13 | 53 | 65 | 40 | 35 | 47 / 36 / 17% |
+| Both | 45 | 11 | 29 | 5 | 51 | 68 | 46 | 36 | 53 / 32 / 15% |
+
+Unwounded climbers make ladders count (10 points), but take away what sets the tower apart. Held ladders keep that and give both sides something to decide; their
+5 points are inside the error, so they and "none" are run again on new games, with a row without the tower.
+
 ### Playtest 19 (2026-12-26): the author's Carthage against the Vikings on the wide ford (depth 3), lost by rout
 His own layout. Replayed 108 of 108 moves; 16 left of 42 against 27.
 1. **The last move was the rout.** At 21 points, with the break at 16.8, an elephant (5) took a bowman (3) beside the Viking Commander, who took it back. The
