@@ -83,6 +83,7 @@ const DEFAULT_RULES = {
   lancer: 'leap',       // heavy lancers: 'leap' a knight's move, taking or not; 'ride' up to 2 in a straight line to empty squares, taking only by the charge
   lancerCharge: 4,      // the charge: 2 to this many squares in a straight line, capturing at the end
   maxPlies: 300,
+  ladderHeld: 0, climbFresh: 0, // being measured (round 54): a ladder with an attacker's foot at its base can't be pushed off; a climber arrives unwounded
   siegeTower: 0, // 1 = the attacker also has a siege tower, on file g
   gateBlows: 3, ladders: 4, ramHits: 3, stones: 8, // the siege: a first guess, being measured
 };
@@ -471,7 +472,7 @@ function genMoves(s, rules) {
     const up = sq(3, c), at = sq(4, c), foot = (q) => b[q] && sideOf(b[q]) === side && isFoot(b[q]) && typeOf(b[q]) !== T.SC && !(second && moved(q));
     if (side === 1) { if (s.ladders > 0 && s.t[up] === TER.RAMPART && s.t[at] !== TER.BRIDGE && foot(at)) out.push({ k: 'w', act: 'raise', f: at, to: up }); continue; }
     if (!onWall(s.t[up]) || !foot(up)) continue;
-    if (s.t[up] === TER.LADDER) out.push({ k: 'w', act: 'push', f: up, to: up });
+    if (s.t[up] === TER.LADDER && !(rules.ladderHeld && b[at] && sideOf(b[at]) === 1 && isFoot(b[at]))) out.push({ k: 'w', act: 'push', f: up, to: up });
     if (s.stones > 0 && isEnemy(b[at]) && typeOf(b[at]) !== T.C && s.t[at] !== TER.BRIDGE) out.push({ k: 's', drop: 1, f: up, to: at, st: -1 });
   }
   if (rules.advance >= 2 && (!bonus || second)) for (let f = 0; f < SQ; f++) {
@@ -524,7 +525,7 @@ function play(s, m, rules) {
   } else {
     captured = n.b[m.to]; n.b[m.to] = n.b[m.f]; n.b[m.f] = 0; n.a[m.to] = n.a[m.f]; n.a[m.f] = 0; n.w[m.to] = n.w[m.f]; n.w[m.f] = 0;
     if (hasQuiver(typeOf(n.b[m.to]), rules) && refillSquare(n, m.to, side, rules)) n.a[m.to] = rules.quiver;
-    if (side === 1 && rules.map === 'siege') { if (n.t[m.to] === TER.LADDER && outside(m.f) && n.t[m.f] !== TER.BRIDGE) n.w[m.to] = 1; else if (n.t[m.to] === TER.GATE) { n.t[m.to] = TER.NONE; n.gate = 0; } } // up a ladder he arrives wounded; in the gateway he throws it open
+    if (side === 1 && rules.map === 'siege') { if (n.t[m.to] === TER.LADDER && outside(m.f) && n.t[m.f] !== TER.BRIDGE) { if (!rules.climbFresh) n.w[m.to] = 1; } else if (n.t[m.to] === TER.GATE) { n.t[m.to] = TER.NONE; n.gate = 0; } } // up a ladder he arrives wounded; in the gateway he throws it open
   }
   n.quiet = captured || n.wounded || m.k === 'w' ? 0 : n.quiet + 1;
   if (captured && typeOf(captured) === T.C) { n.winner = side; n.reason = 'commander'; n.side = 1 - side; return n; }

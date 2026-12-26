@@ -1380,6 +1380,17 @@ Seven pairings, each army once in the town and once outside; the same seeds (400
    not shown to. Run again with 80 more games a cell before deciding.
 3. The Mongols land the tower in only 23% of battles: they have too few foot to spare two for pushing.
 
+Run again on new games (seeds 50000, 80 a cell), and both runs together (120 a cell, 840 a row, ±3.4; ±4.8 between two rows):
+
+| Engines | ENG-MON | MON-JPN | JPN-VIK | VIK-ROM | ROM-CAR | CAR-HUS | HUS-ENG | New games | Together |
+|---|---|---|---|---|---|---|---|---|---|
+| Ladders, ram, tower | 35 | 17 | 48 | 13 | 62 | 70 | 72 | 45 | **45.3** |
+| No tower | 49 | 22 | 53 | 32 | 59 | 73 | 75 | 51 | **51.8** |
+| No ladders | 44 | 15 | 66 | 14 | 59 | 67 | 65 | 46 | **47.0** |
+
+**The tower passes (6.5 points). The ladders don't (1.7):** they make 4 entries in 10, but the men who go up them could as well have gone another way. Two changes are
+measured next: a ladder can't be pushed off while one of the attacker's foot holds its base, and a climber who arrives unwounded.
+
 ### Playtest 19 (2026-12-26): the author's Carthage against the Vikings on the wide ford (depth 3), lost by rout
 His own layout. Replayed 108 of 108 moves; 16 left of 42 against 27.
 1. **The last move was the rout.** At 21 points, with the break at 16.8, an elephant (5) took a bowman (3) beside the Viking Commander, who took it back. The

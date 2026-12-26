@@ -33,6 +33,8 @@ s = R.play(s, m[0], rules()); ok('one ladder fewer', s.ladders === 3 && s.t[at('
 s.side = 1; ok('up it goes foot, from any side', goes(s, 'd5', 'd4') && goes(s, 'c5', 'd4')); ok('a champion stops on the wall', goes(s, 'e5', 'd4') && !goes(s, 'e5', 'c3'));
 z = R.play(s, gen(s, 'd5').find((x) => x.to === at('d4')), rules()); ok('he arrives wounded', z.w[at('d4')] === 1);
 s = pos({ d4: T.MA }, { d5: T.VH }, 0); s.t[at('d4')] = TER.LADDER; m = act(s, 'push'); ok('the man there can push it off', !!m); ok('and it is gone', R.play(s, m, rules()).t[at('d4')] === TER.RAMPART);
+s = pos({ d4: T.MA }, { d5: T.VH }, 0); s.t[at('d4')] = TER.LADDER; ok('a held ladder stays up', !act(s, 'push', rules(undefined, { ladderHeld: 1 })));
+s = pos({}, { d5: T.VH }, 1); s.t[at('d4')] = TER.LADDER; ok('a fresh climber is unhurt', R.play(s, gen(s, 'd5').find((x) => x.to === at('d4')), rules(undefined, { climbFresh: 1 })).w[at('d4')] === 0);
 s = pos({}, { a5: T.EQ }, 1, rules(['ENG', 'ROM'])); s.t[at('a4')] = TER.LADDER; ok('horse climb no ladder', !goes(s, 'a5', 'a4', rules(['ENG', 'ROM'])));
 // ram
 s = pos({}, { e6: T.RM, d6: T.VB }, 1); ok('the ram moves with a man beside it', goes(s, 'e6', 'e5')); s = pos({}, { e6: T.RM, a6: T.VB }, 1); ok('and not without', !gen(s, 'e6').length);
