@@ -1303,3 +1303,10 @@ As round 49 with `siegeBonus` in place of +40%, on fresh seeds; 24 games a cell 
 Mean 56%; 11 cells over 70% (15 before), 3 under 30% (7 before). Left: Rome holds 73%, and the Hussites take only 22% of the towns they storm.
 Eight games of Rome v Vikings: 20 stones a battle, and 5 kills by pila, which gained a square from the wall. Changed for the next run: a town has 8
 stones; a pilum gains no range from the wall; the Hussites storm with +15 points more (+50% to +70% became +65% to +85%).
+
+### Playtest 19 (2026-12-26): the author's Carthage against the Vikings on the wide ford (depth 3), lost by rout
+His own layout. Replayed 108 of 108 moves; 16 left of 42 against 27.
+1. **The last move was the rout.** At 21 points, with the break at 16.8, an elephant (5) took a bowman (3) beside the Viking Commander, who took it back. The
+   depth 2 bot had a move that kept the battle alive. Playtests 12 to 14, 16 and 18 ended in the same way.
+2. Viking bowmen shot 11 of the 26 points Carthage lost; the slingers, 3 of 15 going the other way.
+3. The largest single error by the bot's count was ply 43 (Gauls g5 to g6 left the wounded Numidians on d5 to the next arrow): 4.6 points.

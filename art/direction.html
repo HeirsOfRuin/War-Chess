@@ -646,9 +646,13 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
     }
     return s;
   }
+  // The ram: every army's is the same machine, so it is in no army's list.
+  const RAM = () => { let s = `<path d="M4 62 H88" stroke="${DK}" stroke-width="15"/><path d="M6 62 H86" stroke="#8a6238" stroke-width="11"/><path d="M82 52 H93 Q101 62 93 72 H82 Z" fill="${SV2}" stroke="${DK}" stroke-width="2.4"/>`;
+    s += `<path d="M10 44 L28 14 H72 L90 44 Z" fill="#a87843" stroke="${DK}" stroke-width="2.6" stroke-linejoin="round"/><path d="M34 14 L25 44 M50 14 V44 M66 14 L75 44" stroke="${DK}" stroke-width="1.8"/><path d="M24 44 V78 M76 44 V78" stroke="${DK}" stroke-width="6"/><path d="M24 44 V78 M76 44 V78" stroke="#8a6238" stroke-width="3.4"/>`;
+    for (const x of [26, 74]) s += `<circle cx="${x}" cy="84" r="11" fill="#7a5534" stroke="${DK}" stroke-width="3"/><circle cx="${x}" cy="84" r="3.4" fill="${SV2}" stroke="${DK}" stroke-width="1"/>`; return s; };
   function badge(side, key) {
     const field = `url(#enamel${side})`, band = { E: '#5a1712', M: '#122746', J: '#3a2a1c', V: '#3b2a1a', R: '#2a1428', C: '#0c3a3a', H: '#2a1d10' }[side];
-    const em = { E, M, J, V, R: RO, C: CA, H: HU }[side][key]();
+    const em = key === 'RM' ? RAM() : { E, M, J, V, R: RO, C: CA, H: HU }[side][key]();
     return `<circle cx="50" cy="51.5" r="48" fill="#000" opacity=".22"/>
       <circle cx="50" cy="50" r="48" fill="${GOLD}"/><circle cx="50" cy="50" r="46.2" fill="${band}"/>
       ${ornamentRing(side)}
@@ -684,6 +688,7 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
 
   // ---------- terrain, in ink ----------
   const INK = '#4a3a24';
+  const about = (s, x, y, turn) => turn ? `<g transform="rotate(180 ${x + 50} ${y + 50})">${s}</g>` : s;
   const T = {
     woods: (x, y) => {
       let s = `<rect x="${x}" y="${y}" width="100" height="100" fill="url(#hatch)"/>`;
@@ -751,6 +756,20 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
       for (const [dx, dy] of [[60, 28], [69, 34], [78, 28], [84, 46], [50, 56], [42, 63], [52, 70]]) s += `<path d="M${x + dx - 3} ${y + dy + 3} q0 -7 3 -7 q3 0 3 7" fill="none" stroke="#3b2a18" stroke-width="2"/>`;
       return s;
     },
+    // The town's wall from above: the walk across the square, the battlements along its outer edge (the far side of the board).
+    // Turned right round for a player who sees the board from the other end, so the teeth always face the besieger.
+    rampart: (x, y, turn) => { let s = `<rect x="${x}" y="${y + 4}" width="100" height="92" fill="#b5ab94"/>`;
+      for (let i = 0; i < 4; i++) { const yy = y + 22 + i * 18; s += `<path d="M${x} ${yy} H${x + 100}" stroke="${INK}" stroke-width="1" opacity=".4"/>`; for (let j = 0; j < 3; j++) s += `<path d="M${x + 18 + j * 33 + (i % 2) * 15} ${yy} v18" stroke="${INK}" stroke-width="1" opacity=".4"/>`; }
+      for (const dx of [0, 34, 68]) s += `<rect x="${x + dx + 5}" y="${y + 2}" width="22" height="18" fill="#8f8675" stroke="${INK}" stroke-width="2"/>`;
+      s += `<path d="M${x} ${y + 20} H${x + 100} M${x} ${y + 96} H${x + 100}" stroke="${INK}" stroke-width="3"/>`; return about(s, x, y, turn); },
+    tower: (x, y, turn) => { let s = `<rect x="${x + 2}" y="${y + 2}" width="96" height="96" fill="#8f8675" stroke="${INK}" stroke-width="3"/><rect x="${x + 18}" y="${y + 18}" width="64" height="80" fill="#c1b8a2" stroke="${INK}" stroke-width="2"/>`;
+      for (const [a, b] of [[4, 4], [39, 4], [74, 4], [4, 40], [80, 40], [4, 74], [80, 74]]) s += `<rect x="${x + a}" y="${y + b}" width="${b === 4 ? 22 : 14}" height="${b === 4 ? 13 : 20}" fill="#6f6759" stroke="${INK}" stroke-width="1.4"/>`; return about(s, x, y, turn); },
+    ladder: (x, y, turn) => T.rampart(x, y, turn) + about(`<path d="M${x + 68} ${y - 14} V${y + 40} M${x + 90} ${y - 14} V${y + 40}" stroke="${INK}" stroke-width="7"/><path d="M${x + 68} ${y - 12} V${y + 38} M${x + 90} ${y - 12} V${y + 38} M${x + 68} ${y - 4} h22 M${x + 68} ${y + 9} h22 M${x + 68} ${y + 22} h22 M${x + 68} ${y + 34} h22" stroke="#c39a63" stroke-width="4"/>`, x, y, turn),
+    // hits: 0 to 2 blows taken; 3 broken open
+    gate: (x, y, turn, hits = 0) => { let s = `<rect x="${x}" y="${y + 4}" width="100" height="92" fill="#a39a86"/><rect x="${x}" y="${y + 4}" width="9" height="92" fill="#8f8675" stroke="${INK}" stroke-width="2"/><rect x="${x + 91}" y="${y + 4}" width="9" height="92" fill="#8f8675" stroke="${INK}" stroke-width="2"/>`;
+      if (hits > 2) { for (const [a, b, r] of [[22, 10, 20], [70, 16, -30], [30, 70, 70], [78, 66, 15]]) s += `<rect x="${x + a - 5}" y="${y + b - 14}" width="10" height="30" fill="#7a5532" stroke="${INK}" stroke-width="1.6" transform="rotate(${r} ${x + a} ${y + b})"/>`; return about(s, x, y, turn); }
+      for (let i = 0; i < 8; i++) s += `<rect x="${x + 10 + i * 10}" y="${y + 4}" width="10" height="${hits && i === 4 ? 9 : hits > 1 && i === 3 ? 7 : 19}" fill="${i % 2 ? '#7a5532' : '#86603a'}" stroke="${INK}" stroke-width="1.4"/>`;
+      s += `<path d="M${x + 12} ${y + 13} H${x + (hits ? 46 : 88)}${hits ? ` M${x + 62} ${y + 13} H${x + 88}` : ''}" stroke="#3c3a38" stroke-width="4"/>`; return about(s, x, y, turn); },
     ditch: (x, y) => {
       // A dug ditch across the square: thrown-up spoil on the near side, a dark trench, sharpened stakes.
       let s = `<rect x="${x}" y="${y + 18}" width="100" height="14" fill="#c9b07a" opacity=".6"/>`;

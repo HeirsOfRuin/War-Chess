@@ -1,0 +1,66 @@
+// The town's works, drawn a square at a time: a stone wall with battlements, its towers, the gate, a ladder against it.
+// The outside is toward the far edge (-z). A piece stands on the walk, so the battlements hang out over the foot of the wall
+// on corbels, clear of his base. Shapes from memory of plain medieval curtain walls, not after one town.
+const STONE = ['#b3a992', '#9f9682', '#c1b8a2', '#8f8675'], DARK = '#5d564a', OAK = ['#7a5532', '#6b4828', '#86603a'], IRON = '#3c3a38';
+export const WALK = .5, TOWER_WALK = .74;
+
+export function works(m, rnd) {
+  const pick = (a, b, c) => STONE[Math.floor(rnd(a, b, c) * 4)];
+  // Fitted stones across one face, from the ground to `top`. dir -1 is the outer face, 1 the inner.
+  function face(x, z, dir, top, w = 1, off = .5, slit = false) {
+    const n = Math.round(top / .1), h = top / n;
+    for (let y = 0; y < n; y++) { let a = -w / 2, i = 0; while (a < w / 2 - .01) { let s = .17 + rnd(y * 3 + dir, x * 5 + i, 4) * .13; if (w / 2 - a - s < .1) s = w / 2 - a;
+      m.box([x + a + s / 2, (y + .5) * h, z + dir * (off + .004 + rnd(y, i, x * 3) * .012)], [s - .012, h - .012, .05], pick(y * 7 + i, x + 9, z + dir)); a += s; i++; } }
+    if (slit) m.box([x, top * .56, z + dir * (off + .03)], [.12, top * .5, .02], STONE[2]).box([x, top * .56, z + dir * (off + .04)], [.032, top * .4, .012], '#1d1712').box([x, top * .56, z + dir * (off + .04)], [.08, .026, .011], '#1d1712');
+  }
+  const paving = (x, y, z, light) => { for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) m.box([x - .333 + i * .333, y - .012, z - .32 + j * .333], [.32, .03, .32], light ? ['#c8bea6', '#bfb59c'][(i + j) % 2] : ['#a59c86', '#9c937d'][(i + j) % 2]); };
+  // The breastwork: a low wall with three merlons to a square, each with a sloped cap. `y` is the walk.
+  function battlement(x, y, z, w = 1, n = 3, turn = 0) {
+    m.at([x, y, z], [0, turn, 0], 1, () => { m.box([0, .035, 0], [w, .13, .1], STONE[1]).box([0, -.035, .01], [w, .03, .13], STONE[2]);
+      for (let i = 0; i < n; i++) { const a = (i + .5) / n * w - w / 2; m.box([a, .165, 0], [w / n * .6, .14, .1], pick(i, x * 3, y + turn)).box([a, .245, 0], [w / n * .66, .026, .125], STONE[2]).box([a, -.085, .035], [.07, .08, .07], STONE[3]); } });
+  }
+  function rampart(x, z, light) { m.box([x, WALK / 2 - .01, z], [1, WALK - .03, 1], DARK); face(x, z, -1, WALK - .03); face(x, z, 1, WALK - .03); paving(x, WALK, z, light); battlement(x, WALK + .02, z - .535); }
+  function tower(x, z, light) {
+    const H = TOWER_WALK; m.box([x, H / 2 - .01, z], [1.03, H - .03, 1.03], DARK); face(x, z, -1, H - .03, 1.06, .53, true); face(x, z, 1, H - .03, 1.06, .53);
+    for (const k of [-1, 1]) for (let y = 5; y < 7; y++) for (let i = 0; i < 4; i++) m.box([x + k * .528, .1 * y + .06, z - .39 + i * .26], [.03, .09, .245], pick(y, i, x + k)); // the sides show above the wall
+    paving(x, H, z, light); battlement(x, H + .02, z - .565, 1.2, 3);
+    for (const k of [-1, 1]) battlement(x + k * .545, H + .02, z - .06, .92, 2, Math.PI / 2 * -k);
+  }
+  // hits: blows the gate has taken (0 to 2); 3 is a broken gate, its leaves on the ground.
+  function gate(x, z, hits) {
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) m.box([x - .37 + i * .185, .004, z - .4 + j * .2], [.17, .03, .185], ['#8d8473', '#9a917e', '#827a6a'][Math.floor(rnd(i, j, 5) * 3)], [0, (rnd(j, i, 2) - .5) * .12, 0]);
+    for (const k of [-1, 1]) for (let y = 0; y < 5; y++) for (const d of [-.44, -.2, .06, .32]) m.box([x + k * .478, .05 + y * .098, z + d], [.05, .09, .24], pick(y, d * 9, k)); // the passage's sides
+    pennons(x, z);
+    if (hits < 3) {
+      for (const k of [-1, 1]) m.at([x + k * .455, 0, z - .47], [0, k * -.05 * hits, hits > 1 ? k * .035 : 0], 1, () => {
+        for (let i = 0; i < 4; i++) { const gone = hits > 1 && i === 3 ? .17 : hits > 0 && i === 3 && k > 0 ? .1 : 0; m.box([-k * (.055 + i * .108), .255 - gone / 2, 0], [.1, .47 - gone, .05], OAK[(i + (k > 0 ? 1 : 0)) % 3]); }
+        for (const y of [.12, .38]) { m.box([-k * .21, y, -.031], [.4, .035, .016], IRON); for (let i = 0; i < 4; i++) m.ball([-k * (.055 + i * .108), y, -.042], [.013, .013, .01], '#8b9196', true, 0); m.box([-k * .21, y, .031], [.4, .05, .016], OAK[1]); }
+      });
+      if (hits < 2) m.box([x, .27, z - .425], [.5, .05, .04], OAK[2]); // the bar across the inside
+      m.box([x, WALK - .005, z - .5], [1, .05, .15], STONE[3]); battlement(x, WALK + .02, z - .535);
+    } else {
+      for (const k of [-1, 1]) m.at([x + k * .5, WALK + .02, z - .535], [0, 0, 0], 1, () => m.box([-k * .06, .03, 0], [.12, .1, .1], STONE[1], [0, 0, k * .2]));
+      for (const [a, d, r, o] of [[-.3, -.62, .4, 0], [.27, -.56, -.5, 1], [-.36, .3, 1.2, 2], [.36, .12, 1.4, 0], [.1, -.7, .1, 1]]) m.box([x + a, .035, z + d], [.09, .025, .34], OAK[o], [0, r, .08]);
+      for (let i = 0; i < 9; i++) { const k = i % 2 ? 1 : -1; m.ball([x + k * (.33 + rnd(i, 1, 1) * .14), .04, z - .5 + rnd(i, 2, 2) * .8], [.05 + rnd(i, 3, 3) * .03, .04, .05], STONE[i % 4], false, 0); }
+    }
+  }
+  // A pennon on each side of the gate, so it can be picked out from above.
+  const pennons = (x, z) => { for (const k of [-1, 1]) m.rod([x + k * .5, WALK, z - .5], [x + k * .5, 1.16, z - .5], .012, '#5b3d24').ball([x + k * .5, 1.17, z - .5], [.02, .02, .02], '#dba93c', true).slab([[0, 0], [0, .17], [.27, .085]], .01, '#b03022', [x + k * .5, .97, z - .505]).slab([[0, .05], [0, .12], [.16, .085]], .014, '#e3c063', [x + k * .5, .97, z - .507]); };
+  // Against the outside, to one side of the square so that a man can stand at its foot.
+  function ladder(x, z) { const A = [.3, .01, -.8], B = [.3, .86, -.585], w = .075, at = (t, k) => [x + A[0] + k * w, A[1] + (B[1] - A[1]) * t, z + A[2] + (B[2] - A[2]) * t];
+    for (const k of [-1, 1]) m.rod(at(0, k), at(1, k), .017, '#a97c48'); for (let i = 1; i < 9; i++) m.rod(at(i / 9, -1), at(i / 9, 1), .011, '#c39a63'); }
+  return { rampart, tower, gate, ladder };
+}
+
+// The ram: a log with an iron head slung under a roof of planks and wet hides, on four wheels. It points toward +z, at the gate.
+export function ramModel(m, cloth) {
+  const P = '#8a6238', P2 = '#6f4c2c', HIDE = ['#8c7358', '#7a6148', '#997f62'];
+  for (const k of [-1, 1]) { m.box([k * .2, .13, 0], [.045, .05, .78], P2); for (const z of [-.3, 0, .3]) m.rod([k * .2, .14, z], [k * .185, .37, z], .018, P); m.box([k * .19, .37, 0], [.04, .035, .8], P2);
+    for (const z of [-.26, .26]) m.cyl([k * .255, .1, z], .1, .1, .04, P, [0, 0, Math.PI / 2], false, 16).cyl([k * .262, .1, z], .103, .103, .014, '#3c3a38', [0, 0, Math.PI / 2], true, 16).ball([k * .285, .1, z], [.018, .026, .026], '#3c3a38', true);
+    m.at([k * .125, .475, 0], [0, 0, k * -.72], 1, () => { for (let i = 0; i < 5; i++) m.box([0, 0, -.33 + i * .165], [.33, .022, .16], i % 2 ? P : P2); for (let i = 0; i < 3; i++) m.box([k * .005, .016, -.27 + i * .27], [.34, .014, .255], HIDE[(i + (k > 0 ? 1 : 0)) % 3]); }); }
+  for (const z of [-.26, .26]) m.rod([-.24, .1, z], [.24, .1, z], .018, P2);
+  m.rod([0, .585, -.42], [0, .585, .42], .022, P2);
+  for (const z of [-.24, .2]) for (const k of [-1, 1]) m.rod([k * .03, .56, z], [k * .05, .27, z], .007, '#cbb88e');
+  m.rod([0, .25, -.4], [0, .25, .42], .058, '#5b3d24', .062).rod([0, .25, .4], [0, .25, .47], .07, '#4b4a48', .06, true).ball([0, .25, .475], [.06, .06, .045], '#4b4a48', true); for (const z of [-.3, .12]) m.ring([0, .25, z], .062, .008, '#3c3a38', [0, 0, 0], true);
+  m.rod([0, .58, -.36], [0, .9, -.36], .01, P2).slab([[0, 0], [0, .13], [-.2, .065]], .008, cloth, [0, .76, -.364], [0, Math.PI / 2, 0]);
+}
