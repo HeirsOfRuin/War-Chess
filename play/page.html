@@ -84,7 +84,7 @@ select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (max-width: 1080px) { .dock { grid-template-columns: minmax(0, 1fr) auto; } .dock .unit { grid-column: 1 / -1; } }
 @media (max-width: 700px) {
   #top { grid-template-columns: 1fr 1fr; gap: 4px 14px; padding: 6px 12px; } #top .status { grid-column: 1 / -1; grid-row: 2; font-size: 17px; }
-  .dock { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 6px 10px; } .acts { overflow-x: auto; } .acts button { flex: 1 0 auto; padding-inline: 10px; }
+  .dock { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 6px 10px; } .acts { overflow-x: auto; } .acts button { flex: 1 0 auto; padding-inline: 10px; } .acts .choices { width: 100%; gap: 5px; } .acts .choice { flex: 1 1 auto; } .acts .choice span { width: 100%; justify-content: center; padding-inline: 5px; font-size: 15px; }
   .views .label { display: none; }
   .tools button { flex: 1 1 0; padding: 8px 2px; font-size: 15px; } #drawer { left: 10px; right: 10px; width: auto; max-height: min(66%, calc(100% - var(--dock, 80px) - 20px)); }
 }
@@ -159,7 +159,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
       <p>Take the enemy Commander, or break their army: an army that has lost 60% of its starting value routs. 100 plies without a capture is a draw.</p>
       <p><b>Hand to hand.</b> A piece taken in hand-to-hand fighting is removed. A foot piece with another foot piece of its own side beside it on its row is formed, and cavalry can't take it. Up to three foot side by side may step forward together as one move.</p>
       <p><b>Shooting.</b> An archer shoots an enemy in range along a straight line (row, column or diagonal) without moving; that is its whole turn. The first shot wounds (a red mark); a second shot removes the piece. The Commander can't be shot. Archers shoot over their own men. Woods block a shot, and an archer with an enemy beside it can't shoot. Each archer carries 3 arrows and refills by ending a move beside the Commander; scorpions have 3 bolts for the whole battle.</p>
-      <p><b>Terrain.</b> Woods: block shots; cavalry stop on entering. Marsh: no cavalry. Hill: +1 range. Pit: no cavalry.</p>
+      <p><b>Terrain.</b> Woods: block shots; cavalry stop on entering. Marsh: no cavalry. Hill: +1 range. Rocks: nobody enters and no shot passes. Mud: cavalry stop on entering, and a man in it is in no formation, shield wall or testudo, nor does he count toward his neighbour's. Pit: no cavalry. War wagons keep to open ground and fords.</p>
       <div id="rulesArmies" class="rules"></div>
       <p class="sub">Older rules, under More options. v0.2: one shot removes a piece, the Commander can be shot, and enemy cavalry that takes a piece and ends beside an English billman is struck down (set bills).</p>
       <p class="note">History notes: stakes before English archers belong to Agincourt (1415), so 14th-century England digs pits; pits at Crécy are from memory and not yet checked. The longbow outranging the Mongol bow is a game choice, not a claim. The Hakata Bay stone wall (built after the 1274 invasion) is from memory and not yet checked.</p>
@@ -189,7 +189,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   const nm = (side, i) => NAMES[AR()[side]][i];
   const LETS = () => AR().map((a) => LETA[a]);
   const FILES = 'abcdefghij';
-  const TNAME = ['', 'woods', 'marsh', 'hill', 'pit', 'wall', 'river', 'ford', 'ditch'], TKEY = TNAME;
+  const TNAME = ['', 'woods', 'marsh', 'hill', 'pit', 'wall', 'river', 'ford', 'ditch', 'rocks', 'mud'], TKEY = TNAME;
   const STRENGTH = [[1, 'Sergeant', 'Looks one move ahead'], [2, 'Captain', 'Looks two moves ahead; the test bot'], [3, 'Marshal', 'Looks three ahead; slower']];
   const INFO = {
     [T.C]: ['1 square, any direction', 'The same'],
@@ -370,10 +370,12 @@ onmessage = (ev) => {
   function startGround() {
     g.phase = 'ground'; g.t = Array.from(SETUP.mapTerrain(rules())); g.tstep = 0; save(); groundBots();
   }
+  // The computer's second tile in the middle is rocks, mud or one of the old kinds, a third of the time each.
+  const newKind = (i) => i < 2 || i > 3 ? 0 : [0, TER.ROCK, TER.MUD][Math.floor(rng(300 + i)() * 3)];
   function groundBots() {
     const steps = SETUP.terrainSteps(rules());
     while (g.tstep < steps.length && steps[g.tstep].side !== g.player) {
-      const t = Int8Array.from(g.t); SETUP.terrainPick(t, steps[g.tstep].side, rng(100 + g.tstep), steps[g.tstep].zone, AR()[steps[g.tstep].side]); g.t = Array.from(t); g.tstep++;
+      const t = Int8Array.from(g.t); SETUP.terrainPick(t, steps[g.tstep].side, rng(100 + g.tstep), steps[g.tstep].zone, AR()[steps[g.tstep].side], newKind(g.tstep)); g.t = Array.from(t); g.tstep++;
     }
     if (g.tstep >= steps.length) { g.phase = 'array'; const r = rng(200); g.eform = Math.floor(r() * 2); g.emirror = r() < 0.5; }
     save(); render();
@@ -381,7 +383,7 @@ onmessage = (ev) => {
   // The computer lays whatever tiles of yours are left.
   function layRest() {
     const steps = SETUP.terrainSteps(rules()), t = Int8Array.from(g.t), r = rng(400);
-    for (; g.tstep < steps.length; g.tstep++) SETUP.terrainPick(t, steps[g.tstep].side, r, steps[g.tstep].zone, AR()[steps[g.tstep].side]);
+    for (; g.tstep < steps.length; g.tstep++) SETUP.terrainPick(t, steps[g.tstep].side, r, steps[g.tstep].zone, AR()[steps[g.tstep].side], newKind(g.tstep));
     g.t = Array.from(t); groundBots();
   }
   function begin() {
@@ -674,7 +676,7 @@ onmessage = (ev) => {
   }
   function unitHtml() {
     if (g.phase === 'ground') { const steps = SETUP.terrainSteps(rules()), st = steps[g.tstep], n = steps.slice(g.tstep).filter((x) => x.side === g.player).length;
-      return `<div class="unit plain"><span><b>${word(n, 'tile')} left. Tap a marked square${st && st.zone === 'own' ? ' in your own half' : ''}.</b> ${{ [TER.WOODS]: 'Woods block shots and stop cavalry.', [TER.MARSH]: 'Marsh keeps cavalry out.', [TER.HILL]: 'A hill adds 1 to an archer\'s range.' }[g.kind]}</span></div>`; }
+      return `<div class="unit plain"><span><b>${word(n, 'tile')} left. Tap a marked square${st && st.zone === 'own' ? ' in your own half' : ''}.</b> ${{ [TER.WOODS]: 'Woods block shots and stop cavalry.', [TER.MARSH]: 'Marsh keeps cavalry out.', [TER.HILL]: 'A hill adds 1 to an archer\'s range.', [TER.ROCK]: 'Nobody enters rocks and no shot passes them.', [TER.MUD]: 'Mud stops cavalry, and breaks the formation of men standing in it.' }[g.kind]}</span></div>`; }
     if (g.phase === 'array') { const f = SETUP.FORMATIONS[AR()[g.player]][g.form]; return `<div class="unit plain"><span><b>${esc(f.name)}.</b> ${esc(f.note)}</span></div>`; }
     const p = ui.sel >= 0 ? s.b[ui.sel] : 0;
     if (p) return `<button class="unit" id="unitMore" data-open="unit" aria-label="More about ${R.NAME[typeOf(p)]}">${badgeSvg(p)}<span><b>${R.NAME[typeOf(p)]} ${name(ui.sel)}</b>${s.w[ui.sel] ? ', wounded' : ''}${arrows(p) ? ', ' + arrows(p).toLowerCase() : ''} <u>More</u><br>Moves: ${moveText(p)}. Attacks: ${attackText(p)}.</span></button>`;
@@ -688,7 +690,7 @@ onmessage = (ev) => {
     const h = actsNow(); myActs = g.phase === 'play' && !ui.mode ? h : g.phase === 'play' ? myActs : ''; return h;
   }
   function actsNow() {
-    if (g.phase === 'ground') return `<div class="choices">${[TER.WOODS, TER.MARSH, TER.HILL].map((k) => radio('kind', k, g.kind, TNAME[k][0].toUpperCase() + TNAME[k].slice(1))).join('')}</div>`;
+    if (g.phase === 'ground') return `<div class="choices">${[TER.WOODS, TER.MARSH, TER.HILL, TER.ROCK, TER.MUD].map((k) => radio('kind', k, g.kind, TNAME[k][0].toUpperCase() + TNAME[k].slice(1))).join('')}</div>`;
     if (g.phase === 'array') return `<div class="choices">${SETUP.FORMATIONS[AR()[g.player]].map((f, i) => radio('form', i, g.form, i ? 'Second' : 'First')).join('')}</div><button id="mirror">Mirror</button>`;
     let c = ''; if (g.phase !== 'play' || s.side !== g.player || thinking) return c; const ms = legal(), me = AR()[g.player];
     if (ui.mode === 'how') return '<button id="strike">Strike and stay</button><button id="movein">Take and move in</button><button id="cancel">Cancel</button>';

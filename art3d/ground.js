@@ -1,7 +1,7 @@
 // The board: one carved surface. Every kind of ground is a shape in the same land, so a river cuts it, a hill
 // rises from it and squares read by a shallow groove. Props (trees, reeds, stones, stakes) are models on top.
 import { THREE, Model } from './kit.js';
-export const TER = { NONE: 0, WOODS: 1, MARSH: 2, HILL: 3, PIT: 4, WALL: 5, RIVER: 6, FORD: 7, DITCH: 8 };
+export const TER = { NONE: 0, WOODS: 1, MARSH: 2, HILL: 3, PIT: 4, WALL: 5, RIVER: 6, FORD: 7, DITCH: 8, ROCK: 9, MUD: 10 };
 const N = 16, W = 10;
 const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
 const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g); return (hash(i, j) * (1 - u) + hash(i + 1, j) * u) * (1 - v) + (hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u) * v; };
@@ -26,6 +26,8 @@ export function makeGround(t) {
     const ford = inside(u, v, [TER.FORD]); if (ford) h += .185 * smooth(0, .2, ford);
     const ditch = inside(u, v, [TER.DITCH]); if (ditch) h -= .24 * smooth(.01, .13, ditch + wob * .3);
     const marsh = inside(u, v, [TER.MARSH]); if (marsh) h -= (.05 + .05 * noise(u * 5, v * 5)) * smooth(0, .2, marsh);
+    const mud = inside(u, v, [TER.MUD]); if (mud) h -= (.045 + .05 * (noise(u * 6, v * 9) - .3)) * smooth(0, .12, mud);
+    const rock = inside(u, v, [TER.ROCK]); if (rock) h += .07 * smooth(0, .2, rock);
     const pit = inside(u, v, [TER.PIT]); if (pit) { const d = Math.hypot((u % 1) - .5, (v % 1) - .5) + wob * .4; h -= .36 * (1 - smooth(.27, .37, d)); h += .05 * smooth(.3, .38, d) * (1 - smooth(.4, .48, d)); }
     return h;
   }
@@ -40,6 +42,8 @@ export function makeGround(t) {
     if (water || k === TER.FORD) C.lerp(D.set(k === TER.FORD ? '#d8c48c' : '#7c7352'), smooth(0, .16, inside(u, v, [TER.RIVER, TER.FORD])));
     if (k === TER.DITCH) C.lerp(D.set('#5b432b'), smooth(0, .07, inside(u, v, [TER.DITCH])) * .9);
     if (k === TER.MARSH) C.lerp(D.set('#4a5433'), .9 * smooth(0, .15, inside(u, v, [TER.MARSH])));
+    if (k === TER.MUD) C.lerp(D.set(nn > .5 ? '#6b4d30' : '#543a22'), .95 * smooth(0, .1, inside(u, v, [TER.MUD]) + (nn - .5) * .06));
+    if (k === TER.ROCK) C.lerp(D.set('#857d6c'), .7 * smooth(0, .2, inside(u, v, [TER.ROCK])));
     if (k === TER.WOODS) C.lerp(D.set('#5f6b36'), .55 * smooth(0, .25, inside(u, v, [TER.WOODS])));
     if (k === TER.PIT) C.lerp(D.set('#5b432b'), 1 - smooth(.34, .47, Math.hypot(u % 1 - .5, v % 1 - .5)));
     if (k === TER.WALL) C.lerp(D.set('#a4946c'), .4);
@@ -63,6 +67,11 @@ export function makeGround(t) {
     if (k === TER.HILL) { for (let i = 0; i < 3; i++) { const [a, b] = [[-.44, .36], [.43, -.4], [.4, .43]][i]; stone(x + a, H(a, b), z + b, .035 + rnd(r, c, i) * .035, rnd(r, c, i + 2)); } }
     if (k === TER.MARSH) { water.push([x, z, .44, -.035, 1]); for (let i = 0; i < 9; i++) { const [a, b] = put(i, .2 + rnd(r, c, i) * .23); for (let j = 0; j < 5; j++) { const s = .14 + rnd(r, c, i + j) * .17, l = (rnd(r, c, i * 5 + j) - .5) * .1; m.rod([x + a + l * .3, -.09, z + b], [x + a + l + j * .008, s, z + b + l], .009, j % 2 ? '#6f8240' : '#93984e', .003, false, 4); if (j === 2 && i % 2) m.cyl([x + a + l, s, z + b + l], .015, .015, .07, '#6b4326', [0, 0, 0], false, 6); } }
       for (let i = 0; i < 4; i++) { const [a, b] = put(i + 11, .14 + i * .06); m.cyl([x + a, -.024, z + b], .045, .045, .008, '#5f8a4a', [0, 0, 0], false, 8); } }
+    if (k === TER.MUD) { for (const [a, b, s] of [[-.2, -.17, .13], [.22, .12, .15], [-.17, .27, .09]]) water.push([x + a, z + b, s, H(a, b) + .012, 1]);
+      for (let i = 0; i < 5; i++) { const [a, b] = put(i, .3 + rnd(r, c, i) * .12); m.ball([x + a, H(a, b), z + b], [.05, .022, .035], '#7d5c3a', false, 0); } }
+    if (k === TER.ROCK) { const crag = (a, b, w, h, k2, col) => m.at([x + a, H(a, b) - .03, z + b], [0, k2 * 6, 0], 1, () => { m.ball([0, h * .42, 0], [w, h * .6, w * .85], col, false, 0).ball([w * .32, h * .22, w * .3], [w * .62, h * .36, w * .6], '#8f887a', false, 0); });
+      const q = rnd(r, c, 1); crag(-.05, -.14, .3, .62, q, '#a29a88'); crag(.24, .17, .2, .36, q + .3, '#968e7d'); crag(-.27, .2, .18, .3, q + .6, '#aba392');
+      for (let i = 0; i < 6; i++) { const [a, b] = put(i, .41); stone(x + a, H(a, b), z + b, .035 + rnd(r, c, i) * .035, rnd(r, c, i + 6)); } }
     if (k === TER.PIT) { for (let i = 0; i < 7; i++) { const a = i / 7 * 6.28; const R = i ? .16 : 0; stake(x + Math.cos(a) * R, -.36, z + Math.sin(a) * R, .12 * Math.sin(a), .5, .24 + (i % 3) * .04); } }
     if (k === TER.WALL) { for (let y = 0; y < 5; y++) { let a = -.49 + (y % 2) * .05; while (a < .47) { const w = Math.min(.1 + rnd(y, a * 9, c) * .1, .5 - a), d = .3 - y * .026; if (w > .03) m.box([x + a + w / 2, .055 + y * .098, z + (rnd(y, c, a * 7) - .5) * .02], [w - .012, .09, d], ['#a79f8d', '#958d7c', '#b8ae97', '#898273'][Math.floor(rnd(y, a * 11, r) * 4)], [0, (rnd(a * 3, y, 2) - .5) * .06, 0]); a += w; } }
       for (let i = 0; i < 6; i++) m.box([x - .41 + i * .164, .53, z], [.15, .05, .27], i % 2 ? '#beb49c' : '#a9a08c', [0, (rnd(i, c, 3) - .5) * .1, 0]); }
@@ -72,7 +81,7 @@ export function makeGround(t) {
     if (k === TER.NONE) for (let i = 0; i < 3; i++) if (rnd(r, c, i) > .3) { const a = (rnd(r, c, i + 2) - .5) * .86, b = (rnd(r, c, i + 4) - .5) * .86; if (Math.hypot(a, b) < .36) continue; for (let j = 0; j < 4; j++) m.cone([x + a + j * .014, H(a, b) + .03, z + b + (j % 2) * .014], .008, .075, j % 2 ? '#7d8a45' : '#a5a65b', [(j - 1.5) * .18, 0, (j - 1.5) * .2], false, 3); }
   }
   if (t.some((k) => k === TER.RIVER)) for (let r = 0; r < W; r++) for (let c = 0; c < W; c++) if ([TER.RIVER, TER.FORD].includes(at(r, c))) water.push([X(c), Z(r), .5, -.085]);
-  return { geometry: g, props: m, water, height: (r, c) => ({ [TER.HILL]: .3, [TER.FORD]: -.07, [TER.MARSH]: -.02, [TER.DITCH]: -.225, [TER.PIT]: .05 }[at(r, c)] ?? .006), };
+  return { geometry: g, props: m, water, height: (r, c) => ({ [TER.HILL]: .3, [TER.FORD]: -.07, [TER.MARSH]: -.02, [TER.DITCH]: -.225, [TER.MUD]: -.035, [TER.PIT]: .05 }[at(r, c)] ?? .006), };
 }
 
 // The table edge: walnut rails with a brass line, brass corners, files and ranks cut in.

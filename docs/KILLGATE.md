@@ -1168,3 +1168,20 @@ Replayed 99 of 99 moves. England routed after 84 plies, 15 left of 42 against 37
 2. **The computer defends badly.** England had a shot open on 39 turns and took 7. It sent its billmen across its own ditch from ply 10, and
    the army value it had on the hill (11 at ply 29) did not hold them: the bot counts a lead on the hill only up to 8 points, so past
    that a man may leave for nothing. Round 44 tests a stronger pull.
+
+### Round 42: mud, rocks and a village (2026-12-26)
+Depth 2, V04 without the testudo, 80 games a cell, same seeds. Mud and rocks: each side's second middle tile is one. First army's wins - second's:
+
+| | Open field | Mud | Rocks | Village and carts |
+|---|---|---|---|---|
+| England v Vikings | 51-48 | 63-34 | 66-33 | 71-26 |
+| Mongols v Vikings | 31-68 | 25-71 | 25-73 | 19-73 |
+| Mongols v Rome | 44-56 | 39-60 | 35-65 | 21-79 |
+| Carthage v Hussites | 51-49 | 44-56 | 43-57 | 63-31 |
+| Samurai v Rome | 56-41 | 63-38 | 54-45 | 36-64 |
+
+Each ±9 to 11; most draws 9% ±6 (Mongols v Vikings, village).
+1. **Mud and rocks pass:** no pairing moves by more than the error between two cells (about 15). They go on the page.
+2. **The village is fought over, not sat in:** houses held 27% to 49% of the turns, draws 0% to 9%. But three pairings move by 20 points or more,
+   and it is the Mongols' worst ground. Off until that is mended.
+3. **Mud does not help the Mongols,** which was the hope.

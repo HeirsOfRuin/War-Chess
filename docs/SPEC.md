@@ -83,6 +83,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-26 | The river's fords are widened, and there are two rivers to choose from: two fords 2 squares wide, or one in the centre 3 wide on each bank. The first river (two fords 1 wide) leaves the page. Both are being measured (round 43); if one is plainly better the other goes | "turning the river into 2 Ford's 2 tiles wide or 1 center one that is 3 tiles wide is more useful as a map. It encourages more melee troops getting involved rather than acting as shields for the ranged units" |
 | 2026-12-26 | One river: the wide ford in the centre. The two-ford one leaves the page (round 43: 29% ±6 draws against 2% ±2, 200 games each) | "Yes, keep only the wide ford" |
 | 2026-12-26 | The game is called Campus Martius, Rome's Field of Mars, where the army mustered (from memory, unchecked). The repository, file names and saved games keep the old name so nothing breaks | "Yes, put Campus Martius on the page" |
+| 2026-12-26 | Rocks and mud passed (round 42) and can be placed; the computer uses them for a third of its second tiles each. The village and carts stay off: they swing three pairings in five | "Go ahead, I like it" (to adding only the kinds that pass) |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 
