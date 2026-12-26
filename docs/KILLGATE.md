@@ -1252,3 +1252,20 @@ Same seeds and size as round 45 (80 games a cell, ±8 to 11; averages ±4 to 5).
 
 Two squares along rows and columns keeps the balance of the leap and is recommended. Widest pairings: England v samurai and Rome v Vikings, 63%.
 Made standard on the author's word ("Go ahead"), page version 7; battles in progress keep the knight's move.
+
+### Round 48: the siege, first look (2026-12-26)
+Depth 2, V04, map `siege`, attacker +40%, 160 plies, 80 games a row. The defender's wins:
+
+| Defender v attacker | Holds | Attacker got in | Gate fell |
+|---|---|---|---|
+| ROM v CAR | 91% ±6 | 100% | 95% |
+| HUS v ENG | 81% ±9 | 100% | 54% |
+| VIK v ENG | 78% ±9 | 99% | 98% |
+| ENG v VIK | 61% ±11 | 98% | 95% |
+| JPN v MON | 21% ±9 | 96% | 93% |
+| CAR v ROM | 14% ±8 | 100% | 71% |
+| MON v JPN | 1% ±2 | 100% | 100% |
+
+The mean is 50%, inside the 40 to 60% gate; the spread fails it (none may pass 70%). The bot does storm the wall. The Mongols have 4 men
+who can stand on it and Carthage 11, against 14 to 16 for the others, so townsmen (`garrison`: the defender's own 1-point foot, up to 14
+wall men) are tried next, over all 42 pairings.

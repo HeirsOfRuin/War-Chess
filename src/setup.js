@@ -160,6 +160,13 @@ function ownPick(t, side, rng, army) {
 const GATE_FILE = 4;
 // The attacker's ram starts in front of his line, on the gate's file. It is no part of the army's count or value.
 function placeRam(board) { board[sq(6, GATE_FILE)] = R.T.RM + R.SIDE; }
+// Townsmen: a defender with too few foot to man the wall (the Mongols have 4, Carthage 11, everyone else 14 to 16) gets
+// more of its own 1-point foot, on the free squares nearest the wall, until it has `men`.
+const TOWNSMEN = { ENG: T.BM, MON: T.LI, JPN: T.GN, VIK: T.VB, ROM: T.AX, CAR: T.GA, HUS: T.FL };
+function garrison(board, army, men) {
+  let have = 0; for (let q = 0; q < 30; q++) if (board[q] && !R.CAVALRY.has(R.typeOf(board[q])) && ![T.C, T.EL, T.WW, T.SC].includes(R.typeOf(board[q]))) have++;
+  for (const r of [2, 1, 0]) for (const c of [4, 5, 3, 6, 2, 7, 1, 8, 0, 9]) if (have < men && !board[sq(r, c)]) { board[sq(r, c)] = TOWNSMEN[army]; have++; }
+}
 const MAPS = {
   open: { name: 'Open field', note: 'Each side places 2 tiles in the middle.' },
   river: { name: 'River, two fords', test: true, note: 'Two fords 2 squares wide; off the page since round 43, it stalls.' },
@@ -205,4 +212,4 @@ function placeTerrain(t, rng, rules) {
   terrainSteps(rules).forEach((st, i) => { const k = (rules && rules.tiles) || '', f = !k || i < 2 || i > 3 ? 0 : k === 'rock' ? TER.ROCK : k === 'mud' ? TER.MUD : rng() < 0.5 ? TER.ROCK : TER.MUD; terrainPick(t, st.side, rng, st.zone, armies[st.side], f); });
 }
 
-module.exports = { placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
+module.exports = { garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
