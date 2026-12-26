@@ -32,25 +32,71 @@ h2 { font: 700 21px/1.2 var(--font-display); margin: 0; }
 h3 { font: 500 17px/1.2 var(--font-display); margin: 0; }
 p { margin: 0; }
 .sub { color: var(--ink-soft); font-size: 15px; }
-.field { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 22px; align-items: start; }
-@media (max-width: 860px) { .field { grid-template-columns: minmax(0, 1fr); } }
-.boardbox { position: relative; width: 100%; max-width: min(100%, 82vh); justify-self: center; }
-#board { width: 100%; aspect-ratio: 1; display: block; border-radius: 4px; box-shadow: 0 1px 0 var(--rule), 0 14px 34px rgba(40, 25, 10, .22); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+[hidden] { display: none !important; }
+/* The muster: one short page. */
+#muster { max-width: 760px; }
+/* The battle: the board fills the window; everything else is a bar or a drawer. */
+#stage { position: fixed; inset: 0; height: 100dvh; display: grid; grid-template: "top" auto "board" minmax(0, 1fr) "dock" auto / minmax(0, 1fr); background: var(--ground);
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+.boardbox { grid-area: board; position: relative; min-height: 0; background: #cdbd9d; }
+#board, #board3 { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#board { padding: 6px; touch-action: manipulation; }
 #board [data-q] { cursor: pointer; }
-#board[hidden], #board3[hidden], #viewbar[hidden] { display: none; }
-#board3 { width: 100%; aspect-ratio: 1 / .9; display: block; border-radius: 6px; background: #cdbd9d; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .cap3 { position: absolute; left: 8px; top: 8px; max-width: calc(100% - 16px); padding: 4px 10px; border-radius: 6px; background: rgba(34, 24, 14, .86); color: #f6ecd2; font-size: 16px; line-height: 1.35; pointer-events: none; }
-.cap3[hidden] { display: none; }
 .cap3.hot { background: #a02818; color: #fff; }
-.viewbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
-.viewbar .set { display: flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--panel); }
-.viewbar button { border: 0; border-radius: 0; padding: 8px 13px; }
-.viewbar button + button { border-left: 1px solid var(--rule); }
-.viewbar button[aria-pressed="true"] { background: var(--btn); color: var(--btn-ink); }
-.viewbar button:focus-visible { outline-offset: -3px; }
-.viewbar p { font-size: 14px; color: var(--ink-soft); }
+#top { grid-area: top; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: 4px 20px; align-items: center; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--rule); }
+#top .status { text-align: center; }
+#top .status small { display: block; font: 14px/1.25 var(--font-body); color: var(--ink-soft); }
+.dock { grid-area: dock; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 16px; align-items: center; padding: 8px 14px; background: var(--panel); border-top: 1px solid var(--rule); }
+.unit { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center; height: 62px; width: 100%; padding: 0 6px; border: 0; text-align: left; font-size: 15px; line-height: 1.25; }
+.unit.plain { grid-template-columns: minmax(0, 1fr); }
+.unit svg { width: 44px; height: 44px; }
+.unit span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.unit b { font-family: var(--font-display); }
+.unit u { color: var(--ink-soft); text-underline-offset: 2px; }
+.acts, .tools { display: flex; gap: 8px; align-items: center; }
+.acts { min-height: 44px; }
+.acts .choices { flex-wrap: nowrap; }
+.tools button { border-color: var(--rule); padding: 8px 12px; }
+.tools button[aria-expanded="true"] { background: var(--btn); color: var(--btn-ink); }
+#drawer { position: absolute; z-index: 5; right: calc(10px + env(safe-area-inset-right, 0px)); bottom: calc(var(--dock, 80px) + 10px); width: min(400px, calc(100% - 20px)); max-height: calc(100% - var(--dock, 80px) - var(--top, 60px) - 20px); display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 10px 34px rgba(30, 18, 8, .35); }
+#drawer.wide { width: min(780px, calc(100% - 20px)); }
+#drawer > header { flex-wrap: nowrap; align-items: center; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--rule); }
+#drawerBody { overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px 16px; display: grid; gap: 14px; align-content: start; }
+.men { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 12px; font-size: 15px; }
+.men span { display: flex; align-items: center; gap: 6px; } .men svg { width: 26px; height: 26px; flex: none; } .men .gone { opacity: .45; }
+.set { display: flex; width: fit-content; max-width: 100%; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--ground); }
+.set button { border: 0; border-radius: 0; padding: 8px 13px; }
+.set button + button { border-left: 1px solid var(--rule); }
+.set button[aria-pressed="true"] { background: var(--btn); color: var(--btn-ink); }
+.set button:focus-visible { outline-offset: -3px; }
+.flags { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 8px; }
+@media (min-width: 700px) { .flags { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+.flags .choice span { width: 100%; min-height: 78px; flex-direction: column; justify-content: center; gap: 4px; padding: 6px 4px; font-size: 15px; line-height: 1.1; text-align: center; }
+.flags .choice svg { width: 38px; height: 38px; }
+.views { display: flex; flex-wrap: wrap; gap: 12px 16px; }
+.opts { display: grid; gap: 8px; }
+.opts label { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; align-items: center; font-size: 16px; }
+.opts label.changed { font-weight: 700; }
+select { font: 16px/1.2 var(--font-body); width: 100%; min-height: 44px; padding: 8px 10px; color: var(--ink); background: var(--ground); border: 1px solid var(--rule); border-radius: 6px; }
+select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.go { display: flex; flex-wrap: wrap; gap: 8px; } .go button { flex: 1 1 200px; min-height: 52px; }
+@media (max-width: 1080px) { .dock { grid-template-columns: minmax(0, 1fr) auto; } .dock .unit { grid-column: 1 / -1; } }
+@media (max-width: 700px) {
+  #top { grid-template-columns: 1fr 1fr; gap: 4px 14px; padding: 6px 12px; } #top .status { grid-column: 1 / -1; grid-row: 2; font-size: 17px; }
+  .dock { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 6px 10px; } .acts { overflow-x: auto; } .acts button { flex: 1 0 auto; padding-inline: 10px; }
+  .views .label { display: none; }
+  .tools button { flex: 1 1 0; padding: 8px 2px; font-size: 15px; } #drawer { left: 10px; right: 10px; width: auto; max-height: min(66%, calc(100% - var(--dock, 80px) - 20px)); }
+}
+@media (max-height: 520px) and (orientation: landscape) { /* a phone on its side: the bars stand beside the board */
+  #stage { grid-template: "board top" auto "board dock" minmax(0, 1fr) / minmax(0, 1fr) 270px; }
+  #top { grid-template-columns: 1fr 1fr; gap: 2px 12px; padding: 6px 10px; border: 0; } #top .status { grid-column: 1 / -1; grid-row: 2; font-size: 16px; }
+  .dock { grid-template-columns: minmax(0, 1fr); align-content: end; border: 0; padding: 4px 10px 8px; overflow-y: auto; } .acts, .tools { flex-wrap: wrap; } .acts button { flex: 1 1 auto; padding-inline: 8px; font-size: 15px; } .tools button { flex: 1 1 30%; padding: 6px 2px; font-size: 14px; }
+  #drawer { left: 10px; right: auto; width: min(380px, calc(100% - 290px)); bottom: 10px; max-height: calc(100% - 20px); }
+}
 .panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 18px; display: grid; gap: 16px; }
 .status { font: 500 19px/1.3 var(--font-display); }
+#top .status.hot { color: var(--verm); }
 .status.ENG { color: var(--eng); } .status.MON { color: var(--mon); } .status.JPN { color: var(--ink); }
 .thinking::after { content: ''; display: inline-block; width: 1.2em; text-align: left; animation: dots 1.2s steps(4) infinite; }
 @keyframes dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
@@ -70,23 +116,17 @@ button:disabled { opacity: .45; cursor: default; }
 button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 button.on { background: var(--mon); border-color: var(--mon); color: #fff; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.forms { display: grid; gap: 10px; }
-.form { text-align: left; display: grid; gap: 2px; padding: 12px 14px; }
-.form b { font-family: var(--font-display); font-size: 17px; }
-.form small { font-size: 14px; color: var(--ink-soft); }
-.form.sel { box-shadow: inset 0 0 0 2px var(--ink); }
 .armies { display: grid; gap: 10px; }
 .army { display: grid; gap: 4px; }
 .army .top { display: flex; justify-content: space-between; font-size: 15px; }
+.army .top { gap: 6px; white-space: nowrap; }
+.army .top b { overflow: hidden; text-overflow: ellipsis; }
 .army .top b { font-family: var(--font-display); }
 .bar { position: relative; height: 12px; border-radius: 6px; background: var(--ground-2); border: 1px solid var(--rule); overflow: hidden; }
 .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; }
 .bar em { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); box-shadow: 0 0 0 1.5px var(--panel); }
 .doctrine { font-size: 15px; color: var(--ink-soft); }
-.unitcard { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; padding: 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--ground); }
-.unitcard svg { width: 56px; height: 56px; }
-.unitcard p { font-size: 15px; }
-.log { max-height: 220px; overflow-y: auto; font-size: 15px; border-top: 1px solid var(--rule); padding-top: 8px; display: grid; gap: 2px; }
+.log { font-size: 15px; display: grid; gap: 2px; }
 .log div { display: grid; grid-template-columns: 2.4em 1fr; }
 .log span:first-child { color: var(--ink-soft); }
 .log .ENG { color: var(--eng); } .log .MON { color: var(--mon); } .log .JPN { color: var(--ink); }
@@ -109,27 +149,29 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
 <g id="pieceDefs"><!--DEFS--></g>
 </svg>
 
-<div class="wrap">
-  <header>
-    <h1>War Chess</h1>
-    <p class="sub">Playtest: England, the Mongols, the samurai, the Vikings, Rome, Carthage and the Hussites. Tell me what feels wrong.</p>
-  </header>
-  <div class="field">
-    <div class="boardbox"><canvas id="board3" hidden aria-label="The battlefield in 3D"></canvas><div class="cap3" id="cap3" aria-live="polite" hidden></div><svg id="board" viewBox="0 0 1000 1000" role="img" aria-label="The battlefield"></svg><div class="viewbar" id="viewbar" hidden></div></div>
-    <div class="panel" id="panel"></div>
-  </div>
-  <details>
+<div id="app">
+<div class="wrap" id="muster">
+  <header><h1>War Chess</h1></header>
+  <div class="panel" id="setup"></div>
+  <details id="rulesHome">
     <summary>Rules</summary>
-    <div class="rules">
-      <p>Capture the enemy Commander, or break their army: an army that has lost 60% of its starting value routs. A shot that hits the Commander counts as a capture. No capture for 100 plies is a draw.</p>
-      <p><b>Shooting.</b> An archer captures an enemy in range along a straight, clear line (row, column or diagonal) without moving; that is its whole turn. Woods block a shot. An archer with an enemy beside it can't shoot. A hill adds 1 to range.</p>
+    <div class="rules" id="rulesText">
+      <p>Take the enemy Commander, or break their army: an army that has lost 60% of its starting value routs. 100 plies without a capture is a draw.</p>
+      <p><b>Hand to hand.</b> A piece taken in hand-to-hand fighting is removed. A foot piece with another foot piece of its own side beside it on its row is formed, and cavalry can't take it. Up to three foot side by side may step forward together as one move.</p>
+      <p><b>Shooting.</b> An archer shoots an enemy in range along a straight line (row, column or diagonal) without moving; that is its whole turn. The first shot wounds (a red mark); a second shot removes the piece. The Commander can't be shot. Archers shoot over their own men. Woods block a shot, and an archer with an enemy beside it can't shoot. Each archer carries 3 arrows and refills by ending a move beside the Commander; scorpions have 3 bolts for the whole battle.</p>
       <p><b>Terrain.</b> Woods: block shots; cavalry stop on entering. Marsh: no cavalry. Hill: +1 range. Pit: no cavalry.</p>
       <div id="rulesArmies" class="rules"></div>
-      <p><b>v0.3, hand to hand decides.</b> A shot wounds (a red mark); a wounded piece shot again, or taken in any capture, is removed. The Commander can't be shot. A foot piece with another foot piece of its own side beside it on its row can't be taken by cavalry; this replaces set bills. Under test: a Commander with its own foot beside it on its row counts as formed too.</p>
-      <p><b>Set bills (v0.2).</b> Enemy cavalry that takes a piece and ends its move beside an English billman (or, if chosen, a man-at-arms) is struck down. The capture still stands.</p>
+      <p class="sub">Older rules, under More options. v0.2: one shot removes a piece, the Commander can be shot, and enemy cavalry that takes a piece and ends beside an English billman is struck down (set bills).</p>
       <p class="note">History notes: stakes before English archers belong to Agincourt (1415), so 14th-century England digs pits; pits at Crécy are from memory and not yet checked. The longbow outranging the Mongol bow is a game choice, not a claim. The Hakata Bay stone wall (built after the 1274 invasion) is from memory and not yet checked.</p>
     </div>
   </details>
+</div>
+<div id="stage" hidden>
+  <div id="top"></div>
+  <div class="boardbox"><canvas id="board3" hidden aria-label="The battlefield in 3D"></canvas><div class="cap3" id="cap3" aria-live="polite" hidden></div><svg id="board" viewBox="0 0 1000 1000" role="img" aria-label="The battlefield"></svg></div>
+  <div class="dock" id="dock"><div id="unit"></div><div class="acts" id="acts"></div><div class="tools" id="tools"></div></div>
+  <section id="drawer" role="dialog" aria-labelledby="drawerTitle" hidden><header><h2 id="drawerTitle"></h2><button id="close">Close</button></header><div id="drawerBody"></div></section>
+</div>
 </div>
 
 <script>
@@ -151,10 +193,10 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   const STRENGTH = [[1, 'Sergeant', 'Looks one move ahead'], [2, 'Captain', 'Looks two moves ahead; the test bot'], [3, 'Marshal', 'Looks three ahead; slower']];
   const INFO = {
     [T.C]: ['1 square, any direction', 'The same'],
-    [T.LB]: ['1 square along a row or column, to an empty square', 'Shoot up to 3'],
+    [T.LB]: ['1 square along a row or column, to an empty square', 'Shoot up to 4'],
     [T.MA]: ['1 square, any direction', 'The same'],
     [T.HK]: ["A knight's move", 'The same'],
-    [T.BM]: ['1 forward', '1 diagonally forward'],
+    [T.BM]: ['1 square along a row or column, to an empty square', '1 diagonally forward'],
     [T.KS]: ['Up to 4 in a straight line', 'The same'],
     [T.HA]: ['Up to 3 in a straight line, to empty squares', 'Shoot up to 2, then may step 1 square'],
     [T.HL]: ['Up to 2 in a straight line, to empty squares', 'Charge: 2 or 3 in a straight line through empty squares, taking at the end. It can\'t take a piece right beside it'],
@@ -200,24 +242,24 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
     ['Carthage, Hannibal\'s army, 218–201 BC', [T.C, T.EL, T.NU, T.AF, T.SL, T.GA], '<b>Envelopment.</b> An enemy between two of your pieces, on opposite sides of it (row, column or diagonal), has no formation and no shield wall, so your horse can take it. The attacker counts as one of the two. <b>Elephants.</b> Cavalry can\'t take one. They can\'t enter marsh, pits or the ditch, and they stop in woods. A shot that wounds one panics it: it runs up to 3 squares straight back toward its own edge, removing anyone in its way, friend or enemy. It stops short of a Commander or another elephant. Leave a lane behind it.'],
     ['The Hussites, about 1420–1434', [T.C, T.WW, T.FL, T.XB, T.HH], '<b>War wagons.</b> Arrows, stones and pila can\'t hurt a wagon; only a scorpion\'s bolt can. A wagon with another wagon beside it on its row or column is chained: cavalry can\'t take it, but foot and elephants can. Two or three wagons side by side may roll forward together as one move (Advance a line). <b>The strike.</b> A flailman next to a wagon may take an enemy on any of the eight squares round him and stay where he is. <b>Volley.</b> A crossbowman may shoot a man in a shield wall if a second crossbowman could shoot the same man.'],
   ];
-  document.getElementById('rulesArmies').innerHTML = RULE_ARMIES.map(([title, types, doc]) =>
-    `<div class="scroll"><table><thead><tr><th>${title}</th><th>Moves</th><th>Attacks</th><th>Value</th></tr></thead><tbody>${types.map((ty) =>
-      `<tr><td>${R.NAME[ty]}</td><td>${INFO[ty][0]}</td><td>${INFO[ty][1]}</td><td>${R.VALUE[ty] || '—'}</td></tr>`).join('')}</tbody></table></div><p>${doc}</p>`).join('');
+  document.getElementById('rulesArmies').innerHTML = RULE_ARMIES.map(([title, types, doc], i) =>
+    `<div class="rules" data-army="${ARMIES[i]}"><div class="scroll"><table><thead><tr><th>${title}</th><th>Moves</th><th>Attacks</th><th>Value</th></tr></thead><tbody>${types.map((ty) =>
+      `<tr><td>${R.NAME[ty]}</td><td>${INFO[ty][0]}</td><td>${INFO[ty][1]}</td><td>${R.VALUE[ty] || '—'}</td></tr>`).join('')}</tbody></table></div><p>${doc}</p></div>`).join('');
 
   // ---------- the game ----------
   // Everything is replayed from the setup and the list of moves, so undo and reload are exact.
   const STORE = 'war-chess-play-v3'; // v3: piece codes widened for the Vikings; older saves are left where they are
   const fresh = () => ({
-    phase: 'muster', player: 0, depth: 2, first: 'toss', lb: 4, quiver: 3, over: true, counter: 'BM', bm: 'pawn', ha: 2, own: 0, adv: 3, qall: true, qsc: 'once', hw: 'value', lan: 'ride', bolt: true, tempo: 3, more: 'std', dv: 2, mine: 'ENG', foe: 'MON', ver: 'v03', map: 'open', role: 'def',
+    phase: 'muster', player: 0, depth: 2, first: 'toss', lb: 4, quiver: 3, over: true, counter: 'BM', bm: 'line', ha: 2, own: 0, adv: 3, qall: true, qsc: 'once', hw: 'value', lan: 'ride', bolt: true, tempo: 3, more: 'std', dv: 2, mine: 'ENG', foe: 'MON', ver: 'v03', map: 'open', role: 'def',
     seed: (Math.random() * 1e9) | 0, t: Array(100).fill(0), tstep: 0, kind: TER.WOODS,
     form: 0, mirror: false, eform: 0, emirror: false, firstSide: 0, b0: null, moves: [], notes: '',
   });
   let g = fresh(), s = null, ui = { sel: -1, mode: '', shotTo: -1, tumen: false }, thinking = false, token = 0;
   // A save made before rule sets existed was played under v0.2: say so, or it would replay under v0.3.
-  try { const saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && saved.phase) g = Object.assign(fresh(), saved.ver ? {} : { ver: 'v02' }, 'adv' in saved || saved.phase === 'muster' ? {} : { adv: 0 }, 'hw' in saved || saved.phase === 'muster' ? {} : { qall: false, hw: 'stand' }, 'lan' in saved || saved.phase === 'muster' ? {} : { lan: 'leap', bolt: false }, 'tempo' in saved || saved.phase === 'muster' ? {} : { tempo: 0 }, 'more' in saved || saved.phase === 'muster' ? {} : { more: 0 }, 'qsc' in saved || saved.phase === 'muster' ? {} : { qsc: false }, { dv: 1 }, saved); } catch (e) {}
+  try { const saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && saved.phase) g = Object.assign(fresh(), saved.ver ? {} : { ver: 'v02' }, 'adv' in saved || saved.phase === 'muster' ? {} : { adv: 0 }, 'hw' in saved || saved.phase === 'muster' ? {} : { qall: false, hw: 'stand' }, 'lan' in saved || saved.phase === 'muster' ? {} : { lan: 'leap', bolt: false }, 'tempo' in saved || saved.phase === 'muster' ? {} : { tempo: 0 }, 'more' in saved || saved.phase === 'muster' ? {} : { more: 0 }, 'qsc' in saved || saved.phase === 'muster' ? {} : { qsc: false }, 'bm' in saved || saved.phase === 'muster' ? {} : { bm: 'pawn' }, { dv: 1 }, saved); } catch (e) {}
   // The defaults changed on 2026-12-24 (quivers for all, scorpions' bolts for good, the Mongols' larger attack). A battle in
   // progress keeps the rules it began with; the next one, or a setup page not yet started, gets the new defaults.
-  const newDefaults = (o) => { if (!(o.dv >= 2)) Object.assign(o, { quiver: 3, qall: true, qsc: 'once', more: 'std' }); o.dv = 4; return o; }; // 3: the samurai's shorter mounted bow, Carthage's longer slings and charge; 4: two longbowmen shoot into a shield wall, Viking bows 3
+  const newDefaults = (o) => { if (!(o.dv >= 2)) Object.assign(o, { quiver: 3, qall: true, qsc: 'once', more: 'std' }); if (!(o.dv >= 5)) o.bm = 'line'; o.dv = 5; return o; }; // 3: the samurai's shorter mounted bow, Carthage's longer slings and charge; 4: two longbowmen shoot into a shield wall, Viking bows 3; 5: billmen move any way along a row or column
   if (window.claude?.hot?.data?.g) g = Object.assign(fresh(), window.claude.hot.data.g);
   if (g.phase === 'muster') newDefaults(g);
   window.claude?.hot?.snapshot?.(() => ({ g }));
@@ -318,7 +360,7 @@ onmessage = (ev) => {
       else { s.winner = 2; s.reason = 'stalemate'; }
     }
     if (s.winner >= 0) g.phase = 'over';
-    save(); render(); botMove();
+    save(); render(); if (g.phase === 'over') open('over'); botMove();
   }
 
   // ---------- setup phases ----------
@@ -333,6 +375,12 @@ onmessage = (ev) => {
     }
     if (g.tstep >= steps.length) { g.phase = 'array'; const r = rng(200); g.eform = Math.floor(r() * 2); g.emirror = r() < 0.5; }
     save(); render();
+  }
+  // The computer lays whatever tiles of yours are left.
+  function layRest() {
+    const steps = SETUP.terrainSteps(rules()), t = Int8Array.from(g.t), r = rng(400);
+    for (; g.tstep < steps.length; g.tstep++) SETUP.terrainPick(t, steps[g.tstep].side, r, steps[g.tstep].zone, AR()[steps[g.tstep].side]);
+    g.t = Array.from(t); groundBots();
   }
   function begin() {
     const b = new Int8Array(100);
@@ -358,11 +406,11 @@ onmessage = (ev) => {
     if (ui.sel < 0) return [];
     return ms.filter((m) => m.k !== 'l' && m.f === ui.sel && (!tumenReady() || !isCav(typeOf(s.b[m.f])) || !!m.tu === ui.tumen));
   }
-  function render() { renderBoard(); renderPanel(); }
+  function render() { renderPanel(); renderBoard(); }
 
   // ---------- the 3D board ----------
   // The same squares, marks and taps as the flat board, drawn by art3d/table.js. Its files load only when it is used.
-  const B3 = document.getElementById('board3'), BAR = document.getElementById('viewbar'), HAS3 = ['ENG', 'MON', 'JPN', 'VIK', 'ROM', 'CAR', 'HUS'];
+  const B3 = document.getElementById('board3'), HAS3 = ['ENG', 'MON', 'JPN', 'VIK', 'ROM', 'CAR', 'HUS'];
   const FINISH = { painted: 'Painted', maple: 'Maple', marble: 'Marble' };
   let look = 'solid', finish = 'painted', T3 = null, t3state = '', v3 = 'table'; try { look = localStorage.getItem('war-chess-board') || 'solid'; finish = localStorage.getItem('war-chess-finish') || 'painted'; } catch (e) {} if (!FINISH[finish]) finish = 'painted';
   const can3 = () => t3state !== 'failed' && AR().every((a) => HAS3.includes(a)), on3 = () => can3() && look === 'solid';
@@ -370,21 +418,23 @@ onmessage = (ev) => {
     if (t3state) return; t3state = 'loading';
     try {
       const m = await import('./art3d/table.js'), badges = {}; for (const a of HAS3) for (const [k] of ART.UNITS[LETA[a]]) badges[a + k] = ART.badge(LETA[a], k);
-      T3 = new m.Table(B3, { badges, defs: document.getElementById('pieceDefs').innerHTML, embed: true }); if (finish !== 'painted') T3.setStyle(finish); T3.onTap = tap3; T3.onHover = (...h) => { const q = pick3(...h); T3.aim(g.phase === 'play' ? q : -1); caption(q); }; T3.onView = (v) => { v3 = v; renderBar(); }; t3state = 'ready';
+      T3 = new m.Table(B3, { badges, defs: document.getElementById('pieceDefs').innerHTML, embed: true, full: true }); if (finish !== 'painted') T3.setStyle(finish); T3.onTap = tap3; T3.onHover = (...h) => { const q = pick3(...h); T3.aim(g.phase === 'play' ? q : -1); caption(q); }; T3.onView = (v) => { v3 = v; renderBar(); }; t3state = 'ready';
     } catch (e) { t3state = 'failed'; console.warn('3D board unavailable', e); }
     renderBoard();
   }
-  function renderBar() {
-    BAR.hidden = !AR().every((a) => HAS3.includes(a)); if (BAR.hidden) return;
-    const b = (id, txt, on, label) => `<button id="${id}" ${on === null ? '' : `aria-pressed="${on}"`} ${label ? `aria-label="${label}"` : ''}>${txt}</button>`;
-    BAR.innerHTML = t3state === 'failed' ? '<p>The 3D board couldn\'t start here, so this is the flat one.</p>' : `<div class="set">${b('b3', '3D', on3())}${b('b2', 'Flat', !on3())}</div>` + (on3() ? `<div class="set" role="group" aria-label="Pieces">${Object.entries(FINISH).map(([k, n]) => b('f-' + k, n, finish === k)).join('')}</div><div class="set">${b('v-table', 'Table', v3 === 'table')}${b('v-low', 'Low', v3 === 'low')}${b('v-plan', 'Plan', v3 === 'plan')}</div><div class="set">${b('v-in', '+', null, 'Zoom in')}${b('v-out', '&minus;', null, 'Zoom out')}${b('v-left', '&#8634;', null, 'Turn the board left')}${b('v-right', '&#8635;', null, 'Turn the board right')}</div><p>Blue ring: yours. Red ring: theirs. Drag to move the board. Zoom in first on a phone. Two fingers, or the right mouse button, turn it.</p>` : '');
+  function renderBar() { if (drawer === 'view') fill('view'); }
+  function viewHtml() {
+    const b = (id, txt, on, label) => `<button id="${id}" ${on === null ? '' : `aria-pressed="${on}"`} ${label ? `aria-label="${label}"` : ''}>${txt}</button>`, set = (label, inner) => `<div class="group"><div class="label">${label}</div><div class="set" role="group" aria-label="${label}">${inner}</div></div>`;
+    if (t3state === 'failed') return '<p>The 3D board couldn\'t start here, so this is the flat one.</p>';
+    return '<div class="views">' + set('Board', b('b3', '3D', on3()) + b('b2', 'Flat', !on3())) + (on3() ? set('Zoom and turn', b('v-in', '+', null, 'Zoom in') + b('v-out', '&minus;', null, 'Zoom out') + b('v-left', '&#8634;', null, 'Turn the board left') + b('v-right', '&#8635;', null, 'Turn the board right'))
+      + set('Camera', b('v-table', 'Table', v3 === 'table') + b('v-low', 'Low', v3 === 'low') + b('v-plan', 'From above', v3 === 'plan')) + set('Pieces', Object.entries(FINISH).map(([k, n]) => b('f-' + k, n, finish === k)).join(''))
+      + '</div><p class="sub">Drag to move the board, pinch or scroll to zoom. Two fingers, or the right mouse button, turn it. "Table" puts it back.</p>' : '</div>');
   }
-  BAR.addEventListener('click', (ev) => {
-    const b = ev.target.closest('button'); if (!b) return;
-    if (b.id === 'b3' || b.id === 'b2') { look = b.id === 'b3' ? 'solid' : 'flat'; try { localStorage.setItem('war-chess-board', look); } catch (e) {} renderBoard(); document.getElementById(b.id)?.focus(); }
-    else if (b.id.startsWith('f-')) { finish = b.id.slice(2); try { localStorage.setItem('war-chess-finish', finish); } catch (e) {} T3?.setStyle(finish); renderBar(); document.getElementById(b.id)?.focus(); }
-    else if (T3 && b.id === 'v-in') T3.zoom(.8); else if (T3 && b.id === 'v-out') T3.zoom(1.25); else if (T3 && b.id === 'v-left') T3.turn(-.4); else if (T3 && b.id === 'v-right') T3.turn(.4); else if (T3) { const id = b.id; T3.view(id.slice(2)); document.getElementById(id)?.focus(); }
-  });
+  function viewClick(b) {
+    if (b.id === 'b3' || b.id === 'b2') { look = b.id === 'b3' ? 'solid' : 'flat'; try { localStorage.setItem('war-chess-board', look); } catch (e) {} renderBoard(); }
+    else if (b.id.startsWith('f-')) { finish = b.id.slice(2); try { localStorage.setItem('war-chess-finish', finish); } catch (e) {} T3?.setStyle(finish); renderBar(); }
+    else if (!T3) return; else if (b.id === 'v-in') T3.zoom(.8); else if (b.id === 'v-out') T3.zoom(1.25); else if (b.id === 'v-left') T3.turn(-.4); else if (b.id === 'v-right') T3.turn(.4); else T3.view(b.id.slice(2));
+  }
   // What the flat board draws, as lists of squares and marks.
   function scene3() {
     const live = s && (g.phase === 'play' || g.phase === 'over'), marks = [], lines = [], tg = targets(), rl = rules(); let move = null, b = null;
@@ -413,7 +463,7 @@ onmessage = (ev) => {
     const own = (q) => q >= 0 && s.b[q] && sideOf(s.b[q]) === g.player;
     return top && (tg.has(gnd) || own(gnd)) ? gnd : tg.has(fig) ? fig : tg.has(gnd) && !(own(fig) && fig !== ui.sel) ? gnd : own(gnd) && !own(fig) ? gnd : fig >= 0 ? fig : gnd;
   }
-  // One line over the 3D board: who is picked up, and what a tap on the square under the finger would do.
+  // One line over the 3D board: what a tap on the square under the finger would do.
   const CAP = document.getElementById('cap3');
   function caption(q) {
     let t = '', hot = false; const who = (x) => `${R.NAME[typeOf(s.b[x])]} ${name(x)}`;
@@ -423,11 +473,11 @@ onmessage = (ev) => {
       else if (m && s.b[q] && m.k !== 'x') { hot = true; t = `${who(ui.sel)}: ${m.k === 's' ? 'shoot' : 'take'} ${who(q)}${s.w[q] ? ' (wounded)' : ''}`; }
       else if (m) t = `${who(ui.sel)} to ${name(q)}`;
       else if (q >= 0 && s.b[q]) t = `${nm(sideOf(s.b[q]), 1)}: ${who(q)}${s.w[q] ? ' (wounded)' : ''}`;
-      else if (ui.sel >= 0) t = `${who(ui.sel)} picked up`;
     }
     CAP.hidden = !t; CAP.textContent = t; CAP.classList.toggle('hot', hot);
   }
   function renderBoard() {
+    if (g.phase === 'muster') return;
     renderBar(); const solid = on3(); if (solid && !t3state) load3(); B3.hidden = !(solid && t3state === 'ready'); B.toggleAttribute('hidden', !B3.hidden);
     if (!B3.hidden) { T3.update(scene3()); T3.aim(-1); caption(-1); return; } CAP.hidden = true;
     let h = `<rect width="1000" height="1000" fill="#ece2c8"/>`;
@@ -523,112 +573,166 @@ onmessage = (ev) => {
     render();
   }
 
-  // ---------- the panel ----------
-  const P = document.getElementById('panel');
+  // ---------- the muster, the bars and the drawers ----------
+  const P = document.getElementById('app'), $ = (id) => document.getElementById(id);
+  // Write only what changed, and keep the keyboard's place when a bar is redrawn.
+  function put(el, h) { if (el._h === h) return; el._h = h; const a = document.activeElement, id = el.contains(a) && a.id, nm = el.contains(a) && a.name, v = a && a.value; el.innerHTML = h; (id ? $(id) : nm ? [...el.querySelectorAll(`[name="${nm}"]`)].find((x) => x.type !== 'radio' || x.value === v) : null)?.focus(); }
   const radio = (nm, val, cur, label, extra = '') => `<label class="choice"><input type="radio" name="${nm}" value="${val}" ${String(val) === String(cur) ? 'checked' : ''}><span>${extra}${label}</span></label>`;
-  function renderPanel() {
-    let h = '';
-    if (g.phase === 'muster') {
-      h += `${restoreNote ? `<p class="status">${restoreNote}</p>` : ""}<h2>Muster</h2>
-        <div class="group"><div class="label">Your army</div><div class="choices">${ARMIES.map((a) => radio('mine', a, g.mine, NAMES[a][1], armyBadge(a))).join('')}</div></div>
-        <div class="group"><div class="label">The enemy</div><div class="choices">${ARMIES.filter((a) => a !== g.mine).map((a) => radio('foe', a, g.foe, NAMES[a][1], armyBadge(a))).join('')}</div></div>
-        <div class="group"><div class="label">Battlefield</div><div class="choices">${Object.entries(SETUP.MAPS).map(([k, m]) => radio('map', k, g.map, m.name)).join('')}</div><p class="sub">${esc(SETUP.MAPS[g.map].note)}</p>
-          ${g.map === 'hill' ? `<div class="choices">${radio('role', 'def', g.role, 'You hold the hill')}${radio('role', 'att', g.role, 'You attack it')}</div><div class="choices">${radio('hw', 'value', g.hw, 'At the end, whoever has more on the hill wins')}${radio('hw', 'stand', g.hw, 'The holder wins by surviving')}</div>${V3() ? `<div class="choices">${radio('tempo', 3, g.tempo, 'The attacker moves twice every third turn')}${radio('tempo', 0, g.tempo, 'One move a turn')}</div><div class="choices">${radio('more', 'std', g.more, `The attacker has ${AR()[1] === 'MON' ? 55 : 40}% more troops`)}${radio('more', 0, g.more, 'Equal armies')}</div>` : ''}` : ''}</div>
-        <div class="group"><div class="label">The enemy commander</div><div class="choices">${STRENGTH.map(([d, n]) => radio('depth', d, g.depth, n)).join('')}</div><p class="sub">${esc(STRENGTH.find((x) => x[0] === g.depth)[2])}.</p></div>
-        <div class="group"><div class="label">First move</div><div class="choices">${radio('first', 'toss', g.first, 'Coin toss')}${radio('first', 'me', g.first, 'You')}${radio('first', 'them', g.first, 'The enemy')}</div></div>
-        <div class="group"><div class="label">Rule set</div><div class="choices">${radio('ver', 'v03', g.ver, 'v0.3: hand to hand decides')}${radio('ver', 'v02', g.ver, 'v0.2')}</div>
-          <p class="sub">${V3() ? 'v0.3: a shot wounds and a second shot, or any capture, removes the piece. The Commander can\'t be shot. Foot standing beside other foot on its row can\'t be taken by cavalry. Two or three foot side by side may step forward together as one move.' : 'v0.2: a shot removes the piece; the Commander can be shot; set bills against cavalry.'}</p></div>
-        <div class="group"><div class="label">Rules being tested</div>
-          <div class="choices">${radio('lb', 4, g.lb, 'Longbow range 4')}${radio('lb', 3, g.lb, 'Range 3 (v0.1)')}</div>
-          <div class="choices">${radio('quiver', 0, g.quiver, 'No quivers')}${radio('quiver', 3, g.quiver, 'Quivers: 3 shots for every archer')}</div>${g.quiver ? `<div class="choices">${radio('qsc', 'once', g.qsc, 'Scorpions have 3 bolts for the whole battle')}${radio('qsc', 'true', g.qsc, 'Scorpions carry 3 bolts and refill too')}${radio('qsc', 'false', g.qsc, 'Scorpions never run out')}</div>` : ''}
-          <div class="choices">${radio('over', 'true', g.over, 'Shoot over own troops')}${radio('over', 'false', g.over, 'Blocked by own troops (v0.1)')}</div>
-          ${V3() ? '' : `<div class="choices">${radio('counter', 'BM', g.counter, 'Set bills: billmen')}${radio('counter', 'BMMA', g.counter, 'Billmen and men-at-arms')}${radio('counter', '', g.counter, 'No set bills (v0.1)')}</div>`}
-          <div class="choices">${radio('bm', 'pawn', g.bm, 'Billmen: 1 forward')}${radio('bm', 'line', g.bm, 'Billmen: 1 along a row or column')}</div>
-          <div class="choices">${radio('ha', 2, g.ha, 'Horse bow range 2')}${radio('ha', 1, g.ha, 'Horse bow range 1')}</div>
-          ${V3() ? `<div class="choices">${radio('adv', 3, g.adv, 'Foot may advance in lines of 2 or 3')}${radio('adv', 0, g.adv, 'One piece a turn')}</div>
-          <div class="choices">${radio('lan', 'ride', g.lan, 'Lancers: ride 2, charge 2 or 3')}${radio('lan', 'leap', g.lan, 'Lancers: knight\'s move, charge up to 4')}</div>
-          <div class="choices">${radio('bolt', 'true', g.bolt, 'Scorpions shoot into a shield wall')}${radio('bolt', 'false', g.bolt, 'A shield wall stops them')}</div>` : ''}
-          <div class="choices">${radio('own', 0, g.own, 'Terrain in the middle only')}${radio('own', 2, g.own, 'Plus 2 tiles in your own half')}</div>
-          <p class="sub">The first choice in every row is the current rule. v0.3 is new and being measured.</p></div>
-        <button class="primary" id="go">To the field</button>`;
-    } else if (g.phase === 'ground') {
-      const steps = SETUP.terrainSteps(rules()), mine = steps.slice(g.tstep).filter((x) => x.side === g.player).length, st = steps[g.tstep];
-      h += `<h2>The ground</h2><p>${st && st.zone === 'own' ? 'Now 2 tiles each in your own half. Marsh can\'t go in the three ranks where your army forms up.' : 'Each side places 2 tiles in the four middle ranks, taking turns, ${nm(0, 1)} first.'} Tap a marked square.</p>
-        <div class="group"><div class="label">Tile to place (${mine} left)</div><div class="choices">${[TER.WOODS, TER.MARSH, TER.HILL].map((k) => radio('kind', k, g.kind, TNAME[k][0].toUpperCase() + TNAME[k].slice(1), `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#ece2c8"/>${ART.terrain[TKEY[k]](0, 0)}</svg>`)).join('')}</div></div>
-        <p class="sub">Woods block shots and stop cavalry. Marsh keeps cavalry out. A hill adds 1 to an archer's range.</p>`;
-    } else if (g.phase === 'array') {
-      h += `<h2>Array your army</h2><p>Both sides deploy unseen and are revealed together.</p>
-        <div class="forms">${SETUP.FORMATIONS[AR()[g.player]].map((f, i) => `<button class="form ${i === g.form ? 'sel' : ''}" data-form="${i}"><b>${esc(f.name)}</b><small>${esc(f.note)}</small></button>`).join('')}</div>
-        <div class="row"><button id="mirror">Mirror left to right</button></div>
-        <button class="primary" id="begin">Begin the battle</button>`;
-    } else {
-      const left = [R.armyValue(s.b, 0), R.armyValue(s.b, 1)];
-      let status;
-      if (g.phase === 'over') status = '';
-      else if (thinking || s.side !== g.player) status = `<p class="status ${AR()[s.side]} thinking">${nm(s.side, 1)} ${nm(s.side, 3)} moving</p>`;
-      else if (ui.mode === 'step') status = `<p class="status ${AR()[g.player]}">Step 1 square after the shot, or stay</p>`;
-      else if (ui.mode === 'dig') status = `<p class="status ${AR()[g.player]}">Choose where to ${AR()[g.player] === 'JPN' ? 'build the wall' : 'dig'}</p>`;
-      else if (s.bonus >= 0 && s.any) status = `<p class="status ${AR()[g.player]}">Second move: choose a different piece</p>`;
-      else if (R.doubleTurn(s)) status = `<p class="status ${AR()[g.player]}">Your move: two this turn, with different pieces</p>`;
-      else if (s.bonus >= 0) status = `<p class="status MON">Tumen: move a second cavalry piece</p>`;
-      else status = `<p class="status ${AR()[g.player]}">Your move</p>`;
-      if (g.phase === 'play' && danger(g.player)) status += `<p class="status" style="color:var(--verm)">Your Commander can be taken. Move it, guard it or block the line.</p>`;
-      if (g.phase === 'play' && covers().length) status += `<p class="sub">${AR()[1 - g.player] === 'HUS' ? 'Two crossbowmen' : 'Two longbowmen'} can shoot into your shield wall at ${covers().map(name).join(', ')}.</p>`;
-      if (danger(g.player)) { /* said above */ } else if (g.phase === 'play' && s.side === g.player && danger(1 - g.player)) status += `<p class="sub">The enemy Commander is open to you.</p>`;
-      if (g.phase === 'over') {
-        const why = { commander: 'by taking the Commander', rout: 'by rout', held: 'by holding the hill', taken: 'by taking the hill', quiet: '', cap: '', stalemate: '' }[s.reason];
-        const txt = s.winner === 2 ? `Drawn${s.reason === 'quiet' ? ': 100 plies without a capture' : s.reason === 'stalemate' ? ': no legal move' : ': the turn limit'}` : (s.winner === g.player ? 'Victory' : 'Defeat') + `: ${nm(s.winner, 2)} ${why}`;
-        h += `<div class="banner" style="background:${s.winner === 2 ? '#6a5a45' : COL[AR()[s.winner]]}"><b>${esc(txt)}</b><span>After ${s.ply} plies.</span></div>`;
-      }
-      h += status;
-      h += `<div class="armies">${[0, 1].map((sd) => {
-        const pct = (left[sd] / s.start[sd]) * 100, line = (1 - R.DEFAULT_RULES.routAt) * 100;
-        return `<div class="army"><div class="top"><b class="status ${AR()[sd]}" style="font-size:15px">${nm(sd, 1)}${sd === g.player ? ' (you)' : ''}</b><span>${left[sd]} of ${s.start[sd]}</span></div>
-          <div class="bar" title="Routs at the line"><i style="width:${pct}%;background:${COL[AR()[sd]]}"></i><em style="left:${line}%"></em></div></div>`; }).join('')}
-        <p class="note">The line marks the rout: lose 60% of the army's value and it breaks.</p></div>`;
-      const cd = s.tumenCd[1];
-      h += `<p class="doctrine">${[0, 1].map((sd) => { const a = AR()[sd], n = s.digs[sd], c = s.tumenCd[sd];
-        return a === 'HUS' ? 'War wagons: cavalry can\'t take a wagon with another beside it, and flailmen next to one strike in any direction.' : a === 'CAR' ? 'Envelopment: an enemy between two Carthaginian pieces loses its formation. A shot elephant runs back toward its own edge.' : a === 'ENG' ? `Prepared ground: ${n} pit${n === 1 ? '' : 's'} left for England.` : a === 'VIK' ? 'Shield wall: Viking hirdmen and bondi side by side can\'t be shot.' : a === 'ROM' ? 'Line relief: a legionary may change places with a legionary or auxiliary beside it.' : a === 'JPN' ? `Stone wall: ${n} wall${n === 1 ? '' : 's'} left for the samurai.` : `Tumen: ${c <= 0 ? 'ready' : `ready in ${c} Mongol turn${c === 1 ? '' : 's'}`}.`; }).join(' ')}${rules().map === 'hill' && g.hw === 'value' ? (() => { const hv = R.hillValue(s); return ` The hill: ${nm(0, 1)} ${hv[0]}, ${nm(1, 1)} ${hv[1]}, with ${Math.max(0, rules().holdPlies - s.ply)} plies left. ${nm(1, 1)} must have more army value on it when time runs out; level goes to ${nm(0, 1)}.`; })() : rules().map === 'hill' ? ` Hold the hill: ${nm(0, 1)} ${nm(0, 3) === 'is' ? 'wins' : 'win'} if still standing after ${Math.max(0, rules().holdPlies - s.ply)} more plies.` : ''}${s.tempo > 0 ? ` ${nm(1, 1)} ${nm(1, 3) === 'is' ? 'moves' : 'move'} twice ${s.bonus >= 0 && s.any ? 'this turn' : s.tempo === 1 ? (s.side === 1 ? 'this turn' : 'next turn') : `in ${s.tempo - (s.side === 1 ? 1 : 0)} turn${s.tempo - (s.side === 1 ? 1 : 0) === 1 ? '' : 's'}`}.` : ''}</p>`;
-      if (g.phase === 'play' && s.side === g.player && !thinking) {
-        let ctl = '';
-        if (ui.mode === 'how') ctl += `<button id="strike">Strike, and stay by the wagon</button><button id="movein">Take and move in</button><button id="cancel">Cancel</button>`;
-        if (ui.mode === 'step') ctl += `<button id="stay">Stay in place</button><button id="cancel">Cancel shot</button>`;
-        if (s.digs[g.player] > 0 && (s.bonus < 0 || s.any) && legal().some((m) => m.k === 'd')) ctl += `<button id="dig" class="${ui.mode === 'dig' ? 'on' : ''}">${ui.mode === 'dig' ? 'Cancel' : AR()[g.player] === 'JPN' ? 'Build a wall' : 'Dig a pit'}</button>`;
-        if (s.bonus >= 0 && s.any && !ui.mode) ctl += `<button id="skip">Skip the second move</button>`;
-        if ((s.bonus < 0 || s.any) && ui.mode !== 'step' && legal().some((m) => m.k === 'l')) ctl += `<button id="line" class="${ui.mode === 'line' ? 'on' : ''}">${ui.mode === 'line' ? 'Cancel' : 'Advance a line'}</button>`;
-        if (tumenReady()) ctl += `<button id="tumen" class="${ui.tumen ? 'on' : ''}">Tumen: ${ui.tumen ? 'on for this move' : 'off'}</button>`;
-        if (ctl) h += `<div class="row">${ctl}</div>`;
-        if (ui.mode === 'line') h += `<p class="sub">${ui.sel < 0 ? 'Tap the man at one end of the line.' : 'Now tap the man at the other end. The line steps forward one square.'}</p>`;
-        if (tumenReady()) h += `<p class="sub">With Tumen on, your cavalry move is followed by a second, different cavalry move.</p>`;
-      }
-      const sel = ui.sel >= 0 ? s.b[ui.sel] : 0;
-      const moveText = (p) => typeOf(p) === T.BM && g.bm === 'line' ? '1 square along a row or column, to an empty square' : typeOf(p) === T.HL && !NEWLAN() ? "A knight's move" : INFO[typeOf(p)][0];
-      const extra = (p) => {
-        let x = '';
-        if (s.w && s.w[ui.sel]) x += ' Wounded: the next shot, or any capture, removes it.';
-        if (rules().formedFoot && R.formed(s, ui.sel, rules())) x += ' In formation: cavalry can\'t take it while its own foot stands beside it on its row.';
-        if (typeOf(p) === T.C && rules().shootCommander === false) x += ' It can\'t be shot; it must be taken hand to hand.';
-        if (R.shielded(s, ui.sel, rules())) x += ' In the shield wall: it can\'t be shot' + (rules().boltsPierce ? ' (except by a scorpion)' : '') + ' while it stands beside another hirdman or bondi.' + (R.covered(s, ui.sel, rules()) ? ` But two ${AR()[1 - sideOf(p)] === 'HUS' ? 'crossbowmen' : 'longbowmen'} have it covered, so they can.` : '');
-        if (typeOf(p) === T.LG) x += s.a[ui.sel] > 0 ? ' Pilum ready (the gold mark).' : ' Pilum thrown.';
-        if (typeOf(p) === T.EL) x += ' Cavalry can\'t take it. If a shot wounds it, it runs up to 3 squares straight back, trampling anyone in the way.';
-        if (typeOf(p) === T.WW) x += ' Only a scorpion\'s bolt can hurt it from a distance.' + (R.chained(s, ui.sel, rules()) ? ' Chained to the wagon beside it: cavalry can\'t take it.' : ' Standing alone: cavalry can take it.');
-        if (typeOf(p) === T.FL && R.byWagon(s, ui.sel, sideOf(p))) x += ' By the wagons: he can take an enemy beside him, in any direction, and stay where he is.';
-        if (R.surrounded(s, ui.sel, rules())) x += ' Surrounded: no formation and no shield wall protect it.';
-        if (typeOf(p) !== T.LG && R.rangeOf(s, ui.sel, rules()) > 0) x += engagedAt(ui.sel, sideOf(p)) ? ' Can\'t shoot now: an enemy is beside it.' : ' The shaded squares are its field of fire.';
-        if (g.counter && (typeOf(p) === T.BM || (g.counter === 'BMMA' && typeOf(p) === T.MA))) x += ' Set bills: enemy cavalry that takes a piece and ends beside it is struck down.';
-        return x;
-      };
-      if (sel) h += `<div class="unitcard">${badgeSvg(sel)}<div><h3>${R.NAME[typeOf(sel)]} at ${name(ui.sel)}</h3><p>Moves: ${moveText(sel)}. Attacks: ${(() => { const rg = R.rangeOf(s, ui.sel, rules()), ty = typeOf(sel); return ty === T.HA ? `Shoot up to ${rg}, then may step 1 square` : ty === T.JM ? `Take by riding, or shoot up to ${rg}` : ty === T.LG ? (rg ? `The same, or throw its pilum up to ${rg}` : 'The same') : rg ? `Shoot up to ${rg}` : ty === T.HL && !NEWLAN() ? "A knight's move, or charge up to 4 in a straight line through empty squares" : INFO[ty][1]; })()}${s.t[ui.sel] === TER.HILL && R.rangeOf(s, ui.sel, rules()) && typeOf(sel) !== T.SC ? ' (1 more from the hill)' : ''}.${extra(sel)}${g.quiver > 0 && R.hasQuiver(typeOf(sel), rules()) ? ` Arrows: ${s.a[ui.sel]} of ${g.quiver}; refill by ending a move ${g.qall ? '' : 'in your back two ranks or '}beside your Commander.` : ''}</p></div></div>`;
-      else if (g.phase === 'play' && s.side === g.player) h += `<p class="sub">Tap one of your pieces to see where it can go. Red crosshairs are shots.</p>`;
-      const lines = logLines();
-      h += `<div class="log" id="log">${lines.map(([n, sd, t], i) => `<div><span>${i && lines[i - 1][0] === n ? '' : n + '.'}</span><span class="${AR()[sd]}">${esc(t)}</span></div>`).join('') || '<p class="sub">No moves yet.</p>'}</div>`;
-      h += `<div class="row"><button id="undo" ${lines.some((l) => l[1] === g.player) ? '' : 'disabled'}>Take back</button><button id="copy">Copy game record</button><button id="new">New battle</button></div>`;
-      h += `<div class="group"><label class="label" for="notes">Playtest notes, copied with the record</label><textarea id="notes" placeholder="What felt wrong, too strong, too weak or dull?">${esc(g.notes)}</textarea></div>`;
-      h += `<p class="sub" id="copied" aria-live="polite"></p>`;
-    }
-    P.innerHTML = h;
-    const log = document.getElementById('log'); if (log) log.scrollTop = log.scrollHeight;
+  // Everything that is seldom changed: [setting, label, choices, when it applies]. The standard is STD.
+  const STD = { first: 'toss', own: 0, hw: 'value', tempo: 3, more: 'std', ver: 'v03', lb: 4, quiver: 3, qsc: 'once', over: true, counter: 'BM', bm: 'line', ha: 2, adv: 3, lan: 'ride', bolt: true };
+  const OPTIONS = [
+    ['first', 'First move', [['toss', 'Coin toss'], ['me', 'You'], ['them', 'The enemy']]],
+    ['own', 'Terrain', [[0, 'In the middle only'], [2, 'Plus 2 tiles in your own half']], () => g.map !== 'hill'],
+    ['hw', 'Hill: who wins at the end', [['value', 'Whoever has more on it'], ['stand', 'The holder, by surviving']], () => g.map === 'hill'],
+    ['tempo', 'Hill: attacker\'s moves', [[3, 'Two every third turn'], [0, 'One a turn']], () => g.map === 'hill' && V3()],
+    ['more', 'Hill: attacker\'s army', [['std', () => `${AR()[1] === 'MON' ? 55 : 40}% larger`], [0, 'Equal']], () => g.map === 'hill' && V3()],
+    ['ver', 'Rule set', [['v03', 'v0.3: shots wound'], ['v02', 'v0.2: shots kill']]],
+    ['lb', 'Longbow range', [[4, '4'], [3, '3']]],
+    ['ha', 'Horse bow range', [[2, '2'], [1, '1']]],
+    ['quiver', 'Arrows', [[3, '3 shots, then refill'], [0, 'Unlimited']]],
+    ['qsc', 'Scorpion bolts', [['once', '3 for the battle'], [true, '3, and refill'], [false, 'Unlimited']], () => g.quiver > 0],
+    ['over', 'Shooting over your own men', [[true, 'Yes'], [false, 'No']]],
+    ['bm', 'Billmen move', [['line', '1 forward, back or sideways'], ['pawn', '1 forward']]],
+    ['counter', 'Set bills', [['BM', 'Billmen'], ['BMMA', 'Billmen and men-at-arms'], ['', 'None']], () => !V3()],
+    ['adv', 'Foot advance in lines', [[3, 'Up to 3 together'], [0, 'One piece a turn']], V3],
+    ['lan', 'Lancers', [['ride', 'Ride 2, charge 2 or 3'], ['leap', 'Knight\'s move, charge up to 4']], V3],
+    ['bolt', 'Scorpions into a shield wall', [[true, 'Yes'], [false, 'No']], V3],
+  ];
+  const changed = () => OPTIONS.filter((o) => (!o[3] || o[3]()) && String(g[o[0]]) !== String(STD[o[0]]));
+  let moreOpen = false;
+  function renderMuster() {
+    const ch = changed();
+    put($('setup'), `${restoreNote ? `<p class="status">${restoreNote}</p>` : ''}
+      <div class="group"><div class="label">Your army</div><div class="flags">${ARMIES.map((a) => radio('mine', a, g.mine, NAMES[a][1].replace('The ', '').replace('samurai', 'Samurai'), armyBadge(a))).join('')}</div></div>
+      <div class="group"><div class="label">The enemy</div><div class="flags">${ARMIES.filter((a) => a !== g.mine).map((a) => radio('foe', a, g.foe, NAMES[a][1].replace('The ', '').replace('samurai', 'Samurai'), armyBadge(a))).join('')}</div></div>
+      <div class="group"><div class="label">Enemy commander</div><div class="choices">${STRENGTH.map(([d, n]) => radio('depth', d, g.depth, n)).join('')}</div></div>
+      <div class="group"><div class="label">Battlefield</div><div class="choices">${Object.entries(SETUP.MAPS).map(([k, m]) => radio('map', k, g.map, m.name)).join('')}</div>
+        ${g.map === 'hill' ? `<div class="choices">${radio('role', 'def', g.role, 'You hold the hill')}${radio('role', 'att', g.role, 'You attack it')}</div>` : ''}</div>
+      <div class="go"><button class="primary" id="go">${g.map === 'hill' ? 'Choose your formation' : 'Lay the ground and form up'}</button><button id="quick">Quick battle</button></div>
+      <p class="sub">Quick battle picks your ${g.map === 'hill' ? '' : 'terrain and '}formation for you and starts at once.</p>
+      <details id="more" ${moreOpen ? 'open' : ''}><summary>More options</summary>
+        <div class="opts">${OPTIONS.filter((o) => !o[3] || o[3]()).map(([k, label, vals]) => `<label class="${String(g[k]) !== String(STD[k]) ? 'changed' : ''}">${label}<select name="${k}">${vals.map(([v, t]) => `<option value="${v}" ${String(v) === String(g[k]) ? 'selected' : ''}>${esc(typeof t === 'function' ? t() : t)}</option>`).join('')}</select></label>`).join('')}</div></details>
+      ${ch.length ? `<div class="row"><p class="sub">Changed from standard: ${ch.map((o) => o[1].toLowerCase()).join(', ')}.</p><button id="reset">Back to standard</button></div>` : '<p class="sub">Standard rules, coin toss for the first move.</p>'}`);
+    $('more').ontoggle = (e) => { moreOpen = e.target.open; };
   }
+  const word = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  // The hill's clock and the attacker's double moves: said under the status, since they decide the battle.
+  function clock() {
+    let t = ''; const rl = rules();
+    if (rl.map === 'hill') { const left = Math.max(0, rl.holdPlies - s.ply), hv = R.hillValue(s); t = g.hw === 'value' ? `On the hill: ${nm(0, 1)} ${hv[0]}, ${nm(1, 1)} ${hv[1]}. ${word(left, 'ply').replace('plys', 'plies')} left.` : `${nm(0, 1)} must hold for ${word(left, 'more ply').replace('plys', 'plies')}.`; }
+    if (s.tempo > 0) { const n = s.tempo - (s.side === 1 ? 1 : 0); t += ` ${nm(1, 1)} ${nm(1, 3) === 'is' ? 'moves' : 'move'} twice ${s.bonus >= 0 && s.any || !n ? 'this turn' : n === 1 && s.side === 0 ? 'next turn' : `in ${word(n, 'turn')}`}.`; }
+    return t;
+  }
+  function statusHtml() {
+    const me = AR()[g.player]; let t, cls = me;
+    if (g.phase === 'ground') t = 'The ground'; else if (g.phase === 'array') t = 'Form up';
+    else if (g.phase === 'over') t = result();
+    else if (thinking || s.side !== g.player) { t = `${nm(s.side, 1)} ${nm(s.side, 3)} moving`; cls = AR()[s.side] + ' thinking'; }
+    else if (ui.mode === 'step') t = 'Step 1 square after the shot, or stay';
+    else if (ui.mode === 'dig') t = `Choose where to ${me === 'JPN' ? 'build the wall' : 'dig'}`;
+    else if (ui.mode === 'line') t = ui.sel < 0 ? 'Tap the man at one end of the line' : 'Now tap the man at the other end';
+    else if (ui.mode === 'how') t = 'Strike, or move in?';
+    else if (danger(g.player)) { t = 'Your Commander is under attack'; cls = 'hot'; }
+    else if (s.bonus >= 0 && s.any) t = 'Second move: a different piece';
+    else if (R.doubleTurn(s)) t = 'Your move: two, with different pieces';
+    else if (s.bonus >= 0) t = 'Tumen: move a second cavalry piece';
+    else t = 'Your move';
+    const c = g.phase === 'play' ? clock() : '';
+    return `<p class="status ${cls}" aria-live="polite">${esc(t)}${c ? `<small>${esc(c)}</small>` : ''}</p>`;
+  }
+  const result = () => s.winner === 2 ? 'Drawn' : s.winner === g.player ? 'Victory' : 'Defeat';
+  function strip(sd) {
+    const v = s ? R.armyValue(s.b, sd) : 0, max = s ? s.start[sd] : 1, line = (1 - R.DEFAULT_RULES.routAt) * 100;
+    return `<div class="army"><div class="top"><b class="status ${AR()[sd]}" style="font-size:16px">${nm(sd, 1)}</b>${s ? `<span aria-label="${v} of ${max} left">${v}/${max}</span>` : ''}</div>${s ? `<div class="bar" title="Routs at the line"><i style="width:${v / max * 100}%;background:${COL[AR()[sd]]}"></i><em style="left:${line}%"></em></div>` : ''}</div>`;
+  }
+  const moveText = (p) => typeOf(p) === T.BM && g.bm !== 'line' ? '1 forward' : typeOf(p) === T.HL && !NEWLAN() ? "A knight's move" : INFO[typeOf(p)][0];
+  function attackText(p) {
+    const rg = R.rangeOf(s, ui.sel, rules()), ty = typeOf(p);
+    return (ty === T.HA ? (rg ? `Shoot up to ${rg}, then may step 1 square` : 'None until it refills') : ty === T.JM ? (rg ? `Take by riding, or shoot up to ${rg}` : 'Take by riding') : ty === T.LG ? (rg ? `The same, or throw its pilum up to ${rg}` : 'The same') : rg ? `Shoot up to ${rg}` : /^Shoot/.test(INFO[ty][1]) ? 'None until it refills' : ty === T.HL && !NEWLAN() ? "A knight's move, or charge up to 4 in a straight line through empty squares" : INFO[ty][1])
+      + (s.t[ui.sel] === TER.HILL && rg && ty !== T.SC ? ' (1 more from the hill)' : '');
+  }
+  const arrows = (p) => g.quiver > 0 && R.hasQuiver(typeOf(p), rules()) ? `${typeOf(p) === T.SC ? 'Bolts' : 'Arrows'}: ${s.a[ui.sel]} of ${g.quiver}` : '';
+  function extra(p) {
+    let x = '';
+    if (s.w && s.w[ui.sel]) x += ' Wounded: the next shot, or any capture, removes it.';
+    if (rules().formedFoot && R.formed(s, ui.sel, rules())) x += ' In formation: cavalry can\'t take it while its own foot stands beside it on its row.';
+    if (typeOf(p) === T.C && rules().shootCommander === false) x += ' It can\'t be shot; it must be taken hand to hand.';
+    if (R.shielded(s, ui.sel, rules())) x += ' In the shield wall: it can\'t be shot' + (rules().boltsPierce ? ' (except by a scorpion)' : '') + ' while it stands beside another hirdman or bondi.' + (R.covered(s, ui.sel, rules()) ? ` But two ${AR()[1 - sideOf(p)] === 'HUS' ? 'crossbowmen' : 'longbowmen'} have it covered, so they can.` : '');
+    if (typeOf(p) === T.LG) x += s.a[ui.sel] > 0 ? ' Pilum ready (the gold mark).' : ' Pilum thrown.';
+    if (typeOf(p) === T.EL) x += ' Cavalry can\'t take it. If a shot wounds it, it runs up to 3 squares straight back, trampling anyone in the way.';
+    if (typeOf(p) === T.WW) x += ' Only a scorpion\'s bolt can hurt it from a distance.' + (R.chained(s, ui.sel, rules()) ? ' Chained to the wagon beside it: cavalry can\'t take it.' : ' Standing alone: cavalry can take it.');
+    if (typeOf(p) === T.FL && R.byWagon(s, ui.sel, sideOf(p))) x += ' By the wagons: he can take an enemy beside him, in any direction, and stay where he is.';
+    if (R.surrounded(s, ui.sel, rules())) x += ' Surrounded: no formation and no shield wall protect it.';
+    if (typeOf(p) !== T.LG && R.rangeOf(s, ui.sel, rules()) > 0) x += engagedAt(ui.sel, sideOf(p)) ? ' Can\'t shoot now: an enemy is beside it.' : ' The shaded squares are its field of fire.';
+    if (rules().counter && (typeOf(p) === T.BM || (g.counter === 'BMMA' && typeOf(p) === T.MA))) x += ' Set bills: enemy cavalry that takes a piece and ends beside it is struck down.';
+    if (arrows(p) && !(typeOf(p) === T.SC && g.qsc === 'once')) x += ` It refills by ending a move ${g.qall ? '' : 'in your back two ranks or '}beside your Commander.`;
+    return x.trim();
+  }
+  function unitHtml() {
+    if (g.phase === 'ground') { const steps = SETUP.terrainSteps(rules()), st = steps[g.tstep], n = steps.slice(g.tstep).filter((x) => x.side === g.player).length;
+      return `<div class="unit plain"><span><b>${word(n, 'tile')} left. Tap a marked square${st && st.zone === 'own' ? ' in your own half' : ''}.</b> ${{ [TER.WOODS]: 'Woods block shots and stop cavalry.', [TER.MARSH]: 'Marsh keeps cavalry out.', [TER.HILL]: 'A hill adds 1 to an archer\'s range.' }[g.kind]}</span></div>`; }
+    if (g.phase === 'array') { const f = SETUP.FORMATIONS[AR()[g.player]][g.form]; return `<div class="unit plain"><span><b>${esc(f.name)}.</b> ${esc(f.note)}</span></div>`; }
+    const p = ui.sel >= 0 ? s.b[ui.sel] : 0;
+    if (p) return `<button class="unit" id="unitMore" data-open="unit" aria-label="More about ${R.NAME[typeOf(p)]}">${badgeSvg(p)}<span><b>${R.NAME[typeOf(p)]} ${name(ui.sel)}</b>${s.w[ui.sel] ? ', wounded' : ''}${arrows(p) ? ', ' + arrows(p).toLowerCase() : ''} <u>More</u><br>Moves: ${moveText(p)}. Attacks: ${attackText(p)}.</span></button>`;
+    const l = logLines().slice(-2);
+    return `<div class="unit plain"><span>${l.length ? l.map(([, sd, t]) => `<b class="status ${AR()[sd]}" style="font-size:15px">${nm(sd, 1)}:</b> ${esc(t)}`).join('<br>') : 'Tap one of your pieces to see where it can go.'}</span></div>`;
+  }
+  function actsHtml() {
+    if (g.phase === 'ground') return `<div class="choices">${[TER.WOODS, TER.MARSH, TER.HILL].map((k) => radio('kind', k, g.kind, TNAME[k][0].toUpperCase() + TNAME[k].slice(1))).join('')}</div>`;
+    if (g.phase === 'array') return `<div class="choices">${SETUP.FORMATIONS[AR()[g.player]].map((f, i) => radio('form', i, g.form, i ? 'Second' : 'First')).join('')}</div><button id="mirror">Mirror</button>`;
+    let c = ''; if (g.phase !== 'play' || s.side !== g.player || thinking) return c; const ms = legal(), me = AR()[g.player];
+    if (ui.mode === 'how') return '<button id="strike">Strike and stay</button><button id="movein">Take and move in</button><button id="cancel">Cancel</button>';
+    if (ui.mode === 'step') return '<button id="stay">Stay in place</button><button id="cancel">Cancel shot</button>';
+    if (s.digs[g.player] > 0 && (s.bonus < 0 || s.any) && ms.some((m) => m.k === 'd')) c += `<button id="dig" class="${ui.mode === 'dig' ? 'on' : ''}">${ui.mode === 'dig' ? 'Cancel' : `${me === 'JPN' ? 'Build a wall' : 'Dig a pit'} (${s.digs[g.player]})`}</button>`;
+    if (s.bonus >= 0 && s.any && !ui.mode) c += '<button id="skip">Skip second move</button>';
+    if ((s.bonus < 0 || s.any) && ms.some((m) => m.k === 'l')) c += `<button id="line" class="${ui.mode === 'line' ? 'on' : ''}">${ui.mode === 'line' ? 'Cancel' : 'Advance a line'}</button>`;
+    if (tumenReady()) c += `<button id="tumen" aria-pressed="${ui.tumen}" class="${ui.tumen ? 'on' : ''}">Tumen: ${ui.tumen ? 'on' : 'off'}</button>`;
+    else if (me === 'MON' && s.bonus < 0 && s.tumenCd[g.player] > 0) c += `<button disabled>Tumen in ${s.tumenCd[g.player]}</button>`;
+    return c;
+  }
+  function toolsHtml() {
+    const o = (k, t) => `<button id="t-${k}" data-open="${k}" aria-expanded="${drawer === k}">${t}</button>`;
+    if (g.phase === 'ground') return `<button id="back">Back</button>${o('view', 'View')}<button id="rest">Lay them for me</button>`;
+    if (g.phase === 'array') return `<button id="back">Back</button>${o('view', 'View')}<button class="primary" id="begin">Begin the battle</button>`;
+    return `<button id="undo" ${logLines().some((l) => l[1] === g.player) ? '' : 'disabled'}>Undo</button>${o('armies', 'Armies')}${o('moves', 'Moves')}${o('view', 'View')}${o('menu', 'Menu')}`;
+  }
+
+  // ---------- the drawers: one at a time, over the board ----------
+  let drawer = '';
+  const TITLES = { armies: 'The armies', moves: 'Moves', view: 'View', menu: 'Menu', rules: 'Rules', unit: '', over: '' };
+  const COPY = '<button id="copy">Copy game record</button>', COPIED = '<div class="sub" id="copied" aria-live="polite"></div>';
+  const DOCTRINE = (sd) => { const n = s.digs[sd], c = s.tumenCd[sd]; return { HUS: 'War wagons: cavalry can\'t take a wagon with another beside it, and flailmen next to one strike in any direction.', CAR: 'Envelopment: an enemy between two Carthaginian pieces loses its formation. A shot elephant runs back toward its own edge.', ENG: `Prepared ground: ${word(n, 'pit')} left.`, VIK: 'Shield wall: hirdmen and bondi side by side can\'t be shot.', ROM: 'Line relief: a legionary may change places with a legionary or auxiliary beside it.', JPN: `Stone wall: ${word(n, 'wall')} left.`, MON: `Tumen: ${c <= 0 ? 'ready' : `ready in ${word(c, 'Mongol turn')}`}. A cavalry move is followed by a second, different cavalry move.` }[AR()[sd]]; };
+  const DRAW = {
+    armies: () => [g.player, 1 - g.player].map((sd) => { const n = {}, n0 = {}; for (let q = 0; q < 100; q++) { const a = g.b0[q], b = s.b[q]; if (a && sideOf(a) === sd) n0[typeOf(a)] = (n0[typeOf(a)] || 0) + 1; if (b && sideOf(b) === sd) n[typeOf(b)] = (n[typeOf(b)] || 0) + 1; }
+      return `<div class="group">${strip(sd)}<div class="men">${Object.keys(n0).map((ty) => `<span class="${n[ty] ? '' : 'gone'}">${badgeSvg(+ty + R.SIDE * sd)}${R.NAME[ty]} ${n[ty] || 0}/${n0[ty]}</span>`).join('')}</div><p class="doctrine">${DOCTRINE(sd)}</p></div>`; }).join('') + '<p class="note">The line on each bar marks the rout: lose 60% of the army\'s value and it breaks.</p>',
+    moves: () => { const lines = logLines(); return `<div class="log" id="log">${lines.map(([n, sd, t], i) => `<div><span>${i && lines[i - 1][0] === n ? '' : n + '.'}</span><span class="${AR()[sd]}">${esc(t)}</span></div>`).join('') || '<p class="sub">No moves yet.</p>'}</div>`; },
+    view: viewHtml,
+    menu: () => `<div class="row"><button data-open="rules">Rules</button>${COPY}<button id="new">New battle</button></div><div class="group"><label class="label" for="notes">Playtest notes, copied with the record</label><textarea id="notes" placeholder="What felt wrong, too strong, too weak or dull?">${esc(g.notes)}</textarea></div>${COPIED}`,
+    unit: () => { const p = s.b[ui.sel]; return `<p>Moves: ${moveText(p)}.</p><p>Attacks: ${attackText(p)}.</p>${arrows(p) ? `<p>${arrows(p)}.</p>` : ''}${extra(p) ? `<p>${extra(p)}</p>` : ''}`; },
+    over: () => { const why = { commander: 'by taking the Commander', rout: 'by rout', held: 'by holding the hill', taken: 'by taking the hill' }[s.reason] || '';
+      const txt = s.winner === 2 ? (s.reason === 'quiet' ? '100 plies without a capture' : s.reason === 'stalemate' ? 'No legal move' : 'The turn limit') : `${nm(s.winner, 2)} ${why}`;
+      return `<div class="banner" style="background:${s.winner === 2 ? '#6a5a45' : COL[AR()[s.winner]]}"><b>${esc(txt)}</b><span>After ${s.ply} plies.</span></div><div class="group"><label class="label" for="notes">Playtest notes, copied with the record</label><textarea id="notes" placeholder="What felt wrong, too strong, too weak or dull?">${esc(g.notes)}</textarea></div><div class="row">${COPY}<button class="primary" id="new">New battle</button></div>${COPIED}`; },
+    rules: () => '',
+  };
+  const rulesFor = (list) => { for (const el of document.querySelectorAll('[data-army]')) el.hidden = !list.includes(el.dataset.army); }; // in a battle, only the two armies on the board
+  function fill(k) {
+    const body = $('drawerBody'); $('drawerTitle').textContent = k === 'unit' ? `${R.NAME[typeOf(s.b[ui.sel])]} ${name(ui.sel)}` : k === 'over' ? result() : TITLES[k];
+    $('drawer').classList.toggle('wide', k === 'rules');
+    if (k === 'rules') { body._h = null; body.replaceChildren($('rulesText')); rulesFor(AR()); return; }
+    const end = body.scrollTop + body.clientHeight >= body.scrollHeight - 8 || body._k !== k; put(body, DRAW[k]()); if (k === 'moves' && end) body.scrollTop = body.scrollHeight; body._k = k;
+  }
+  function open(k) { shut(); drawer = k; $('drawer').hidden = false; fill(k); if (k !== 'moves') $('drawerBody').scrollTop = 0; put($('tools'), toolsHtml()); $('close').focus({ preventScroll: true }); }
+  function shut() { if (!drawer) return; const was = drawer; if (was === 'rules') { $('rulesHome').append($('rulesText')); rulesFor(ARMIES); } drawer = ''; $('drawer').hidden = true; $('drawerBody')._h = $('drawerBody')._k = null; $('drawerBody').replaceChildren(); if (g.phase !== 'muster') { put($('tools'), toolsHtml()); ($('t-' + was) || $('unitMore'))?.focus({ preventScroll: true }); } }
+  addEventListener('keydown', (ev) => { if (ev.key !== 'Escape' || g.phase === 'muster') return; if (drawer) shut(); else if (ui.sel >= 0 || ui.mode) { ui = { sel: -1, mode: '', shotTo: -1, tumen: ui.tumen }; render(); } });
+  function renderPanel() {
+    const setup = g.phase === 'muster', was = $('stage').hidden; $('muster').hidden = !setup; $('stage').hidden = setup;
+    if (setup) { renderMuster(); if (!was) scrollTo(0, 0); return; }
+    if (g.phase === 'ground' || g.phase === 'array') s = null;
+    put($('top'), strip(g.player) + statusHtml() + strip(1 - g.player)); put($('unit'), unitHtml()); put($('acts'), actsHtml()); put($('tools'), toolsHtml());
+    if (drawer === 'unit' && !(s && ui.sel >= 0 && s.b[ui.sel])) shut(); else if (['armies', 'moves', 'unit'].includes(drawer)) fill(drawer);
+  }
+  // The drawer stands on the dock, whatever its height.
+  new ResizeObserver(() => { $('stage').style.setProperty('--dock', $('dock').offsetHeight + 'px'); $('stage').style.setProperty('--top', $('top').offsetHeight + 'px'); }).observe($('dock'));
 
   P.addEventListener('change', (ev) => {
     const el = ev.target; if (!el.name) return;
@@ -638,14 +742,20 @@ onmessage = (ev) => {
     else if (el.name === 'ver') g.ver = v; else if (el.name === 'lb') g.lb = +v; else if (el.name === 'quiver') g.quiver = +v; else if (el.name === 'over') g.over = v === 'true'; else if (el.name === 'lan') g.lan = v; else if (el.name === 'tempo') g.tempo = +v; else if (el.name === 'more') g.more = v === 'std' ? v : +v; else if (el.name === 'qsc') g.qsc = v === 'once' ? v : v === 'true'; else if (el.name === 'bolt') g.bolt = v === 'true';
     else if (el.name === 'kind') g.kind = +v;
     else if (el.name === 'counter') g.counter = v; else if (el.name === 'bm') g.bm = v;
-    else if (el.name === 'ha') g.ha = +v; else if (el.name === 'own') g.own = +v; else if (el.name === 'adv') g.adv = +v; else if (el.name === 'hw') g.hw = v;
+    else if (el.name === 'ha') g.ha = +v; else if (el.name === 'own') g.own = +v; else if (el.name === 'adv') g.adv = +v; else if (el.name === 'hw') g.hw = v; else if (el.name === 'form') g.form = +v;
     save(); render();
   });
   P.addEventListener('input', (ev) => { if (ev.target.id === 'notes') { g.notes = ev.target.value; save(); } });
   P.addEventListener('click', (ev) => {
     const b = ev.target.closest('button'); if (!b) return;
     if (b.id === 'go') startGround();
-    else if (b.dataset.form) { g.form = +b.dataset.form; save(); render(); }
+    else if (b.id === 'quick') { startGround(); layRest(); g.form = Math.floor(Math.random() * SETUP.FORMATIONS[AR()[g.player]].length); g.mirror = Math.random() < .5; begin(); }
+    else if (b.id === 'rest') layRest();
+    else if (b.id === 'back') { g.phase = 'muster'; g.seed = (Math.random() * 1e9) | 0; g.t = Array(100).fill(0); shut(); save(); render(); }
+    else if (b.id === 'reset') { Object.assign(g, Object.fromEntries(OPTIONS.map((o) => [o[0], STD[o[0]]]))); save(); render(); }
+    else if (b.dataset.open) { if (drawer === b.dataset.open) shut(); else open(b.dataset.open); }
+    else if (b.id === 'close') shut();
+    else if (/^(b[23]|[vf]-.*)$/.test(b.id)) viewClick(b);
     else if (b.id === 'mirror') { g.mirror = !g.mirror; save(); render(); }
     else if (b.id === 'begin') begin();
     else if (b.id === 'strike' || b.id === 'movein') { const m = legal().find((m) => m.k === (b.id === 'strike' ? 'h' : 'm') && m.f === ui.sel && m.to === ui.shotTo); if (m) apply(m); }
@@ -657,12 +767,13 @@ onmessage = (ev) => {
     else if (b.id === 'tumen') { ui.tumen = !ui.tumen; render(); }
     else if (b.id === 'undo') undo();
     else if (b.id === 'copy') copyRecord();
-    else if (b.id === 'new') { token++; thinking = false; const keep = { map: g.map, role: g.role, player: g.player, ver: g.ver, mine: g.mine, foe: g.foe, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm, ha: g.ha, own: g.own, adv: g.adv, hw: g.hw, qall: g.qall, lan: g.lan, bolt: g.bolt, tempo: g.tempo, more: g.more, qsc: g.qsc, dv: g.dv }; newDefaults(keep); g = Object.assign(fresh(), keep); s = null; lastMove = null; ui = { sel: -1, mode: '', shotTo: -1, tumen: false }; save(); render(); }
+    else if (b.id === 'new' && g.phase === 'play' && g.moves.length && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Give up this battle?'; }
+    else if (b.id === 'new') { shut(); token++; thinking = false; const keep = { map: g.map, role: g.role, player: g.player, ver: g.ver, mine: g.mine, foe: g.foe, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm, ha: g.ha, own: g.own, adv: g.adv, hw: g.hw, qall: g.qall, lan: g.lan, bolt: g.bolt, tempo: g.tempo, more: g.more, qsc: g.qsc, dv: g.dv }; newDefaults(keep); g = Object.assign(fresh(), keep); s = null; lastMove = null; ui = { sel: -1, mode: '', shotTo: -1, tumen: false }; save(); render(); }
   });
 
   // Take back to the last time it was your move at the start of a turn.
   function undo() {
-    token++; thinking = false;
+    token++; thinking = false; if (drawer === 'over') shut();
     let n = g.moves.length;
     while (n > 0) { n--; const st = replay(n); if (st.side === g.player && st.bonus < 0) break; }
     g.moves = g.moves.slice(0, n); g.phase = 'play'; s = replay(); lastMove = g.moves[g.moves.length - 1] || null;

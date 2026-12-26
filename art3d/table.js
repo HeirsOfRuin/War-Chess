@@ -12,7 +12,7 @@ const VIEWS = { table: { x: 0, z: .3, y: 0, a: 0, t: .82, d: .92 }, low: { x: 0,
 const DIM = new THREE.Color(.3, .3, .34), LIT = new THREE.Color(1, 1, 1); // while a man is picked up, those not concerned go dark
 
 export class Table {
-  // o: badges { 'ROMLG': svg }, defs (the svg gradients they use), embed (inside a page that scrolls)
+  // o: badges { 'ROMLG': svg }, defs (the svg gradients they use), embed (inside a page that scrolls), full (that page doesn't scroll: the board has every finger and the wheel)
   constructor(canvas, o) {
     this.el = canvas; this.o = o; this.still = matchMedia('(prefers-reduced-motion: reduce)').matches; this.onTap = null; this.onView = null;
     const r = this.gl = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -131,7 +131,7 @@ export class Table {
   // ---------- the camera: a point on the table, an angle, a tilt and a distance ----------
   view(v, jump) { this.v = v; this.moved = false; Object.assign(this.c1, VIEWS[v]); if (v === 'table' && this.o.embed) Object.assign(this.c1, this.fitTable()); else if (v === 'table' && this.cam.aspect < .8) Object.assign(this.c1, { t: .5, z: .5 }); else if (v === 'table' && this.cam.aspect < 1.2) Object.assign(this.c1, { t: .7, z: .25, d: .97 }); if (this.flip) { this.c1.a += Math.PI; this.c1.z *= -1; } if (jump) Object.assign(this.c0, this.c1); this.figures.visible = v !== 'plan'; if (this.pieces.length) this.place(); this.dirty = true; if (this.onView) this.onView(v); }
   // the page's board: the nearest the camera can stand with the whole table, and the men at the back, in the picture
-  fitTable() { const A = this.cam.aspect, t = A < 1.2 && this.el.clientWidth < 520 ? .62 : .74, K = Math.tan(this.cam.fov * Math.PI / 360), s = Math.sin(t), c = Math.cos(t), pts = [[5.6, -.4, 5.6], [5.6, 0, -5.6], [4.6, .95, -4.5]];
+  fitTable() { const A = this.cam.aspect, t = this.o.full && A < .85 ? .5 : A < 1.2 && this.el.clientWidth < 520 ? .62 : .74, K = Math.tan(this.cam.fov * Math.PI / 360), s = Math.sin(t), c = Math.cos(t), pts = [[5.6, -.4, 5.6], [5.6, 0, -5.6], [4.6, .95, -4.5]];
     const at = (D, z0) => { let w = 0, lo = 9, hi = -9; for (const [x, y, z] of pts) { const dz = z - z0, d = D - y * c - dz * s, v = (y * s - dz * c) / d / K; w = Math.max(w, x / d / K / A); lo = Math.min(lo, v); hi = Math.max(hi, v); } return [w, lo, hi]; };
     let D = 40, z = 0; for (let i = 0; i < 60; i++) { const [w, lo, hi] = at(D, z); z -= (hi + lo) / 2 * D * K / c * .6; D *= 1 + (Math.max(w, (hi - lo) / 2) - .94) * .5; } return { t, z, d: D / this.unit() }; }
   unit() { const k = Math.tan(this.cam.fov * Math.PI / 360), a = this.cam.aspect; return Math.max(6.1 / (k * a), 6.6 / k) * (a < 1.2 ? 1.08 : .96); }
@@ -139,7 +139,7 @@ export class Table {
   zoom(f) { this.c1.d = Math.min(1.25, Math.max(.13, this.c1.d * f)); this.moved = true; this.grip(); this.dirty = true; }
   turn(a) { this.c1.a += a; this.moved = true; this.dirty = true; }
   // On a phone the page has to scroll when the whole board is in view; once zoomed in, a finger moves the board instead.
-  grip() { if (this.o.embed) this.el.style.touchAction = this.c1.d < .8 * (this.fitTable().d) ? 'none' : 'pan-y'; }
+  grip() { if (this.o.embed) this.el.style.touchAction = this.o.full || this.c1.d < .8 * (this.fitTable().d) ? 'none' : 'pan-y'; }
   // where a point of the screen meets the table
   table(cx, cy) { const b = this.el.getBoundingClientRect(), ray = new THREE.Raycaster(); this.cam.updateMatrixWorld(); ray.setFromCamera(new THREE.Vector2((cx - b.left) / b.width * 2 - 1, 1 - (cy - b.top) / b.height * 2), this.cam); const { origin: o, direction: d } = ray.ray; if (d.y > -.06) return null; const k = -o.y / d.y; return [o.x + d.x * k, o.z + d.z * k]; }
   // slide the board so the spot under the finger stays under it
@@ -162,7 +162,7 @@ export class Table {
       if (moved < 7) { moved += Math.abs(dx) + Math.abs(dy); if (moved < 7) { ptr.set(e.pointerId, [x, y]); return; } hover(null); } ptr.set(e.pointerId, [x, y]);
       if (turning && this.v !== 'plan') { this.c1.a -= dx * .006; this.c1.t = Math.min(1.42, Math.max(.15, this.c1.t - dy * .005)); Object.assign(this.c0, { a: this.c1.a, t: this.c1.t }); this.moved = this.dirty = true; } else this.pan(x0, y0, x, y); });
     const up = (e) => { const one = ptr.size === 1; if (ptr.delete(e.pointerId) && one && moved < 7 && e.type === 'pointerup' && e.button !== 2) this.tap(e.clientX, e.clientY); if (e.pointerType !== 'mouse') hover(null); }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('pointerleave', () => { if (!ptr.size) hover(null); });
-    el.addEventListener('wheel', (e) => { if (this.o.embed && !e.ctrlKey) return; e.preventDefault(); const A = this.table(e.clientX, e.clientY); const f = Math.exp(e.deltaY * (e.ctrlKey ? .008 : .001)), d = this.c1.d; this.zoom(f); if (A) { const k = 1 - this.c1.d / d; this.c1.x += (A[0] - this.c1.x) * k; this.c1.z += (A[1] - this.c1.z) * k; } }, { passive: false }); }
+    el.addEventListener('wheel', (e) => { if (this.o.embed && !this.o.full && !e.ctrlKey) return; e.preventDefault(); const A = this.table(e.clientX, e.clientY); const f = Math.exp(e.deltaY * (e.ctrlKey ? .008 : .001)), d = this.c1.d; this.zoom(f); if (A) { const k = 1 - this.c1.d / d; this.c1.x += (A[0] - this.c1.x) * k; this.c1.z += (A[1] - this.c1.z) * k; } }, { passive: false }); }
   // A tap can mean the figure under the finger or the ground behind it. Both are reported, and
   // whether the tap only touched the top of the figure; the caller knows which makes sense.
   hit(cx, cy) { const b = this.el.getBoundingClientRect(), ray = new THREE.Raycaster(), h = new THREE.Vector3(); ray.setFromCamera(new THREE.Vector2((cx - b.left) / b.width * 2 - 1, 1 - (cy - b.top) / b.height * 2), this.cam); let fig = -1, top = false, bd = 1e9, gnd = -1, gd = 1e9;

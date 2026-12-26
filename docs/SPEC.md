@@ -72,6 +72,9 @@ Mongols. Digital, played against an engine.
 | 2026-12-25 | No warning before a losing move | "No, warnings make the game less about skill. Chess doesn't." The marks already on the board stay. |
 | 2026-12-25 | The bot stops walking men to and fro | "But do fix the computer. That is getting annoying". KILLGATE round 39. |
 | 2026-12-25 | 3D board: drag moves it, blue and red rings say whose man, and men in reach carry a badge | "the 3D map is hard to see on. I can't always tell who I'm attacking or grabbing... it needs to be able to pan, not just rotate" |
+| 2026-12-26 | Billmen move 1 square along a row or column, forward, back or sideways, as the standard (`bmMove: 'line'` in V04). England 44% to 56% over six foes, KILLGATE round 40. Battles in progress keep the old move. Range 3 for the horse bow is dropped; the Mongols stay as they are until the bot's play with them has been checked at depth 3 | "Go ahead" |
+| 2026-12-26 | Setup is one short page: armies, enemy commander, battlefield. Every other setting sits under More options with its standard named, and Quick battle lays the ground and forms up for you | "Make the playtest page easier to read when building the battle. There are a large amount of decisions that I generally don't change." |
+| 2026-12-26 | The battle is one screen that never scrolls: army bars and whose move above, the board, then the picked-up man and the actions below. Armies, Moves, View and Menu open one at a time over the board | "make the match screen easier to read, it is too much scrolling to see important info. Maybe the board is the full screen and I could hit toggles or open windows to see other options" |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 
@@ -135,7 +138,7 @@ around it can't shoot.
 | Longbowmen | 6 | 1 square along a row or column, to an empty square | Shoot up to 3 | 3 |
 | Dismounted men-at-arms | 4 | 1 square any direction | Same | 3 |
 | Household knights (cavalry) | 2 | Knight's move | Same | 3 |
-| Billmen | 6 | 1 forward | 1 diagonally forward | 1 |
+| Billmen | 6 | 1 along a row or column | 1 diagonally forward | 1 |
 
 **Doctrine: Prepared ground.** Twice per game, as a whole turn, dig a pit on an empty
 square next to a longbowman. Cavalry can't enter or cross a pit.
@@ -171,7 +174,7 @@ memory, to be checked.
 **Set bills (under test, round 5).** Mongol cavalry that takes a piece and ends its move
 beside an English billman is struck down; the capture stands. Variants measured: men-at-arms
 count too; any cavalry move (and a horse archer's step) triggers it, not only a capture.
-**Billmen movement (under test, round 5):** 1 square along a row or column instead of 1 forward.
+**Billmen movement (standard since 2026-12-26, round 40):** 1 square along a row or column instead of 1 forward.
 
 **Own-half tiles (under test, round 6).** After the middle tiles, each side places 2 more in
 its own half, taking turns, England first. Marsh can't go in a side's own three deployment rows.

@@ -1045,7 +1045,7 @@ turned over (Carthage 43% in round 34, 70% now; not separated from the rule chan
 (Corrected in round 40: at 120 games Carthage beats England 56%, not 70%, so most of that turn was chance.)
 
 ### Round 40: strengthening England and the Mongols (2026-12-25)
-Asked for by the author ("Go ahead"). Depth 2, V04, open field, new bot. The army's wins; draws at most 6%. Nothing here is in the standard rules yet.
+Asked for by the author ("Go ahead"). Depth 2, V04, open field, new bot. The army's wins; draws at most 6%. `line` billmen became the standard on 2026-12-26; nothing else here did.
 
 **Screening** (40 games a cell, about ±15; average of three hard foes): billmen moving any way in line 58%, longbow quiver 4 52%, seven longbows 67%,
 five men-at-arms 53% (England v Vikings, Carthage, samurai); Tumen every 3rd turn 33%, horse bow 3 squares 52%, seven horse archers at value 3 37%
