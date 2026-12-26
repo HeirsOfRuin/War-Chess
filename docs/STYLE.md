@@ -1,6 +1,6 @@
 # Style: draft standard (2026-12-26)
 
-Status: **two examples for the author to choose from; nothing in the game has changed.** The page is `style/index.html`, its pictures rendered from the
+Status: **walnut and brass chosen by the author on 2026-12-26; the battle screen is built, setup and victory are next.** The page is `style/index.html`, its pictures rendered from the
 real board. The author: "a style design review and write up a couple examples of what style this whole game should have as it's format and
 standard... Something that builds off of the painted 3d map and tokens."
 
@@ -20,8 +20,18 @@ rings that fight the army colours; seven buttons of equal weight; a victory scre
 - **Lettering.** Cinzel for the name, screen titles and whose turn it is. Alegreya for all reading, never under 15px in the game.
 - **Figures.** Known by outline first. One to a base, three-quarters to the player. Gear checked against its period before the art is final.
 - **Ground.** Carved and painted into the board. Only rocks, walls, woods and hills stand tall. A mark on the ground always means a rule.
-- **Words and motion.** Say what happened, plainly. Pieces slide, strike and stop. The screen never moves unless the player moves it.
+- **Words and motion.** Say what happened, plainly. Pieces slide, strike and stop. The screen moves for one thing only: when the
+  player is zoomed in, the camera slides just far enough to show the next move, before it is played. It can be switched off (View).
 
 ## Order, if walnut and brass
 Battle screen; rings (brass and black tested against blue and red on the samurai and Hussites, who wear black and gold); title and setup; victory;
 rules and records on ivory cards.
+
+## Built (2026-12-26)
+- **Battle screen.** Walnut rails with a brass line, army badges in the top bar, one brass button, ivory drawers, a walnut tabletop. The status is one
+  line at every width: a second line made the bar grow and the board jump, and it only showed with the real lettering loaded.
+- **Rings.** Blue and red still the default; brass and black under View, waiting on the author's eye.
+- **Moves.** A painted man rocks as he walks, a horse canters, the striker leans in, the loser topples; a wound shows when the arrow lands. Maple and marble
+  pieces are lifted and set down whole, as a hand would. About 0.7 s for a step, 1.3 to 2 s for a capture. The enemy waits until it is over, and so does the
+  result. Taking a move back plays nothing. With the phone's "reduce motion" on, pieces don't animate. The figures are single models: arms and legs don't
+  move on their own.

@@ -87,6 +87,10 @@ Mongols. Digital, played against an engine.
 | 2026-12-26 | Cavalry in straight lines: only household knights and Rome's cavalry still move as a chess knight. Riding up to 2 or 3 is being measured (round 45) | "I think all cavalry should move in straight lines honestly" |
 | 2026-12-26 | The village's houses move to the flanks and its carts to the centre; being re-measured, still off | "move the village houses off the centre" |
 | 2026-12-26 | A house style, in draft with two examples (`docs/STYLE.md`); waits on the author's choice | "Something that builds off of the painted 3d map and tokens" |
+| 2026-12-26 | Walnut and brass is the house style, starting with the battle screen | "Yes, start building walnut and brass with the battle screen." |
+| 2026-12-26 | Moves are played out: men walk, strike and fall, and a zoomed-in camera goes to the action first | "Is there anyway to add animations when the tokens walk or strike? ... slowing down the movement or attack to allow the camera to pan slightly to see it better" |
+| 2026-12-26 | **Docket, after the base game:** a campaign of 4 or 5 historical battles with one army, following a famous general or ruler, against the enemies they really fought; the army may be upgraded on the way | "A campaign mode where you fight through a story of 4 or 5 battles thought history with your chosen army... Add that to the docket once we get the base game down." |
+| 2026-12-26 | **Docket:** buying an army by piece value, for single battles and as the campaign's upgrades. One system for both | "I have been waiting to look at adding a setting to purchase your army based on vakue" |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 

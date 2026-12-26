@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Cinzel:wght@700&display=swap">
 <style>
 :root {
   --ground: #efe6d2; --ground-2: #e6dabf; --panel: #f6efde; --ink: #2b2118; --ink-soft: #6a5a45; --rule: #c9b893;
@@ -36,18 +36,39 @@ p { margin: 0; }
 /* The muster: one short page. */
 #muster { max-width: 760px; }
 /* The battle: the board fills the window; everything else is a bar or a drawer. */
+/* Walnut and brass (docs/STYLE.md): the bars are rails of the board's own frame, one brass plate is the thing to press, and a drawer is an ivory card to read. The same by day and by night. */
+#stage { --ground: #24150c; --ground-2: #1d110a; --panel: #432710; --ink: #f4e9d0; --ink-soft: #d8c49c; --rule: #a27a35; --gold: #f0d68e; --brass: #dba93c; --verm: #ffb49c; --font-title: "Cinzel", "Alegreya SC", Georgia, serif; color-scheme: dark; color: var(--ink); }
+#top, .dock, #drawer > header { background: repeating-linear-gradient(1deg, transparent 0 5px, rgba(0, 0, 0, .1) 5px 6px), linear-gradient(#5a3820, #432710); }
+#stage button { border-color: var(--rule); background: #2b190e; color: var(--ink); }
+#stage button.primary { border-color: #f6e2a6; background: linear-gradient(#efcf7e, #c08a35); color: #2a170b; font-weight: 700; }
+#stage button.on, #stage button[aria-expanded="true"] { border-color: var(--gold); background: #1d110a; color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+#stage .dock .choice span { background: #2b190e; }
+#stage .dock .choice input:checked + span { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold); }
+#top .army { grid-template-columns: 34px minmax(0, 1fr); gap: 3px 8px; align-items: center; } #top .army > svg { grid-row: span 2; width: 34px; height: 34px; }
+#stage .bar { height: 10px; background: #e6d7b3; border-color: #1d110a; } #stage .bar em { background: #1d110a; box-shadow: 0 0 0 1.5px #f4e9d0; }
+#stage .status, #stage .dock .status { color: var(--ink); } #stage #top p.status { color: var(--gold); font: 700 19px/25px var(--font-title); }
+#top p.status > span:first-child { display: inline-block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: top; } /* one line always: a second one resizes the board */
+#top p.status > .thinking { overflow: visible; }
+#stage #top p.status.long { font: 500 17px/25px var(--font-body); } #stage #top p.status.hot { color: var(--verm); }
+#stage .dock .unit { border: 0; background: none; }
+/* the ivory card */
+#drawerBody { --ground: #fbf5e4; --ground-2: #e0d2ae; --panel: #f4e9d0; --ink: #2b2118; --ink-soft: #64543c; --rule: #b89a62; --gold: #7a5516; --verm: #a02818; color-scheme: light; background: var(--panel); color: var(--ink); }
+#drawerBody button:not(.primary) { background: transparent; color: var(--ink); border-color: #7d6236; }
+#drawerBody button.on, #drawerBody .set button[aria-pressed="true"] { background: #432710; color: #f4e9d0; border-color: #432710; box-shadow: none; }
+#drawerBody .set button + button { border-left-color: var(--rule); }
+#drawerBody .status { color: var(--ink); } #drawerBody .log .ENG { color: #8f2a20; } #drawerBody .log .MON { color: #24497a; } #drawerBody .log .JPN { color: var(--ink); }
 #stage { position: fixed; inset: 0; height: 100dvh; display: grid; grid-template: "top" auto "board" minmax(0, 1fr) "dock" auto / minmax(0, 1fr); background: var(--ground);
   padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
-.boardbox { grid-area: board; position: relative; min-height: 0; background: #cdbd9d; }
+.boardbox { grid-area: board; position: relative; min-height: 0; background: #24150c; }
 #board, #board3 { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 #board { padding: 6px; touch-action: manipulation; }
 #board [data-q] { cursor: pointer; }
 .cap3 { position: absolute; left: 8px; top: 8px; max-width: calc(100% - 16px); padding: 4px 10px; border-radius: 6px; background: rgba(34, 24, 14, .86); color: #f6ecd2; font-size: 16px; line-height: 1.35; pointer-events: none; }
 .cap3.hot { background: #a02818; color: #fff; }
-#top { grid-area: top; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: 4px 20px; align-items: center; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--rule); }
+#top { grid-area: top; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: 4px 20px; align-items: center; padding: 8px 14px; border-bottom: 2px solid var(--brass); }
 #top .status { text-align: center; }
 #top .status small { display: block; min-height: 2.5em; font: 14px/1.25 var(--font-body); color: var(--ink-soft); } /* two lines kept for the hill clock: when the bar changes height the board jumps */
-.dock { grid-area: dock; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 16px; align-items: center; padding: 8px 14px; background: var(--panel); border-top: 1px solid var(--rule); }
+.dock { grid-area: dock; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 16px; align-items: center; padding: 8px 14px; border-top: 2px solid var(--brass); }
 .unit { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center; height: 62px; width: 100%; padding: 0 6px; border: 0; text-align: left; font-size: 15px; line-height: 1.25; }
 .unit.plain { grid-template-columns: minmax(0, 1fr); }
 .unit svg { width: 44px; height: 44px; }
@@ -59,9 +80,10 @@ p { margin: 0; }
 .acts .choices { flex-wrap: nowrap; }
 .tools button { border-color: var(--rule); padding: 8px 12px; }
 .tools button[aria-expanded="true"] { background: var(--btn); color: var(--btn-ink); }
-#drawer { position: absolute; z-index: 5; right: calc(10px + env(safe-area-inset-right, 0px)); bottom: calc(var(--dock, 80px) + 10px); width: min(400px, calc(100% - 20px)); max-height: calc(100% - var(--dock, 80px) - var(--top, 60px) - 20px); display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 10px 34px rgba(30, 18, 8, .35); }
+#drawer { position: absolute; z-index: 5; right: calc(10px + env(safe-area-inset-right, 0px)); bottom: calc(var(--dock, 80px) + 10px); width: min(400px, calc(100% - 20px)); max-height: calc(100% - var(--dock, 80px) - var(--top, 60px) - 20px); display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; box-shadow: 0 10px 34px rgba(30, 18, 8, .35); }
 #drawer.wide { width: min(780px, calc(100% - 20px)); }
-#drawer > header { flex-wrap: nowrap; align-items: center; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--rule); }
+#drawer > header { flex-wrap: nowrap; align-items: center; padding: 8px 8px 8px 16px; border-bottom: 2px solid var(--brass); }
+#drawer h2 { font-family: var(--font-title); color: var(--gold); }
 #drawerBody { overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px 16px; display: grid; gap: 14px; align-content: start; }
 .men { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 12px; font-size: 15px; }
 .men span { display: flex; align-items: center; gap: 6px; } .men svg { width: 26px; height: 26px; flex: none; } .men .gone { opacity: .45; }
@@ -92,6 +114,8 @@ select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   #stage { grid-template: "board top" auto "board dock" minmax(0, 1fr) / minmax(0, 1fr) 270px; }
   #top { grid-template-columns: 1fr 1fr; gap: 2px 12px; padding: 6px 10px; border: 0; } #top .status { grid-column: 1 / -1; grid-row: 2; font-size: 16px; }
   .dock { grid-template-columns: minmax(0, 1fr); align-content: end; border: 0; padding: 4px 10px 8px; overflow-y: auto; } .acts, .tools { flex-wrap: wrap; } .acts button { flex: 1 1 auto; padding-inline: 8px; font-size: 15px; } .tools button { flex: 1 1 30%; padding: 6px 2px; font-size: 14px; }
+  #stage #top p.status.long { font-size: 15.5px; }
+  #top .army { grid-template-columns: minmax(0, 1fr); } #top .army > svg { display: none; }
   #drawer { left: 10px; right: auto; width: min(380px, calc(100% - 290px)); bottom: 10px; max-height: calc(100% - 20px); }
 }
 .panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 18px; display: grid; gap: 16px; }
@@ -342,7 +366,7 @@ onmessage = (ev) => {
     const msg = { token: my, b0: g.b0, t: g.t, first: g.firstSide, moves: g.moves, rules: rules(), depth: g.depth, seed: g.seed + g.moves.length * 7 };
     const done = (move) => {
       if (my !== token) return;
-      setTimeout(() => { if (my !== token) return; thinking = false; apply(move || 'pass'); }, Math.max(0, 450 - (Date.now() - t0)));
+      setTimeout(() => { if (my !== token) return; thinking = false; apply(move || 'pass'); }, Math.max(0, 450 - (Date.now() - t0), playing() && playing() + 160));
     };
     if (worker) { worker.onmessage = (ev) => done(ev.data.move); worker.postMessage(msg); }
     else setTimeout(() => { const st = replay(); const p = BOT.makeSearch(msg.rules, { depth: g.depth, seed: msg.seed, past: ownMoves(st.side) }).choose(st); done(p ? p.move : null); }, 30);
@@ -354,6 +378,8 @@ onmessage = (ev) => {
     lastMove = m;
     afterMove();
   }
+  // How long the 3D board still needs to play the last move out. Nobody answers, and no result opens, before it is done.
+  const playing = () => T3 && !B3.hidden ? T3.rest() : 0;
   let lastMove = null;
   function afterMove() {
     // A side with no legal move: in a Tumen turn it gives up the second move; otherwise the game is drawn.
@@ -362,7 +388,8 @@ onmessage = (ev) => {
       else { s.winner = 2; s.reason = 'stalemate'; }
     }
     if (s.winner >= 0) g.phase = 'over';
-    save(); render(); if (g.phase === 'over') open('over'); botMove();
+    save(); render(); botMove();
+    if (g.phase === 'over') { const my = token, w = playing(), show = () => { if (g.phase === 'over' && my === token) open('over'); }; if (w) setTimeout(show, w + 500); else show(); }
   }
 
   // ---------- setup phases ----------
@@ -416,13 +443,13 @@ onmessage = (ev) => {
   // The same squares, marks and taps as the flat board, drawn by art3d/table.js. Its files load only when it is used.
   const B3 = document.getElementById('board3'), HAS3 = ['ENG', 'MON', 'JPN', 'VIK', 'ROM', 'CAR', 'HUS'];
   const FINISH = { painted: 'Painted', maple: 'Maple', marble: 'Marble' };
-  let look = 'solid', finish = 'painted', T3 = null, t3state = '', v3 = 'table'; try { look = localStorage.getItem('war-chess-board') || 'solid'; finish = localStorage.getItem('war-chess-finish') || 'painted'; } catch (e) {} if (!FINISH[finish]) finish = 'painted';
+  let look = 'solid', finish = 'painted', T3 = null, t3state = '', v3 = 'table', rings = 'blue', chase = 'on'; try { chase = localStorage.getItem('war-chess-chase') || 'on'; rings = localStorage.getItem('war-chess-rings') || 'blue'; look = localStorage.getItem('war-chess-board') || 'solid'; finish = localStorage.getItem('war-chess-finish') || 'painted'; } catch (e) {} if (!FINISH[finish]) finish = 'painted';
   const can3 = () => t3state !== 'failed' && AR().every((a) => HAS3.includes(a)), on3 = () => can3() && look === 'solid';
   async function load3() {
     if (t3state) return; t3state = 'loading';
     try {
       const m = await import('./art3d/table.js'), badges = {}; for (const a of HAS3) for (const [k] of ART.UNITS[LETA[a]]) badges[a + k] = ART.badge(LETA[a], k);
-      T3 = new m.Table(B3, { badges, defs: document.getElementById('pieceDefs').innerHTML, embed: true, full: true }); if (finish !== 'painted') T3.setStyle(finish); T3.onTap = tap3; T3.onHover = (...h) => { const q = pick3(...h); T3.aim(g.phase === 'play' ? q : -1); caption(q); }; T3.onView = (v) => { v3 = v; renderBar(); }; t3state = 'ready';
+      T3 = new m.Table(B3, { badges, defs: document.getElementById('pieceDefs').innerHTML, embed: true, full: true }); if (finish !== 'painted') T3.setStyle(finish); T3.setRings(rings); T3.setFollow(chase === 'on'); T3.onTap = tap3; T3.onHover = (...h) => { const q = pick3(...h); T3.aim(g.phase === 'play' ? q : -1); caption(q); }; T3.onView = (v) => { v3 = v; renderBar(); }; t3state = 'ready';
     } catch (e) { t3state = 'failed'; console.warn('3D board unavailable', e); }
     renderBoard();
   }
@@ -431,12 +458,14 @@ onmessage = (ev) => {
     const b = (id, txt, on, label) => `<button id="${id}" ${on === null ? '' : `aria-pressed="${on}"`} ${label ? `aria-label="${label}"` : ''}>${txt}</button>`, set = (label, inner) => `<div class="group"><div class="label">${label}</div><div class="set" role="group" aria-label="${label}">${inner}</div></div>`;
     if (t3state === 'failed') return '<p>The 3D board couldn\'t start here, so this is the flat one.</p>';
     return '<div class="views">' + set('Board', b('b3', '3D', on3()) + b('b2', 'Flat', !on3())) + (on3() ? set('Zoom and turn', b('v-in', '+', null, 'Zoom in') + b('v-out', '&minus;', null, 'Zoom out') + b('v-left', '&#8634;', null, 'Turn the board left') + b('v-right', '&#8635;', null, 'Turn the board right'))
-      + set('Camera', b('v-table', 'Table', v3 === 'table') + b('v-low', 'Low', v3 === 'low') + b('v-plan', 'From above', v3 === 'plan')) + set('Pieces', Object.entries(FINISH).map(([k, n]) => b('f-' + k, n, finish === k)).join(''))
+      + set('Camera', b('v-table', 'Table', v3 === 'table') + b('v-low', 'Low', v3 === 'low') + b('v-plan', 'From above', v3 === 'plan')) + set('Pieces', Object.entries(FINISH).map(([k, n]) => b('f-' + k, n, finish === k)).join('')) + set('Rings, yours and theirs', b('r-blue', 'Blue and red', rings === 'blue') + b('r-brass', 'Brass and black', rings === 'brass')) + set('Camera when zoomed in', b('c-on', 'Follows moves', chase === 'on') + b('c-off', 'Stays put', chase === 'off'))
       + '</div><p class="sub">Drag to move the board, pinch or scroll to zoom. Two fingers, or the right mouse button, turn it. "Table" puts it back.</p>' : '</div>');
   }
   function viewClick(b) {
     if (b.id === 'b3' || b.id === 'b2') { look = b.id === 'b3' ? 'solid' : 'flat'; try { localStorage.setItem('war-chess-board', look); } catch (e) {} renderBoard(); }
     else if (b.id.startsWith('f-')) { finish = b.id.slice(2); try { localStorage.setItem('war-chess-finish', finish); } catch (e) {} T3?.setStyle(finish); renderBar(); }
+    else if (b.id.startsWith('r-')) { rings = b.id.slice(2); try { localStorage.setItem('war-chess-rings', rings); } catch (e) {} T3?.setRings(rings); renderBar(); }
+    else if (b.id.startsWith('c-')) { chase = b.id.slice(2); try { localStorage.setItem('war-chess-chase', chase); } catch (e) {} T3?.setFollow(chase === 'on'); renderBar(); }
     else if (!T3) return; else if (b.id === 'v-in') T3.zoom(.8); else if (b.id === 'v-out') T3.zoom(1.25); else if (b.id === 'v-left') T3.turn(-.4); else if (b.id === 'v-right') T3.turn(.4); else T3.view(b.id.slice(2));
   }
   // What the flat board draws, as lists of squares and marks.
@@ -447,7 +476,7 @@ onmessage = (ev) => {
     if (live && lastMove && lastMove !== 'pass') { const m = lastMove, id = g.seed + ':' + g.moves.length;
       const run = m.k === 'd' ? [] : m.k === 'l' ? Array.from({ length: m.n }, (_, i) => [m.f + i, m.to + i]) : m.k === 'h' ? [] : m.k === 'x' ? [[m.f, m.to], [m.to, m.f]] : m.k === 's' ? (m.st >= 0 ? [[m.f, m.st]] : []) : [[m.f, m.to]];
       for (const q of new Set(m.k === 'd' ? [m.to] : m.k === 's' || m.k === 'h' ? [m.f, m.to].concat(run.flat()) : run.flat())) marks.push([q, 'last']); if (m.k === 's') lines.push([m.f, m.to, 'last']); if (s.panic) lines.push([s.panic.f, s.panic.to, 'panic']);
-      move = { id, slides: run, shot: m.k === 's' ? [m.f, m.to] : null, late: s.panic ? [[s.panic.f, s.panic.to]] : [] }; }
+      move = { id, slides: run, shot: m.k === 's' ? [m.f, m.to] : null, hit: m.k === 'h' ? [m.f, m.to] : null, late: s.panic ? [[s.panic.f, s.panic.to]] : [] }; }
     if (live && ui.sel >= 0 && ui.mode !== 'step' && R.rangeOf(s, ui.sel, rl) > 0) for (const q of R.fieldOfFire(s, ui.sel, rl)) marks.push([q, 'field']);
     if (g.phase === 'play' && s) for (const sd of [0, 1]) if (danger(sd)) marks.push([cmdSq(sd), 'danger']);
     if (g.phase === 'play') { for (const q of covers()) marks.push([q, 'covered']); for (const q of turtles()) marks.push([q, 'testudo']); }
@@ -643,12 +672,12 @@ onmessage = (ev) => {
     else if (s.bonus >= 0) t = 'Tumen: move a second cavalry piece';
     else t = 'Your move';
     const c = g.phase === 'play' ? clock() : '';
-    return `<p class="status ${cls}" aria-live="polite"><span${dots ? ' class="thinking"' : ''}>${esc(t)}</span>${c ? `<small>${esc(c)}</small>` : ''}</p>`;
+    return `<p class="status ${cls}${t.length > 21 ? ' long' : ''}" aria-live="polite"><span${dots ? ' class="thinking"' : ''}>${esc(t)}</span>${c ? `<small>${esc(c)}</small>` : ''}</p>`;
   }
   const result = () => s.winner === 2 ? 'Drawn' : s.winner === g.player ? 'Victory' : 'Defeat';
-  function strip(sd) {
+  function strip(sd, pic) {
     const v = s ? R.armyValue(s.b, sd) : 0, max = s ? s.start[sd] : 1, line = (1 - R.DEFAULT_RULES.routAt) * 100;
-    return `<div class="army"><div class="top"><b class="status ${AR()[sd]}" style="font-size:16px">${nm(sd, 1)}</b>${s ? `<span aria-label="${v} of ${max} left">${v}/${max}</span>` : ''}</div>${s ? `<div class="bar" title="Routs at the line"><i style="width:${v / max * 100}%;background:${COL[AR()[sd]]}"></i><em style="left:${line}%"></em></div>` : ''}</div>`;
+    return `<div class="army">${pic ? armyBadge(AR()[sd]) : ''}<div class="top"><b class="status ${AR()[sd]}" style="font-size:16px">${nm(sd, 1)}</b>${s ? `<span aria-label="${v} of ${max} left">${v}/${max}</span>` : ''}</div>${s ? `<div class="bar" title="Routs at the line"><i style="width:${v / max * 100}%;background:${COL[AR()[sd]]}"></i><em style="left:${line}%"></em></div>` : ''}</div>`;
   }
   const moveText = (p) => typeOf(p) === T.BM && g.bm !== 'line' ? '1 forward' : typeOf(p) === T.HL && !NEWLAN() ? "A knight's move" : INFO[typeOf(p)][0];
   function attackText(p) {
@@ -694,10 +723,10 @@ onmessage = (ev) => {
     if (g.phase === 'array') return `<div class="choices">${SETUP.FORMATIONS[AR()[g.player]].map((f, i) => radio('form', i, g.form, i ? 'Second' : 'First')).join('')}</div><button id="mirror">Mirror</button>`;
     let c = ''; if (g.phase !== 'play' || s.side !== g.player || thinking) return c; const ms = legal(), me = AR()[g.player];
     if (ui.mode === 'how') return '<button id="strike">Strike and stay</button><button id="movein">Take and move in</button><button id="cancel">Cancel</button>';
-    if (ui.mode === 'step') return '<button id="stay">Stay in place</button><button id="cancel">Cancel shot</button>';
+    if (ui.mode === 'step') return '<button class="primary" id="stay">Stay in place</button><button id="cancel">Cancel shot</button>';
     if (s.digs[g.player] > 0 && (s.bonus < 0 || s.any) && ms.some((m) => m.k === 'd')) c += `<button id="dig" class="${ui.mode === 'dig' ? 'on' : ''}">${ui.mode === 'dig' ? 'Cancel' : `${me === 'JPN' ? 'Build a wall' : 'Dig a pit'} (${s.digs[g.player]})`}</button>`;
     if (s.bonus >= 0 && s.any && !ui.mode) c += '<button id="skip">Skip second move</button>';
-    if ((s.bonus < 0 || s.any) && ms.some((m) => m.k === 'l')) c += `<button id="line" class="${ui.mode === 'line' ? 'on' : ''}">${ui.mode === 'line' ? 'Cancel' : 'Advance a line'}</button>`;
+    if ((s.bonus < 0 || s.any) && ms.some((m) => m.k === 'l')) c += `<button id="line" class="${ui.mode === 'line' ? 'on' : 'primary'}">${ui.mode === 'line' ? 'Cancel' : 'Advance a line'}</button>`;
     if (tumenReady()) c += `<button id="tumen" aria-pressed="${ui.tumen}" class="${ui.tumen ? 'on' : ''}">Tumen: ${ui.tumen ? 'on' : 'off'}</button>`;
     else if (me === 'MON' && s.bonus < 0 && s.tumenCd[g.player] > 0) c += `<button disabled>Tumen in ${s.tumenCd[g.player]}</button>`;
     return c;
@@ -740,7 +769,7 @@ onmessage = (ev) => {
     const setup = g.phase === 'muster', was = $('stage').hidden; $('muster').hidden = !setup; $('stage').hidden = setup;
     if (setup) { myActs = ''; renderMuster(); if (!was) scrollTo(0, 0); return; }
     if (g.phase === 'ground' || g.phase === 'array') s = null;
-    put($('top'), strip(g.player) + statusHtml() + strip(1 - g.player)); put($('unit'), unitHtml()); put($('acts'), actsHtml()); put($('tools'), toolsHtml());
+    put($('top'), strip(g.player, 1) + statusHtml() + strip(1 - g.player, 1)); put($('unit'), unitHtml()); put($('acts'), actsHtml()); put($('tools'), toolsHtml());
     if (drawer === 'unit' && !(s && ui.sel >= 0 && s.b[ui.sel])) shut(); else if (['armies', 'moves', 'unit'].includes(drawer)) fill(drawer);
   }
   // The drawer stands on the dock, whatever its height.
@@ -767,7 +796,7 @@ onmessage = (ev) => {
     else if (b.id === 'reset') { Object.assign(g, Object.fromEntries(OPTIONS.map((o) => [o[0], STD[o[0]]]))); save(); render(); }
     else if (b.dataset.open) { if (drawer === b.dataset.open) shut(); else open(b.dataset.open); }
     else if (b.id === 'close') shut();
-    else if (/^(b[23]|[vf]-.*)$/.test(b.id)) viewClick(b);
+    else if (/^(b[23]|[vfrc]-.*)$/.test(b.id)) viewClick(b);
     else if (b.id === 'mirror') { g.mirror = !g.mirror; save(); render(); }
     else if (b.id === 'begin') begin();
     else if (b.id === 'strike' || b.id === 'movein') { const m = legal().find((m) => m.k === (b.id === 'strike' ? 'h' : 'm') && m.f === ui.sel && m.to === ui.shotTo); if (m) apply(m); }
