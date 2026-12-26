@@ -73,6 +73,8 @@ const DEFAULT_RULES = {
   wagonBoards: false,   // Hussites: arrows, stones and pila don't hurt a wagon; only a scorpion's bolt does (round 38)
   volleyXb: false,      // Hussites: the volley rule for crossbowmen too (needs `volley`; round 38)
   wagonRoll: true,      // Hussites: 2 or 3 wagons side by side on a row roll forward as one move (needs `advance`)
+  volleyHa: false,      // Mongols: the volley rule for horse archers too (needs `volley`; round 41)
+  testudo: false,       // Rome: four legionaries in a square can't be shot, but don't count as formed and can't throw (round 41)
   volley: false,        // England: a longbow shot goes into a shield wall if a second longbowman could shoot the same man (round 37)
   boltsPierce: false,   // Rome: a scorpion's bolt wounds a man in a shield wall; false: the wall stops it too
   lancer: 'leap',       // heavy lancers: 'leap' a knight's move, taking or not; 'ride' up to 2 in a straight line to empty squares, taking only by the charge
@@ -184,10 +186,18 @@ function shielded(s, q, rules) {
   for (const dc of [-1, 1]) { const cc = c + dc; if (cc >= 0 && cc < W) { const o = s.b[sq(r, cc)]; if (o && sideOf(o) === sideOf(p) && WALLMEN.has(typeOf(o))) n++; } }
   return n >= rules.shieldWall;
 }
+// Testudo: a legionary in a square of four legionaries. The shields close overhead too, so no bow, sling or pilum reaches
+// him, not even a volley; a scorpion's bolt does. Packed so tight he throws nothing, and cavalry can ride him down.
+function testudo(s, q, rules) {
+  const p = s.b[q]; if (!rules.testudo || !p || typeOf(p) !== T.LG || surrounded(s, q, rules)) return false;
+  const r = rowOf(q), c = colOf(q), at = (rr, cc) => onBoard(rr, cc) && s.b[sq(rr, cc)] === p;
+  for (const dr of [-1, 1]) if (at(r + dr, c)) for (const dc of [-1, 1]) if (at(r, c + dc) && at(r + dr, c + dc)) return true;
+  return false;
+}
 // Volley: could a longbowman of `side`, other than the one at `from`, also shoot the man at q (in range, in line, an arrow
 // left, no enemy beside him)? Two archers dropping arrows on one man get past the shields.
 // Returns his square, or -1. With `volleyXb` crossbowmen count too.
-const volleys = (p, rules) => typeOf(p) === T.LB || (rules.volleyXb && typeOf(p) === T.XB);
+const volleys = (p, rules) => typeOf(p) === T.LB || (rules.volleyXb && typeOf(p) === T.XB) || (rules.volleyHa && typeOf(p) === T.HA);
 function volleyOn(s, from, q, side, rules) {
   const r = rowOf(q), c = colOf(q);
   for (const [dr, dc] of DIR8) for (let k = 1; k <= Math.max(rules.lbRange, rules.volleyXb ? rules.xbRange : 0) + rules.hillBonus; k++) {
@@ -216,7 +226,7 @@ function shotTargets(s, from, side, range, out, rules, field) {
       const q = sq(rr, cc);
       if (s.t[q] === TER.WOODS || s.t[q] === TER.WALL) break;
       const p = s.b[q];
-      if (p) { if (sideOf(p) !== side) { if ((bolt || !boarded(s, q, rules)) && (bolt || !shielded(s, q, rules) || (bow && volleyOn(s, from, q, side, rules) >= 0)) && (rules.shootCommander !== false || typeOf(p) !== T.C)) out.push(q); break; } if (!rules.fireOverFriends) break; }
+      if (p) { if (sideOf(p) !== side) { if ((bolt || (!boarded(s, q, rules) && !testudo(s, q, rules))) && (bolt || !shielded(s, q, rules) || (bow && volleyOn(s, from, q, side, rules) >= 0)) && (rules.shootCommander !== false || typeOf(p) !== T.C)) out.push(q); break; } if (!rules.fireOverFriends) break; }
       else if (field) out.push(q);
     }
   }
@@ -226,7 +236,7 @@ function rangeOf(s, f, rules) {
   const ty = typeOf(s.b[f]);
   if (rules.quiverFor !== 'HA' && hasQuiver(ty, rules) && s.a[f] <= 0) return 0; // an empty quiver
   const base = { [T.LB]: rules.lbRange, [T.FA]: rules.faRange, [T.VA]: rules.vaRange, [T.JM]: rules.jmRange, [T.HA]: rules.haRange, [T.SC]: rules.scRange, [T.SL]: rules.slRange, [T.WW]: rules.wagonRange, [T.XB]: rules.xbRange,
-    [T.LG]: s.a[f] > 0 ? rules.pilumRange : 0 }[ty] || 0;
+    [T.LG]: s.a[f] > 0 && !testudo(s, f, rules) ? rules.pilumRange : 0 }[ty] || 0;
   // The hill adds range to bows and pila, not to the scorpion: a bolt-thrower's reach is the machine's.
   return base ? base + (s.t[f] === TER.HILL && ty !== T.SC ? rules.hillBonus : 0) : 0;
 }
@@ -236,7 +246,7 @@ function fieldOfFire(s, f, rules) { const out = []; const n = rangeOf(s, f, rule
 // Formed foot: a foot piece (not cavalry, not the Commander) with a friendly foot piece beside it on its row.
 const isFoot = (p) => p && !CAVALRY.has(typeOf(p)) && typeOf(p) !== T.C && typeOf(p) !== T.EL && typeOf(p) !== T.WW;
 function formed(s, q, rules) {
-  const p = s.b[q]; if (!isFoot(p) || surrounded(s, q, rules)) return false;
+  const p = s.b[q]; if (!isFoot(p) || surrounded(s, q, rules) || testudo(s, q, rules)) return false;
   const r = rowOf(q), c = colOf(q);
   for (const dc of [-1, 1]) { const cc = c + dc; if (cc >= 0 && cc < W) { const o = s.b[sq(r, cc)]; if (isFoot(o) && sideOf(o) === sideOf(p)) return true; } }
   return false;
@@ -499,4 +509,4 @@ function play(s, m, rules) {
   return n;
 }
 
-module.exports = { V02, V03, V04, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play, refillSquare, hasQuiver, hillValue, doubleTurn, armyOf, SIDE, shielded, covered, rangeOf, fieldOfFire, chained, byWagon, boarded, formed, surrounded };
+module.exports = { V02, V03, V04, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play, refillSquare, hasQuiver, hillValue, doubleTurn, armyOf, SIDE, shielded, testudo, covered, rangeOf, fieldOfFire, chained, byWagon, boarded, formed, surrounded };

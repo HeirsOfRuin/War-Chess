@@ -25,7 +25,8 @@ function playGame(seed, depth, rules) {
     const m = pick.move, h = hist[s.side];
     // Dithering: a quiet move back to a square the same man stood on within his side's last 10 moves.
     stats.turns = stats.turns || [0, 0]; stats.back = stats.back || [0, 0]; stats.turns[s.side]++; if (m.k === 'm' && !s.b[m.to] && trail(h.slice(-10), m.f).includes(m.to)) stats.back[s.side]++; h.push(m);
-    if (m.k === 's') { if (rules.volley && [R.T.LB, R.T.XB].includes(R.typeOf(s.b[m.f])) && R.shielded(s, m.to, rules)) stats.volleys = (stats.volleys || 0) + 1; stats.shots[s.side]++; if (m.st >= 0) stats.steps++; }
+    if (rules.testudo && s.b.some((p, q) => p && R.testudo(s, q, rules))) stats.testudo = (stats.testudo || 0) + 1; // turns with a testudo standing
+    if (m.k === 's') { if (rules.volley && [R.T.LB, R.T.XB, R.T.HA].includes(R.typeOf(s.b[m.f])) && R.shielded(s, m.to, rules)) stats.volleys = (stats.volleys || 0) + 1; stats.shots[s.side]++; if (m.st >= 0) stats.steps++; }
     if (m.k === 'h') stats.strikes = (stats.strikes || 0) + 1;
     if ((m.k === 'm' || m.k === 'l') && R.typeOf(s.b[m.f]) === R.T.WW) { stats.wagonMoves = (stats.wagonMoves || 0) + 1; if (m.k === 'l') stats.rolls = (stats.rolls || 0) + 1; }
     if (m.k === 'd') stats.digs++;
