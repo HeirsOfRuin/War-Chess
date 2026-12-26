@@ -1108,7 +1108,8 @@ Replayed on the engine, 139 of 139 moves. Ended 15 v 25 (the Hussites break at 1
 
 ### Mongols v the Vikings at depth 3 (2026-12-26)
 Both sides looking three moves ahead, 80 games: Mongols 26% ±10, 4.6 arrows a battle (depth 2, 120 games: 30% ±8, 3.4 arrows). Looking
-further does not help them, so in this pairing the fault is the army's, as far as depth 3 can tell. Carthage at depth 3 is still running.
+further does not help them, so as far as depth 3 can tell the fault is the army's. Against
+Carthage it is the same: 34% ±10 at depth 3 (80 games), 38% ±9 at depth 2 (120 games).
 
 ### Round 41: two horse archers into a shield wall, and a testudo (2026-12-26)
 Depth 2, V04, open field, fresh seeds.
