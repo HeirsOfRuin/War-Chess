@@ -1322,6 +1322,22 @@ Mean 46%, inside the 40 to 60% target; 5 cells over 70%, 12 under 30%. Rome's to
 Left: Mongol and samurai towns hold 32% and 35%; the Vikings storm too well and the Hussites too badly. Changed for the next run: 10 points less for the
 besieger of a Mongol or samurai town and for the Vikings storming, 5 more against a Hussite town, 10 more for the Hussites storming.
 
+### Round 52: the besieger's bonus refitted (2026-12-26)
+The bonuses named at the end of round 51, fresh seeds (30000), 24 games a cell (a cell ±20, a row's mean about ±8). The defender's wins, %:
+
+| Town | ENG | MON | JPN | VIK | ROM | CAR | HUS | Mean |
+|---|---|---|---|---|---|---|---|---|
+| ENG | - | 50 | 38 | 38 | 50 | 46 | 79 | 50 |
+| MON | 42 | - | 25 | 8 | 29 | 29 | 75 | 35 |
+| JPN | 46 | 63 | - | 54 | 25 | 67 | 71 | 54 |
+| VIK | 46 | 46 | 21 | - | 25 | 46 | 75 | 43 |
+| ROM | 54 | 46 | 58 | 54 | - | 42 | 88 | 57 |
+| CAR | 33 | 42 | 46 | 8 | 29 | - | 75 | 39 |
+| HUS | 75 | 67 | 63 | 38 | 58 | 63 | - | 61 |
+
+Mean 48%; cells over 70: 7 under 30: 9 (%). Won by the besieger: ENG 51%, MON 48%, JPN 58%, VIK 67%, ROM 64%, CAR 51%, HUS 23%.
+The Hussites storm no better with 10 points more, so more men is not their answer: their siege tools are looked at next.
+
 ### Playtest 19 (2026-12-26): the author's Carthage against the Vikings on the wide ford (depth 3), lost by rout
 His own layout. Replayed 108 of 108 moves; 16 left of 42 against 27.
 1. **The last move was the rout.** At 21 points, with the break at 16.8, an elephant (5) took a bowman (3) beside the Viking Commander, who took it back. The
