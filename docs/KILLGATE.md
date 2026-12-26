@@ -1134,3 +1134,21 @@ without). 0.9 shots into the wall a battle: two riders at range 2 are seldom in 
 The author: "No one really wants to cross the river, and between their crossbows and their wagons, crossing is suicide without trees as
 protection." The army was "1 or 2 captures away from losing" when a billman took a horse and the 300-ply limit ended it. The bot said the
 same on 2026-12-25: 75% of this pairing's river battles were undecided. Fords widened; round 43 measures them.
+
+### Round 43: the river's fords (2026-12-26)
+Depth 2, V04 (testudo in), 40 games a cell, same seeds. First army's wins - second's, draws after:
+
+| | Two fords, 1 wide (old) | Two fords, 2 wide | One ford in the centre, 3 wide |
+|---|---|---|---|
+| Hussites v England | 43-13, 45% ±15 | 48-15, 38% ±15 | 38-63, 0% |
+| England v Mongols | 75-20, 5% ±7 | 68-33, 0% | 63-38, 0% |
+| Rome v samurai | 0-5, 95% ±7 | 25-15, 60% ±15 | 50-50, 0% |
+| England v Vikings | 33-13, 55% ±15 | 38-25, 38% ±15 | 83-10, 8% ±8 |
+| Hussites v Mongols | 43-15, 43% ±15 | 63-30, 8% ±8 | 60-38, 3% ±5 |
+| **Draws, all 200** | **49% ±7** | **29% ±6** | **2% ±2** |
+
+1. **The wide ford in the centre is the river that gets fought over.** Two wider fords help, but three pairings in five still stall.
+2. **It suits England too well against the Vikings** (83% ±12; 51% ±11 on open ground, round 42). A likely reason, not traced: the
+   Vikings must cross where the longbows are aimed.
+3. The river still costs the Mongols: 38% ±15 in both pairings.
+4. The 75% of undecided battles for Hussites v England (2026-12-25, 24 games) is 45% ±15 under today's rules on the same river.
