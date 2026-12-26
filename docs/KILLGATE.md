@@ -1423,3 +1423,32 @@ His own layout. Replayed 106 of 106 moves; 25 left of 42 against 34 when the rec
 2. **The bot's largest disagreements are both in that stretch:** ply 93 (the wagon shot the Bondi on j6 while a Champion stood by the crossbowmen; it wanted the
    crossbowmen on f1 to shoot the Champion on j5: 5.8 points) and ply 95 (the wagon shot the Champion beside it instead of rolling away to g4: 5.3).
 3. Flailmen took 6 of the Vikings' 8 points lost; the crossbows and wagons shot 2.
+
+### Round 55: held ladders and the tower on new games (2026-12-26)
+Seeds 60000 on, never used before; the new Mongol army; depth 2, 80 games a cell (±9 to 11), 560 a row (±3.7; ±5.3 between two rows). The town's wins, %:
+
+| Engines | ENG-MON | MON-JPN | JPN-VIK | VIK-ROM | ROM-CAR | CAR-HUS | HUS-ENG | Mean | Same rows in round 54's games | Both |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Ram, tower, held ladders | 30 | 20 | 29 | 15 | 46 | 70 | 69 | 40 | 41 | **40** |
+| Ram, tower, no ladders | 59 | 15 | 56 | 5 | 54 | 73 | 71 | 48 | 46 | **47** |
+| Ram, held ladders, no tower | 35 | 23 | 29 | 35 | 53 | 63 | 65 | 43 | 44 | **44** |
+
+"Both" is 1,120 games a row, about ±3.7 between two rows; the two cells with the Mongols were played by the old army in round 54's games.
+1. **Held ladders pass:** 7.7 points on new games, 6.5 over both. They stay (`ladderHeld: 1` for the siege).
+2. **The tower does not pass beside them:** 3.4 on new games, 3.5 over both, just inside the error. Its effect is mostly one pairing: with the tower Rome storms the
+   Viking town 85% of the time instead of 65% (90 against 74 in round 54's games). Picked out after seeing the table, so a lead, not a finding.
+3. The spread is the larger fault: towns hold 15% to 70%. The Vikings and Mongols can't hold a town; the Hussites and Carthage hold easily.
+
+### Round 56: the new Mongols on the other maps (2026-12-26)
+Depth 2, seeds 80000 on. River and village 80 games a cell (±11), hill 60 (±13 at the middle). The Mongols' wins, %:
+
+| Map | VIK | ROM | CAR | ENG | JPN | HUS | Mean |
+|---|---|---|---|---|---|---|---|
+| Open field (round 47) | 38 | 59 | 47 | 54 | 64 | 50 | 52 |
+| River | 43 | 60 | 30 | 56 | 49 | 34 | 45 |
+| Village | 36 | 55 | 35 | 38 | 40 | 39 | 41 |
+| Attacking the hill, +55% | 48 | 48 | 70 | 60 | 53 | 40 | 53 |
+| Holding the hill, foe +40% | 0 | 3 | 40 | 13 | 23 | 25 | **17** |
+
+1. River and hill attack are in range. The village costs them about 11 points and stays "in testing".
+2. **Holding the hill is broken for them.** Being compared with the old army and with other holders.
