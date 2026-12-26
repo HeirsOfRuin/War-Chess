@@ -1251,4 +1251,4 @@ Same seeds and size as round 45 (80 games a cell, ±8 to 11; averages ±4 to 5).
 | **Rome, five foes** | 48% | 52% | 61% |
 
 Two squares along rows and columns keeps the balance of the leap and is recommended. Widest pairings: England v samurai and Rome v Vikings, 63%.
-Waits on the author's word: he asked for straight lines, not for the loss of diagonals.
+Made standard on the author's word ("Go ahead"), page version 7; battles in progress keep the knight's move.

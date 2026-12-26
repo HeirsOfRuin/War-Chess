@@ -84,7 +84,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-26 | One river: the wide ford in the centre. The two-ford one leaves the page (round 43: 29% ±6 draws against 2% ±2, 200 games each) | "Yes, keep only the wide ford" |
 | 2026-12-26 | The game is called Campus Martius, Rome's Field of Mars, where the army mustered (from memory, unchecked). The repository, file names and saved games keep the old name so nothing breaks | "Yes, put Campus Martius on the page" |
 | 2026-12-26 | Rocks and mud passed (round 42) and can be placed; the computer uses them for a third of its second tiles each. The village and carts stay off: they swing three pairings in five | "Go ahead, I like it" (to adding only the kinds that pass) |
-| 2026-12-26 | Cavalry in straight lines: only household knights and Rome's cavalry still move as a chess knight. Riding up to 2 or 3 is being measured (round 45) | "I think all cavalry should move in straight lines honestly" |
+| 2026-12-26 | Cavalry in straight lines: only household knights and Rome's cavalry still move as a chess knight. Ride 2 or 3 in any direction was too strong (round 45); **standard: up to 2 along rows and columns, no diagonals** (round 46: England 52%, Rome 52%) | "I think all cavalry should move in straight lines honestly"; on the recommendation, "Go ahead" |
 | 2026-12-26 | The village's houses move to the flanks and its carts to the centre; being re-measured, still off | "move the village houses off the centre" |
 | 2026-12-26 | A house style, in draft with two examples (`docs/STYLE.md`); waits on the author's choice | "Something that builds off of the painted 3d map and tokens" |
 | 2026-12-26 | Walnut and brass is the house style, starting with the battle screen | "Yes, start building walnut and brass with the battle screen." |
@@ -153,7 +153,7 @@ around it can't shoot.
 | Commander | 1 | 1 square any direction | Same | — |
 | Longbowmen | 6 | 1 square along a row or column, to an empty square | Shoot up to 3 | 3 |
 | Dismounted men-at-arms | 4 | 1 square any direction | Same | 3 |
-| Household knights (cavalry) | 2 | Knight's move | Same | 3 |
+| Household knights (cavalry) | 2 | Up to 2 along a row or column (until 2026-12-26: a knight's move) | Same | 3 |
 | Billmen | 6 | 1 along a row or column | 1 diagonally forward | 1 |
 
 **Doctrine: Prepared ground.** Twice per game, as a whole turn, dig a pit on an empty
@@ -255,7 +255,7 @@ century). The broad "Dane axe" on the hirdmen's badge is more 11th century than 
 | Commander | 1 | 1 square any direction | Same | — |
 | Legionaries | 8 | 1 square any direction | Same, or throw a pilum up to 2, once a game | 2.5 |
 | Auxilia | 6 | 1 square along a row or column, to an empty square | 1 diagonally forward | 1 |
-| Cavalry | 2 | Like a chess knight | Same | 3 |
+| Cavalry | 2 | Up to 2 along a row or column (until 2026-12-26: a knight's move) | Same | 3 |
 | Scorpions | 2 | 1 square along a row or column, to an empty square | Shoot up to 5; a hill adds nothing; a shield wall doesn't stop it | 5 |
 
 The pilum may be thrown with an enemy beside the legionary (it was thrown just before contact),
