@@ -5,22 +5,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Cinzel:wght@700&display=swap">
 <style>
-:root {
-  --ground: #efe6d2; --ground-2: #e6dabf; --panel: #f6efde; --ink: #2b2118; --ink-soft: #6a5a45; --rule: #c9b893;
-  --gold: #a8822f; --eng: #8f2a20; --mon: #24497a; --verm: #c2482b; --btn: #2b2118; --btn-ink: #f6efde;
-  --font-display: "Alegreya SC", "Iowan Old Style", Georgia, serif;
-  --font-body: "Alegreya", "Iowan Old Style", Georgia, serif;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --ground: #1e1914; --ground-2: #2a231c; --panel: #26201a; --ink: #ecdfc4; --ink-soft: #b3a183; --rule: #4a3f31;
-    --gold: #d1ad5a; --eng: #d9675a; --mon: #7fa3dc; --btn: #ecdfc4; --btn-ink: #1e1914; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --ground: #1e1914; --ground-2: #2a231c; --panel: #26201a; --ink: #ecdfc4; --ink-soft: #b3a183; --rule: #4a3f31;
-  --gold: #d1ad5a; --eng: #d9675a; --mon: #7fa3dc; --btn: #ecdfc4; --btn-ink: #1e1914; color-scheme: dark;
+:root { /* walnut and brass (docs/STYLE.md), the same by day and by night */
+  --ground: #24150c; --ground-2: #1d110a; --panel: #432710; --ink: #f4e9d0; --ink-soft: #d8c49c; --rule: #a27a35; --gold: #f0d68e; --brass: #dba93c;
+  --eng: #f4e9d0; --mon: #f4e9d0; --verm: #ffb49c; --btn: #2b190e; --btn-ink: #f4e9d0;
+  --font-display: "Alegreya SC", "Iowan Old Style", Georgia, serif; --font-body: "Alegreya", "Iowan Old Style", Georgia, serif; --font-title: "Cinzel", "Alegreya SC", Georgia, serif;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.5 var(--font-body); overflow-x: clip;
@@ -33,15 +22,32 @@ h3 { font: 500 17px/1.2 var(--font-display); margin: 0; }
 p { margin: 0; }
 .sub { color: var(--ink-soft); font-size: 15px; }
 [hidden] { display: none !important; }
-/* The muster: one short page. */
-#muster { max-width: 760px; }
+/* The muster: your army on the table, and beside or below it the choices. */
+#muster { max-width: none; gap: 0; }
+body:has(#muster:not([hidden])) { padding-top: 0; }
+#hero { position: relative; height: clamp(150px, 25dvh, 340px); margin: 0 calc(-1 * max(16px, env(safe-area-inset-right, 0px))) 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); background: #24150c; border-bottom: 2px solid var(--brass); overflow: hidden; }
+#hero canvas { pointer-events: none; }
+#muster .side { display: grid; gap: 14px; padding-top: 14px; }
+#muster h1 { font-family: var(--font-title); color: var(--gold); text-align: center; }
+#setup { display: grid; gap: 14px; }
+#muster .choice span { background: #2b190e; } #muster .choice input:checked + span { background: #1d110a; border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold); }
+#muster .go { position: sticky; z-index: 2; bottom: 0; flex-wrap: nowrap; margin: 0 calc(-1 * max(16px, env(safe-area-inset-right, 0px))) 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 2px solid var(--brass); } #muster .go button { flex: 1 1 0; padding-inline: 8px; }
+#rulesHome > .rules { margin-top: 8px; padding: 16px; border-radius: 8px; background: var(--panel); color: var(--ink); }
+@media (min-width: 900px) {
+  body:has(#muster:not([hidden])) { padding-block: 0; }
+  #muster { grid-template-columns: minmax(0, 1fr) 500px; } #hero { position: sticky; top: 0; height: 100dvh; margin-right: 0; border: 0; border-right: 2px solid var(--brass); }
+  #muster .side { padding: 28px 0 0 24px; align-content: start; } #muster .side .flags { grid-template-columns: repeat(4, minmax(0, 1fr)); } #muster .go { margin-left: -24px; padding-left: 24px; }
+}
+@media (max-width: 699px) { #muster .side, #setup { gap: 10px; } #muster .side { padding-top: 8px; } #muster .flags .choice span { min-height: 62px; padding-block: 4px; gap: 2px; } #muster .flags .choice svg { width: 32px; height: 32px; } }
+/* the end of a battle: the winner's badge, one line, what next */
+.plaque { display: grid; justify-items: center; gap: 6px; text-align: center; } .plaque svg { width: 84px; height: 84px; } .plaque b { font: 700 25px/1.15 var(--font-title); }
+.plaque + .row { flex-wrap: nowrap; } .plaque + .row button { flex: 1 1 0; }
 /* The battle: the board fills the window; everything else is a bar or a drawer. */
-/* Walnut and brass (docs/STYLE.md): the bars are rails of the board's own frame, one brass plate is the thing to press, and a drawer is an ivory card to read. The same by day and by night. */
-#stage { --ground: #24150c; --ground-2: #1d110a; --panel: #432710; --ink: #f4e9d0; --ink-soft: #d8c49c; --rule: #a27a35; --gold: #f0d68e; --brass: #dba93c; --verm: #ffb49c; --font-title: "Cinzel", "Alegreya SC", Georgia, serif; color-scheme: dark; color: var(--ink); }
-#top, .dock, #drawer > header { background: repeating-linear-gradient(1deg, transparent 0 5px, rgba(0, 0, 0, .1) 5px 6px), linear-gradient(#5a3820, #432710); }
-#stage button { border-color: var(--rule); background: #2b190e; color: var(--ink); }
-#stage button.primary { border-color: #f6e2a6; background: linear-gradient(#efcf7e, #c08a35); color: #2a170b; font-weight: 700; }
-#stage button.on, #stage button[aria-expanded="true"] { border-color: var(--gold); background: #1d110a; color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+/* The bars are rails of the board's own frame, one brass plate is the thing to press, and a drawer is an ivory card to read. */
+#top, .dock, #drawer > header, #muster .go { background: repeating-linear-gradient(1deg, transparent 0 5px, rgba(0, 0, 0, .1) 5px 6px), linear-gradient(#5a3820, #432710); }
+#app button { border-color: var(--rule); background: #2b190e; color: var(--ink); }
+#app button.primary { border-color: #f6e2a6; background: linear-gradient(#efcf7e, #c08a35); color: #2a170b; font-weight: 700; }
+#app button.on, #app button[aria-expanded="true"] { border-color: var(--gold); background: #1d110a; color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
 #stage .dock .choice span { background: #2b190e; }
 #stage .dock .choice input:checked + span { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold); }
 #top .army { grid-template-columns: 34px minmax(0, 1fr); gap: 3px 8px; align-items: center; } #top .army > svg { grid-row: span 2; width: 34px; height: 34px; }
@@ -52,7 +58,7 @@ p { margin: 0; }
 #stage #top p.status.long { font: 500 17px/25px var(--font-body); } #stage #top p.status.hot { color: var(--verm); }
 #stage .dock .unit { border: 0; background: none; }
 /* the ivory card */
-#drawerBody { --ground: #fbf5e4; --ground-2: #e0d2ae; --panel: #f4e9d0; --ink: #2b2118; --ink-soft: #64543c; --rule: #b89a62; --gold: #7a5516; --verm: #a02818; color-scheme: light; background: var(--panel); color: var(--ink); }
+#drawerBody, #rulesText { --ground: #fbf5e4; --ground-2: #e0d2ae; --panel: #f4e9d0; --ink: #2b2118; --ink-soft: #64543c; --rule: #b89a62; --gold: #7a5516; --verm: #a02818; color-scheme: light; background: var(--panel); color: var(--ink); }
 #drawerBody button:not(.primary) { background: transparent; color: var(--ink); border-color: #7d6236; }
 #drawerBody button.on, #drawerBody .set button[aria-pressed="true"] { background: #432710; color: #f4e9d0; border-color: #432710; box-shadow: none; }
 #drawerBody .set button + button { border-left-color: var(--rule); }
@@ -175,8 +181,10 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
 
 <div id="app">
 <div class="wrap" id="muster">
-  <header><h1>Campus Martius</h1></header>
-  <div class="panel" id="setup"></div>
+  <div id="hero" aria-hidden="true"></div>
+  <div class="side">
+  <h1>Campus Martius</h1>
+  <div id="setup"></div>
   <details id="rulesHome">
     <summary>Rules</summary>
     <div class="rules" id="rulesText">
@@ -189,6 +197,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
       <p class="note">History notes: stakes before English archers belong to Agincourt (1415), so 14th-century England digs pits; pits at Crécy are from memory and not yet checked. The longbow outranging the Mongol bow is a game choice, not a claim. The Hakata Bay stone wall (built after the 1274 invasion) is from memory and not yet checked.</p>
     </div>
   </details>
+  </div>
 </div>
 <div id="stage" hidden>
   <div id="top"></div>
@@ -472,6 +481,7 @@ onmessage = (ev) => {
   function scene3() {
     const live = s && (g.phase === 'play' || g.phase === 'over'), marks = [], lines = [], tg = targets(), rl = rules(); let move = null, b = null;
     if (g.phase === 'array') { b = new Int8Array(100); SETUP.deploy(b, g.player, SETUP.FORMATIONS[AR()[g.player]][g.form], g.mirror); if (g.player === 1 && rl.attackBonus) SETUP.reinforce(b, 1, AR()[1], rl.attackBonus); } else if (live) b = s.b;
+    if (g.phase === 'muster') { b = new Int8Array(100); for (const sd of [0, 1]) SETUP.deploy(b, sd, SETUP.FORMATIONS[AR()[sd]][0], false); }
     const pieces = []; if (b) for (let q = 0; q < 100; q++) if (b[q]) { const ty = typeOf(b[q]), quiv = live && R.hasQuiver(ty, rl); pieces.push({ q, side: sideOf(b[q]), army: AR()[sideOf(b[q])], key: KEY[ty] + (live && ty === T.LG && !s.a[q] ? 'x' : ''), w: !!(live && s.w[q]), ammo: quiv ? s.a[q] : 0, max: quiv ? g.quiver : 0 }); }
     if (live && lastMove && lastMove !== 'pass') { const m = lastMove, id = g.seed + ':' + g.moves.length;
       const run = m.k === 'd' ? [] : m.k === 'l' ? Array.from({ length: m.n }, (_, i) => [m.f + i, m.to + i]) : m.k === 'h' ? [] : m.k === 'x' ? [[m.f, m.to], [m.to, m.f]] : m.k === 's' ? (m.st >= 0 ? [[m.f, m.st]] : []) : [[m.f, m.to]];
@@ -484,7 +494,7 @@ onmessage = (ev) => {
     if (ui.mode === 'line') { const ends = new Set(); for (const m of tg) { ends.add(m.f); ends.add(m.f + m.n - 1); } ends.delete(ui.sel); for (const q of ends) marks.push([q, 'end']); }
     else for (const m of tg) { if (m.k === 'd') marks.push([m.to, 'dig']); else if (ui.mode === 'step') marks.push([m.st, 'step']); else if (m.k === 's') marks.push([m.to, 'shot']); else if (m.k === 'x') marks.push([m.to, 'end']); else marks.push([m.to, s.b[m.to] ? 'take' : 'move']); }
     const step = g.phase === 'ground' ? SETUP.terrainSteps(rl)[g.tstep] : null; if (step && step.side === g.player) for (let q = 0; q < 100; q++) if (SETUP.terrainOk(g.t, q, g.player, step.zone, g.kind)) marks.push([q, 'place']);
-    return { t: live ? s.t : g.phase === 'muster' ? SETUP.mapTerrain(rl) : g.t, pieces, marks, lines, move, focus: live && ui.sel >= 0 && ui.mode !== 'line' ? { sel: ui.sel, near: new Set(ui.mode === 'step' || ui.mode === 'how' ? [ui.shotTo] : tg.filter((m) => s.b[m.to] && m.k !== 'd').map((m) => m.to)) } : null, flip: flip(), mine: g.player, veil: g.phase === 'array' };
+    return { t: live ? s.t : g.phase === 'muster' ? SETUP.mapTerrain(rl) : g.t, pieces, marks, lines, move, focus: live && ui.sel >= 0 && ui.mode !== 'line' ? { sel: ui.sel, near: new Set(ui.mode === 'step' || ui.mode === 'how' ? [ui.shotTo] : tg.filter((m) => s.b[m.to] && m.k !== 'd').map((m) => m.to)) } : null, flip: flip(), mine: g.phase === 'muster' ? -1 : g.player, veil: g.phase === 'array' };
   }
   // A tap reports the figure under it and the ground under it. A figure you can act on wins, then
   // another of your own men, then ground you can move to: a wrong selection costs nothing, a wrong move does.
@@ -510,7 +520,9 @@ onmessage = (ev) => {
     CAP.hidden = !t; CAP.textContent = t; CAP.classList.toggle('hot', hot);
   }
   function renderBoard() {
-    if (g.phase === 'muster') return;
+    const muster = g.phase === 'muster', place = muster ? $('hero') : B.parentNode; if (B3.parentNode !== place) place.prepend(B3);
+    if (muster) { const solid = on3(); if (solid && !t3state) load3(); $('hero').hidden = !can3() || !solid; B3.hidden = !(solid && t3state === 'ready'); if (!B3.hidden) { T3.update(scene3()); if (T3.v !== 'hero') T3.view('hero', true); } return; }
+    if (T3 && T3.v === 'hero') T3.view('table', true);
     renderBar(); const solid = on3(); if (solid && !t3state) load3(); B3.hidden = !(solid && t3state === 'ready'); B.toggleAttribute('hidden', !B3.hidden);
     if (!B3.hidden) { T3.update(scene3()); T3.aim(-1); caption(-1); return; } CAP.hidden = true;
     let h = `<rect width="1000" height="1000" fill="#ece2c8"/>`;
@@ -642,11 +654,11 @@ onmessage = (ev) => {
       <div class="group"><div class="label">Enemy commander</div><div class="choices">${STRENGTH.map(([d, n]) => radio('depth', d, g.depth, n)).join('')}</div></div>
       <div class="group"><div class="label">Battlefield</div><div class="choices">${Object.entries(SETUP.MAPS).filter(([, m]) => !m.test).map(([k, m]) => radio('map', k, g.map, m.name)).join('')}</div>
         ${g.map === 'hill' ? `<div class="choices">${radio('role', 'def', g.role, 'You hold the hill')}${radio('role', 'att', g.role, 'You attack it')}</div>` : ''}</div>
-      <div class="go"><button class="primary" id="go">${g.map === 'hill' ? 'Choose your formation' : 'Lay the ground and form up'}</button><button id="quick">Quick battle</button></div>
-      <p class="sub">Quick battle picks your ${g.map === 'hill' ? '' : 'terrain and '}formation for you and starts at once.</p>
+      <p class="sub">Quick battle picks your ${g.map === 'hill' ? '' : 'terrain and '}formation for you.</p>
       <details id="more" ${moreOpen ? 'open' : ''}><summary>More options</summary>
         <div class="opts">${OPTIONS.filter((o) => !o[3] || o[3]()).map(([k, label, vals]) => `<label class="${String(g[k]) !== String(STD[k]) ? 'changed' : ''}">${label}<select name="${k}">${vals.map(([v, t]) => `<option value="${v}" ${String(v) === String(g[k]) ? 'selected' : ''}>${esc(typeof t === 'function' ? t() : t)}</option>`).join('')}</select></label>`).join('')}</div></details>
-      ${ch.length ? `<div class="row"><p class="sub">Changed from standard: ${ch.map((o) => o[1].toLowerCase()).join(', ')}.</p><button id="reset">Back to standard</button></div>` : '<p class="sub">Standard rules, coin toss for the first move.</p>'}`);
+      ${ch.length ? `<div class="row"><p class="sub">Changed from standard: ${ch.map((o) => o[1].toLowerCase()).join(', ')}.</p><button id="reset">Back to standard</button></div>` : '<p class="sub">Standard rules, coin toss for the first move.</p>'}
+      <div class="go"><button id="go">${g.map === 'hill' ? 'Choose formation' : 'Choose the ground'}</button><button class="primary" id="quick">Quick battle</button></div>`);
     $('more').ontoggle = (e) => { moreOpen = e.target.open; };
   }
   const word = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -750,9 +762,8 @@ onmessage = (ev) => {
     view: viewHtml,
     menu: () => `<div class="row"><button data-open="rules">Rules</button>${COPY}<button id="new">New battle</button></div><div class="group"><label class="label" for="notes">Playtest notes, copied with the record</label><textarea id="notes" placeholder="What felt wrong, too strong, too weak or dull?">${esc(g.notes)}</textarea></div>${COPIED}`,
     unit: () => { const p = s.b[ui.sel]; return `<p>Moves: ${moveText(p)}.</p><p>Attacks: ${attackText(p)}.</p>${arrows(p) ? `<p>${arrows(p)}.</p>` : ''}${extra(p) ? `<p>${extra(p)}</p>` : ''}`; },
-    over: () => { const why = { commander: 'by taking the Commander', rout: 'by rout', held: 'by holding the hill', taken: 'by taking the hill' }[s.reason] || '';
-      const txt = s.winner === 2 ? (s.reason === 'quiet' ? '100 plies without a capture' : s.reason === 'stalemate' ? 'No legal move' : 'The turn limit') : `${nm(s.winner, 2)} ${why}`;
-      return `<div class="banner" style="background:${s.winner === 2 ? '#6a5a45' : COL[AR()[s.winner]]}"><b>${esc(txt)}</b><span>After ${s.ply} plies.</span></div><div class="group"><label class="label" for="notes">Playtest notes, copied with the record</label><textarea id="notes" placeholder="What felt wrong, too strong, too weak or dull?">${esc(g.notes)}</textarea></div><div class="row">${COPY}<button class="primary" id="new">New battle</button></div>${COPIED}`; },
+    over: () => { const w = s.winner, l = 1 - w, why = w === 2 ? (s.reason === 'quiet' ? '100 plies without a capture' : s.reason === 'stalemate' ? 'No legal move' : 'The turn limit') : { commander: `${nm(l, 1)} lost their Commander`, rout: `${nm(l, 1)} broke`, held: 'The hill was held', taken: 'The hill was taken' }[s.reason] || '';
+      return `<div class="plaque">${w === 2 ? '' : armyBadge(AR()[w])}<b>${w === 2 ? 'Neither army gives way' : esc(nm(w, 2))}</b><span>${esc(why)}, after ${word(s.ply, 'ply').replace('plys', 'plies')}.</span></div><div class="row">${COPY}<button class="primary" id="new">New battle</button></div>${COPIED}<details ${g.notes ? 'open' : ''}><summary>Playtest notes</summary><textarea id="notes" aria-label="Playtest notes, copied with the record" placeholder="What felt wrong, too strong, too weak or dull?">${esc(g.notes)}</textarea></details>`; },
     rules: () => '',
   };
   const rulesFor = (list) => { for (const el of document.querySelectorAll('[data-army]')) el.hidden = !list.includes(el.dataset.army); }; // in a battle, only the two armies on the board

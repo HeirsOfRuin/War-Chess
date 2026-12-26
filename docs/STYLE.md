@@ -1,6 +1,6 @@
 # Style: draft standard (2026-12-26)
 
-Status: **walnut and brass chosen by the author on 2026-12-26; the battle screen is built, setup and victory are next.** The page is `style/index.html`, its pictures rendered from the
+Status: **walnut and brass chosen by the author on 2026-12-26; the battle, setup and victory screens are built.** The page is `style/index.html`, its pictures rendered from the
 real board. The author: "a style design review and write up a couple examples of what style this whole game should have as it's format and
 standard... Something that builds off of the painted 3d map and tokens."
 
@@ -35,3 +35,6 @@ rules and records on ivory cards.
   pieces are lifted and set down whole, as a hand would. About 0.7 s for a step, 1.3 to 2 s for a capture. The enemy waits until it is over, and so does the
   result. Taking a move back plays nothing. With the phone's "reduce motion" on, pieces don't animate. The figures are single models: arms and legs don't
   move on their own.
+- **Setup.** The two armies picked stand on the real board, on the battlefield picked, above the choices on a phone and beside them on a wide screen. Quick battle
+  is the brass button and stays in reach; the rules are an ivory card. The light theme is gone: one look, day and night.
+- **Victory.** The winner's badge, one line on how it ended, then the next battle. Playtest notes fold away under it.
