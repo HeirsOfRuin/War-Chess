@@ -54,13 +54,16 @@ function evaluate(s, rules) {
     if (ty === T.WW && R.chained(s, q, rules)) e += sg * (rules.fortBot === undefined ? 40 : rules.fortBot);
     else if (ty === T.FL && rules.wagonStrike && R.byWagon(s, q, sideOf(p))) e += sg * (rules.fortBot === undefined ? 40 : rules.fortBot) * .5;
   }
-  // Quivers: an empty archer is worth less, and wants to ride back toward its Commander to refill.
+  // Houses: a man in one can't be shot or ridden down, and an archer there commands the ground round it.
+  const carts = [];
+  if (rules.map === 'village') for (let q = 0; q < SQ; q++) { if (s.t[q] === R.TER.CART) carts.push(q); else if (s.t[q] === R.TER.VILLAGE && s.b[q]) e += (sideOf(s.b[q]) === 0 ? 1 : -1) * (R.rangeOf(s, q, rules) > 0 ? 50 : 30); }
+  // Quivers: an empty archer is worth less, and wants to ride back toward its Commander, or a supply cart, to refill.
   if (rules.quiver > 0) for (let q = 0; q < R.SQ; q++) {
     const p = s.b[q]; if (!p || !R.hasQuiver(typeOf(p), rules)) continue;
     const sd = sideOf(p), sign = sd === 0 ? 1 : -1;
     e += sign * 12 * s.a[q];
     if (typeOf(p) === T.SC && rules.scRefill === false) { e -= sign * (3 - Math.min(3, s.a[q])) * 45; continue; } // each bolt gone for good: an empty scorpion is worth little
-    if (s.a[q] === 0 && cmd[sd] >= 0) e -= sign * (60 + 10 * Math.max(Math.abs(rowOf(q) - rowOf(cmd[sd])), Math.abs(colOf(q) - colOf(cmd[sd]))));
+    if (s.a[q] === 0 && cmd[sd] >= 0) { const far = (x) => Math.max(Math.abs(rowOf(q) - rowOf(x)), Math.abs(colOf(q) - colOf(x))); let d = far(cmd[sd]); for (const x of carts) d = Math.min(d, far(x)); e -= sign * (60 + 10 * d); }
   }
   // Hunt the Commander: the side ahead pushes the enemy Commander to the edge and closes in with every piece.
   for (const sd of [0, 1]) {

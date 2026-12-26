@@ -102,14 +102,19 @@ function terrainOk(t, q, side, zone, kind) {
   const r = R.rowOf(q);
   if (zone === 'mid') return terrainRow(r);
   if (side === 0 ? r > 4 : r < 5) return false;
-  return !(kind === TER.MARSH && deployRow(r, side));
+  return !((kind === TER.MARSH || kind === TER.ROCK) && deployRow(r, side));
 }
 
 const OPEN_GROUND = new Set(['MON', 'CAR']); // armies that want room to ride: the Mongols, and Carthage with its elephants and Numidians
 // One tile for one side, by the test policy (a stand-in for a player's choice). The armies that stand and
 // fight on foot or shoot (England, the samurai, the Vikings) want woods or marsh on a flank; the Mongols
 // want a hill near the centre.
-function terrainPick(t, side, rng, zone = 'mid', army = side === 0 ? 'ENG' : 'MON') {
+// `fresh` is one of the kinds of round 42 (rocks, mud): the foot armies anchor a flank on rocks, everyone puts mud in the middle.
+function terrainPick(t, side, rng, zone = 'mid', army = side === 0 ? 'ENG' : 'MON', fresh = 0) {
+  if (fresh) for (let tries = 0; tries < 50; tries++) {
+    const r = 3 + Math.floor(rng() * 4), edge = fresh === TER.ROCK && !OPEN_GROUND.has(army), c = edge ? (rng() < 0.5 ? Math.floor(rng() * 3) : 7 + Math.floor(rng() * 3)) : 2 + Math.floor(rng() * 6);
+    if (!t[sq(r, c)]) { t[sq(r, c)] = fresh; return sq(r, c); }
+  }
   if (zone === 'own') return ownPick(t, side, rng, army);
   for (let tries = 0; tries < 50; tries++) {
     const r = 3 + Math.floor(rng() * 4);
@@ -145,6 +150,7 @@ const MAPS = {
   open: { name: 'Open field', note: 'Each side places 2 tiles in the middle.' },
   river: { name: 'River', note: 'A river bends across the middle, crossed at two fords. Each side then places 2 tiles.' },
   hill: { name: 'Hold the hill', note: 'A scenario: the bottom army holds a hill behind a ditch for 60 turns each; the ditch covers only the hill’s front. No tiles.' },
+  village: { name: 'The village', test: true, note: 'Two houses stand in the centre and a supply cart on each flank. Each side then places 2 tiles.' },
 };
 function mapTerrain(rules) {
   const t = new Int8Array(100), map = (rules && rules.map) || 'open';
@@ -152,6 +158,8 @@ function mapTerrain(rules) {
     for (let c = 0; c <= 5; c++) t[sq(4, c)] = TER.RIVER;
     for (let c = 4; c <= 9; c++) t[sq(5, c)] = TER.RIVER;
     t[sq(4, 1)] = TER.FORD; t[sq(5, 8)] = TER.FORD;
+  } else if (map === 'village') { // the same seen from either side
+    t[sq(4, 4)] = t[sq(5, 5)] = TER.VILLAGE; t[sq(4, 8)] = t[sq(5, 1)] = TER.CART;
   } else if (map === 'hill') {
     for (let r = 1; r <= 2; r++) for (let c = 2; c <= 7; c++) t[sq(r, c)] = TER.HILL;
     for (let c = 2; c <= 7; c++) t[sq(3, c)] = TER.DITCH;
@@ -170,7 +178,8 @@ function terrainSteps(rules) {
 function placeTerrain(t, rng, rules) {
   t.set(mapTerrain(rules));
   const armies = (rules && rules.armies) || R.DEFAULT_RULES.armies;
-  for (const st of terrainSteps(rules)) terrainPick(t, st.side, rng, st.zone, armies[st.side]);
+  // rules.tiles: each side's second tile in the middle is one of these ('rock', 'mud', or 'mix' for either; measured in round 42)
+  terrainSteps(rules).forEach((st, i) => { const k = (rules && rules.tiles) || '', f = !k || i < 2 || i > 3 ? 0 : k === 'rock' ? TER.ROCK : k === 'mud' ? TER.MUD : rng() < 0.5 ? TER.ROCK : TER.MUD; terrainPick(t, st.side, rng, st.zone, armies[st.side], f); });
 }
 
 module.exports = { reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };

@@ -606,7 +606,7 @@ onmessage = (ev) => {
       <div class="group"><div class="label">Your army</div><div class="flags">${ARMIES.map((a) => radio('mine', a, g.mine, NAMES[a][1].replace('The ', '').replace('samurai', 'Samurai'), armyBadge(a))).join('')}</div></div>
       <div class="group"><div class="label">The enemy</div><div class="flags">${ARMIES.filter((a) => a !== g.mine).map((a) => radio('foe', a, g.foe, NAMES[a][1].replace('The ', '').replace('samurai', 'Samurai'), armyBadge(a))).join('')}</div></div>
       <div class="group"><div class="label">Enemy commander</div><div class="choices">${STRENGTH.map(([d, n]) => radio('depth', d, g.depth, n)).join('')}</div></div>
-      <div class="group"><div class="label">Battlefield</div><div class="choices">${Object.entries(SETUP.MAPS).map(([k, m]) => radio('map', k, g.map, m.name)).join('')}</div>
+      <div class="group"><div class="label">Battlefield</div><div class="choices">${Object.entries(SETUP.MAPS).filter(([, m]) => !m.test).map(([k, m]) => radio('map', k, g.map, m.name)).join('')}</div>
         ${g.map === 'hill' ? `<div class="choices">${radio('role', 'def', g.role, 'You hold the hill')}${radio('role', 'att', g.role, 'You attack it')}</div>` : ''}</div>
       <div class="go"><button class="primary" id="go">${g.map === 'hill' ? 'Choose your formation' : 'Lay the ground and form up'}</button><button id="quick">Quick battle</button></div>
       <p class="sub">Quick battle picks your ${g.map === 'hill' ? '' : 'terrain and '}formation for you and starts at once.</p>
