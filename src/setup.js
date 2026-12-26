@@ -55,6 +55,17 @@ function deploy(board, side, formation, mirror) {
   });
 }
 
+// A layout of the player's own is a formation like the others: three rows of letters, back rank first, as seen from its own side.
+const copyLayout = (f, mirror) => ({ name: 'Your own', army: f.army, rows: f.rows.map((r) => mirror ? [...r].reverse().join('') : r) });
+// Two squares trade what stands on them; an empty one takes the man. i and j count from the back rank's file a: 0 to 29.
+function swapLayout(f, i, j) { const all = [...f.rows.join('')]; [all[i], all[j]] = [all[j], all[i]]; return { ...f, rows: [0, 10, 20].map((k) => all.slice(k, k + 10).join('')) }; }
+// Is a saved layout this army, whole? Anything else (an old roster, a damaged save) is thrown away, not mended.
+function layoutOk(f, army) {
+  if (!f || f.army !== army || !Array.isArray(f.rows) || f.rows.length !== 3 || f.rows.some((r) => typeof r !== 'string' || r.length !== 10)) return false;
+  const count = (rows) => [...rows.join('')].filter((c) => c !== '_').sort().join('');
+  return count(f.rows) === count(FORMATIONS[army][0].rows);
+}
+
 // Hold the hill: the attacker (side 1) gets `rules.attackBonus` more army value (0.4 = 40% more), added
 // one unit at a time, always the type it has least added of in proportion to its own roster, so the
 // reinforcement has the army's own mix. They stand in the rank in front of the formation, centre
@@ -187,4 +198,4 @@ function placeTerrain(t, rng, rules) {
   terrainSteps(rules).forEach((st, i) => { const k = (rules && rules.tiles) || '', f = !k || i < 2 || i > 3 ? 0 : k === 'rock' ? TER.ROCK : k === 'mud' ? TER.MUD : rng() < 0.5 ? TER.ROCK : TER.MUD; terrainPick(t, st.side, rng, st.zone, armies[st.side], f); });
 }
 
-module.exports = { reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
+module.exports = { copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };

@@ -76,6 +76,7 @@ const DEFAULT_RULES = {
   hkLine: 0,            // household knights ride up to this many squares in a straight line, taking at the end; 0 is a chess knight's move (round 45)
   eqLine: 0,            // the same for Rome's cavalry
   cavCross: false,      // those two ride along rows and columns only, not diagonals (round 46)
+  rideWounded: false,   // Mongol lancers and Keshig may take a wounded man in formation: the bow opens the line for the lance (round 47)
   testudo: false,       // Rome: four legionaries in a square can't be shot, but don't count as formed and can't throw (round 41)
   volley: false,        // England: a longbow shot goes into a shield wall if a second longbowman could shoot the same man (round 37)
   boltsPierce: false,   // Rome: a scorpion's bolt wounds a man in a shield wall; false: the wall stops it too
@@ -300,7 +301,7 @@ function genMoves(s, rules) {
   const moved = (q) => q >= s.bonus && q < s.bonus + s.bonusN;
   const tumenReady = army === 'MON' && !bonus && s.tumenCd[side] <= 0 && !doubleTurn(s); // never three moves in a turn
   const add = (m, cav) => {
-    if (cav && rules.formedFoot && m.k === 'm' && b[m.to] && formed(s, m.to, rules)) return; // formed foot: cavalry can't take it
+    if (cav && rules.formedFoot && m.k === 'm' && b[m.to] && formed(s, m.to, rules) && !(rules.rideWounded && s.w && s.w[m.to] && (typeOf(b[m.f]) === T.HL || typeOf(b[m.f]) === T.KS))) return; // formed foot: cavalry can't take it
     if (cav && rules.elephantFear && m.k === 'm' && typeOf(b[m.to]) === T.EL) return; // horses won't close with an elephant
     if (cav && m.k === 'm' && b[m.to] && chained(s, m.to, rules)) return; // nor break a chain of wagons
     out.push(m);

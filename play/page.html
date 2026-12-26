@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Campus Martius playtest</title>
 <meta name="claude:search" content="A playtest of Campus Martius, a chess-like war game on a 10 by 10 board with historical armies: 14th-century England, the 13th-century Mongols, Kamakura samurai, 10th-century Vikings, 2nd-century Rome, Hannibal's Carthage and the Hussites with their war wagons. Place terrain, choose a formation, then play against a computer opponent. Pieces are enamelled heraldic badges on a campaign map drawn in ink on vellum. Keeps a game record and playtest notes to copy.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -422,10 +423,22 @@ onmessage = (ev) => {
     for (; g.tstep < steps.length; g.tstep++) SETUP.terrainPick(t, steps[g.tstep].side, r, steps[g.tstep].zone, AR()[steps[g.tstep].side], newKind(g.tstep));
     g.t = Array.from(t); groundBots();
   }
+  // ---------- your own layout: the third formation, kept for each army between battles ----------
+  const OWN = 2, LAYOUTS = 'war-chess-layouts'; let layouts = {}; try { layouts = JSON.parse(localStorage.getItem(LAYOUTS) || '{}') || {}; } catch (e) {}
+  const formOf = (sd) => { const a = AR()[sd], F = SETUP.FORMATIONS[a]; if (sd !== g.player) return F[g.eform]; return g.form === OWN ? (SETUP.layoutOk(g.own2, a) ? g.own2 : SETUP.copyLayout(F[0])) : F[g.form] || F[0]; };
+  const mirrorOf = (sd) => sd === g.player ? g.form !== OWN && g.mirror : g.emirror;
+  const keepOwn = (f) => { g.own2 = f; g.form = OWN; g.mirror = false; layouts[f.army] = f; try { localStorage.setItem(LAYOUTS, JSON.stringify(layouts)); } catch (e) {} };
+  const spotOf = (q) => { const r = g.player === 0 ? rowOf(q) : 9 - rowOf(q); return r <= 2 ? r * 10 + colOf(q) : -1; }; // 0 to 29, from the back rank's file a
+  function arrange(q) {
+    const i = spotOf(q), f = SETUP.copyLayout(formOf(g.player), mirrorOf(g.player)), man = i >= 0 && f.rows.join('')[i] !== '_';
+    if (ui.sel < 0) { if (man) ui.sel = q; } else { if (i >= 0 && q !== ui.sel) keepOwn(SETUP.swapLayout(f, spotOf(ui.sel), i)); ui.sel = -1; }
+    save(); render();
+  }
   function begin() {
+    ui.sel = -1;
     const b = new Int8Array(100);
-    SETUP.deploy(b, g.player, SETUP.FORMATIONS[AR()[g.player]][g.form], g.mirror);
-    SETUP.deploy(b, 1 - g.player, SETUP.FORMATIONS[AR()[1 - g.player]][g.eform], g.emirror);
+    SETUP.deploy(b, g.player, formOf(g.player), mirrorOf(g.player));
+    SETUP.deploy(b, 1 - g.player, formOf(1 - g.player), g.emirror);
     SETUP.checkArmy(b, 0, AR()[0]); SETUP.checkArmy(b, 1, AR()[1]);
     if (rules().attackBonus) SETUP.reinforce(b, 1, AR()[1], rules().attackBonus);
     g.b0 = Array.from(b);
@@ -480,7 +493,7 @@ onmessage = (ev) => {
   // What the flat board draws, as lists of squares and marks.
   function scene3() {
     const live = s && (g.phase === 'play' || g.phase === 'over'), marks = [], lines = [], tg = targets(), rl = rules(); let move = null, b = null;
-    if (g.phase === 'array') { b = new Int8Array(100); SETUP.deploy(b, g.player, SETUP.FORMATIONS[AR()[g.player]][g.form], g.mirror); if (g.player === 1 && rl.attackBonus) SETUP.reinforce(b, 1, AR()[1], rl.attackBonus); } else if (live) b = s.b;
+    if (g.phase === 'array') { b = new Int8Array(100); SETUP.deploy(b, g.player, formOf(g.player), mirrorOf(g.player)); if (g.player === 1 && rl.attackBonus) SETUP.reinforce(b, 1, AR()[1], rl.attackBonus); } else if (live) b = s.b;
     if (g.phase === 'muster') { b = new Int8Array(100); for (const sd of [0, 1]) SETUP.deploy(b, sd, SETUP.FORMATIONS[AR()[sd]][0], false); }
     const pieces = []; if (b) for (let q = 0; q < 100; q++) if (b[q]) { const ty = typeOf(b[q]), quiv = live && R.hasQuiver(ty, rl); pieces.push({ q, side: sideOf(b[q]), army: AR()[sideOf(b[q])], key: KEY[ty] + (live && ty === T.LG && !s.a[q] ? 'x' : ''), w: !!(live && s.w[q]), ammo: quiv ? s.a[q] : 0, max: quiv ? g.quiver : 0 }); }
     if (live && lastMove && lastMove !== 'pass') { const m = lastMove, id = g.seed + ':' + g.moves.length;
@@ -490,6 +503,7 @@ onmessage = (ev) => {
     if (live && ui.sel >= 0 && ui.mode !== 'step' && R.rangeOf(s, ui.sel, rl) > 0) for (const q of R.fieldOfFire(s, ui.sel, rl)) marks.push([q, 'field']);
     if (g.phase === 'play' && s) for (const sd of [0, 1]) if (danger(sd)) marks.push([cmdSq(sd), 'danger']);
     if (g.phase === 'play') { for (const q of covers()) marks.push([q, 'covered']); for (const q of turtles()) marks.push([q, 'testudo']); }
+    if (g.phase === 'array' && ui.sel >= 0) for (let q = 0; q < 100; q++) if (spotOf(q) >= 0 && q !== ui.sel && !b[q]) marks.push([q, 'place']);
     if (ui.sel >= 0) marks.push([ui.sel, 'sel']); if (ui.mode === 'step' && ui.shotTo >= 0) lines.push([ui.sel, ui.shotTo, 'shot']);
     if (ui.mode === 'line') { const ends = new Set(); for (const m of tg) { ends.add(m.f); ends.add(m.f + m.n - 1); } ends.delete(ui.sel); for (const q of ends) marks.push([q, 'end']); }
     else for (const m of tg) { if (m.k === 'd') marks.push([m.to, 'dig']); else if (ui.mode === 'step') marks.push([m.st, 'step']); else if (m.k === 's') marks.push([m.to, 'shot']); else if (m.k === 'x') marks.push([m.to, 'end']); else marks.push([m.to, s.b[m.to] ? 'take' : 'move']); }
@@ -501,6 +515,7 @@ onmessage = (ev) => {
   // A tap that passes over a man's head is for the square behind him, if that is marked or holds your own.
   function tap3(fig, gnd, top) { const q = pick3(fig, gnd, top); if (q >= 0) tapSquare(q); caption(-1); }
   function pick3(fig, gnd, top) {
+    if (g.phase === 'array') { const ok = (q) => q >= 0 && spotOf(q) >= 0, rows = formOf(g.player).rows.join(''), at = (q) => { const i = spotOf(q); return rows[mirrorOf(g.player) ? i - i % 10 + 9 - i % 10 : i] !== '_'; }; return ui.sel < 0 && ok(fig) && !(top && ok(gnd) && at(gnd)) ? fig : ok(gnd) ? gnd : ok(fig) ? fig : gnd; }
     if (g.phase !== 'play') return gnd;
     const tg = new Set(targets().flatMap((m) => ui.mode === 'step' ? [m.st] : ui.mode === 'line' ? [m.f, m.f + m.n - 1] : [m.to]));
     const own = (q) => q >= 0 && s.b[q] && sideOf(s.b[q]) === g.player;
@@ -544,7 +559,7 @@ onmessage = (ev) => {
     }
     // pieces
     let board = null;
-    if (g.phase === 'array') { const b = new Int8Array(100); SETUP.deploy(b, g.player, SETUP.FORMATIONS[AR()[g.player]][g.form], g.mirror); if (g.player === 1 && rules().attackBonus) SETUP.reinforce(b, 1, AR()[1], rules().attackBonus); board = b; }
+    if (g.phase === 'array') { const b = new Int8Array(100); SETUP.deploy(b, g.player, formOf(g.player), mirrorOf(g.player)); if (g.player === 1 && rules().attackBonus) SETUP.reinforce(b, 1, AR()[1], rules().attackBonus); board = b; }
     else if (s && (g.phase === 'play' || g.phase === 'over')) board = s.b;
     const tg = targets();
     if (ui.sel >= 0 && s && ui.mode !== 'step' && R.rangeOf(s, ui.sel, rules()) > 0) for (const q of R.fieldOfFire(s, ui.sel, rules())) { const [x, y] = xy(q); h += `<rect x="${x + 2}" y="${y + 2}" width="96" height="96" fill="#c2482b" opacity=".13"/>`; }
@@ -594,6 +609,7 @@ onmessage = (ev) => {
       if (!step || step.side !== g.player || !SETUP.terrainOk(g.t, q, g.player, step.zone, g.kind)) return;
       g.t[q] = g.kind; g.tstep++; groundBots(); return;
     }
+    if (g.phase === 'array') { arrange(q); return; }
     if (g.phase !== 'play' || !s || s.side !== g.player || thinking) return;
     const tg = targets();
     if (ui.mode === 'step') { const m = tg.find((m) => m.st === q); if (m) apply(m); return; }
@@ -718,7 +734,9 @@ onmessage = (ev) => {
   function unitHtml() {
     if (g.phase === 'ground') { const steps = SETUP.terrainSteps(rules()), st = steps[g.tstep], n = steps.slice(g.tstep).filter((x) => x.side === g.player).length;
       return `<div class="unit plain"><span><b>${word(n, 'tile')} left. Tap a marked square${st && st.zone === 'own' ? ' in your own half' : ''}.</b> ${{ [TER.WOODS]: 'Woods block shots and stop cavalry.', [TER.MARSH]: 'Marsh keeps cavalry out.', [TER.HILL]: 'A hill adds 1 to an archer\'s range.', [TER.ROCK]: 'Nobody enters rocks and no shot passes them.', [TER.MUD]: 'Mud stops cavalry, and breaks the formation of men standing in it.' }[g.kind]}</span></div>`; }
-    if (g.phase === 'array') { const f = SETUP.FORMATIONS[AR()[g.player]][g.form]; return `<div class="unit plain"><span><b>${esc(f.name)}.</b> ${esc(f.note)}</span></div>`; }
+    if (g.phase === 'array') { const f = formOf(g.player);
+      if (ui.sel >= 0) { const b = new Int8Array(100); SETUP.deploy(b, g.player, f, mirrorOf(g.player)); const p = b[ui.sel]; if (p) return `<div class="unit">${badgeSvg(p)}<span><b>${R.NAME[typeOf(p)]} ${name(ui.sel)}.</b> Tap a square in your three ranks to move there, or another piece to trade places.</span></div>`; }
+      return `<div class="unit plain"><span><b>${esc(f.name)}.</b> ${g.form === OWN ? 'Kept for your next battle with this army.' : esc(f.note)} Tap a piece to move it.</span></div>`; }
     const p = ui.sel >= 0 ? s.b[ui.sel] : 0;
     if (p) return `<button class="unit" id="unitMore" data-open="unit" aria-label="More about ${R.NAME[typeOf(p)]}">${badgeSvg(p)}<span><b>${R.NAME[typeOf(p)]} ${name(ui.sel)}</b>${s.w[ui.sel] ? ', wounded' : ''}${arrows(p) ? ', ' + arrows(p).toLowerCase() : ''} <u>More</u><br>Moves: ${moveText(p)}. Attacks: ${attackText(p)}.</span></button>`;
     const l = logLines().slice(-2);
@@ -732,7 +750,7 @@ onmessage = (ev) => {
   }
   function actsNow() {
     if (g.phase === 'ground') return `<div class="choices">${[TER.WOODS, TER.MARSH, TER.HILL, TER.ROCK, TER.MUD].map((k) => radio('kind', k, g.kind, TNAME[k][0].toUpperCase() + TNAME[k].slice(1))).join('')}</div>`;
-    if (g.phase === 'array') return `<div class="choices">${SETUP.FORMATIONS[AR()[g.player]].map((f, i) => radio('form', i, g.form, i ? 'Second' : 'First')).join('')}</div><button id="mirror">Mirror</button>`;
+    if (g.phase === 'array') return `<div class="choices">${SETUP.FORMATIONS[AR()[g.player]].map((f, i) => radio('form', i, g.form, i ? 'Second' : 'First')).join('')}${radio('form', OWN, g.form, 'Your own')}</div><button id="mirror">Mirror</button>`;
     let c = ''; if (g.phase !== 'play' || s.side !== g.player || thinking) return c; const ms = legal(), me = AR()[g.player];
     if (ui.mode === 'how') return '<button id="strike">Strike and stay</button><button id="movein">Take and move in</button><button id="cancel">Cancel</button>';
     if (ui.mode === 'step') return '<button class="primary" id="stay">Stay in place</button><button id="cancel">Cancel shot</button>';
@@ -794,7 +812,7 @@ onmessage = (ev) => {
     else if (el.name === 'ver') g.ver = v; else if (el.name === 'lb') g.lb = +v; else if (el.name === 'quiver') g.quiver = +v; else if (el.name === 'over') g.over = v === 'true'; else if (el.name === 'lan') g.lan = v; else if (el.name === 'tempo') g.tempo = +v; else if (el.name === 'more') g.more = v === 'std' ? v : +v; else if (el.name === 'qsc') g.qsc = v === 'once' ? v : v === 'true'; else if (el.name === 'bolt') g.bolt = v === 'true';
     else if (el.name === 'kind') g.kind = +v;
     else if (el.name === 'counter') g.counter = v; else if (el.name === 'bm') g.bm = v;
-    else if (el.name === 'ha') g.ha = +v; else if (el.name === 'own') g.own = +v; else if (el.name === 'adv') g.adv = +v; else if (el.name === 'hw') g.hw = v; else if (el.name === 'form') g.form = +v;
+    else if (el.name === 'ha') g.ha = +v; else if (el.name === 'own') g.own = +v; else if (el.name === 'adv') g.adv = +v; else if (el.name === 'hw') g.hw = v; else if (el.name === 'form') { ui.sel = -1; if (+v === OWN) { const a = AR()[g.player]; keepOwn(SETUP.layoutOk(layouts[a], a) ? layouts[a] : SETUP.copyLayout(formOf(g.player), mirrorOf(g.player))); } else g.form = +v; }
     save(); render();
   });
   P.addEventListener('input', (ev) => { if (ev.target.id === 'notes') { g.notes = ev.target.value; save(); } });
@@ -803,12 +821,12 @@ onmessage = (ev) => {
     if (b.id === 'go') startGround();
     else if (b.id === 'quick') { startGround(); layRest(); g.form = Math.floor(Math.random() * SETUP.FORMATIONS[AR()[g.player]].length); g.mirror = Math.random() < .5; begin(); }
     else if (b.id === 'rest') layRest();
-    else if (b.id === 'back') { g.phase = 'muster'; g.seed = (Math.random() * 1e9) | 0; g.t = Array(100).fill(0); shut(); save(); render(); }
+    else if (b.id === 'back') { g.phase = 'muster'; ui.sel = -1; g.seed = (Math.random() * 1e9) | 0; g.t = Array(100).fill(0); shut(); save(); render(); }
     else if (b.id === 'reset') { Object.assign(g, Object.fromEntries(OPTIONS.map((o) => [o[0], STD[o[0]]]))); save(); render(); }
     else if (b.dataset.open) { if (drawer === b.dataset.open) shut(); else open(b.dataset.open); }
     else if (b.id === 'close') shut();
     else if (/^(b[23]|[vfrc]-.*)$/.test(b.id)) viewClick(b);
-    else if (b.id === 'mirror') { g.mirror = !g.mirror; save(); render(); }
+    else if (b.id === 'mirror') { ui.sel = -1; if (g.form === OWN) keepOwn(SETUP.copyLayout(formOf(g.player), true)); else g.mirror = !g.mirror; save(); render(); }
     else if (b.id === 'begin') begin();
     else if (b.id === 'strike' || b.id === 'movein') { const m = legal().find((m) => m.k === (b.id === 'strike' ? 'h' : 'm') && m.f === ui.sel && m.to === ui.shotTo); if (m) apply(m); }
     else if (b.id === 'stay') { const m = legal().find((m) => m.k === 's' && m.f === ui.sel && m.to === ui.shotTo && m.st < 0); if (m) apply(m); }
@@ -836,7 +854,7 @@ onmessage = (ev) => {
     const d = new Date(), date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     const terr = []; for (let q = 0; q < 100; q++) if (g.t[q]) terr.push(`${TNAME[g.t[q]]} ${name(q)}`);
     const pits = []; if (s) for (let q = 0; q < 100; q++) if (s.t[q] === TER.PIT) pits.push(name(q));
-    const fm = (sd) => { const i = sd === g.player ? g.form : g.eform, mi = sd === g.player ? g.mirror : g.emirror; return SETUP.FORMATIONS[AR()[sd]][i].name + (mi ? ' (mirrored)' : ''); };
+    const fm = (sd) => { if (sd === g.player && g.form === OWN) return `your own (from the back rank, file a first: ${formOf(sd).rows.join(' / ')})`; const i = sd === g.player ? g.form : g.eform, mi = sd === g.player ? g.mirror : g.emirror; return SETUP.FORMATIONS[AR()[sd]][i].name + (mi ? ' (mirrored)' : ''); };
     const lines = logLines(); let out = [];
     out.push('Campus Martius playtest record', `Date: ${date}`,
       `You: ${nm(g.player, 1)}. Enemy: ${nm(1 - g.player, 1)}, ${STRENGTH.find((x) => x[0] === g.depth)[1]} (depth ${g.depth}). First move: ${nm(g.firstSide, 1)}.`,
