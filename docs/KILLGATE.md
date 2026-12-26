@@ -1152,3 +1152,12 @@ Depth 2, V04 (testudo in), 40 games a cell, same seeds. First army's wins - seco
    Vikings must cross where the longbows are aimed.
 3. The river still costs the Mongols: 38% ±15 in both pairings.
 4. The 75% of undecided battles for Hussites v England (2026-12-25, 24 games) is 45% ±15 under today's rules on the same river.
+
+### Playtest 16 (2026-12-26): the author's Rome holds the hill against the Hussites (depth 3, attacker +40%), lost
+Replayed 92 of 92 moves. Routed after 79 plies, 16 left of 42 against 38 of 60. 41 more plies and Rome wins the hill, 5.5 on it to 1.
+1. Rome led the exchanges early: six bolts and one pilum in 12 of its turns; 42 v 60 became 41 v 54 by ply 24.
+2. **A spent scorpion still counts 5 toward the rout.** b2 to b1 (ply 20) left it on the same diagonal as the crossbowman, who shot it on ply 29.
+3. **Two advances off the line cost the battle.** Ply 36, three men to row 4 beside the flailmen and wagons: 5 points of legionaries for a 3-point
+   wagon. Ply 42, three wounded and fresh men to row 3 in front of a flailman: the largest slip of the game by the depth 2 bot, 4.9 points.
+4. The testudo stood only at the start (c1, d1, c2, d2), until d2 stepped out on ply 10; two of the six legionaries lost were shot, four cut down.
+5. Rome against the Hussites on the hill has not been measured. Queued after round 42.
