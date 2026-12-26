@@ -1304,6 +1304,24 @@ Mean 56%; 11 cells over 70% (15 before), 3 under 30% (7 before). Left: Rome hold
 Eight games of Rome v Vikings: 20 stones a battle, and 5 kills by pila, which gained a square from the wall. Changed for the next run: a town has 8
 stones; a pilum gains no range from the wall; the Hussites storm with +15 points more (+50% to +70% became +65% to +85%).
 
+### Round 51: eight stones, no gain in range for pila (2026-12-26)
+The changes named at the end of round 50, fresh seeds, 24 games a cell (a cell ±20, a row's mean about ±8). The defender's wins, %:
+
+| Town | ENG | MON | JPN | VIK | ROM | CAR | HUS | Mean |
+|---|---|---|---|---|---|---|---|---|
+| ENG | - | 46 | 50 | 25 | 46 | 63 | 75 | 51 |
+| MON | 42 | - | 29 | 13 | 21 | 21 | 67 | 32 |
+| JPN | 54 | 21 | - | 25 | 29 | 25 | 58 | 35 |
+| VIK | 58 | 54 | 21 | - | 38 | 33 | 71 | 46 |
+| ROM | 42 | 46 | 46 | 42 | - | 50 | 79 | 51 |
+| CAR | 21 | 50 | 46 | 29 | 42 | - | 79 | 44 |
+| HUS | 58 | 71 | 63 | 50 | 63 | 58 | - | 60 |
+
+Mean 46%, inside the 40 to 60% target; 5 cells over 70%, 12 under 30%. Rome's town came down from 73% to 51%. Won by the besieger: ENG 54%, MON 52%, JPN 58%, VIK 69%, ROM 60%, CAR 58%, HUS 28%.
+
+Left: Mongol and samurai towns hold 32% and 35%; the Vikings storm too well and the Hussites too badly. Changed for the next run: 10 points less for the
+besieger of a Mongol or samurai town and for the Vikings storming, 5 more against a Hussite town, 10 more for the Hussites storming.
+
 ### Playtest 19 (2026-12-26): the author's Carthage against the Vikings on the wide ford (depth 3), lost by rout
 His own layout. Replayed 108 of 108 moves; 16 left of 42 against 27.
 1. **The last move was the rout.** At 21 points, with the break at 16.8, an elephant (5) took a bowman (3) beside the Viking Commander, who took it back. The

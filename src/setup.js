@@ -168,8 +168,8 @@ function garrison(board, army, men) {
   for (const r of [2, 1, 0]) for (const c of [4, 5, 3, 6, 2, 7, 1, 8, 0, 9]) if (have < men && !board[sq(r, c)]) { board[sq(r, c)] = TOWNSMEN[army]; have++; }
 }
 // How much more army the besieger brings, as a share of his own: more against a town that holds well (Rome, the Hussites,
-// England) and for an army that storms badly. From round 49's table of all 42 pairings, not from history.
-const TOWN_HOLDS = { ENG: .15, MON: 0, JPN: 0, VIK: .05, ROM: .2, CAR: 0, HUS: .15 }, STORMS_BADLY = { ENG: .1, MON: 0, JPN: -.05, VIK: .1, ROM: -.05, CAR: .1, HUS: .25 };
+// England) and for an army that storms badly. From the tables of rounds 49 and 51, all 42 pairings, not from history.
+const TOWN_HOLDS = { ENG: .15, MON: -.1, JPN: -.1, VIK: .05, ROM: .2, CAR: 0, HUS: .2 }, STORMS_BADLY = { ENG: .1, MON: 0, JPN: -.05, VIK: 0, ROM: -.05, CAR: .1, HUS: .35 };
 const siegeBonus = (town, storm) => .4 + TOWN_HOLDS[town] + STORMS_BADLY[storm];
 const MAPS = {
   open: { name: 'Open field', note: 'Each side places 2 tiles in the middle.' },
