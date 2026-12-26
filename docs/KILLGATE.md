@@ -1204,3 +1204,29 @@ Replayed 191 of 191 moves. 16.5 left of 42 against 18.5 of 41.5, with the samura
    Playtests 14 and 16 also ended on a move that could have kept it alive.
 2. Mounted warriors took 18.5 of the 25.5 points Rome lost, 16 of them by riding.
 3. The ford was fought over and the battle finished, which the old river seldom managed.
+
+### Round 45: cavalry in straight lines, and the village moved (2026-12-26)
+Household knights and Rome's cavalry were the last cavalry moving as a chess knight. Straight ride in any of 8 directions, taking at the end; depth 2,
+80 games a cell, same seeds, ±8 to 11. Wins of the first army named (the rest are losses and draws):
+
+| | Knight's move | Ride 2 | Ride 3 |
+|---|---|---|---|
+| England v Vikings | 56% | 66% | 64% |
+| England v Mongols | 56% | 70% | 83% |
+| England v Rome (both change) | 56% | 54% | 53% |
+| England v Hussites | 55% | 53% | 61% |
+| England v samurai | 57% | 71% | 73% |
+| England v Carthage | 53% | 78% | 85% |
+| Rome v Mongols | 54% | 74% | 81% |
+| Rome v Hussites | 40% | 48% | 59% |
+| Rome v samurai | 46% | 70% | 83% |
+| Rome v Carthage | 50% | 68% | 70% |
+| Rome v Vikings | 49% | 71% | 76% |
+
+1. **The current rule is close to even** (England 55% over six, Rome 48% over five), and a straight ride breaks it: ride 2 takes them to 65% and 66%,
+   ride 3 to 70% and 74%. Two pieces of 21 do this: a ride of 2 reaches 16 squares, a knight's move 8.
+2. Ride 2 as it stands is not a fair trade for the leap. Round 46 tries rows and columns only (`cavCross`; 8 squares at range 2, 12 at range 3).
+
+The village with its houses on the flanks (c5, h6) and carts in the centre, against round 42's (seeds 12000, 80 a cell):
+England v Vikings 49-50 (71-26), Mongols v Vikings 28-70 (19-73), Mongols v Rome 20-80 (21-79), Carthage v Hussites 53-38 (63-31), samurai v Rome
+31-61 (36-64). It mends England v Vikings; the Mongols and the samurai still lose badly to Rome there. It stays off the page.

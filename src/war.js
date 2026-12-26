@@ -75,6 +75,7 @@ const DEFAULT_RULES = {
   wagonRoll: true,      // Hussites: 2 or 3 wagons side by side on a row roll forward as one move (needs `advance`)
   hkLine: 0,            // household knights ride up to this many squares in a straight line, taking at the end; 0 is a chess knight's move (round 45)
   eqLine: 0,            // the same for Rome's cavalry
+  cavCross: false,      // those two ride along rows and columns only, not diagonals (round 46)
   testudo: false,       // Rome: four legionaries in a square can't be shot, but don't count as formed and can't throw (round 41)
   volley: false,        // England: a longbow shot goes into a shield wall if a second longbowman could shoot the same man (round 37)
   boltsPierce: false,   // Rome: a scorpion's bolt wounds a man in a shield wall; false: the wall stops it too
@@ -356,7 +357,7 @@ function genMoves(s, rules) {
       }
     } else if (ty === T.KS || ty === T.HA || ty === T.JM || ty === T.HK || ty === T.EQ) {
       const lim = ty === T.HK ? rules.hkLine : ty === T.EQ ? rules.eqLine : ty === T.KS ? 4 : ty === T.JM ? 2 : 3;
-      for (const [dr, dc] of DIR8) for (let k = 1; k <= lim; k++) {
+      for (const [dr, dc] of rules.cavCross && (ty === T.HK || ty === T.EQ) ? DIR4 : DIR8) for (let k = 1; k <= lim; k++) {
         const rr = r + dr * k, cc = c + dc * k; if (!onBoard(rr, cc)) break;
         const q = sq(rr, cc);
         if (!passable(s.t[q], true)) break;
