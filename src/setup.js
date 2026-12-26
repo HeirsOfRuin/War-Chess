@@ -167,6 +167,10 @@ function garrison(board, army, men) {
   let have = 0; for (let q = 0; q < 30; q++) if (board[q] && !R.CAVALRY.has(R.typeOf(board[q])) && ![T.C, T.EL, T.WW, T.SC].includes(R.typeOf(board[q]))) have++;
   for (const r of [2, 1, 0]) for (const c of [4, 5, 3, 6, 2, 7, 1, 8, 0, 9]) if (have < men && !board[sq(r, c)]) { board[sq(r, c)] = TOWNSMEN[army]; have++; }
 }
+// How much more army the besieger brings, as a share of his own: more against a town that holds well (Rome, the Hussites,
+// England) and for an army that storms badly. From round 49's table of all 42 pairings, not from history.
+const TOWN_HOLDS = { ENG: .15, MON: 0, JPN: 0, VIK: .05, ROM: .2, CAR: 0, HUS: .15 }, STORMS_BADLY = { ENG: .1, MON: 0, JPN: -.05, VIK: .1, ROM: -.05, CAR: .1, HUS: .1 };
+const siegeBonus = (town, storm) => .4 + TOWN_HOLDS[town] + STORMS_BADLY[storm];
 const MAPS = {
   open: { name: 'Open field', note: 'Each side places 2 tiles in the middle.' },
   river: { name: 'River, two fords', test: true, note: 'Two fords 2 squares wide; off the page since round 43, it stalls.' },
@@ -212,4 +216,4 @@ function placeTerrain(t, rng, rules) {
   terrainSteps(rules).forEach((st, i) => { const k = (rules && rules.tiles) || '', f = !k || i < 2 || i > 3 ? 0 : k === 'rock' ? TER.ROCK : k === 'mud' ? TER.MUD : rng() < 0.5 ? TER.ROCK : TER.MUD; terrainPick(t, st.side, rng, st.zone, armies[st.side], f); });
 }
 
-module.exports = { garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
+module.exports = { siegeBonus, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };

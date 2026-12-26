@@ -1269,3 +1269,20 @@ Depth 2, V04, map `siege`, attacker +40%, 160 plies, 80 games a row. The defende
 The mean is 50%, inside the 40 to 60% gate; the spread fails it (none may pass 70%). The bot does storm the wall. The Mongols have 4 men
 who can stand on it and Carthage 11, against 14 to 16 for the others, so townsmen (`garrison`: the defender's own 1-point foot, up to 14
 wall men) are tried next, over all 42 pairings.
+
+### Round 49: townsmen, all 42 pairings (2026-12-26)
+As round 48 with `garrison: 14`; 24 games a cell (one cell alone is ±20; a row's mean over six foes, 144 games, is about ±8). The defender's wins, %:
+
+| Town | ENG | MON | JPN | VIK | ROM | CAR | HUS | Mean |
+|---|---|---|---|---|---|---|---|---|
+| ENG | - | 83 | 67 | 75 | 46 | 83 | 83 | 73 |
+| MON | 58 | - | 8 | 42 | 50 | 46 | 58 | 44 |
+| JPN | 63 | 21 | - | 58 | 25 | 67 | 58 | 49 |
+| VIK | 75 | 63 | 29 | - | 38 | 58 | 83 | 58 |
+| ROM | 88 | 29 | 67 | 100 | - | 92 | 100 | 79 |
+| CAR | 54 | 67 | 25 | 42 | 25 | - | 54 | 44 |
+| HUS | 83 | 67 | 71 | 75 | 79 | 75 | - | 75 |
+
+Mean 60%; 15 cells over 70%, 7 under 30%. The attacker got in 98% of the time and the gate fell in 88%. Townsmen bring the Mongols and Carthage to 44%.
+Rome, the Hussites and England hold too well; England, Vikings, Carthage and Hussites storm worst. Tried next, on fresh seeds: a besieger's army
+sized to the pairing (`siegeBonus`, +35% to +70% in place of +40%).

@@ -4,7 +4,7 @@
 const R = require('../src/war.js');
 const { makeSearch, mulberry32, pass, trail } = require('./bot.js');
 
-const { FORMATIONS, deploy, checkArmy, placeTerrain, reinforce, placeRam, garrison } = require('../src/setup.js');
+const { FORMATIONS, deploy, checkArmy, placeTerrain, reinforce, placeRam, garrison, siegeBonus } = require('../src/setup.js');
 
 function playGame(seed, depth, rules) {
   const rng = mulberry32(seed * 7919 + 13);
@@ -15,7 +15,7 @@ function playGame(seed, depth, rules) {
   deploy(b, 1, FORMATIONS[A1][Math.floor(rng() * FORMATIONS[A1].length)], rng() < 0.5);
   checkArmy(b, 0, A0); checkArmy(b, 1, A1);
   if (rules.map === 'siege') { placeRam(b); if (rules.garrison) garrison(b, A0, rules.garrison); }
-  if ((rules.map === 'hill' || rules.map === 'siege') && rules.attackBonus > 0) reinforce(b, 1, A1, rules.attackBonus);
+  if ((rules.map === 'hill' || rules.map === 'siege') && rules.attackBonus) reinforce(b, 1, A1, rules.map === 'siege' && rules.attackBonus === 'sized' ? siegeBonus(A0, A1) : rules.attackBonus);
   const first = seed % 2; // alternate who moves first
   let s = R.newState(b, t, first, rules);
   const old = rules.oldBot || [], bots = [0, 1].map((k) => makeSearch(rules, Object.assign({ depth, seed: seed * 3 + 1 + k }, old[k] ? { noise: 30, back: 0 } : {}))), hist = [[], []];
