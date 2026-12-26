@@ -75,6 +75,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-26 | Billmen move 1 square along a row or column, forward, back or sideways, as the standard (`bmMove: 'line'` in V04). England 44% to 56% over six foes, KILLGATE round 40. Battles in progress keep the old move. Range 3 for the horse bow is dropped; the Mongols stay as they are until the bot's play with them has been checked at depth 3 | "Go ahead" |
 | 2026-12-26 | Setup is one short page: armies, enemy commander, battlefield. Every other setting sits under More options with its standard named, and Quick battle lays the ground and forms up for you | "Make the playtest page easier to read when building the battle. There are a large amount of decisions that I generally don't change." |
 | 2026-12-26 | The battle is one screen that never scrolls: army bars and whose move above, the board, then the picked-up man and the actions below. Armies, Moves, View and Menu open one at a time over the board | "make the match screen easier to read, it is too much scrolling to see important info. Maybe the board is the full screen and I could hit toggles or open windows to see other options" |
+| 2026-12-26 | On an upright phone the 3D figures stand about half as large again as on a desktop (foot 1.55, riders 1.42, elephants and wagons 1.1, carved pieces 1.18), seen from further off so the far ranks shrink less | "make the 3D figures bigger on phones" |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 

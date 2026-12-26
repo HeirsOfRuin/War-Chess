@@ -1095,3 +1095,13 @@ More arrows and a longer ride away change nothing the error can see. The fifth l
 The gain against the Vikings (43% at 80 games) was luck: 29% here. Over all six the difference is 3 points, inside the error. It evens the points
 and does not cure the army. **Open:** the Mongols lose to the Vikings and Carthage. Against the Vikings they loose 3.4 arrows a battle out of
 18 carried (6 to 9 against the others). Check whether the bot can use them (depth 3) before touching the army again.
+
+### Playtest 14 (2026-12-25): the author's Hussites v England (depth 2, open field, `line` billmen), lost by rout
+Replayed on the engine, 139 of 139 moves. Ended 15 v 25 (the Hussites break at 16.8).
+- **Where it went:** level at 40 v 40 after ply 30, 29 v 39 after ply 49. In plies 43-49 one knight took a horseman, a flailman and a
+  crossbowman (7 points) before the Commander took it (3).
+- **The end:** at 18 left, the loss of any 3-point man was the rout. Ply 138 took a longbowman and left the wounded crossbowman at g4 in
+  another's line. 6 of the 27 legal moves did not lose at once.
+- **The wagons never shot.** One had a target on 10 of the author's 69 turns and took none. Both wagons lost had gone forward to f4 and were
+  taken by foot. Is it known that they shoot? Ask before changing anything.
+- Third loss in a row by rout (12, 13, 14), each on the reply to a move that left a man hanging at the edge of breaking.
