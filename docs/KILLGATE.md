@@ -1230,3 +1230,25 @@ Household knights and Rome's cavalry were the last cavalry moving as a chess kni
 The village with its houses on the flanks (c5, h6) and carts in the centre, against round 42's (seeds 12000, 80 a cell):
 England v Vikings 49-50 (71-26), Mongols v Vikings 28-70 (19-73), Mongols v Rome 20-80 (21-79), Carthage v Hussites 53-38 (63-31), samurai v Rome
 31-61 (36-64). It mends England v Vikings; the Mongols and the samurai still lose badly to Rome there. It stays off the page.
+
+### Round 46: the straight ride along rows and columns only (2026-12-26), passes at 2 squares
+Same seeds and size as round 45 (80 games a cell, ±8 to 11; averages ±4 to 5). Wins of the first army named:
+
+| | Knight's move | Rows and columns, 2 | Rows and columns, 3 |
+|---|---|---|---|
+| England v Vikings | 56% | 50% | 54% |
+| England v Mongols | 56% | 49% | 55% |
+| England v Rome (both change) | 56% | 48% | 48% |
+| England v Hussites | 55% | 43% | 54% |
+| England v samurai | 57% | 63% | 68% |
+| England v Carthage | 53% | 59% | 60% |
+| Rome v Mongols | 54% | 54% | 65% |
+| Rome v Hussites | 40% | 41% | 49% |
+| Rome v samurai | 46% | 45% | 66% |
+| Rome v Carthage | 50% | 55% | 64% |
+| Rome v Vikings | 49% | 63% | 59% |
+| **England, six foes** | 55% | 52% | 57% |
+| **Rome, five foes** | 48% | 52% | 61% |
+
+Two squares along rows and columns keeps the balance of the leap and is recommended. Widest pairings: England v samurai and Rome v Vikings, 63%.
+Waits on the author's word: he asked for straight lines, not for the loss of diagonals.
