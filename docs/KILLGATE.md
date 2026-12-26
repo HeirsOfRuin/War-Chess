@@ -1338,6 +1338,33 @@ The bonuses named at the end of round 51, fresh seeds (30000), 24 games a cell (
 Mean 48%; cells over 70: 7 under 30: 9 (%). Won by the besieger: ENG 51%, MON 48%, JPN 58%, VIK 67%, ROM 64%, CAR 51%, HUS 23%.
 The Hussites storm no better with 10 points more, so more men is not their answer: their siege tools are looked at next.
 
+### Round 47: changes to the Mongol army (2026-12-26)
+Depth 2, open field. The Mongols' wins, %, at 80 games a cell (±9 to 11). HA horse archers, KS Keshig, HL heavy lancers, LI levy foot:
+
+| Army | VIK | CAR | HUS | JPN | ROM | ENG | Mean |
+|---|---|---|---|---|---|---|---|
+| Standard (6 HA, 1 KS, 2 HL, 4 LI) | 23 | 25 | 33 | 43 | 44 | 43 | 35 |
+| 9 levy foot | 24 | 33 | 38 | 53 | 39 | 51 | 40 |
+| Heavy horse may ride down wounded formed foot | 25 | 29 | 40 | 53 | 50 | - | 39 (five) |
+| 4 HA, 2 KS, 2 HL, 5 LI, 42 points | 41 | 53 | 55 | 74 | 66 | 66 | 59 |
+| 5 HA, 2 KS, 1 HL, 6 LI | 48 | 51 | 50 | 79 | 57 | 74 | 60 |
+| 4 HA, 2 KS, 1 HL, 9 LI | 66 | 56 | 61 | 68 | 59 | 78 | 65 |
+| 3 HA, 2 KS, 2 HL, 6 LI, 39 points | 57 | 56 | 63 | 71 | 66 | 63 | 63 |
+| 4 HA, 2 KS, 1 HL, 5 LI, 37 points | 49 | 49 | 54 | 63 | 60 | 66 | 57 |
+| 4 HA, 2 KS, 2 HL, 5 LI, Keshig ride 3 | 30 | 46 | 53 | 61 | 55 | 59 | 51 |
+
+The last two again on new games (seeds 70000, 120 a cell, ±9), then both runs together (200 a cell, ±7; a mean ±3):
+
+| Army | VIK | CAR | HUS | JPN | ROM | ENG | Mean |
+|---|---|---|---|---|---|---|---|
+| 37 points, new games | 49 | 53 | 57 | 63 | 64 | 68 | 59 |
+| Keshig ride 3, new games | 43 | 48 | 48 | 66 | 61 | 51 | 53 |
+| **37 points, together** | 49 | 51 | 56 | 63 | 62 | 67 | 58 |
+| **Keshig ride 3, together** | 38 | 47 | 50 | 64 | 59 | 54 | 52 |
+
+The second Keshig is what helps. Recommended: two Keshig that ride 3. It is level overall and has a full army; the 37-point army is strong while five points short of
+everyone else. Left: weak against the Vikings (38%), strong against the samurai (64%). The standard army is unchanged until the author says.
+
 ### Playtest 19 (2026-12-26): the author's Carthage against the Vikings on the wide ford (depth 3), lost by rout
 His own layout. Replayed 108 of 108 moves; 16 left of 42 against 27.
 1. **The last move was the rout.** At 21 points, with the break at 16.8, an elephant (5) took a bowman (3) beside the Viking Commander, who took it back. The
