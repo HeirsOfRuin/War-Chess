@@ -1666,7 +1666,8 @@ Every pairing and both seats. "Old" is the computer before rounds 66 and 67, at 
 
 - **On the hill nothing helped**, so the hill keeps the old computer whole: ground, formation and mind. All of it was learned in the open field. The hill needs lessons of its own.
 - **Captain beats Sergeant by more than the 65 to 80% asked for.** The Sergeant is one move of looking ahead behind and strikes at once.
-- **Marshal against Captain is still running**: 74% (±11.2) of the first 76 games, a third of them drawn. Too few to settle.
+- **Marshal beats Captain 77%** (336 games, ±5.3), inside the 65 to 80% asked for, but 35% of the games are drawn, nearly all at the 150-turn limit.
+- **New against old again**, on new games, open field, depth 2: Captain's knowledge 68% (672, ±3.8), 7% drawn; Sergeant's 56% (672, ±3.8), 5% drawn.
 - **More draws on every map but the hill.** Two careful computers wait for each other. This is the fault to work on next.
 - **Not slower:** 0.45 s a move with the plan against 0.52 without, 24 positions at depth 3.
 - `sim/check-siege.js` stopped on a man inside the wall "without a way in". He had walked through a breach made by the Hussite gun, which the check did not count. The check was wrong,
