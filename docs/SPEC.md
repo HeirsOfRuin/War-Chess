@@ -98,6 +98,8 @@ Mongols. Digital, played against an engine.
 | 2026-12-26 | The village is drawn, in 3D and flat, and can be played, marked "in testing": its numbers have not passed (round 42, and the re-measure after its houses moved) | "draw the village" |
 | 2026-12-27 | The hill's extra troops are set for each pairing, not one figure for all (`HILL_EXTRA` in `src/setup.js`, round 59; at most 80% of an army, and a few holders get the men instead); the siege tower is tested as Rome's alone | "Yes, set the hill by matchup and test the Rome-only tower" |
 | 2026-12-27 | The tactics plan is approved as written and being built (`docs/FRAME-tactics.md`) | "Yes, build the tactics plan as laid out" |
+| 2026-12-27 | Captain and Marshal attack by turn 80 whatever the score, with every army, though it costs them a few points of strength (round 69) | "Attack sooner. I don't like a bot that never attacks." |
+| 2026-12-27 | Assyria is the next army, begun when the tactics are done (`docs/FRAME-assyria.md`) | "Yes", to "Do you want Assyria as the next army, starting once the tactics are done?" |
 | 2026-12-27 | The three settings now differ in what they know: ground, formation and plans are on the page for every map but the hill (rounds 66 to 68) | Built on "Yes, build the tactics plan as laid out" |
 | 2026-12-27 | The next army is framed: Assyria, with Egypt after it (`docs/FRAME-assyria.md`). Proposed, waiting for the author | "Begin looking at the next historical army, like Egyptians or Assyrians or something else new" |
 | 2026-12-27 | Sounds made by the browser, one button to turn them off; ribbons and horn calls for reinforcements, a Commander's fall and a rout; the beaten army runs (`docs/STYLE.md`) | "While that runs, add the sounds and big moments" |

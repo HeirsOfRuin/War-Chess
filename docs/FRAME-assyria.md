@@ -1,6 +1,6 @@
 # The next army: Assyria (frame, 2026-12-27)
 
-The author: "Begin looking at the next historical army, like Egyptians or Assyrians or something else new". Proposed, not built.
+The author: "Begin looking at the next historical army, like Egyptians or Assyrians or something else new". Approved 2026-12-27 ("Yes"), to be begun when the tactics are done. Not built.
 
 ## The recommendation: Assyria, about 700 to 650 BC
 | Candidate | What it would bring that no army here has | Against it |

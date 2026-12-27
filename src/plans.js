@@ -14,14 +14,14 @@ const PLANS = {
 const UNIT = 14; // hundredths of a point of army value, for one man doing it, at a care of 1
 // The plan the bot is given (opts.plan). Changing it for each enemy was tried from the same games and won no more (65% against 69%, round 67),
 // so what a setting knows of its enemy goes into the ground and the formation, and into when it strikes.
-// press (off: no setting uses it; it halved the draws but won only 45% on new games, round 69): once it strikes it closes harder, and by turn 80 (ply 160) it strikes whatever the score. Without it two careful computers wait for each other: 30% of open-field
-// games were drawn, 17% with one side pressing (round 69). Not the Hussites, whose way is to wait in the fort: it cost them 9 points in 100 (+-9).
-const PRESS = { closeGo: 5, massGo: 4 }, PRESS_BY = 160, WAITS = ['HUS'];
+// press: once it strikes it closes harder, and by turn 80 (ply 160) it strikes whatever the score. It halves the draws and costs a few points in 100 of strength (round 69).
+// The author: "Attack sooner. I don't like a bot that never attacks." So every army has it, the Hussites too, though they lose the most by it.
+const PRESS = { closeGo: 5, massGo: 4 }, PRESS_BY = 160;
 function planFor(army, lead, press) {
-  const own = PLANS[army]; if (!own) return null; const on = press && !WAITS.includes(army), care = on ? { ...own, ...PRESS } : own;
-  return { w: NOTES.map((n) => UNIT * (care[n] || 0)), lead, patience: 24, by: on ? PRESS_BY : 0 };
+  const own = PLANS[army]; if (!own) return null; const care = press ? { ...own, ...PRESS } : own;
+  return { w: NOTES.map((n) => UNIT * (care[n] || 0)), lead, patience: 24, by: press ? PRESS_BY : 0 };
 }
 // What each difficulty setting knows (docs/FRAME-tactics.md), by how many moves ahead it looks: 1 Sergeant, 2 Captain, 3 Marshal.
 // ground, forms: how much of the enemy it sees when it lays tiles and chooses a formation (setup.js). lead: how many points ahead before it strikes; -99 is at once.
-const WITS = [null, { ground: 1, forms: 1, lead: -99 }, { ground: 2, forms: 2, lead: 2 }, { ground: 3, forms: 3, lead: 2 }];
+const WITS = [null, { ground: 1, forms: 1, lead: -99 }, { ground: 2, forms: 2, lead: 2, press: true }, { ground: 3, forms: 3, lead: 2, press: true }];
 module.exports = { WITS, PLANS, planFor };

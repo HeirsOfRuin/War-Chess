@@ -241,7 +241,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   const TNAME = ['', 'woods', 'marsh', 'hill', 'pit', 'wall', 'river', 'ford', 'ditch', 'rocks', 'mud', 'house', 'cart', 'wall', 'wall tower', 'gate', 'wall with a ladder'], TKEY = [...TNAME.slice(0, 13), 'rampart', 'tower', 'gate', 'ladder'];
   TNAME[20] = 'siege tower'; TKEY[20] = 'bridge';
   const keyAt = (q, p) => s && typeOf(p) === T.RM && s.a[q] === 1 ? 'TW' : KEY[typeOf(p)]; // the ram and the siege tower are one kind of piece in the rules
-  const STRENGTH = [[1, 'Sergeant', 'Knows his own army, not yours. Attacks at once, looks one move ahead'], [2, 'Captain', 'Lays the ground and picks his formation against your army. Waits his moment, looks two moves ahead'], [3, 'Marshal', 'Has studied your army: lays the ground and forms up with all of it in mind. Waits his moment, looks three moves ahead; slower']];
+  const STRENGTH = [[1, 'Sergeant', 'Knows his own army, not yours. Attacks at once, looks one move ahead'], [2, 'Captain', 'Lays the ground and picks his formation against your army. Waits his moment, but not for ever; looks two moves ahead'], [3, 'Marshal', 'Has studied your army: lays the ground and forms up with all of it in mind. Waits his moment, but not for ever; looks three moves ahead; slower']];
   const INFO = {
     [T.C]: ['1 square, any direction', 'The same'],
     [T.LB]: ['1 square along a row or column, to an empty square', 'Shoot up to 4'],

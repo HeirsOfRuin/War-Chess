@@ -1690,5 +1690,6 @@ Depth 2, one side with the fix against the page's computer, then the page's comp
   way is to wait in the fort. Carthage may be luck; watch it.
 - **The exact version, Hussites left out, on new games:** 45% (672 games, ±3.8) against the page's computer. With both sides pressing, 14% drawn in the open field (252), 24% on the
   river (168) and 21% in the village (168).
-- **Off.** It halves the draws and is a few points weaker for it: whoever goes in first at level strength tends to lose by it. The playtest page never had it. Whether livelier and a
-  little weaker is worth having is the author's to say; `press: true` in `WITS` (`src/plans.js`) turns it on.
+- **On, at the author's word (2026-12-27):** "Attack sooner. I don't like a bot that never attacks." It halves the draws and is a few points weaker for it: whoever goes in first at level
+  strength tends to lose by it. Captain and Marshal have it with every army. That includes the Hussites, who lose the most by it (29% against 38%, 216 games, ±9): left out, they
+  would be the bot that never attacks.
