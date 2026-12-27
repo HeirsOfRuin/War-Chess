@@ -1,6 +1,7 @@
 // Alpha-beta bot for both armies. Same search for both sides, so a win-rate gap is the rules, not the bot.
 'use strict';
 const R = require('../src/war.js');
+const MIND = require('../src/mind.js');
 const { T, VALUE, typeOf, sideOf, rowOf, colOf, SQ } = R;
 
 function mulberry32(a) {
@@ -214,6 +215,7 @@ function makeSearch(rules, opts) {
   // Taken off a line advance for each man past the first. The evaluation pays every man for his step forward,
   // so a line of 3 was paid three times and walked off good ground: England won 21% v the Mongols, 38% with this.
   const lineCost = rules.lineCost === undefined ? 7 : rules.lineCost;
+  const plan = opts.plan || null; // { w: how much each of mind.js's notes counts, lead: how far ahead before it strikes }; null fights without one
   const cav = rules.hillCav === undefined ? 20 : rules.hillCav; // null: riders must commit too, kept only to compare against
   function score(s) { // from side-to-move view
     if (s.winner === 2) return 0;
@@ -273,7 +275,7 @@ function makeSearch(rules, opts) {
     return Object.assign(pick(s, ms, 0), { nodes });
   }
   function pick(s, ms, rate) {
-    let bestM = ms[0], best = -Infinity;
+    let bestM = ms[0], best = -Infinity; const go = plan && MIND.striking(s, s.side, plan.lead), was = plan ? MIND.weigh(MIND.read(s, s.side, rules, go), plan.w) : 0;
     for (const m of ms) {
       const c = child(s, m);
       // What is added to the searched score. A move whose score can't beat the best even with it is cut off early:
@@ -281,6 +283,7 @@ function makeSearch(rules, opts) {
       let add = (rng() - 0.5) * noise;
       if (rate) add += (cav !== null && m.k !== 'l' && m.k !== 'd' && R.CAVALRY.has(typeOf(s.b[m.f])) ? cav : rate) * (rules.map === 'siege' ? siegeGain(s, m) : hillGain(m));
       if (rate && fire) add -= (rules.hillGather.cost || 60) * Math.min(0, exposes(s, m, fire));
+      if (plan && c.winner < 0) add += MIND.weigh(MIND.read(c, s.side, rules, go), plan.w) - was;
       if (m.k === 'l') add -= lineCost * (m.n - 1);
       if (backCost && m.k === 'm' && !s.b[m.to] && typeOf(s.b[m.f]) !== T.C && trail(past, m.f).includes(m.to) && !(R.hasQuiver(typeOf(s.b[m.f]), rules) && s.a[m.f] === 0)) add -= backCost; // an empty archer may go back for arrows
       if (back && m.k !== 'd' && typeOf(s.b[m.f]) !== T.C) add += back * hillGain(m);

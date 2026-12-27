@@ -1584,3 +1584,37 @@ The first record with reinforcements set for the matchup. Replayed 135 of 135 mo
 3. **Both waves came as they should** (plies 34 and 48) and were spent the same way. More men don't help a side that sends them one at a time.
 4. **A computer fault first, not a rule.** Teach the attacker to form up out of bowshot and come on together, then measure the hill again: a better attacker will want fewer
    reinforcements. Until then the hill's figures are for a computer that attacks badly, and a person who shoots well will hold more often than they say.
+
+### Round 64 (2026-12-27): Rome's siege tower, all six towns
+The town's share of games, depth 2, 1,080 games each way (180 a town; ±3 for each total):
+
+| Town | Without the tower | With it |
+|---|---|---|
+| England | 38% | 24% |
+| The Mongols | 32% | 34% |
+| The samurai | 44% | 46% |
+| The Vikings | 37% | 37% |
+| Carthage | 24% | 15% |
+| The Hussites | 88% | 64% |
+| **All** | **44%** | **37%** |
+
+The tower is worth 7 points to Rome (±4), most of it against the Hussites, England and Carthage. It let its bridge down 1,515 times in 1,080 games' worth of sieges, so it is used.
+It stays as Rome's engine. The Hussite town falls to Rome only when Rome brings much more or brings the tower.
+
+### Round 65 (2026-12-27): an attacker that waits for its friends
+After playtest 22 the hill's attacker was made to stay out of bowshot until enough of its men were up. The attacker's share, depth 2, all 42 pairings, 420 games each (±4.8):
+
+| The attacker | Wins |
+|---|---|
+| As it was | 49% |
+| Waits for half its men, or 40% of the clock | 55% |
+| Waits for 70%, or 40% of the clock | 50% |
+| Waits for 70%, or 25% of the clock | 52% |
+
+The best is 6 points up, ±6.8: not proved. It stays off until a longer test, or until the plans of `docs/FRAME-tactics.md` do the same work better.
+
+### Playtest 23 (2026-12-27): the author's Mongols lose to Rome at depth 3, open field
+Replayed 98 of 98. Rome by rout, 13.5 left of 42 against 19. No notes.
+- **Close until ply 80, then one piece decided it.** A Keshig worth 7 took a legionary at g7 and a scorpion shot it on the next move. He was already wounded.
+- **Heavy horse traded for foot.** Both lancers (4.5 each) went into the middle of the Roman line for one legionary and one horseman, and each was taken straight back.
+- **Rome did little for 40 plies.** It changed men about in its own lines and let the Mongols choose where to fight. The plans are to mend that.

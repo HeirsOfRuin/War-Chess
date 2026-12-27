@@ -3,7 +3,7 @@
 The author: "I also think we need to teach the compute better tactics anyway. So it actually understands how each army actually fought, how placing terrain tiles can best help it
 depending who it's fighting, and what to expect when fight each army. How it uses that information should be where the 3 difficulty settings should differentiate."
 
-Proposed, not built. The history below is from memory and is checked before the campaign leans on it.
+Approved 2026-12-27 ("Yes, build the tactics plan as laid out"); being built. The history below is from memory and is checked before the campaign leans on it.
 
 ## What it does today
 - **One mind for seven armies.** Every army is judged by nearly the same sums. The search looks ahead 1, 2 or 3 moves (Sergeant, Captain, Marshal); that is the only difference
