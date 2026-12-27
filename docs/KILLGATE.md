@@ -1496,9 +1496,13 @@ A curve through those gave each pairing its figure; the figures were played on n
 | Second figures, seeds 340000 | 60 a cell (±13) | 52 | 33 of 42 | 28, 93 |
 | of those, the 33 below the maximum | 1,980 | 48 | 28 of 33 | 28, 70 |
 | of those, the 9 at the maximum | 540 | 69 | 5 of 9 | 50, 93 |
+| **The figures in the game,** seeds 360000 | 40 a cell (±15) | 55 | 31 of 42 | 18, 80 |
+| of those, the 33 below the maximum | 1,320 (±2.7) | **51** | 27 of 33 | 18, 75 |
+| of those, the 9 at the maximum | 360 (±4.8) | 69 | 4 of 9 | 55, 80 |
 
-1. **It works for 33 of the 42.** The spread between them is 10 points where chance alone gives 6. The figures in the game are fitted once more on all 5,880 games
-   and moved by 0.1 or less from the ones played; a last check on new games (seeds 360000) is running.
+1. **It works for 33 of the 42.** The spread between them is 10 points where chance alone gives 6. The figures in the game were fitted once more on the
+   5,880 games before the last row, moved by 0.1 or less (and cut to 80%), and confirmed on new games. The widest cells are not the same ones from set to set
+   (the Mongols holding against the samurai: 55, 43, then 18), so they are not chased.
 2. **Most need little:** 25 of 42 wanted from none to 45%. Six want the men given to the holder instead (the Mongols against the Vikings and Rome most of all).
 3. **More than 80% does nothing.** Over the ten pairings that asked for it, the holder won 67% at 80% and 66% at 120%, so 80% is the most anyone gets.
 4. **The Hussites are the fault still open.** Eight of those nine pairings are theirs. Holding, they lose to Carthage 1 time in 20 whatever it brings; attacking, 57% to 80% of
