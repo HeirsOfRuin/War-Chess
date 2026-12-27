@@ -2,6 +2,7 @@
 'use strict';
 const R = require('./war.js');
 const { T, TER, sq } = R;
+const { GROUND, SECOND } = require('./ground.js');
 
 // Formations by army, written from the army's own back row (row 0 = rear) to its front row (2).
 const FORMATIONS = {
@@ -235,7 +236,25 @@ function placeTerrain(t, rng, rules) {
   t.set(mapTerrain(rules));
   const armies = (rules && rules.armies) || R.DEFAULT_RULES.armies;
   // rules.tiles: each side's second tile in the middle is one of these ('rock', 'mud', or 'mix' for either; measured in round 42)
-  terrainSteps(rules).forEach((st, i) => { const k = (rules && rules.tiles) || '', f = !k || i < 2 || i > 3 ? 0 : k === 'rock' ? TER.ROCK : k === 'mud' ? TER.MUD : rng() < 0.5 ? TER.ROCK : TER.MUD; terrainPick(t, st.side, rng, st.zone, armies[st.side], f); });
+  terrainSteps(rules).forEach((st, i) => { const wise = rules && rules.ground && rules.ground[st.side]; if (wise) { groundPick(t, st.side, rng, st.zone, armies, wise); return; } const k = (rules && rules.tiles) || '', f = !k || i < 2 || i > 3 ? 0 : k === 'rock' ? TER.ROCK : k === 'mud' ? TER.MUD : rng() < 0.5 ? TER.ROCK : TER.MUD; terrainPick(t, st.side, rng, st.zone, armies[st.side], f); });
 }
 
-module.exports = { siegeBonus, hillExtra, hillClock, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
+// ---------- the computer's own choices before the battle (docs/FRAME-tactics.md) ----------
+const KINDS = [TER.WOODS, TER.MARSH, TER.HILL, TER.ROCK, TER.MUD];
+// What a tile on square q is worth to `side`: 1 (Sergeant) sees only what it does for himself; 2 (Captain) half of what it does to the enemy as well; 3 (Marshal) all of it.
+function groundWorth(kind, q, side, armies, level) {
+  const k = KINDS.indexOf(kind), c = R.colOf(q), flank = c >= 3 && c <= 6 ? 0 : 1, band = (sd) => { const r = sd === 0 ? R.rowOf(q) : 9 - R.rowOf(q); return r <= 2 ? 0 : r <= 4 ? 1 : r <= 6 ? 2 : 3; };
+  return GROUND[armies[side]][k][band(side)][flank] - [0, 0, .5, 1][level] * GROUND[armies[1 - side]][k][band(1 - side)][flank];
+}
+// One tile, the best there is give or take a little, so that no two battles are laid alike.
+function groundPick(t, side, rng, zone, armies, level) {
+  let best = null, top = -Infinity;
+  for (const kind of KINDS) for (let q = 0; q < 100; q++) if (terrainOk(t, q, side, zone, kind)) { const v = groundWorth(kind, q, side, armies, level) + rng() * 1.5; if (v > top) { top = v; best = [kind, q]; } }
+  if (!best) return -1; t[best[1]] = best[0]; return best[1];
+}
+// Which formation: the Sergeant's is the one that does best on the whole, the others' the one that does best against this enemy. Within 3 points it is a coin toss.
+function formPick(army, foe, rng, level) {
+  const row = SECOND[army], v = level >= 2 ? row[foe] || 0 : Object.values(row).reduce((a, x) => a + x, 0) / 6; return Math.abs(v) < 3 ? Math.floor(rng() * 2) : v > 0 ? 1 : 0;
+}
+
+module.exports = { groundWorth, groundPick, formPick, siegeBonus, hillExtra, hillClock, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };

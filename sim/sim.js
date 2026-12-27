@@ -4,15 +4,16 @@
 const R = require('../src/war.js');
 const { makeSearch, mulberry32, pass, trail } = require('./bot.js');
 
-const { FORMATIONS, deploy, checkArmy, placeTerrain, reinforce, placeRam, garrison, siegeBonus, reserves } = require('../src/setup.js');
+const { formPick, FORMATIONS, deploy, checkArmy, placeTerrain, reinforce, placeRam, garrison, siegeBonus, reserves } = require('../src/setup.js');
 
 function playGame(seed, depth, rules) {
   const rng = mulberry32(seed * 7919 + 13);
   const b = new Int8Array(100), t = new Int8Array(100);
   placeTerrain(t, rng, rules);
   const [A0, A1] = rules.armies;
-  deploy(b, 0, FORMATIONS[A0][Math.floor(rng() * FORMATIONS[A0].length)], rng() < 0.5);
-  deploy(b, 1, FORMATIONS[A1][Math.floor(rng() * FORMATIONS[A1].length)], rng() < 0.5);
+  const lv = rules.forms || [0, 0], pick = (a, foe, l) => FORMATIONS[a][l ? formPick(a, foe, rng, l) : Math.floor(rng() * FORMATIONS[a].length)];
+  deploy(b, 0, pick(A0, A1, lv[0]), rng() < 0.5);
+  deploy(b, 1, pick(A1, A0, lv[1]), rng() < 0.5);
   checkArmy(b, 0, A0); checkArmy(b, 1, A1);
   if (rules.map === 'siege') { placeRam(b, rules.siegeTower || rules.siegeGun, rules.noRam); if (rules.garrison) garrison(b, A0, rules.garrison); }
   if (rules.map === 'hill' || rules.map === 'siege') {
@@ -21,7 +22,7 @@ function playGame(seed, depth, rules) {
   }
   const first = seed % 2; // alternate who moves first
   let s = R.newState(b, t, first, rules);
-  const old = rules.oldBot || [], bots = [0, 1].map((k) => makeSearch(rules, Object.assign({ depth, seed: seed * 3 + 1 + k }, old[k] ? { noise: 30, back: 0 } : {}))), hist = [[], []];
+  const old = rules.oldBot || [], bots = [0, 1].map((k) => makeSearch(rules, Object.assign({ depth, seed: seed * 3 + 1 + k }, { plan: (rules.plans || [])[k] || null }, old[k] ? { noise: 30, back: 0 } : {}))), hist = [[], []];
   const stats = { shots: [0, 0], digs: 0, tumen: 0, steps: 0, by: {}, lost: {}, struck: 0 };
   while (s.winner < 0) {
     const pick = bots[s.side].choose(s);
