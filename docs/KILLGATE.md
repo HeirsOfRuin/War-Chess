@@ -1478,3 +1478,42 @@ Depth 2, reinforcements of 80%, held ladders, 8 battles a row (±35 points: enou
 3. **The bot was tried first.** Not valuing the wagon fort: no better (2 of 8 against 3). Keeping the wagons out of the gaps: worse (3 of 32 with and without a gun),
    so removed; the turns went to the horse riding about instead. One fault was real and is mended: men stayed beside a gun that had nothing left to shoot at.
 4. **Two tools are built to be measured** (40 battles a cell, four towns): a great gun that opens a breach, and pavises for the crossbowmen. 84 siege rule checks pass.
+
+### Round 59: the hill's reinforcements, pairing by pairing (2026-12-27)
+Standard armies, waves at 10 points down, 120 plies, double turns, depth 2. First, one figure for every attacker: 42 pairings, 40 games each, 1,680 a row (±2.4), seeds 300000 on.
+
+| Attacker's reinforcements | Holder wins | Ends on the clock |
+|---|---|---|
+| None | 75 | 2 |
+| 40% of the army | 39 | 21 |
+| 80% | 30 | 31 |
+
+A curve through those gave each pairing its figure; the figures were played on new games, corrected, and played on new games again. Holder's wins, %:
+
+| | Games | Mean | From 35 to 65 | Lowest and highest |
+|---|---|---|---|---|
+| First figures, seeds 320000 | 40 a cell (±15) | 53 | 30 of 42 | 18, 98 |
+| Second figures, seeds 340000 | 60 a cell (±13) | 52 | 33 of 42 | 28, 93 |
+| of those, the 33 below the maximum | 1,980 | 48 | 28 of 33 | 28, 70 |
+| of those, the 9 at the maximum | 540 | 69 | 5 of 9 | 50, 93 |
+
+1. **It works for 33 of the 42.** The spread between them is 10 points where chance alone gives 6. The figures in the game are fitted once more on all 5,880 games
+   and moved by 0.1 or less from the ones played; a last check on new games (seeds 360000) is running.
+2. **Most need little:** 25 of 42 wanted from none to 45%. Six want the men given to the holder instead (the Mongols against the Vikings and Rome most of all).
+3. **More than 80% does nothing.** Over the ten pairings that asked for it, the holder won 67% at 80% and 66% at 120%, so 80% is the most anyone gets.
+4. **The Hussites are the fault still open.** Eight of those nine pairings are theirs. Holding, they lose to Carthage 1 time in 20 whatever it brings; attacking, 57% to 80% of
+   their battles end on the clock. More men is not the cure; a longer clock is being tested.
+
+### Round 60: the Hussites' great gun and pavises (2026-12-27)
+Storming England, Carthage, Rome and Japan, reinforcements of 80%, held ladders, 40 games a cell (±15), 160 a row (±7), seeds 500000 on. The town's wins, %:
+
+| Tools | ENG | CAR | ROM | JPN | Mean |
+|---|---|---|---|---|---|
+| None | 82 | 62 | 92 | 57 | 74 |
+| Pavises | 85 | 70 | 95 | 60 | 78 |
+| Great gun | 77 | 45 | 95 | 52 | 68 |
+| Both | 90 | 37 | 80 | 47 | 64 |
+
+1. **Pavises change nothing:** 71% with them and 71% without, 320 games each. Removed from the rules.
+2. **The gun is a lead, not a pass:** 66% with it, 76% without, 10 points, ±7. It needs new games. It helps against Carthage most and Rome not at all.
+3. **Every battle the town won, it won on the clock** (452 of 452). The next thing to test is a longer siege.

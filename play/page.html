@@ -197,7 +197,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
       <p><b>Hand to hand.</b> A piece taken in hand-to-hand fighting is removed. A foot piece with another foot piece of its own side beside it on its row is formed, and cavalry can't take it. Up to three foot side by side may step forward together as one move.</p>
       <p><b>Shooting.</b> An archer shoots an enemy in range along a straight line (row, column or diagonal) without moving; that is its whole turn. The first shot wounds (a red mark); a second shot removes the piece. The Commander can't be shot. Archers shoot over their own men. Woods block a shot, and an archer with an enemy beside it can't shoot. Each archer carries 3 arrows and refills by ending a move beside the Commander; scorpions have 3 bolts for the whole battle.</p>
       <p><b>Terrain.</b> Woods: block shots; cavalry stop on entering. Marsh: no cavalry. Hill: +1 range. Rocks: nobody enters and no shot passes. Mud: cavalry stop on entering, and a man in it is in no formation, shield wall or testudo, nor does he count toward his neighbour's. Pit: no cavalry. House: foot only, but not the Commander; no shot passes it, and only a scorpion can hit a man inside. Supply cart: nobody enters; any archer beside one refills their quiver. War wagons keep to open ground and fords.</p>
-      <p><b>Reinforcements.</b> On the hill one side has more men on the way. When its army is 10 points down, they walk in at its own edge at the start of its turn and make the army up to its starting strength, again and again until none are left. Which side, and how many, depends on the two armies.</p>
+      <p><b>Reinforcements.</b> On the hill one side usually has more men on the way. When its army is 10 points down, they walk in at its own edge at the start of its turn and make the army up to its starting strength, again and again until none are left. Which side, and how many, depends on the two armies; a few pairs are even without.</p>
       <div id="rulesArmies" class="rules"></div>
       <p class="sub">Older rules, under More options. v0.2: one shot removes a piece, the Commander can be shot, and enemy cavalry that takes a piece and ends beside an English billman is struck down (set bills).</p>
       <p class="note">History notes: stakes before English archers belong to Agincourt (1415), so 14th-century England digs pits; pits at Crécy are from memory and not yet checked. The longbow outranging the Mongol bow is a game choice, not a claim. The Hakata Bay stone wall (built after the 1274 invasion) is from memory and not yet checked.</p>
@@ -687,6 +687,7 @@ onmessage = (ev) => {
       <div class="group"><div class="label">Battlefield</div><div class="choices">${Object.entries(SETUP.MAPS).filter(([, m]) => !m.test).map(([k, m]) => radio('map', k, g.map, m.name)).join('')}</div>
         ${g.map === 'hill' ? `<div class="choices">${radio('role', 'def', g.role, 'You hold the hill')}${radio('role', 'att', g.role, 'You attack it')}</div>` : ''}</div>
       ${SETUP.MAPS[g.map] && SETUP.MAPS[g.map].trial ? `<p class="sub">${SETUP.MAPS[g.map].note}</p>` : ''}
+      ${waves() ? `<p class="sub">${comers()}</p>` : ''}
       <p class="sub">Quick battle picks your ${g.map === 'hill' ? '' : 'terrain and '}formation for you.</p>
       <details id="more" ${moreOpen ? 'open' : ''}><summary>More options</summary>
         <div class="opts">${OPTIONS.filter((o) => !o[3] || o[3]()).map(([k, label, vals]) => `<label class="${String(g[k]) !== String(STD[k]) ? 'changed' : ''}">${label}<select name="${k}">${vals.map(([v, t]) => `<option value="${v}" ${String(v) === String(g[k]) ? 'selected' : ''}>${esc(typeof t === 'function' ? t() : t)}</option>`).join('')}</select></label>`).join('')}</div></details>
@@ -694,13 +695,15 @@ onmessage = (ev) => {
       <div class="go"><button id="go">${g.map === 'hill' ? 'Choose formation' : 'Choose the ground'}</button><button class="primary" id="quick">Quick battle</button></div>`);
     $('more').ontoggle = (e) => { moreOpen = e.target.open; };
   }
+  // Who has men on the way on the hill, said before the battle is chosen.
+  const comers = () => { const rs = rules().reserves, sd = rs[0].length ? 0 : 1, n = rs[sd].length; return n ? `${nm(sd, 1)} ${nm(sd, 3) === 'is' ? 'has' : 'have'} ${n === 1 ? '1 more man' : n + ' more men'} on the way: they come once the army is ${rules().waveAt} points down.` : 'Nobody has more men on the way: these two are even on the hill.'; };
   const word = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   // The hill's clock and the attacker's double moves: said under the status, since they decide the battle.
   function clock() {
     let t = ''; const rl = rules();
     if (rl.map === 'hill') { const left = Math.max(0, rl.holdPlies - s.ply), hv = R.hillValue(s); t = g.hw === 'value' ? `On the hill: ${nm(0, 1)} ${hv[0]}, ${nm(1, 1)} ${hv[1]}. ${word(left, 'ply').replace('plys', 'plies')} left.` : `${nm(0, 1)} must hold for ${word(left, 'more ply').replace('plys', 'plies')}.`; }
     if (s.tempo > 0) { const n = s.tempo - (s.side === 1 ? 1 : 0); t += ` ${nm(1, 1)} ${nm(1, 3) === 'is' ? 'moves' : 'move'} twice ${s.bonus >= 0 && s.any || !n ? 'this turn' : n === 1 && s.side === 0 ? 'next turn' : `in ${word(n, 'turn')}`}.`; }
-    for (const sd of [1, 0]) { const v = R.waiting(s, sd); if (v) { const d = rl.waveAt - (s.start[sd] - R.armyValue(s.b, sd)); t += ` ${v} points of ${sd === g.player ? 'your' : 'enemy'} reinforcements: ${d > 0 ? `after ${d} more lost` : 'next turn'}.`; } }
+    for (const sd of [1, 0]) { const v = R.waiting(s, sd); if (v) { const d = rl.waveAt - (s.start[sd] - R.armyValue(s.b, sd)); t += ` ${sd === g.player ? 'Your' : 'Enemy'} reinforcements (${v}): ${d > 0 ? `after ${d} more lost` : 'next turn'}.`; } }
     return t;
   }
   function statusHtml() {

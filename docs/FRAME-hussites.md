@@ -4,8 +4,8 @@ Status: **rules built and measured 2026-12-24 (KILLGATE round 38); badges and pa
 
 **What the numbers changed** (this wins over the text below): only a scorpion's bolt hurts a wagon; crossbowmen shoot 4; two crossbowmen
 who could both shoot a man in a shield wall may do so; the wagon is worth 3; the army is a Commander, 4 wagons, 9 flailmen, 5 crossbowmen
-and 2 horse (12 + 9 + 15 + 6 = 42). No field guns in the open field; a great gun and pavises for storming a town are
-under test (`docs/FRAME-siege.md`).
+and 2 horse (12 + 9 + 15 + 6 = 42). No field guns in the open field; a great gun for storming a town is
+under test; pavises were tested and changed nothing (`docs/FRAME-siege.md`, KILLGATE round 60).
  The author: "While that runs, start framing the Hussites
 as the next army." Everything below is the proposal as first written.
 

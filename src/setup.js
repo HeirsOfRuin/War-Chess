@@ -168,8 +168,17 @@ function placeRam(board, tower, noRam) { if (!noRam) board[sq(6, GATE_FILE)] = R
 // Hold the hill and the siege: men who come later instead of standing on the board at the start (the author, 2026-12-27), as a share
 // of the side's own army. Above 0 the attacker's, below 0 the holder's. For rules.reserves.
 function reserves(holder, attacker, extra) { return [extra < 0 ? extraMen(holder, -extra) : [], extra > 0 ? extraMen(attacker, extra) : []]; }
-// The hill's figure for each pairing, holder first. Placeholder until the reinforcements are measured.
-const HILL_EXTRA = {};
+// The hill's figure for each pairing, holder first: what brought it nearest to even (KILLGATE round 59). .8 is the most: more men
+// than that arrive too late to matter. The page works a saved battle's reinforcements out from this table, so a change to it needs a new `dv` there.
+const HILL_EXTRA = {
+  ENG: { MON: .15, JPN: .2, VIK: -.05, ROM: 0, CAR: .45, HUS: .8 },
+  MON: { ENG: 0, JPN: 0, VIK: -.35, ROM: -.25, CAR: .2, HUS: .25 },
+  JPN: { ENG: .3, MON: .15, VIK: .05, ROM: .15, CAR: .8, HUS: .8 },
+  VIK: { ENG: .35, MON: .4, JPN: .35, ROM: .05, CAR: .6, HUS: .8 },
+  ROM: { ENG: .3, MON: .15, JPN: .2, VIK: .1, CAR: .4, HUS: .8 },
+  CAR: { ENG: .1, MON: .15, JPN: .1, VIK: -.2, ROM: -.1, HUS: .8 },
+  HUS: { ENG: .8, MON: .4, JPN: .8, VIK: .1, ROM: .75, CAR: .8 },
+};
 const hillExtra = (holder, attacker) => (HILL_EXTRA[holder] || {})[attacker] ?? .4;
 // Townsmen: a defender with too few foot to man the wall (the Mongols have 5, Carthage 11, everyone else 14 to 16) gets
 // more of its own 1-point foot, on the free squares nearest the wall, until it has `men`.

@@ -2,11 +2,11 @@
 
 Status (2026-12-27): **steps 1 and 2 are in the rules, drawn, and off the page.** What has changed since the frame was accepted, and wins over the text below:
 - **Reinforcements, not a larger army** (the author, 2026-12-27; SPEC). Both sides start with the standard army. The attacker, 10 points down, is made up to it again from
-  his men still to come. The amounts are being measured. The "40% more army" below is gone.
+  his men still to come. The hill's amounts are set (round 59); the siege's are being measured. The "40% more army" below is gone.
 - **Ladders are held:** one can't be pushed off while a man of the attacker's stands at its foot (KILLGATE round 55, passed).
 - **The siege tower** did not pass as everyone's engine (round 55). It is being tested as Rome's alone.
-- **The Hussites' own tools, under test:** a great gun that brings down a length of wall in 3 shots from up to 4 squares, with another move between shots and powder for 6;
-  and pavises, behind which their crossbowmen outside the wall can be hurt only by bolts. Karlštejn, 1422, was bombarded with cannon and throwing engines, not stormed
+- **The Hussites' own tool, under test:** a great gun that brings down a length of wall in 3 shots from up to 4 squares, with another move between shots and powder for 6.
+  It helped by 10 points, ±7, and is not confirmed (round 60). Pavises for the crossbowmen changed nothing and are removed. Karlštejn, 1422, was bombarded with cannon and throwing engines, not stormed
   (Lützow, *The Hussite Wars*; the counts of guns differ from source to source).
 
 As first built: Differences from the text below, as built: no tiles yet; the

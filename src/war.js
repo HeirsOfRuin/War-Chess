@@ -87,7 +87,6 @@ const DEFAULT_RULES = {
   lancerCharge: 4,      // the charge: 2 to this many squares in a straight line, capturing at the end
   maxPlies: 300,
   ladderHeld: 0, climbFresh: 0, // being measured (round 54): a ladder with an attacker's foot at its base can't be pushed off; a climber arrives unwounded
-  pavise: 0,            // 1 = the besieger's crossbowmen carry standing shields: outside the wall only a bolt hurts them (under test, for the Hussites)
   siegeGun: 0,          // 1 = the attacker has a great gun on file g instead of a tower (under test, for the Hussites)
   gunRange: 4,          // how far it shoots, straight ahead
   gunHits: 3,           // shots on one length of wall that bring it down
@@ -288,7 +287,7 @@ function covered(s, q, rules) {
   const side = 1 - sideOf(s.b[q]), a = volleyOn(s, -1, q, side, rules); return a >= 0 && volleyOn(s, a, q, side, rules) >= 0;
 }
 // Behind boards: a war wagon. Only a scorpion's bolt gets through.
-const boarded = (s, q, rules) => (!!rules.wagonBoards && typeOf(s.b[q]) === T.WW) || typeOf(s.b[q]) === T.RM || (!!rules.pavise && rules.map === 'siege' && s.b[q] === T.XB + SIDE && outside(q)); // or the ram's roof, or a pavise
+const boarded = (s, q, rules) => (!!rules.wagonBoards && typeOf(s.b[q]) === T.WW) || typeOf(s.b[q]) === T.RM; // or the ram's roof
 // Squares an archer at `from` can shoot: straight line, clear path, no woods or wall on the path or
 // target, not a man in a shield wall (unless `boltsPierce` and the shooter is a scorpion, or a `volley`). With `field`, every square the line reaches goes in `out`.
 function shotTargets(s, from, side, range, out, rules, field) {
