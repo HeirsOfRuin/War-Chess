@@ -215,7 +215,7 @@ function makeSearch(rules, opts) {
   // Taken off a line advance for each man past the first. The evaluation pays every man for his step forward,
   // so a line of 3 was paid three times and walked off good ground: England won 21% v the Mongols, 38% with this.
   const lineCost = rules.lineCost === undefined ? 7 : rules.lineCost;
-  const plan = opts.plan || null; // { w: how much each of mind.js's notes counts, lead: how far ahead before it strikes }; null fights without one
+  const plan = opts.plan || null; // { w: how much each of mind.js's notes counts, lead: how far ahead before it strikes, patience: plies without a blow before it goes in anyway }; null fights without one
   const cav = rules.hillCav === undefined ? 20 : rules.hillCav; // null: riders must commit too, kept only to compare against
   function score(s) { // from side-to-move view
     if (s.winner === 2) return 0;
@@ -275,7 +275,7 @@ function makeSearch(rules, opts) {
     return Object.assign(pick(s, ms, 0), { nodes });
   }
   function pick(s, ms, rate) {
-    let bestM = ms[0], best = -Infinity; const go = plan && MIND.striking(s, s.side, plan.lead), was = plan ? MIND.weigh(MIND.read(s, s.side, rules, go), plan.w) : 0;
+    let bestM = ms[0], best = -Infinity; const go = plan && (MIND.striking(s, s.side, plan.lead) || s.quiet >= (plan.patience || 999)), was = plan ? MIND.weigh(MIND.read(s, s.side, rules, go), plan.w) : 0;
     for (const m of ms) {
       const c = child(s, m);
       // What is added to the searched score. A move whose score can't beat the best even with it is cut off early:

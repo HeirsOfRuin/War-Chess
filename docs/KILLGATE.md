@@ -1623,3 +1623,51 @@ Replayed 98 of 98. Rome by rout, 13.5 left of 42 against 19. No notes.
 At depth 1 the first half of a double turn (the Mongols' tumen, the hill attacker's second man) was scored without looking at what the enemy could do after it. The Mongols won
 2% of 118 games at depth 1 and gave their Keshig away in most. The first half is now always looked at together with the second: 57% of 1,000 games. Captain and Marshal looked
 further already and play as before, so no balance figure in this file changes (all are at depth 2).
+
+### Round 66 (2026-12-27): where ground helps, and which formation suits which enemy
+15,296 quick games (depth 1) with random tiles on random squares and random formations, fitted for what each tile and formation was worth to each army (`src/ground.js`).
+- **Formations matter most.** The Vikings' "Champions forward" loses 4 to 34 points against the shield wall, whoever the enemy. England does better with its archers in the
+  second line against the samurai (14), the Mongols (9) and the Vikings (8). Rome's "Auxilia in front" loses 8 to 13 against England, the samurai and the Vikings. Carthage's bow at Cannae is
+  9 to 10 better against the samurai and Rome. The Mongols do better with the Keshig at the Commander. Each figure is about ±7.
+- **Tiles are worth 2 to 5 points each**, most of it no more than its error (±4). The clear ones: woods in front of the wagons cost the Hussites 8; rocks in the enemy's middle suit the
+  samurai.
+
+### Round 67 (2026-12-27): plans
+Both sides were made to care at random about the fifteen things `src/mind.js` counts, 14,647 quick games. What helped nearly every army: staying out of bowshot, archers keeping
+two squares from hand-to-hand men, foot side by side, friends beside the Commander, and closing together only once ahead. That is much what the histories say. What each
+army cares about is `src/plans.js`.
+
+**Against the plain computer**, depth 2, open field, every pairing and both seats, so that even is 50%:
+
+| The new mind has | Games | Wins | Drawn |
+|---|---|---|---|
+| Ground and formation chosen for the enemy | 515 | 59% (±4.3) | 5% |
+| Plans | 513 | 57% (±4.3) | 13% |
+| Both | 513 | 68% (±4.3) | 12% |
+| Both, and it goes in after 12 quiet turns each | 242 | 69% (±6.3) | 11% |
+| The same, with changes to the plan for each enemy | 242 | 66% (±6.3) | 10% |
+
+- **Ground and plans both pass** the frame's tests (4 and 5 points), and they add up.
+- **Changes to the plan for each enemy are dropped.** They came from too few games for each pairing and won nothing. What a setting knows of its enemy goes into the ground, the
+  formation and the timing.
+- **More games are drawn** than the plain computer's 3 to 5%. Two careful computers wait for each other. A person who attacks should not see it; watch for it in playtests.
+
+### Round 68 (2026-12-27): the three settings, and the other maps
+Every pairing and both seats. "Old" is the computer before rounds 66 and 67, at the same depth 2.
+
+| | Games | Wins | Drawn |
+|---|---|---|---|
+| Captain against Sergeant, open field, as the page plays them | 672 | 85% (±3.8) | 11% |
+| New ground, formation and plans against old, river | 336 | 64% (±5.3) | 17% |
+| The same, village | 336 | 60% (±5.3) | 19% |
+| Hill: plans only against old | 336 | 50% (±5.3) | 0% |
+| Hill: formation only against old | 336 | 51% (±5.3) | 0% |
+| Hill: ground only against old | 336 | 49% (±5.3) | 0% |
+
+- **On the hill nothing helped**, so the hill keeps the old computer whole: ground, formation and mind. All of it was learned in the open field. The hill needs lessons of its own.
+- **Captain beats Sergeant by more than the 65 to 80% asked for.** The Sergeant is one move of looking ahead behind and strikes at once.
+- **Marshal against Captain is still running**: 74% (±11.2) of the first 76 games, a third of them drawn. Too few to settle.
+- **More draws on every map but the hill.** Two careful computers wait for each other. This is the fault to work on next.
+- **Not slower:** 0.45 s a move with the plan against 0.52 without, 24 positions at depth 3.
+- `sim/check-siege.js` stopped on a man inside the wall "without a way in". He had walked through a breach made by the Hussite gun, which the check did not count. The check was wrong,
+  not the rules; it failed the same way on the last two pushed versions.

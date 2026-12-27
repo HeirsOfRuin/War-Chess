@@ -16,6 +16,7 @@ ${mod('war', 'src/war.js')}
 ${mod('ground', 'src/ground.js')}
 ${mod('setup', 'src/setup.js')}
 ${mod('mind', 'src/mind.js')}
+${mod('plans', 'src/plans.js')}
 ${mod('bot', 'sim/bot.js')}
   return m;
 }`;

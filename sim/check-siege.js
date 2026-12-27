@@ -89,7 +89,7 @@ for (let g = 0; g < (+process.argv[2] || 200); g++) {
     const ms = R.genMoves(s, rl); if (!ms.length) break;
     const go = ms.filter((m) => m.k === 'w' || m.drop || (m.k === 'm' && s.side === 1 && m.to < m.f)); const list = go.length && rng() < .6 ? go : ms, m = list[Math.floor(rng() * list.length)];
     const w = R.play(s, m, rl); plies++;
-    if (w.ladders < 4 || w.t[34] !== TER.GATE || w.t.includes(TER.BRIDGE)) ways = true;
+    if (w.ladders < 4 || w.t[34] !== TER.GATE || w.t.includes(TER.BRIDGE) || (rl.siegeGun && w.t.slice(30, 40).includes(TER.NONE))) ways = true; // the last: a breach made by the great gun
     for (let q = 0; q < 100; q++) { const p = w.b[q]; if (!p) continue; const ty = R.typeOf(p);
       if (R.onWall(w.t[q])) assert(!R.CAVALRY.has(ty) && ![T.C, T.EL, T.WW, T.RM].includes(ty) && (ty !== T.SC || w.t[q] === TER.TOWER), R.NAME[ty] + ' on the wall');
       if (q < 40 && R.sideOf(p) === 1) assert(ways, 'inside without a way in: ' + pair + ' ' + JSON.stringify(m) + R.NAME[ty] + q); if (w.t[q] === TER.GATE) assert(R.sideOf(p) === 0, 'attacker in a shut gate'); if (ty === T.RM) assert(!R.outside(q) === false, 'ram inside'); }

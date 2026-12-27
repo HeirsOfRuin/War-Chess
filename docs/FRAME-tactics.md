@@ -3,7 +3,9 @@
 The author: "I also think we need to teach the compute better tactics anyway. So it actually understands how each army actually fought, how placing terrain tiles can best help it
 depending who it's fighting, and what to expect when fight each army. How it uses that information should be where the 3 difficulty settings should differentiate."
 
-Approved 2026-12-27 ("Yes, build the tactics plan as laid out"); being built. The history below is from memory and is checked before the campaign leans on it.
+Approved 2026-12-27 ("Yes, build the tactics plan as laid out"); being built. **Built so far (KILLGATE rounds 66 to 68):** ground, formation and plans, on every map but
+the hill, where none of them helped. Changing the plan for each enemy was tried and dropped: it won no more. So the Marshal differs from the Captain by looking a move further and
+by weighing all of the enemy's army when it lays tiles and forms up; the table below says more than was built. Still to do: the hill, the draws, and the balance measured again. The history below is from memory and is checked before the campaign leans on it.
 
 ## What it does today
 - **One mind for seven armies.** Every army is judged by nearly the same sums. The search looks ahead 1, 2 or 3 moves (Sergeant, Captain, Marshal); that is the only difference

@@ -227,7 +227,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
 /*ART*/
 /*SOUND*/
 {
-  const ENG = ENGINE(), R = ENG.war, SETUP = ENG.setup, BOT = ENG.bot;
+  const ENG = ENGINE(), R = ENG.war, SETUP = ENG.setup, BOT = ENG.bot, PLANS = ENG.plans;
   const { T, TER, sq, rowOf, colOf, typeOf, sideOf } = R;
   const KEY = ['', 'C', 'LB', 'MA', 'HK', 'BM', 'KS', 'HA', 'HL', 'LI', 'JM', 'RT', 'FA', 'GN', 'VH', 'VC', 'VA', 'VB', 'LG', 'AX', 'EQ', 'SC', 'EL', 'NU', 'AF', 'SL', 'GA', 'WW', 'FL', 'XB', 'HH', 'RM'];
   const NAMES = { ENG: ['England', 'England', 'England wins', 'is'], MON: ['the Mongols', 'The Mongols', 'The Mongols win', 'are'], JPN: ['the samurai', 'The samurai', 'The samurai win', 'are'], VIK: ['the Vikings', 'The Vikings', 'The Vikings win', 'are'], ROM: ['Rome', 'Rome', 'Rome wins', 'is'], CAR: ['Carthage', 'Carthage', 'Carthage wins', 'is'], HUS: ['the Hussites', 'The Hussites', 'The Hussites win', 'are'] };
@@ -241,7 +241,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   const TNAME = ['', 'woods', 'marsh', 'hill', 'pit', 'wall', 'river', 'ford', 'ditch', 'rocks', 'mud', 'house', 'cart', 'wall', 'wall tower', 'gate', 'wall with a ladder'], TKEY = [...TNAME.slice(0, 13), 'rampart', 'tower', 'gate', 'ladder'];
   TNAME[20] = 'siege tower'; TKEY[20] = 'bridge';
   const keyAt = (q, p) => s && typeOf(p) === T.RM && s.a[q] === 1 ? 'TW' : KEY[typeOf(p)]; // the ram and the siege tower are one kind of piece in the rules
-  const STRENGTH = [[1, 'Sergeant', 'Looks one move ahead'], [2, 'Captain', 'Looks two moves ahead; the test bot'], [3, 'Marshal', 'Looks three ahead; slower']];
+  const STRENGTH = [[1, 'Sergeant', 'Knows his own army, not yours. Attacks at once, looks one move ahead'], [2, 'Captain', 'Lays the ground and picks his formation against your army. Waits his moment, looks two moves ahead'], [3, 'Marshal', 'Has studied your army: lays the ground and forms up with all of it in mind. Waits his moment, looks three moves ahead; slower']];
   const INFO = {
     [T.C]: ['1 square, any direction', 'The same'],
     [T.LB]: ['1 square along a row or column, to an empty square', 'Shoot up to 4'],
@@ -386,7 +386,7 @@ onmessage = (ev) => {
   const d = ev.data, rl = d.rules;
   let st = E.war.newState(Int8Array.from(d.b0), Int8Array.from(d.t), d.first, rl);
   const own = [[], []]; for (const m of d.moves) { own[st.side].push(m); st = m === 'pass' ? E.bot.pass(st) : E.war.play(st, m, rl); }
-  const pick = E.bot.makeSearch(rl, { depth: d.depth, seed: d.seed, past: own[st.side] }).choose(st);
+  const pick = E.bot.makeSearch(rl, { depth: d.depth, plan: d.plan, seed: d.seed, past: own[st.side] }).choose(st);
   postMessage({ token: d.token, move: pick ? pick.move : null });
 };`;
   let worker = null;
@@ -395,13 +395,13 @@ onmessage = (ev) => {
   function botMove() {
     if (thinking || !s || s.winner >= 0 || s.side === g.player || g.phase !== 'play') return;
     thinking = true; const my = ++token, t0 = Date.now();
-    const msg = { token: my, b0: g.b0, t: g.t, first: g.firstSide, moves: g.moves, rules: rules(), depth: g.depth, seed: g.seed + g.moves.length * 7 };
+    const msg = { token: my, b0: g.b0, t: g.t, first: g.firstSide, moves: g.moves, rules: rules(), depth: g.depth, plan: planOf(s.side), seed: g.seed + g.moves.length * 7 };
     const done = (move) => {
       if (my !== token) return;
       setTimeout(() => { if (my !== token) return; thinking = false; apply(move || 'pass'); }, Math.max(0, 450 - (Date.now() - t0), playing() && playing() + 160));
     };
     if (worker) { worker.onmessage = (ev) => done(ev.data.move); worker.postMessage(msg); }
-    else setTimeout(() => { const st = replay(); const p = BOT.makeSearch(msg.rules, { depth: g.depth, seed: msg.seed, past: ownMoves(st.side) }).choose(st); done(p ? p.move : null); }, 30);
+    else setTimeout(() => { const st = replay(); const p = BOT.makeSearch(msg.rules, { depth: g.depth, plan: msg.plan, seed: msg.seed, past: ownMoves(st.side) }).choose(st); done(p ? p.move : null); }, 30);
     render();
   }
 
@@ -455,20 +455,24 @@ onmessage = (ev) => {
   function startGround() {
     g.phase = 'ground'; g.t = Array.from(SETUP.mapTerrain(rules())); g.tstep = 0; save(); groundBots();
   }
-  // The computer's second tile in the middle is rocks, mud or one of the old kinds, a third of the time each.
+  // What the computer knows at this setting: where ground helps it, which formation suits this enemy, how its army fights (src/plans.js).
+  const WIT = () => PLANS.WITS[g.depth] || PLANS.WITS[2];
+  const planOf = (sd) => g.map === 'hill' ? null /* round 68 */ : PLANS.planFor(AR()[sd], WIT().lead);
+  // On the hill none of the three helped (round 68), so there it lays tiles the old way: its second tile in the middle is rocks, mud or an old kind, a third of the time each.
   const newKind = (i) => i < 2 || i > 3 ? 0 : [0, TER.ROCK, TER.MUD][Math.floor(rng(300 + i)() * 3)];
+  const layTile = (t, st, i, r, level) => g.map === 'hill' ? SETUP.terrainPick(t, st.side, r, st.zone, AR()[st.side], newKind(i)) : SETUP.groundPick(t, st.side, r, st.zone, AR(), level);
   function groundBots() {
     const steps = SETUP.terrainSteps(rules());
     while (g.tstep < steps.length && steps[g.tstep].side !== g.player) {
-      const t = Int8Array.from(g.t); SETUP.terrainPick(t, steps[g.tstep].side, rng(100 + g.tstep), steps[g.tstep].zone, AR()[steps[g.tstep].side], newKind(g.tstep)); g.t = Array.from(t); g.tstep++;
+      const t = Int8Array.from(g.t); layTile(t, steps[g.tstep], g.tstep, rng(100 + g.tstep), WIT().ground); g.t = Array.from(t); g.tstep++;
     }
-    if (g.tstep >= steps.length) { g.phase = 'array'; const r = rng(200); g.eform = Math.floor(r() * 2); g.emirror = r() < 0.5; }
+    if (g.tstep >= steps.length) { g.phase = 'array'; const r = rng(200); g.eform = g.map === 'hill' ? Math.floor(r() * 2) : SETUP.formPick(AR()[1 - g.player], AR()[g.player], r, WIT().forms); g.emirror = r() < 0.5; }
     save(); render();
   }
   // The computer lays whatever tiles of yours are left.
   function layRest() {
     const steps = SETUP.terrainSteps(rules()), t = Int8Array.from(g.t), r = rng(400);
-    for (; g.tstep < steps.length; g.tstep++) SETUP.terrainPick(t, steps[g.tstep].side, r, steps[g.tstep].zone, AR()[steps[g.tstep].side], newKind(g.tstep));
+    for (; g.tstep < steps.length; g.tstep++) layTile(t, steps[g.tstep], g.tstep, r, 3);
     g.t = Array.from(t); groundBots();
   }
   // ---------- your own layout: the third formation, kept for each army between battles ----------
@@ -720,7 +724,7 @@ onmessage = (ev) => {
     put($('setup'), `${restoreNote ? `<p class="status">${restoreNote}</p>` : ''}
       <div class="group"><div class="label">Your army</div><div class="flags">${ARMIES.map((a) => radio('mine', a, g.mine, NAMES[a][1].replace('The ', '').replace('samurai', 'Samurai'), armyBadge(a))).join('')}</div></div>
       <div class="group"><div class="label">The enemy</div><div class="flags">${ARMIES.filter((a) => a !== g.mine).map((a) => radio('foe', a, g.foe, NAMES[a][1].replace('The ', '').replace('samurai', 'Samurai'), armyBadge(a))).join('')}</div></div>
-      <div class="group"><div class="label">Enemy commander</div><div class="choices">${STRENGTH.map(([d, n]) => radio('depth', d, g.depth, n)).join('')}</div></div>
+      <div class="group"><div class="label">Enemy commander</div><div class="choices">${STRENGTH.map(([d, n]) => radio('depth', d, g.depth, n)).join('')}</div><p class="sub">${g.map === 'hill' ? 'On the hill the three differ only in how far they look ahead: one, two or three moves' : STRENGTH.find((x) => x[0] === g.depth)[2]}.</p></div>
       <div class="group"><div class="label">Battlefield</div><div class="choices">${Object.entries(SETUP.MAPS).filter(([, m]) => !m.test).map(([k, m]) => radio('map', k, g.map, m.name)).join('')}</div>
         ${g.map === 'hill' ? `<div class="choices">${radio('role', 'def', g.role, 'You hold the hill')}${radio('role', 'att', g.role, 'You attack it')}</div>` : ''}</div>
       ${SETUP.MAPS[g.map] && SETUP.MAPS[g.map].trial ? `<p class="sub">${SETUP.MAPS[g.map].note}</p>` : ''}
