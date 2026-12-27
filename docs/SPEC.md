@@ -97,6 +97,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-26 | The Mongols' standard army: two Keshig that ride 3, four horse archers, two lancers, five levy, 42 points (`ksRide: 3` in V04). Mean 52% over six foes against 35% before, 200 games a cell, ±7 (round 47). Older saved battles keep the old ride and army | "Yes, make the Mongols standard" |
 | 2026-12-26 | The village is drawn, in 3D and flat, and can be played, marked "in testing": its numbers have not passed (round 42, and the re-measure after its houses moved) | "draw the village" |
 | 2026-12-27 | The hill's extra troops are set for each pairing, not one figure for all (`HILL_EXTRA` in `src/setup.js`, round 59; at most 80% of an army, and a few holders get the men instead); the siege tower is tested as Rome's alone | "Yes, set the hill by matchup and test the Rome-only tower" |
+| 2026-12-27 | A hill battle with the Hussites in it, holding or attacking, lasts 70 turns each instead of 60. All twelve pairings: holder wins 49% against 64%, 480 games, ±4.5 (round 62) | "Yes, make the Hussite hill battles 70 turns each" |
 | 2026-12-27 | Reinforcements instead of a larger army at the start, on the hill and in the siege: everyone brings the standard army; 10 points down, a side is made up to it again from its men still to come, at its own edge, at the start of its turn, until they are spent (`rules.reserves`, `waveAt`). Who comes is fixed and shown, no luck. 10 points, and waves rather than one arrival, are taken on recommendation. A town short of foot still gets townsmen for its wall | "both the hill and siege battles should get reinforcements rather than more troops to start, so as to now crowd the board and to allow the same troop allotment to work for all battles. Once a certain score a troops are gone, the attackers get reinforcements up to a specified value" |
 | 2026-12-27 | Two siege tools for the Hussites, built to be tested: the great gun (`siegeGun`, passed in round 61, theirs when the siege goes on the page) and pavises, removed after round 60: they changed nothing | "look at the Hussites' siege tools" |
 | 2026-12-27 | Rules, documents and the playtest page are kept in step: each change is pushed with the documents it makes out of date | "make sure updates are pushed to keep consistent and accurate" |
@@ -321,7 +322,7 @@ winter in Italy, so elephants beside the Cannae line is a game choice.
   knight jumps. Then each side places its tiles as usual.
 - **Hold the hill (a scenario).** The bottom army holds a hill (rows 2-3, files c-h) behind a
   ditch (row 4, files c-h, the hill's own width since round 17; the flanks are open). Cavalry can't enter the ditch. The battle
-  ends after 120 plies (60 turns each), or if 100 plies pass without a capture or wound: whoever has
+  ends after 120 plies (60 turns each; 140, 70 each, with the Hussites in it, `hillClock`), or if 100 plies pass without a capture or wound: whoever has
   more army value standing on the hill then wins, level or empty going to the holder (the Commander
   counts for nothing). Either side can still win sooner by rout or by taking the Commander. No tiles are placed.
   Both sides start with the standard army; one of them usually has reinforcements, set for the pairing, that come when it is 10

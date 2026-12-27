@@ -180,6 +180,8 @@ const HILL_EXTRA = {
   HUS: { ENG: .8, MON: .4, JPN: .8, VIK: .1, ROM: .75, CAR: .8 },
 };
 const hillExtra = (holder, attacker) => (HILL_EXTRA[holder] || {})[attacker] ?? .4;
+// How long a hill battle lasts, in plies. The Hussites, all wagons and foot, ran out of time instead of being beaten (KILLGATE round 62).
+const hillClock = (holder, attacker) => holder === 'HUS' || attacker === 'HUS' ? 140 : 120;
 // Townsmen: a defender with too few foot to man the wall (the Mongols have 5, Carthage 11, everyone else 14 to 16) gets
 // more of its own 1-point foot, on the free squares nearest the wall, until it has `men`.
 const TOWNSMEN = { ENG: T.BM, MON: T.LI, JPN: T.GN, VIK: T.VB, ROM: T.AX, CAR: T.GA, HUS: T.FL };
@@ -236,4 +238,4 @@ function placeTerrain(t, rng, rules) {
   terrainSteps(rules).forEach((st, i) => { const k = (rules && rules.tiles) || '', f = !k || i < 2 || i > 3 ? 0 : k === 'rock' ? TER.ROCK : k === 'mud' ? TER.MUD : rng() < 0.5 ? TER.ROCK : TER.MUD; terrainPick(t, st.side, rng, st.zone, armies[st.side], f); });
 }
 
-module.exports = { siegeBonus, hillExtra, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
+module.exports = { siegeBonus, hillExtra, hillClock, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };

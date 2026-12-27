@@ -1552,7 +1552,7 @@ Storming England, Carthage, Rome and Japan, reinforcements of 80%, held ladders,
 | Hussites hold against | 45 | 68 | 60 | 65 | 30 | 78 | 58 | 63 |
 
 All twelve: **49**, against 64. The nine lopsided pairings had been tried at 140 first, on seeds 380000 (360 games, ±5): 52, against 69.
-1. **It passes, and waits on the author,** since it changes a rule. Carthage and the samurai keep 120 plies between them: at 140 the holder won 30%.
+1. **It passes, and is the rule** (the author, 2026-12-27; `setup.hillClock`). Carthage and the samurai keep 120 plies between them: at 140 the holder won 30%.
 2. **Carthage still can't shift the Hussites:** 80% to the holder over both sets (80 games, ±9). Its elephants and horse have no answer to wagons. Open.
 
 ### Round 63: the siege at 190 plies, the Hussites storming with the gun (2026-12-27)
