@@ -249,9 +249,9 @@ function placeTerrain(t, rng, rules) {
 const KINDS = [TER.WOODS, TER.MARSH, TER.HILL, TER.ROCK, TER.MUD];
 // What a tile on square q is worth to `side`: 1 (Sergeant) sees only what it does for himself; 2 (Captain) half of what it does to the enemy as well; 3 (Marshal) all of it.
 function groundWorth(kind, q, side, armies, level) {
-  if (!GROUND[armies[0]] || !GROUND[armies[1]]) return 0; // Assyria: its ground is not measured yet, so its games are laid at random
   const k = KINDS.indexOf(kind), c = R.colOf(q), flank = c >= 3 && c <= 6 ? 0 : 1, band = (sd) => { const r = sd === 0 ? R.rowOf(q) : 9 - R.rowOf(q); return r <= 2 ? 0 : r <= 4 ? 1 : r <= 6 ? 2 : 3; };
-  return GROUND[armies[side]][k][band(side)][flank] - [0, 0, .5, 1][level] * GROUND[armies[1 - side]][k][band(1 - side)][flank];
+  const of = (sd) => GROUND[armies[sd]] ? GROUND[armies[sd]][k][band(sd)][flank] : 0; // Assyria's ground is not measured yet: only the other army's counts
+  return of(side) - [0, 0, .5, 1][level] * of(1 - side);
 }
 // One tile, the best there is give or take a little, so that no two battles are laid alike.
 function groundPick(t, side, rng, zone, armies, level) {

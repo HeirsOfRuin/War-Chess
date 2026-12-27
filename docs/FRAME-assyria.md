@@ -1,6 +1,6 @@
 # The next army: Assyria (frame, 2026-12-27)
 
-The author: "Begin looking at the next historical army, like Egyptians or Assyrians or something else new". Approved 2026-12-27 ("Yes"), to be begun when the tactics are done. **Built, page and all; waiting on the balance of the eight armies** (`sim/check-assyria.js`).
+The author: "Begin looking at the next historical army, like Egyptians or Assyrians or something else new". Approved 2026-12-27 ("Yes"), to be begun when the tactics are done. **Built, and on the playtest page since 2026-12-27** (`sim/check-assyria.js`).
 
 ## The recommendation: Assyria, about 700 to 650 BC
 | Candidate | What it would bring that no army here has | Against it |
@@ -47,12 +47,12 @@ Checked by search on 2026-12-27, not yet read in full:
 ## What could kill it, and what the tests said (round 71)
 - **The pair is the Viking wall again.** It was: stopping arrows alone won nothing (47% with, 47% without). Shooting on with an enemy beside him makes it worth 9 points, so it stays.
 - **Chariots that never charge:** 2.2 charges a game against the 2 asked for. Passed, narrowly.
-- **Win rates against all seven, 60 games each:** 57% (±4.6) over all, from 44% (Mongols) to 62% (England). A little strong; trimmed once the other armies are measured again.
+- **Win rates against all seven, 60 games each:** 57% (±4.6) over all, from 44% (Mongols) to 62% (England). Measured again with all eight armies as the page plays them: 54% (±6) in the open field, 50% (±5) on the river (round 72). Not trimmed. The computer's own ground, formation and plan for Assyria are still a guess, and so are its reinforcements on the hill.
 
 ## Order of work
 1. The tactics plan first (`docs/FRAME-tactics.md`): an army added now would be measured with a mind about to change.
 2. Rules as switches, one roster, two formations, the tests above. Stop if the first fails. **Done 2026-12-27.**
-3. Badges, figures (the chariot is the big one), horn, colours, the rules text, the page. **Built 2026-12-27; goes up when the eight armies are measured.** Left: carved pieces.
+3. Badges, figures (the chariot is the big one), horn, colours, the rules text, the page. **On the page 2026-12-27.** Left: carved pieces.
 
 ## The figures (2026-12-27)
 The author: "While that runs, start drawing the Assyrian figures". All six are drawn in `art3d/troops3.js`; `art3d/sheet.html` shows them. They walk, strike and ride: the

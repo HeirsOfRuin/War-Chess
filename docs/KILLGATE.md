@@ -1738,3 +1738,21 @@ Each enemy is 60 games, about ±12.
 - **The pair passes on its second use only:** +9 points. Archers stand paired 85% of the time.
 - **The chariot passes, just:** 2.2 charges a game against the 2 asked for. It rides on 0.5 times a game; without riding on, 43% (±8.0) against 47%, which is not a clear difference. Watch it.
 - **57% is a little strong.** Not trimmed yet: the other armies are being measured again with the new computer, and 50% means little until that is in.
+
+### Round 72 (2026-12-27): all eight armies measured again with the new computer
+Captain on both sides as the page plays it (ground, formation, plan, pressing), depth 2, every pairing from both seats, 40 games a pairing, 1,120 games a map. A cell alone is about ±15.
+Assyria's games had tiles laid at random, since nobody's ground against it is measured. The village and the hill are still being played.
+
+Win rate against the other seven, a draw counting half (±5 to 6):
+
+| | ENG | MON | JPN | VIK | ROM | CAR | HUS | ASY |
+|---|---|---|---|---|---|---|---|---|
+| Open field | 51 | 40 | 58 | 55 | **65** | 41 | **35** | 54 |
+| River | **67** | **33** | 51 | 61 | 49 | 47 | 43 | 50 |
+
+- **Assyria passes:** 54% and 50%.
+- **The older armies have come apart.** They were tuned with a computer that fought every army alike. Now that each fights to its own plan, Rome leads in the open and England on the river;
+  the Mongols and the Hussites trail on both, and Carthage in the open.
+- **Worst pairings:** in the open Rome beats Carthage 85% and the Vikings beat the Hussites 88%; on the river the Vikings beat the Hussites 85% and Carthage beats the Mongols 82%.
+- **Part of the Hussites' fall was chosen:** pressing the attack cost them 9 points (round 69), and the author wants no bot that never attacks.
+- **No standard army is changed by this.** Changes are to be tested and put to the author.

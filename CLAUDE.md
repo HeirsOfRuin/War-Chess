@@ -12,7 +12,7 @@
   of 160; the search was scoring every win as a loss.
 - After any change to the rules or their numbers, re-run the gate and put the numbers,
   with their run counts and ± error, in the commit message and in `docs/KILLGATE.md`.
-- `node sim/check-siege.js` and `node sim/check-waves.js` check the siege and the reinforcements rule by rule; run both after touching either. `node sim/check-assyria.js` does the same for Assyria (off the page).
+- `node sim/check-siege.js` and `node sim/check-waves.js` check the siege and the reinforcements rule by rule; run both after touching either. `node sim/check-assyria.js` does the same for Assyria.
 - `SEED=<n>` gives `sim/run.js` new games, and each result prints its seed. A confirming run uses seeds never used before: rounds 53 and 54
   were once reported as new games and were the same ones.
 - On the hill and in the siege both sides start with the standard army, and extra men come as reinforcements (`rules.reserves`, `waveAt`,
@@ -29,7 +29,7 @@
 - Sounds are `play/sound.js`, made from numbers; `hear()` in `play/page.html` says which move makes which (`docs/STYLE.md`). No sound may warn of a move to come.
 - The grass, the table under the board, each battlefield's light and the ring colours are `art3d/scene.js` (`docs/STYLE.md`, "The setting").
 - The 3D board is `art3d/table.js`, approved 2026-12-24 and framed in `docs/FRAME-art3d.md`. The
-  playtest page uses it for all seven armies (`troops.js`, `troops2.js`, shared `parts.js`), in the painted style or in maple or
+  playtest page uses it for all eight armies (`troops.js`, `troops2.js`, `troops3.js`, shared `parts.js`), in the painted style or in maple or
   marble (`carve.js`; its pieces are separate, simpler sculpts in `carved.js`, cut into one piece by `block.mjs` at build time), with the flat
   board as a choice and as the fallback. It knows no rules: the page's `scene3()` tells it what to draw. `node art3d/build.mjs`
   builds the look sample from the same file. Figures and ground are sculpted in code; `vendor/` is three.js 0.170 (MIT), unedited.

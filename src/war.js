@@ -1,6 +1,6 @@
 // Rules engine: two armies on a 10x10 board. Side 0 sets up at the bottom (rows 0-2), side 1 at the top.
 // Which army each side is: rules.armies, default England (side 0) against the Mongols (side 1).
-// Armies: 'ENG' England, 'MON' the Mongols, 'JPN' the Kamakura samurai, 'VIK' the Vikings, 'ROM' Rome, 'CAR' Carthage, 'HUS' the Hussites, 'ASY' Assyria (being built, not on the page).
+// Armies: 'ENG' England, 'MON' the Mongols, 'JPN' the Kamakura samurai, 'VIK' the Vikings, 'ROM' Rome, 'CAR' Carthage, 'HUS' the Hussites, 'ASY' Assyria.
 // Pure: no DOM, no Math.random. Every draw comes from the rng passed in.
 'use strict';
 
