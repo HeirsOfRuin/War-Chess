@@ -1542,3 +1542,26 @@ Storming England, Carthage, Rome and Japan, reinforcements of 80%, held ladders,
 1. **Time was the Hussites' trouble, not strength.** Forty more plies on the hill moves it 38 points; more men had moved it none. 160 is too many: 140 is next.
 2. **The gun passes:** 45% with it, 59% without, 14 points ±7.6 on new games (320 a row), after 10 in round 60. It is worth more with time to use it.
 3. The siege wants about 190 plies with a gun, or fewer men. Being measured, with the Viking and Mongol towns added.
+
+### Round 62: 70 turns each on the hill when the Hussites are in it (2026-12-27)
+140 plies instead of 120, the reinforcements unchanged, all twelve Hussite pairings, new games (seeds 390000 on), 40 a cell (±15), 480 in all (±4.5). Holder's wins, %:
+
+| | ENG | MON | JPN | VIK | ROM | CAR | Mean, 140 plies | Mean, 120 plies (round 59, the game's figures) |
+|---|---|---|---|---|---|---|---|---|
+| Hussites attack | 45 | 35 | 48 | 38 | 35 | 42 | 40 | 64 |
+| Hussites hold against | 45 | 68 | 60 | 65 | 30 | 78 | 58 | 63 |
+
+All twelve: **49**, against 64. The nine lopsided pairings had been tried at 140 first, on seeds 380000 (360 games, ±5): 52, against 69.
+1. **It passes, and waits on the author,** since it changes a rule. Carthage and the samurai keep 120 plies between them: at 140 the holder won 30%.
+2. **Carthage still can't shift the Hussites:** 80% to the holder over both sets (80 games, ±9). Its elephants and horse have no answer to wagons. Open.
+
+### Round 63: the siege at 190 plies, the Hussites storming with the gun (2026-12-27)
+Seeds 720000 on, 40 games a cell (±15), 240 a row (±6). The town's wins, %:
+
+| Reinforcements | ENG | CAR | ROM | JPN | VIK | MON | Mean |
+|---|---|---|---|---|---|---|---|
+| 40% | 75 | 15 | 70 | 25 | 72 | 30 | 48 |
+| 80% | 70 | 12 | 68 | 22 | 72 | 10 | 42 |
+
+The mean is even and the towns are not: 12 to 15% for Carthage, about 70% for England, Rome and the Vikings. Twice the men moves only the Mongols' town. What each town holds with is
+the next thing to change, not the besieger.
