@@ -231,3 +231,4 @@ export const MORE = {
 };
 // hair below the rim of a helmet
 function locks(m, c) { m.limb([0, .7, -.06], [0, .61, -.11], .068, c, .04); for (const k of [-1, 1]) m.limb([k * .075, .7, -.02], [k * .08, .6, .03], .02, c, .01); }
+export { along, seat, saddle, bow, arrows, lamellar, tassel };

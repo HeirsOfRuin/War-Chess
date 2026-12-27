@@ -53,3 +53,12 @@ Checked by search on 2026-12-27, not yet read in full:
 1. The tactics plan first (`docs/FRAME-tactics.md`): an army added now would be measured with a mind about to change.
 2. Rules as switches, one roster, two formations, the tests above. Stop if the first fails.
 3. Badges, figures (the chariot is the big one), horn, colours, the rules text, the page.
+
+## The figures (2026-12-27)
+The author: "While that runs, start drawing the Assyrian figures". All six are drawn in `art3d/troops3.js`; `art3d/sheet.html` shows them. **They are not in the game**: no rules, badges,
+horn, carved boards or walking yet.
+- **Known by outline:** the general's parasol and tall hat; the reed shield as high as the bearer's chin; the pointed helmet and squared beard; four horses abreast; the levy's curled crest.
+- **Dress is from memory of the palace carvings** and is checked before it is final. The real shield stood taller than the man; this one is cut down so his face shows.
+- **The chariot carries three men, not four:** a driver, an archer, and one who guards the open back. A fourth can't be told apart at this size.
+- **Colours:** burnt orange, blue-green and cream, on a pale sandstone base. A red base was too near England's.
+- **Weight:** 14,000 to 22,000 triangles a man or rider (the other armies: 9,000 to 26,000); the chariot 56,000. Not tried on a phone.

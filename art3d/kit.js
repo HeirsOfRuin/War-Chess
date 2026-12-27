@@ -25,8 +25,10 @@ export class Model {
     });
     return this;
   }
+  // Everything drawn inside fn is small on the board: rounder shapes get about half the faces. For many men or horses on one base.
+  small(fn) { const was = this.coarse; this.coarse = true; fn(); this.coarse = was; return this; }
   // a tapered rod between two points
-  rod(a, b, r1, color, r2 = r1, metal = false, seg = this.flat ? 7 : 9) {
+  rod(a, b, r1, color, r2 = r1, metal = false, seg = this.flat ? 7 : this.coarse ? 6 : 9) {
     const A = V(a), B = V(b), d = B.clone().sub(A), len = d.length();
     const q = new THREE.Quaternion().setFromUnitVectors(UP, d.normalize()), e = new THREE.Euler().setFromQuaternion(q), mid = A.add(B).multiplyScalar(.5);
     return this.add(new THREE.CylinderGeometry(r2, r1, len, seg), color, mid.toArray(), [e.x, e.y, e.z], 1, metal);
@@ -34,16 +36,16 @@ export class Model {
   // a limb is a tapered capsule: the round ends have the rod's own radius, so two limbs that share a point make one joint
   limb(a, b, r, color, r2 = r) { return this.rod(a, b, r, color, r2).ball(a, r, color).ball(b, r2, color); }
   // a turned shape: [radius, height] from the bottom up, squashed front to back by z
-  turn(pts, color, z = 1, p = [0, 0, 0], metal = false, seg = 18) { return this.add(new THREE.LatheGeometry(new THREE.SplineCurve(pts.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(pts.length * 3), seg), color, p, [0, 0, 0], [1, 1, z], metal); }
-  ball(p, r, color, metal = false, d = this.flat ? 1 : 2) { const s = Array.isArray(r) ? r : [r, r, r]; return this.add(this.flat ? new THREE.IcosahedronGeometry(1, d) : new THREE.SphereGeometry(1, Math.max(...s) > .06 ? 16 : 9, Math.max(...s) > .06 ? 10 : 6), color, p, [0, 0, 0], s, metal); }
+  turn(pts, color, z = 1, p = [0, 0, 0], metal = false, seg = 18) { return this.add(new THREE.LatheGeometry(new THREE.SplineCurve(pts.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(pts.length * (this.coarse ? 2 : 3)), this.coarse ? 12 : seg), color, p, [0, 0, 0], [1, 1, z], metal); }
+  ball(p, r, color, metal = false, d = this.flat ? 1 : 2) { const s = Array.isArray(r) ? r : [r, r, r]; return this.add(this.flat ? new THREE.IcosahedronGeometry(1, d) : new THREE.SphereGeometry(1, this.coarse ? 8 : Math.max(...s) > .06 ? 16 : 9, this.coarse ? 5 : Math.max(...s) > .06 ? 10 : 6), color, p, [0, 0, 0], s, metal); }
   box(p, s, color, rot = [0, 0, 0], metal = false) { return this.add(new THREE.BoxGeometry(...s), color, p, rot, 1, metal); }
   cone(p, r, h, color, rot = [0, 0, 0], metal = false, seg = 8) { return this.add(new THREE.ConeGeometry(r, h, seg), color, p, rot, 1, metal); }
-  cyl(p, r1, r2, h, color, rot = [0, 0, 0], metal = false, seg = 12) { return this.add(new THREE.CylinderGeometry(r1, r2, h, seg), color, p, rot, 1, metal); }
+  cyl(p, r1, r2, h, color, rot = [0, 0, 0], metal = false, seg = 12) { return this.add(new THREE.CylinderGeometry(r1, r2, h, this.coarse ? Math.min(seg, 12) : seg), color, p, rot, 1, metal); }
   ring(p, R, r, color, rot = [0, 0, 0], metal = true, arc = Math.PI * 2, seg = 20) { return this.add(new THREE.TorusGeometry(R, r, 6, seg, arc), color, p, rot, 1, metal); }
   // a band round a limb from a to b, a share t of the way along
-  wrap(a, b, t, R, r, color, metal = false) { const A = V(a), B = V(b), e = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), B.clone().sub(A).normalize())); return this.add(new THREE.TorusGeometry(R, r, 5, 14), color, A.lerp(B, t).toArray(), [e.x, e.y, e.z], 1, metal); }
+  wrap(a, b, t, R, r, color, metal = false) { const A = V(a), B = V(b), e = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), B.clone().sub(A).normalize())); return this.add(new THREE.TorusGeometry(R, r, this.coarse ? 3 : 5, this.coarse ? 9 : 14), color, A.lerp(B, t).toArray(), [e.x, e.y, e.z], 1, metal); }
   // a band round the body at height y, squashed front to back like the body
-  band(y, R, r, color, z = .76, metal = false, seg = 22, tube = 5) { return this.at([0, y, 0], [0, 0, 0], [1, 1, z], () => this.add(new THREE.TorusGeometry(R, r, tube, seg), color, [0, 0, 0], [Math.PI / 2, 0, 0], 1, metal)); }
+  band(y, R, r, color, z = .76, metal = false, seg = 22, tube = 5) { return this.at([0, y, 0], [0, 0, 0], [1, 1, z], () => this.add(new THREE.TorusGeometry(R, r, this.coarse ? 3 : tube, this.coarse ? 14 : seg), color, [0, 0, 0], [Math.PI / 2, 0, 0], 1, metal)); }
   // a sheet of cloth: f(u, v) gives the point, u and v from 0 to 1; the last share of v can be a border
   sheet(f, nu, nv, color, border = null, share = .1) {
     const part = (v0, v1, n, c) => { const p = [], ix = []; for (let j = 0; j <= n; j++) for (let i = 0; i <= nu; i++) p.push(...f(i / nu, v0 + (v1 - v0) * j / n)); const w = nu + 1; for (let j = 0; j < n; j++) for (let i = 0; i < nu; i++) { const q = j * w + i; ix.push(q, q + w, q + 1, q + 1, q + w, q + w + 1); }
