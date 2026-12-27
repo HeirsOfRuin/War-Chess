@@ -111,6 +111,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-27 | Reinforcements instead of a larger army at the start, on the hill and in the siege: everyone brings the standard army; 10 points down, a side is made up to it again from its men still to come, at its own edge, at the start of its turn, until they are spent (`rules.reserves`, `waveAt`). Who comes is fixed and shown, no luck. 10 points, and waves rather than one arrival, are taken on recommendation. A town short of foot still gets townsmen for its wall | "both the hill and siege battles should get reinforcements rather than more troops to start, so as to now crowd the board and to allow the same troop allotment to work for all battles. Once a certain score a troops are gone, the attackers get reinforcements up to a specified value" |
 | 2026-12-27 | Two siege tools for the Hussites, built to be tested: the great gun (`siegeGun`, passed in round 61, theirs when the siege goes on the page) and pavises, removed after round 60: they changed nothing | "look at the Hussites' siege tools" |
 | 2026-12-27 | Rules, documents and the playtest page are kept in step: each change is pushed with the documents it makes out of date | "make sure updates are pushed to keep consistent and accurate" |
+| 2026-12-27 | The three weak armies strengthened, standard (rounds 74 and 75): Mongol lancers may take a man right beside them; Hussite flailmen and Carthage's Gauls step 1 along a row or column; Numidians ride 4; a wounded elephant runs 1 square, not 3. New hill figures for the three. Battles in progress keep their old rules (`dv` 12) | "Go ahead with your recommendations", then "Go ahead" on the measured fixes |
 | 2026-12-26 | The siege tower is in the rules and drawn, off until measured: two men push it, it lets a bridge down at the wall, foot come out unwounded on any of three squares (`docs/FRAME-siege.md`) | "start on the siege tower" |
 | 2026-12-26 | Painted figures move their own limbs (`art3d/rig.js`): men walk, horses gallop, elephants step, wheels turn, spears thrust, swords and axes swing, slings whirl. A Commander strikes with his left hand and keeps his standard up. Walking takes 330 ms a square, riding 230. Marble and maple stay solid pieces, since those are meant to be one carved token | "I was more thinking of having the actual tokens move like walking and swinging their weapons, not just a single token moving like a solid piece" |
 | 2026-12-26 | **Docket, after the base game:** a campaign of 4 or 5 historical battles with one army, following a famous general or ruler, against the enemies they really fought; the army may be upgraded on the way | "A campaign mode where you fight through a story of 4 or 5 battles thought history with your chosen army... Add that to the docket once we get the base game down." |
@@ -196,7 +197,7 @@ England gets pits instead. Pits at Crécy are from memory, not yet checked.
 | Commander | 1 | 1 square any direction | Same | — |
 | Keshig (cavalry) | 2 | Up to 3 in a straight line (4 until round 47, when there was one) | Same | 7 |
 | Horse archers (cavalry) | 4 | Up to 3 in a straight line, to empty squares | Shoot up to 2, then may step 1 square | 3.5 |
-| Heavy lancers (cavalry) | 2 | Up to 2 in a straight line, to empty squares | **Charge** only: 2 or 3 in a straight line through empty squares, capturing at the end; never a piece right beside it. (Until playtest 9: a knight's move, or a charge of up to 4) | 4.5 |
+| Heavy lancers (cavalry) | 2 | Up to 2 in a straight line, to empty squares | **Charge** only: up to 3 in a straight line through empty squares, capturing at the end. (Until round 74: never a piece right beside it.) (Until playtest 9: a knight's move, or a charge of up to 4) | 4.5 |
 | Levied infantry | 5 | 1 forward | 1 diagonally forward | 1 |
 
 **Quivers of 3 for every archer (under test, round 24).** Longbowmen, Viking bowmen, foot archers,
@@ -302,18 +303,18 @@ long-standing idea about Roman fighting, argued over by historians. Scorpion val
 |---|---|---|---|---|
 | Commander | 1 | 1 square any direction | Same | — |
 | Elephants | 2 | 1 or 2 along a row or column | Up to 4 to take (2 before round 34); formed foot doesn't stop it | 5 |
-| Numidians (cavalry) | 3 | Up to 3 in a straight line, to empty squares | 1 square any direction | 3 |
+| Numidians (cavalry) | 3 | Up to 4 (3 before round 74) in a straight line, to empty squares | 1 square any direction | 3 |
 | African spearmen | 3 | 1 square any direction | Same | 3 |
 | Slingers (Balearic) | 3 (2 before round 34) | 1 square along a row or column, to an empty square | Shoot up to 4 (3 before) | 3 |
-| Gauls | 5 (8 before round 34) | 1 forward | 1 diagonally forward | 1 |
+| Gauls | 5 (8 before round 34) | 1 along a row or column (1 forward before round 74) | 1 diagonally forward | 1 |
 
 **Doctrine: Envelopment** (`envelop`). An enemy between two Carthaginian pieces on opposite sides of it (row,
 column or diagonal) has no formation and no shield wall. The attacker counts as one of the two. So the Gauls
 hold a line in front and a Numidian ridden round behind can take from it, which no other cavalry can.
 
 **Elephants.** Not cavalry: they break a formed line. Enemy cavalry can't take one (`elephantFear`). They can't
-enter marsh, pits or the ditch, and stop in woods. A shot that wounds one panics it (`elephantPanic`, 3): it runs
-up to 3 squares straight back toward its own edge, removing anyone it meets, friend or enemy, and stops short of
+enter marsh, pits or the ditch, and stop in woods. A shot that wounds one panics it (`elephantPanic`, 1; 3 until round 74): it runs
+1 square straight back toward its own edge, removing anyone there, friend or enemy, but not
 a Commander, another elephant or ground it can't enter. Where it is deployed, and what stands behind it, matter.
 
 How it differs: the only army that can take from a formed line with horse, and the only one whose best piece can

@@ -5,7 +5,7 @@ depending who it's fighting, and what to expect when fight each army. How it use
 
 Approved 2026-12-27 ("Yes, build the tactics plan as laid out"); being built. **Built so far (KILLGATE rounds 66 to 68):** ground, formation and plans, on every map but
 the hill, where none of them helped. Changing the plan for each enemy was tried and dropped: it won no more. So the Marshal differs from the Captain by looking a move further and
-by weighing all of the enemy's army when it lays tiles and forms up; the table below says more than was built. The draws were halved (round 69) and the hill was tried again on its own and has nothing to learn from this (round 70). The balance is measured again on all four maps, and the older armies have drifted apart (round 72): mending that is what is left. The history below is from memory and is checked before the campaign leans on it.
+by weighing all of the enemy's army when it lays tiles and forms up; the table below says more than was built. The draws were halved (round 69) and the hill was tried again on its own and has nothing to learn from this (round 70). The balance is measured again on all four maps, and the older armies had drifted apart (round 72). Three were strengthened and the spread halved (rounds 74 and 75); the Mongols and Carthage are still the weakest. The history below is from memory and is checked before the campaign leans on it.
 
 ## What it does today
 - **One mind for seven armies.** Every army is judged by nearly the same sums. The search looks ahead 1, 2 or 3 moves (Sergeant, Captain, Marshal); that is the only difference

@@ -24,7 +24,7 @@ A wall that shoots, moves slowly, and is only as strong as its joins.
 |---|---|---|---|---|
 | Commander | 1 | 1 square any direction | Same | — |
 | War wagon | 4 | 1 along a row or column, to an empty square; never woods, marsh, hill, pit or ditch | Shoot up to 2. Never takes by moving | 4 |
-| Flailmen | 8 | 1 forward | 1 diagonally forward, and the strike (below) | 1 |
+| Flailmen | 8 | 1 along a row or column (1 forward before round 74) | 1 diagonally forward, and the strike (below) | 1 |
 | Crossbowmen with pavises | 2 | 1 along a row or column, to an empty square | Shoot up to 3 | 3 |
 | Houfnice (field gun) | 2 | 1 along a row or column, or shoot | Shoot 2 to 4, over anyone; one shot, then a turn to load | 3 |
 | Horse | 2 | Up to 3 in a straight line, to empty squares | 1 square any direction | 3 |

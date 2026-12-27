@@ -1776,7 +1776,7 @@ Four figures from -40% to +80%, 30 games a cell (1,680 games, seeds 1300000000);
 
 ### Round 74 (2026-12-27): strengthening the Mongols, the Hussites and Carthage
 Asked for after round 72: the three weak armies first, Rome and England left alone. Captain both sides as the page plays it, depth 2, against all seven others.
-New switches in `src/war.js`, all off: `lancerNear`, `flLine`, `gaLine`, `nuRide`. **Nothing standard is changed until the author says so.**
+New switches in `src/war.js`: `lancerNear`, `flLine`, `gaLine`, `nuRide`. **Standard since 2026-12-27 at the author's word** ("Go ahead"), with `elephantPanic` 1.
 
 **The Mongols** (open, river, village; seeds 1400000000 and 1410000000):
 
@@ -1816,3 +1816,39 @@ The small rows were stopped early, once the first row stood clear of them.
 | **All three** | - | **50% ±5.6** |
 
 England beats every version of Carthage about three times in four.
+
+### Round 75 (2026-12-27): all eight armies with the three fixes together
+As round 72, new games (seeds 1450000000), 896 a map, about ±6 a figure; the last column is all three maps, 672 games an army, ±3.5. Win rate against the other seven:
+
+| | Open field | River | Village | Together | Before (round 72, the same three) |
+|---|---|---|---|---|---|
+| Rome | 59 | 45 | 60 | 55 | 58 |
+| Vikings | 56 | 54 | 53 | 54 | 58 |
+| England | 44 | 60 | 56 | 53 | 59 |
+| Samurai | 55 | 52 | 54 | 53 | 54 |
+| Hussites | 46 | 54 | 50 | 50 | 39 |
+| Assyria | 48 | 48 | 52 | 49 | 55 |
+| Carthage | 42 | 50 | 39 | 44 | 42 |
+| Mongols | 50 | 38 | 37 | 42 | 34 |
+
+- **The spread is halved:** 42 to 55 together, where it was 34 to 59. Rome and England came down without being touched, as hoped.
+- **The Hussites are mended.** The Mongols are mended in the open and still weak on the river and in the village.
+- **Carthage hardly moved** (42 to 44, inside the error). Round 74's 50% was the best of several versions and so flattered, and the others grew stronger too.
+
+**The hill, fitted again.** The 36 pairings with one of the three armies in them, as in rounds 59 and 73: 1,853 games around the old figures (seeds 1460000000), 990 on new seeds, pooled and
+fitted once more, then the final figures on 1,080 new games (seeds 1480000000), 30 a cell (one cell alone about ±18). Holder's wins, %, final figures:
+
+| Holds \ attacks | ENG | MON | JPN | VIK | ROM | CAR | HUS | ASY |
+|---|---|---|---|---|---|---|---|---|
+| ENG | | 27 | | | | 50 | 30 | |
+| MON | 30 | | 57 | 60 | 33 | 67 | 37 | 23 |
+| JPN | | 47 | | | | 40 | 37 | |
+| VIK | | 47 | | | | 67 | 60 | |
+| ROM | | 70 | | | | 40 | 43 | |
+| CAR | 53 | 57 | 67 | 67 | 50 | | 30 | 63 |
+| HUS | 67 | 37 | 77 | 80 | 50 | 80 | | 53 |
+| ASY | | 50 | | | | 33 | 43 | |
+
+- **Even overall:** 50.6% ±3.0. 20 of 36 fall between 35 and 65; the rest run from 23 to 80. The wide cells are not the same from set to set, so they are not chased.
+- **The Hussites are now a little strong on the hill:** 63% holding, 60% attacking (210 games each, ±6.6). Against the samurai and Carthage their attackers already have the most men that help (80%).
+- The Mongols hold 44% and take 52%; Carthage holds 55% and takes 46%.

@@ -29,7 +29,7 @@ const typeOf = (p) => p & 95, sideOf = (p) => (p >> 5) & 1;
 const V02 = { counter: 'BM', fireOverFriends: true, lbRange: 4 };
 const V03 = { fireOverFriends: true, lbRange: 4, wounds: true, shootCommander: false, formedFoot: true, advance: 3, lancer: 'ride', lancerCharge: 3, boltsPierce: true, hillTempo: 3 }; // formed foot replaces set bills
 // The standard since 2026-12-24: quivers for all, scorpions' bolts for good, and the round 34 numbers for the samurai and Carthage.
-const V04 = { ...V03, quiver: 3, quiverFor: 'all', refillBy: 'cmd', scRefill: false, jmRange: 2, slRange: 4, elCharge: 4, volley: true, vaRange: 3, xbRange: 4, wagonBoards: true, volleyXb: true, bmMove: 'line', testudo: true, hkLine: 2, eqLine: 2, cavCross: true, ksRide: 3 }; // volley and the Vikings' longer bow: round 37; the next three are the Hussites': round 38; billmen in line: round 40; knights and Rome's cavalry ride along rows and columns: round 46; two Keshig that ride 3: round 47
+const V04 = { ...V03, quiver: 3, quiverFor: 'all', refillBy: 'cmd', scRefill: false, jmRange: 2, slRange: 4, elCharge: 4, volley: true, vaRange: 3, xbRange: 4, wagonBoards: true, volleyXb: true, bmMove: 'line', testudo: true, hkLine: 2, eqLine: 2, cavCross: true, ksRide: 3, lancerNear: true, flLine: true, gaLine: true, nuRide: 4, elephantPanic: 1 }; // volley and the Vikings' longer bow: round 37; the next three are the Hussites': round 38; billmen in line: round 40; knights and Rome's cavalry ride along rows and columns: round 46; two Keshig that ride 3: round 47
 const DEFAULT_RULES = {
   lbRange: 3, haRange: 2, hillBonus: 1,
   haStepAfterShot: true,
@@ -91,10 +91,10 @@ const DEFAULT_RULES = {
   ksRide: 4,            // how far the Keshig rides; 3 since the Mongols have two of them (round 47)
   cavCross: false,      // those two ride along rows and columns only, not diagonals (round 46)
   rideWounded: false,   // Mongol lancers and Keshig may take a wounded man in formation: the bow opens the line for the lance (round 47)
-  lancerNear: false,    // Mongol lancers may also take a man right beside them (being measured, round 74)
-  flLine: false,        // Hussite flailmen move 1 along a row or column, as billmen do (being measured)
-  gaLine: false,        // the same for Carthage's Gauls (being measured)
-  nuRide: 3,            // how far the Numidians ride (4 being measured)
+  lancerNear: false,    // Mongol lancers may also take a man right beside them (standard since round 74)
+  flLine: false,        // Hussite flailmen move 1 along a row or column, as billmen do (standard since round 74)
+  gaLine: false,        // the same for Carthage's Gauls (standard since round 74)
+  nuRide: 3,            // how far the Numidians ride; 4 since round 74
   testudo: false,       // Rome: four legionaries in a square can't be shot, but don't count as formed and can't throw (round 41)
   volley: false,        // England: a longbow shot goes into a shield wall if a second longbowman could shoot the same man (round 37)
   boltsPierce: false,   // Rome: a scorpion's bolt wounds a man in a shield wall; false: the wall stops it too
