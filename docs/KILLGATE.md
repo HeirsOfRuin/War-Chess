@@ -1773,3 +1773,46 @@ Four figures from -40% to +80%, 30 games a cell (1,680 games, seeds 1300000000);
 - **Attacking, Assyria needs almost nothing** (0 to 15%; the Mongols get men to hold against it). The Hussites are the exception at 80%.
 - Holding is a little hard for it. Not chased: single cells move by 15 from set to set.
 - The playtest page keeps the old 40% for an Assyrian hill battle already in progress (`dv` 11).
+
+### Round 74 (2026-12-27): strengthening the Mongols, the Hussites and Carthage
+Asked for after round 72: the three weak armies first, Rome and England left alone. Captain both sides as the page plays it, depth 2, against all seven others.
+New switches in `src/war.js`, all off: `lancerNear`, `flLine`, `gaLine`, `nuRide`. **Nothing standard is changed until the author says so.**
+
+**The Mongols** (open, river, village; seeds 1400000000 and 1410000000):
+
+| Version | Wins | Games |
+|---|---|---|
+| As they are | 34% ±4.3 | 433 |
+| **Lancers may also take a man right beside them** (`lancerNear`) | **50% ±4.5** | 431 |
+| The same, and heavy horse may ride down wounded men in formation | 58% ±4.4 | 430 |
+| Only the riding down | 33% ±11 | 59 |
+| Keshig ride 4 again | 42% ±12 | 60 |
+| One lancer fewer, four more levy | 36% ±12 | 59 |
+| No lancers | 34% ±11 | 58 |
+
+The lancer cost 4.5 points and earned nothing: any man who walked up to him was safe from him. The riding down on top overshoots, and beats Rome 83%.
+The small rows were stopped early, once the first row stood clear of them.
+
+**The Hussites**, with the Mongols mended (168 games a row, seeds 1420000000):
+
+| Version | Wins |
+|---|---|
+| As they are | 34% ±6.0 |
+| **Flailmen step 1 along a row or column, as billmen do** (`flLine`) | **52% ±6.7** |
+| Wagons shoot 3 | 41% ±6.2 |
+| Both | 62% ±6.3 |
+| The computer does not press | 45% ±6.0 |
+
+**Carthage** (first 168 games a row, seeds 1430000000; then 294, seeds 1440000000, against the mended Mongols and Hussites):
+
+| Version | First | Second |
+|---|---|---|
+| As it is | 38% ±7.0 | - |
+| Gauls step 1 along a row or column (`gaLine`) | 45% ±7.1 | 41% ±5.4 |
+| A wounded elephant runs 1 square, not 3 | 44% ±7.2 | - |
+| Numidians ride 4 (`nuRide`) | 37% ±6.9 | - |
+| Gauls, and the shorter panic | - | 45% ±5.5 |
+| Gauls, and a fourth African at 2.5 points | - | 43% ±5.4 |
+| **All three** | - | **50% ±5.6** |
+
+England beats every version of Carthage about three times in four.

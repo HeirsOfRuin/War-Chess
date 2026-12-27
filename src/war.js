@@ -91,6 +91,10 @@ const DEFAULT_RULES = {
   ksRide: 4,            // how far the Keshig rides; 3 since the Mongols have two of them (round 47)
   cavCross: false,      // those two ride along rows and columns only, not diagonals (round 46)
   rideWounded: false,   // Mongol lancers and Keshig may take a wounded man in formation: the bow opens the line for the lance (round 47)
+  lancerNear: false,    // Mongol lancers may also take a man right beside them (being measured, round 74)
+  flLine: false,        // Hussite flailmen move 1 along a row or column, as billmen do (being measured)
+  gaLine: false,        // the same for Carthage's Gauls (being measured)
+  nuRide: 3,            // how far the Numidians ride (4 being measured)
   testudo: false,       // Rome: four legionaries in a square can't be shot, but don't count as formed and can't throw (round 41)
   volley: false,        // England: a longbow shot goes into a shield wall if a second longbowman could shoot the same man (round 37)
   boltsPierce: false,   // Rome: a scorpion's bolt wounds a man in a shield wall; false: the wall stops it too
@@ -446,7 +450,7 @@ function genMoves(s, rules) {
           const rr = r + dr * k, cc = c + dc * k; if (!onBoard(rr, cc)) break;
           const q = sq(rr, cc);
           if (!pas(q, true)) break;
-          if (b[q]) { if (isEnemy(b[q]) && k > 1) add({ k: 'm', f, to: q }, cav); break; }
+          if (b[q]) { if (isEnemy(b[q]) && (k > 1 || rules.lancerNear)) add({ k: 'm', f, to: q }, cav); break; }
           if (halts(s.t[q])) break;
         }
       }
@@ -484,7 +488,7 @@ function genMoves(s, rules) {
         if (halts(s.t[q])) break;
       }
     } else if (ty === T.NU || ty === T.HH) { // Numidians, Hussite horse: ride up to 3 in a straight line to empty squares, or take a piece right beside them
-      for (const [dr, dc] of DIR8) for (let k = 1; k <= 3; k++) {
+      for (const [dr, dc] of DIR8) for (let k = 1; k <= (ty === T.NU ? rules.nuRide : 3); k++) {
         const rr = r + dr * k, cc = c + dc * k; if (!onBoard(rr, cc)) break;
         const q = sq(rr, cc); if (!pas(q, true)) break;
         if (b[q]) { if (k === 1 && isEnemy(b[q])) add({ k: 'm', f, to: q }, cav); break; }
@@ -523,7 +527,7 @@ function genMoves(s, rules) {
       }
     } else if (ty === T.BM || ty === T.LI || ty === T.GN || ty === T.VB || ty === T.AX || ty === T.GA || ty === T.FL || ty === T.AL) {
       const rr = r + fwd;
-      if ((ty === T.BM && rules.bmMove === 'line') || ty === T.AX) {
+      if ((ty === T.BM && rules.bmMove === 'line') || ty === T.AX || (ty === T.FL && rules.flLine) || (ty === T.GA && rules.gaLine)) {
         for (const [dr, dc] of DIR4) { const r2 = r + dr, c2 = c + dc; if (onBoard(r2, c2) && !b[sq(r2, c2)] && canLand(sq(r2, c2))) add({ k: 'm', f, to: sq(r2, c2) }, false); }
       } else if (onBoard(rr, c) && !b[sq(rr, c)] && canLand(sq(rr, c))) add({ k: 'm', f, to: sq(rr, c) }, false);
       for (const dc of [-1, 1]) if (onBoard(rr, c + dc) && isEnemy(b[sq(rr, c + dc)]) && (!siege || canLand(sq(rr, c + dc)))) add({ k: 'm', f, to: sq(rr, c + dc) }, false);
