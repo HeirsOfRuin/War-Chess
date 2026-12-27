@@ -5,8 +5,8 @@ Status (2026-12-27): **steps 1 and 2 are in the rules, drawn, and off the page.*
   his men still to come. The hill's amounts are set (round 59); the siege's are being measured. The "40% more army" below is gone.
 - **Ladders are held:** one can't be pushed off while a man of the attacker's stands at its foot (KILLGATE round 55, passed).
 - **The siege tower** did not pass as everyone's engine (round 55). It is being tested as Rome's alone.
-- **The Hussites' own tool, under test:** a great gun that brings down a length of wall in 3 shots from up to 4 squares, with another move between shots and powder for 6.
-  It helped by 10 points, ±7, and is not confirmed (round 60). Pavises for the crossbowmen changed nothing and are removed. Karlštejn, 1422, was bombarded with cannon and throwing engines, not stormed
+- **The Hussites' own tool:** a great gun that brings down a length of wall in 3 shots from up to 4 squares, with another move between shots and powder for 6.
+  It passed: 14 points, ±7.6, on new games (round 61). Pavises for the crossbowmen changed nothing and are removed. Karlštejn, 1422, was bombarded with cannon and throwing engines, not stormed
   (Lützow, *The Hussite Wars*; the counts of guns differ from source to source).
 
 As first built: Differences from the text below, as built: no tiles yet; the

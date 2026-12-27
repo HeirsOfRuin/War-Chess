@@ -1521,3 +1521,24 @@ Storming England, Carthage, Rome and Japan, reinforcements of 80%, held ladders,
 1. **Pavises change nothing:** 71% with them and 71% without, 320 games each. Removed from the rules.
 2. **The gun is a lead, not a pass:** 66% with it, 76% without, 10 points, ±7. It needs new games. It helps against Carthage most and Rome not at all.
 3. **Every battle the town won, it won on the clock** (452 of 452). The next thing to test is a longer siege.
+
+### Round 61: longer clocks (2026-12-27)
+**The hill,** the nine pairings at the 80% maximum, 40 games a cell (±15), 360 a row (±4.8), the same seeds (360000 on). Holder's wins, %:
+
+| Clock | VIK-HUS | JPN-CAR | JPN-HUS | ENG-HUS | CAR-HUS | ROM-HUS | HUS-ENG | HUS-JPN | HUS-CAR | Mean | On the clock |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 120 plies | 75 | 60 | 58 | 70 | 70 | 62 | 62 | 80 | 80 | 69 | 69 |
+| 160 plies | 25 | 22 | 22 | 20 | 18 | 22 | 32 | 48 | 62 | 30 | 20 |
+
+**The siege,** the Hussites storming, reinforcements of 80%, new games (seeds 700000 on), 40 a cell, 160 a row (±7). The town's wins, %:
+
+| Clock, and the gun | ENG | CAR | ROM | JPN | Mean |
+|---|---|---|---|---|---|
+| 160, no gun | 85 | 60 | 90 | 70 | 76 |
+| 160, gun | 90 | 48 | 92 | 40 | 68 |
+| 220, no gun | 48 | 32 | 38 | 48 | 41 |
+| 220, gun | 32 | 5 | 35 | 15 | 22 |
+
+1. **Time was the Hussites' trouble, not strength.** Forty more plies on the hill moves it 38 points; more men had moved it none. 160 is too many: 140 is next.
+2. **The gun passes:** 45% with it, 59% without, 14 points ±7.6 on new games (320 a row), after 10 in round 60. It is worth more with time to use it.
+3. The siege wants about 190 plies with a gun, or fewer men. Being measured, with the Viking and Mongol towns added.
