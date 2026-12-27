@@ -288,7 +288,8 @@ function makeSearch(rules, opts) {
       if (backCost && m.k === 'm' && !s.b[m.to] && typeOf(s.b[m.f]) !== T.C && trail(past, m.f).includes(m.to) && !(R.hasQuiver(typeOf(s.b[m.f]), rules) && s.a[m.f] === 0)) add -= backCost; // an empty archer may go back for arrows
       if (back && m.k !== 'd' && typeOf(s.b[m.f]) !== T.C) add += back * hillGain(m);
       const floor = best - add - 1e-6;
-      const v = add + (c.side === s.side && c.winner < 0 ? search(c, opts.depth - 1, floor, Infinity) : -search(c, opts.depth - 1, -Infinity, -floor));
+      // The first half of a double turn (the tumen, the hill's attacker) is always looked at with its second half: at depth 1 it used to be made blind, and the Mongols won 2%.
+      const v = add + (c.side === s.side && c.winner < 0 ? search(c, Math.max(1, opts.depth - 1), floor, Infinity) : -search(c, opts.depth - 1, -Infinity, -floor));
       if (v > best) { best = v; bestM = m; }
     }
     return { move: bestM, score: best };

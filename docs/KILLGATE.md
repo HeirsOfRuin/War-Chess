@@ -1618,3 +1618,8 @@ Replayed 98 of 98. Rome by rout, 13.5 left of 42 against 19. No notes.
 - **Close until ply 80, then one piece decided it.** A Keshig worth 7 took a legionary at g7 and a scorpion shot it on the next move. He was already wounded.
 - **Heavy horse traded for foot.** Both lancers (4.5 each) went into the middle of the Roman line for one legionary and one horseman, and each was taken straight back.
 - **Rome did little for 40 plies.** It changed men about in its own lines and let the Mongols choose where to fight. The plans are to mend that.
+
+### A computer fault (2026-12-27): the Sergeant's double turn was made blind
+At depth 1 the first half of a double turn (the Mongols' tumen, the hill attacker's second man) was scored without looking at what the enemy could do after it. The Mongols won
+2% of 118 games at depth 1 and gave their Keshig away in most. The first half is now always looked at together with the second: 57% of 1,000 games. Captain and Marshal looked
+further already and play as before, so no balance figure in this file changes (all are at depth 2).
