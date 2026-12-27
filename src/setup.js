@@ -70,7 +70,7 @@ function layoutOk(f, army) {
 // one unit at a time, always the type it has least added of in proportion to its own roster, so the
 // reinforcement has the army's own mix. They stand in the rank in front of the formation, centre
 // outward, then in any empty square behind. No randomness.
-function reinforce(board, side, army, frac) {
+function extraMen(army, frac) {
   const roster = Object.entries(ARMY[army]).map(([t, n]) => [+t, n]).filter(([t]) => t !== T.C);
   const base = roster.reduce((a, [t, n]) => a + R.VALUE[t] * n, 0), target = base * frac;
   const added = {}; let value = 0; const list = [];
@@ -81,6 +81,10 @@ function reinforce(board, side, army, frac) {
     if (value + v / 2 > target) break;
     added[best[0]] = (added[best[0]] || 0) + 1; value += v; list.push(best[0]);
   }
+  return list;
+}
+function reinforce(board, side, army, frac) {
+  const list = extraMen(army, frac), value = list.reduce((a, t) => a + R.VALUE[t], 0);
   const order = [3, 0, 1, 2].map((back) => (side === 0 ? back : 9 - back));
   const cols = [4, 5, 3, 6, 2, 7, 1, 8, 0, 9];
   const free = []; for (const r of order) for (const c of cols) if (!board[sq(r, c)]) free.push(sq(r, c));
@@ -161,6 +165,12 @@ const GATE_FILE = 4;
 // The attacker's ram starts in front of his line, on the gate's file, and his siege tower two files along. They are no part of the army's count or value.
 const TOWER_FILE = 6;
 function placeRam(board, tower, noRam) { if (!noRam) board[sq(6, GATE_FILE)] = R.T.RM + R.SIDE; if (tower) board[sq(6, TOWER_FILE)] = R.T.RM + R.SIDE; }
+// Hold the hill and the siege: men who come later instead of standing on the board at the start (the author, 2026-12-27), as a share
+// of the side's own army. Above 0 the attacker's, below 0 the holder's. For rules.reserves.
+function reserves(holder, attacker, extra) { return [extra < 0 ? extraMen(holder, -extra) : [], extra > 0 ? extraMen(attacker, extra) : []]; }
+// The hill's figure for each pairing, holder first. Placeholder until the reinforcements are measured.
+const HILL_EXTRA = {};
+const hillExtra = (holder, attacker) => (HILL_EXTRA[holder] || {})[attacker] ?? .4;
 // Townsmen: a defender with too few foot to man the wall (the Mongols have 5, Carthage 11, everyone else 14 to 16) gets
 // more of its own 1-point foot, on the free squares nearest the wall, until it has `men`.
 const TOWNSMEN = { ENG: T.BM, MON: T.LI, JPN: T.GN, VIK: T.VB, ROM: T.AX, CAR: T.GA, HUS: T.FL };
@@ -217,4 +227,4 @@ function placeTerrain(t, rng, rules) {
   terrainSteps(rules).forEach((st, i) => { const k = (rules && rules.tiles) || '', f = !k || i < 2 || i > 3 ? 0 : k === 'rock' ? TER.ROCK : k === 'mud' ? TER.MUD : rng() < 0.5 ? TER.ROCK : TER.MUD; terrainPick(t, st.side, rng, st.zone, armies[st.side], f); });
 }
 
-module.exports = { siegeBonus, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
+module.exports = { siegeBonus, hillExtra, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };

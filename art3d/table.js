@@ -137,12 +137,13 @@ export class Table {
   start(m, before) {
     const far = ([a, b]) => Math.max(Math.abs(col(a) - col(b)), Math.abs(row(a) - row(b))), slides = m.slides || [], late = m.late || [], now = new Map(this.pieces.map((p) => [p.q, p])), old = new Map(before.map((p) => [p.q, p])), from = new Set(slides.concat(late).map((v) => v[0]));
     const same = (p, o) => o && o.side === p.side && o.key.replace(/x$/, '') === p.key.replace(/x$/, ''), ghosts = before.filter((p) => !from.has(p.q) && !same(p, now.get(p.q))).map((p) => ({ ...p, max: 0 }));
-    const seen = this.followOn === false ? 0 : this.follow([...slides.flat(), ...(m.shot || []), ...(m.hit || []), ...late.flat()]); if (this.still) return;
+    const seen = this.followOn === false ? 0 : this.follow([...slides.flat(), ...(m.shot || []), ...(m.hit || []), ...late.flat(), ...(m.came || [])]); if (this.still) return;
     const A = { ghosts, old, slides, late, shot: m.shot, hit: m.hit, lead: seen ? 480 : 0 }, D = Math.max(0, ...slides.map(far)), ridden = slides.some((v) => MOUNTED.test((now.get(v[1]) || {}).key)), walk = D ? 260 + (ridden ? 230 : 330) * D : 0; // a man on foot takes two steps to a square, and they have to be seen
     if (m.shot) { A.loose = A.lead + 260; A.struck = A.loose + 150 + 65 * far(m.shot); A.go = A.struck + 180; A.arrive = A.go + walk; }
     else { A.go = A.lead; A.arrive = A.go + walk; A.take = m.hit || (slides.length === 1 && ghosts.some((p) => p.q === slides[0][1]) ? slides[0] : null); A.struck = A.arrive + (A.take ? 380 : 0); }
     A.run = (m.shot ? A.struck + 220 : A.arrive); A.end = Math.max(A.arrive, A.struck + (A.take ? 640 : 260), late.length ? A.run + 320 + 170 * Math.max(...late.map(far)) : 0, ghosts.length ? A.struck + 640 : 0); A.at = performance.now();
     for (const p of ghosts) { p.falls = A.struck; for (const [a, b] of late) if (p.q !== (m.shot || [])[1]) p.falls = A.run + (A.end - A.run) * Math.min(1, far([a, p.q]) / (far([a, b]) || 1)) * .8; A.end = Math.max(A.end, p.falls + 640); }
+    if (m.came) { A.came = new Set(m.came); A.enter = A.end + 80; A.end = A.enter + 1250; } // reinforcements walk in over the edge of the board, last of all
     this.anim = A;
   }
   // how long until the board is at rest
@@ -170,6 +171,7 @@ export class Table {
     const strike = (o) => { if (!carved) (o.pose ||= {}).hit = t < a.struck ? (t < a.struck - 120 ? part(a.struck - 380, a.struck - 120) : 1 + part(a.struck - 120, a.struck)) : 2 + part(a.struck + 90, a.struck + 400); };
     const L = this.pieces.map((p) => { const [x, y, z] = spot(p.q), f = this.focus, o = Object.assign({}, p, { x, y: y + (f && f.sel === p.q ? .13 : 0), z, dim: !!f && f.sel !== p.q && !f.near.has(p.q) }); if (!a) return o;
       const hurt = a.shot && t < a.struck && (p.q === a.shot[1] || a.late.some((v) => v[1] === p.q && v[0] === a.shot[1])); if (hurt) o.w = !!(a.old.get(a.shot[1]) || p).w; // the wound shows when the shot lands
+      if (a.came && a.came.has(p.q)) { const k = part(a.enter, a.enter + 1100), out = p.side === 0 ? 1 : -1; o.z += out * 2 * (1 - k); o.sc = t < a.enter ? .001 : Math.min(1, .3 + k * 4); if (!carved) { o.pose = { go: 2 * k, amt: k > 0 && k < 1 ? Math.min(1, 5 * k, 5 * (1 - k)) : 0 }; turnTo(o, 0, -out, 1 - part(a.end - 180, a.end)); } return o; }
       const sl = a.slides.find((v) => v[1] === p.q), run = !sl && a.late.find((v) => v[1] === p.q);
       if (sl || run) { const v = sl || run, [dx, dz, len] = dir(...v), b = spot(v[0]), t0 = sl ? a.go : a.run, t1 = sl ? a.arrive : a.end, k = part(t0, t1), stop = a.take && sl ? Math.max(0, 1 - .78 / len) : 1; let e = ease(k) * stop; if (stop < 1) e += (1 - stop) * ease(part(a.struck + 330, a.struck + 620));
         o.x = b[0] + (x - b[0]) * e; o.z = b[2] + (z - b[2]) * e; o.y = b[1] + (y - b[1]) * e;

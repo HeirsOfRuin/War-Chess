@@ -56,6 +56,8 @@ const DEFAULT_RULES = {
   envelop: true,        // Carthage: an enemy between two Carthaginian pieces on opposite sides of it has no formation and no shield wall
   map: 'open',          // 'open'; 'river' (a river across the middle, two fords two squares wide), 'ford' (the same river, one wide ford in the middle); 'hill' (hold the hill)
   attackBonus: 0,       // 'hill': the attacker gets this much more army value (0.4 = 40%), set up by setup.reinforce
+  reserves: null,       // 'hill' and 'siege': men waiting off the board, [side 0's, side 1's], lists of piece types in the order they come (setup.reserves)
+  waveAt: 10,           // a side this many points below its starting army is made up to it again from its reserves
   advance: 0,           // advance the line: up to this many foot side by side step forward together as one move (0 = off)
   holdPlies: 120,       // 'hill': the battle ends after this many plies
   hillWin: 'stand',     // 'hill', at the end: 'stand' the holder wins if it still stands; 'value' the attacker wins with more army value on the hill
@@ -118,14 +120,31 @@ function newState(board, terrain, firstSide, rules) {
     start: [armyValue(board, 0), armyValue(board, 1)],
     quiet: 0,
     gate: rules.map === 'siege' ? rules.gateBlows : 0, ladders: rules.map === 'siege' ? rules.ladders : 0, stones: rules.map === 'siege' ? rules.stones : 0, // blows the gate still stands, ladders not yet raised, stones not yet dropped
+    res: rules.reserves || null, // men still to come, by side; never written to, only replaced
     winner: -1, reason: '',
   };
 }
 
 function cloneState(s) {
   return { a: s.a.slice(), w: s.w ? s.w.slice() : new Int8Array(SQ), b: s.b.slice(), t: s.t.slice(), side: s.side, ply: s.ply, digs: s.digs.slice(), tumenCd: s.tumenCd.slice(),
-    bonus: s.bonus, bonusN: s.bonusN, any: s.any, tempo: s.tempo, gate: s.gate, ladders: s.ladders, stones: s.stones, start: s.start, struck: 0, wounded: 0, panic: null, quiet: s.quiet, winner: s.winner, reason: s.reason };
+    bonus: s.bonus, bonusN: s.bonusN, any: s.any, tempo: s.tempo, gate: s.gate, ladders: s.ladders, stones: s.stones, res: s.res, came: null, start: s.start, struck: 0, wounded: 0, panic: null, quiet: s.quiet, winner: s.winner, reason: s.reason };
 }
+
+// Reinforcements, at the start of a side's turn: down `waveAt` points or more, it is made up to its starting army, never past
+// it, from the men still to come. They enter on its two back ranks, the rear one first, from the centre outward. If there is no
+// room the rest wait. Changes n; n.came is the squares they came in on.
+function reinforceTurn(n, rules) {
+  const sd = n.side, wait = n.res && n.res[sd]; if (!wait || !wait.length || n.winner >= 0) return n;
+  let v = armyValue(n.b, sd); if (v > n.start[sd] - rules.waveAt) return n;
+  const rows = sd === 0 ? [0, 1] : [9, 8], cols = [4, 5, 3, 6, 2, 7, 1, 8, 0, 9], came = []; let k = 0;
+  for (const r of rows) for (const c of cols) { const q = sq(r, c), ty = wait[k];
+    if (k >= wait.length || v + VALUE[ty] > n.start[sd]) break;
+    if (n.b[q] || !passable(n.t[q], CAVALRY.has(ty) || ty === T.EL || ty === T.WW)) continue;
+    n.b[q] = ty + SIDE * sd; n.w[q] = 0; n.a[q] = ty === T.LG ? 1 : hasQuiver(ty, rules) ? rules.quiver : 0; v += VALUE[ty]; came.push(q); k++; }
+  if (k) { n.res = n.res.map((l, i) => (i === sd ? l.slice(k) : l)); n.came = came; n.quiet = 0; }
+  return n;
+}
+const waiting = (s, sd) => (s.res ? s.res[sd].reduce((a, ty) => a + VALUE[ty], 0) : 0); // value still to come
 
 // Quivers: which pieces carry one under these rules.
 const BOWS = new Set([T.LB, T.FA, T.VA, T.JM, T.HA, T.SL, T.WW, T.XB]);
@@ -588,7 +607,7 @@ function play(s, m, rules) {
     if (rules.hillWin === 'value' && hv[1] > hv[0]) { n.winner = 1; n.reason = 'taken'; } else { n.winner = 0; n.reason = 'held'; }
   }
   else if (n.ply >= rules.maxPlies || n.quiet >= 100) { n.winner = 2; n.reason = n.quiet >= 100 ? 'quiet' : 'cap'; }
-  return n;
+  return reinforceTurn(n, rules);
 }
 
-module.exports = { V02, V03, V04, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, newState, genMoves, play, refillSquare, hasQuiver, hillValue, doubleTurn, armyOf, SIDE, shielded, testudo, covered, rangeOf, fieldOfFire, chained, onWall, outside, insideValue, crewed, isTower, byWagon, boarded, formed, surrounded };
+module.exports = { V02, V03, V04, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, reinforceTurn, waiting, newState, genMoves, play, refillSquare, hasQuiver, hillValue, doubleTurn, armyOf, SIDE, shielded, testudo, covered, rangeOf, fieldOfFire, chained, onWall, outside, insideValue, crewed, isTower, byWagon, boarded, formed, surrounded };

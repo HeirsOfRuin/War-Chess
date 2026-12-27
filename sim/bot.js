@@ -9,7 +9,7 @@ function mulberry32(a) {
 
 function pass(s) {
   const n = Object.assign({}, s, { a: s.a.slice(), w: s.w ? s.w.slice() : s.w, b: s.b.slice(), t: s.t.slice(), digs: s.digs.slice(), tumenCd: s.tumenCd.slice() });
-  n.bonus = -1; n.side = 1 - s.side; n.ply++;
+  n.bonus = -1; n.side = 1 - s.side; n.ply++; n.came = null;
   return n;
 }
 function moves(s, rules) {
@@ -38,6 +38,7 @@ function evaluate(s, rules) {
     if (ec >= 0 && ty !== T.C) { const d = Math.max(Math.abs(rowOf(ec) - r), Math.abs(colOf(ec) - c)); pos += Math.max(0, 6 - d) * 3; }
     e += sign * pos;
   }
+  if (s.res) { v0 += 100 * R.waiting(s, 0); v1 += 100 * R.waiting(s, 1); } // men still to come count, or a capture that brings them on would look like a loss
   // value relative to the rout line: losing value hurts more as you approach the break point
   const left0 = v0 / (s.start[0] * 100), left1 = v1 / (s.start[1] * 100);
   e += (v0 - v1) + 300 * (left0 - left1);
