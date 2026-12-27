@@ -1,6 +1,6 @@
 # The next army: Assyria (frame, 2026-12-27)
 
-The author: "Begin looking at the next historical army, like Egyptians or Assyrians or something else new". Approved 2026-12-27 ("Yes"), to be begun when the tactics are done. Not built.
+The author: "Begin looking at the next historical army, like Egyptians or Assyrians or something else new". Approved 2026-12-27 ("Yes"), to be begun when the tactics are done. **The rules are built and being measured; not on the page** (`sim/check-assyria.js`).
 
 ## The recommendation: Assyria, about 700 to 650 BC
 | Candidate | What it would bring that no army here has | Against it |
@@ -36,6 +36,12 @@ chariots to spoil the pair themselves?**
 
 On the siege map they are the ones who should storm: two rams in place of one, and archers in pairs under the wall.
 
+**Two things this frame left open, settled when it was built (2026-12-27):** the chariot counts as cavalry, so it can't take formed foot at all, like every other horse; and mud
+parts a pair, as it breaks the Viking wall.
+
+**The first guess is far too weak:** 4% (±2.8) of 140 games against all seven at depth 2, both sides fighting to a plan. The horse is Rome's cavalry priced half a point dearer, the
+shield-bearers step four ways where other heavy foot step eight, and a 5-point chariot takes 1.2 men a game. Four repairs, each worth 42, are being tried.
+
 ## What the sources say
 Checked by search on 2026-12-27, not yet read in full:
 - Archers and shield-bearers fighting side by side as couples: [a study of the army's units](https://ddd.uab.cat/pub/historiae/historiae_a2014n11/historiae_a2014n11p19.pdf).
@@ -55,7 +61,7 @@ Checked by search on 2026-12-27, not yet read in full:
 3. Badges, figures (the chariot is the big one), horn, colours, the rules text, the page.
 
 ## The figures (2026-12-27)
-The author: "While that runs, start drawing the Assyrian figures". All six are drawn in `art3d/troops3.js`; `art3d/sheet.html` shows them. **They are not in the game**: no rules, badges,
+The author: "While that runs, start drawing the Assyrian figures". All six are drawn in `art3d/troops3.js`; `art3d/sheet.html` shows them. **They are not on the page**: no badges,
 horn, carved boards or walking yet.
 - **Known by outline:** the general's parasol and tall hat; the reed shield as high as the bearer's chin; the pointed helmet and squared beard; four horses abreast; the levy's curled crest.
 - **Dress is from memory of the palace carvings** and is checked before it is final. The real shield stood taller than the man; this one is cut down so his face shows.

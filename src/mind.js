@@ -21,7 +21,7 @@ const NOTES = ['bare', 'form', 'aim', 'shy', 'wide', 'mass', 'round', 'guard', '
 //  ground my men on a hill, or in woods or a house
 //  ...Go  the same, once it is time to strike
 const N = NOTES.length;
-const BOW = new Set([T.LB, T.FA, T.VA, T.SC, T.SL, T.WW, T.XB, T.HA]);
+const BOW = new Set([T.LB, T.FA, T.VA, T.SC, T.SL, T.WW, T.XB, T.HA, T.AB]);
 const HORSE = R.CAVALRY, BOWMEN = new Set([...BOW, T.JM, T.LG]);
 const near = (a, b) => Math.max(Math.abs(rowOf(a) - rowOf(b)), Math.abs(colOf(a) - colOf(b)));
 

@@ -34,6 +34,10 @@ const FORMATIONS = {
     { name: 'The fort', note: 'Four wagons chained across the centre, flailmen packed behind them, crossbows over their shoulders.', rows: ['_H_XCXX_H_', '_FXFFFFXF_', '_FFWWWWF__'] },
     { name: 'The road', note: 'Wagons in a column on one side, as on the march; horse on the other.', rows: ['_FWXCXF___', '_FWXFXXHH_', '_FWWFFFF__'] },
   ],
+  ASY: [
+    { name: 'Pairs in line', note: 'Archers behind their shield-bearers across the centre, a chariot on each wing.', rows: ['_H__C___H_', '__AA_AA___', 'VLSSLSSSLV'] },
+    { name: 'Chariots at the centre', note: 'The chariots side by side in the middle, pairs on either hand to clear the way.', rows: ['H___C___H_', '_AA_S_AA__', 'LSSVLVSSL_'] },
+  ],
 };
 for (const army of Object.keys(FORMATIONS)) for (const f of FORMATIONS[army]) f.army = army;
 const LETTERS = {
@@ -44,6 +48,7 @@ const LETTERS = {
   ROM: { C: T.C, L: T.LG, X: T.AX, Q: T.EQ, S: T.SC },
   CAR: { C: T.C, E: T.EL, N: T.NU, F: T.AF, S: T.SL, G: T.GA },
   HUS: { C: T.C, W: T.WW, F: T.FL, X: T.XB, H: T.HH },
+  ASY: { C: T.C, S: T.SB, A: T.AB, V: T.CH, H: T.HO, L: T.AL },
 };
 
 function deploy(board, side, formation, mirror) {
@@ -101,6 +106,7 @@ const ARMY = {
   ROM: { [T.C]: 1, [T.LG]: 8, [T.AX]: 6, [T.EQ]: 2, [T.SC]: 2 },
   CAR: { [T.C]: 1, [T.EL]: 2, [T.NU]: 3, [T.AF]: 3, [T.SL]: 3, [T.GA]: 5 },
   HUS: { [T.C]: 1, [T.WW]: 4, [T.FL]: 9, [T.XB]: 5, [T.HH]: 2 },
+  ASY: { [T.C]: 1, [T.SB]: 5, [T.AB]: 4, [T.CH]: 2, [T.HO]: 2, [T.AL]: 3 },
 };
 function checkArmy(board, side, army) {
   const got = {};
@@ -185,14 +191,14 @@ const hillExtra = (holder, attacker) => (HILL_EXTRA[holder] || {})[attacker] ?? 
 const hillClock = (holder, attacker) => holder === 'HUS' || attacker === 'HUS' ? 140 : 120;
 // Townsmen: a defender with too few foot to man the wall (the Mongols have 5, Carthage 11, everyone else 14 to 16) gets
 // more of its own 1-point foot, on the free squares nearest the wall, until it has `men`.
-const TOWNSMEN = { ENG: T.BM, MON: T.LI, JPN: T.GN, VIK: T.VB, ROM: T.AX, CAR: T.GA, HUS: T.FL };
+const TOWNSMEN = { ENG: T.BM, MON: T.LI, JPN: T.GN, VIK: T.VB, ROM: T.AX, CAR: T.GA, HUS: T.FL, ASY: T.AL };
 function garrison(board, army, men) {
   let have = 0; for (let q = 0; q < 30; q++) if (board[q] && !R.CAVALRY.has(R.typeOf(board[q])) && ![T.C, T.EL, T.WW, T.SC].includes(R.typeOf(board[q]))) have++;
   for (const r of [2, 1, 0]) for (const c of [4, 5, 3, 6, 2, 7, 1, 8, 0, 9]) if (have < men && !board[sq(r, c)]) { board[sq(r, c)] = TOWNSMEN[army]; have++; }
 }
 // How much more army the besieger brings, as a share of his own: more against a town that holds well (Rome, the Hussites,
 // England) and for an army that storms badly. From the tables of rounds 49 and 51, all 42 pairings, not from history.
-const TOWN_HOLDS = { ENG: .15, MON: -.1, JPN: -.1, VIK: .05, ROM: .2, CAR: 0, HUS: .2 }, STORMS_BADLY = { ENG: .1, MON: 0, JPN: -.05, VIK: 0, ROM: -.05, CAR: .1, HUS: .35 };
+const TOWN_HOLDS = { ENG: .15, MON: -.1, JPN: -.1, VIK: .05, ROM: .2, CAR: 0, HUS: .2, ASY: 0 }, STORMS_BADLY = { ENG: .1, MON: 0, JPN: -.05, VIK: 0, ROM: -.05, CAR: .1, HUS: .35, ASY: 0 };
 const siegeBonus = (town, storm) => .4 + TOWN_HOLDS[town] + STORMS_BADLY[storm];
 const MAPS = {
   open: { name: 'Open field', note: 'Each side places 2 tiles in the middle.' },
@@ -254,7 +260,7 @@ function groundPick(t, side, rng, zone, armies, level) {
 }
 // Which formation: the Sergeant's is the one that does best on the whole, the others' the one that does best against this enemy. Within 3 points it is a coin toss.
 function formPick(army, foe, rng, level) {
-  const row = SECOND[army], v = level >= 2 ? row[foe] || 0 : Object.values(row).reduce((a, x) => a + x, 0) / 6; return Math.abs(v) < 3 ? Math.floor(rng() * 2) : v > 0 ? 1 : 0;
+  const row = SECOND[army] || {}, v = level >= 2 ? row[foe] || 0 : Object.values(row).reduce((a, x) => a + x, 0) / 6; return Math.abs(v) < 3 ? Math.floor(rng() * 2) : v > 0 ? 1 : 0;
 }
 
-module.exports = { groundWorth, groundPick, formPick, siegeBonus, hillExtra, hillClock, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
+module.exports = { ARMY, groundWorth, groundPick, formPick, siegeBonus, hillExtra, hillClock, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };

@@ -10,6 +10,7 @@ const PLANS = {
   ROM: { bare: -1, form: 2, wide: -2, mass: -2, hurt: -2, close: -2, bareGo: 2, massGo: 2, closeGo: 2 },
   CAR: { bare: -2, form: 2, shy: -2, mass: -2, guard: 2, close: -2, massGo: 2, closeGo: 2 },
   HUS: { bare: -2, form: 2, shy: -2, mass: -2, hurt: -2, close: -2, bareGo: 2, closeGo: 2 },
+  ASY: { bare: -2, form: 2, shy: -2, close: -2, massGo: 2, closeGo: 2 }, // not measured yet: what most of the others share
 };
 const UNIT = 14; // hundredths of a point of army value, for one man doing it, at a care of 1
 // The plan the bot is given (opts.plan). Changing it for each enemy was tried from the same games and won no more (65% against 69%, round 67),

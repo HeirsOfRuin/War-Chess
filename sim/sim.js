@@ -35,6 +35,8 @@ function playGame(seed, depth, rules) {
     if (m.k === 's') { if (rules.volley && [R.T.LB, R.T.XB].includes(R.typeOf(s.b[m.f])) && R.shielded(s, m.to, rules)) stats.volleys = (stats.volleys || 0) + 1; stats.shots[s.side]++; if (m.st >= 0) stats.steps++; }
     if (m.k === 'h') stats.strikes = (stats.strikes || 0) + 1;
     if ((m.k === 'm' || m.k === 'l') && R.typeOf(s.b[m.f]) === R.T.WW) { stats.wagonMoves = (stats.wagonMoves || 0) + 1; if (m.k === 'l') stats.rolls = (stats.rolls || 0) + 1; }
+    if (R.typeOf(s.b[m.f]) === R.T.CH && s.b[m.to]) { stats.charges = (stats.charges || 0) + 1; if (m.on >= 0) stats.rideOns = (stats.rideOns || 0) + 1; }
+    if (rules.armies.includes('ASY')) for (let q = 0; q < 100; q++) if (R.typeOf(s.b[q]) === R.T.AB) { stats.bows = (stats.bows || 0) + 1; if (R.shielded(s, q, rules)) stats.paired = (stats.paired || 0) + 1; }
     if (m.k === 'd') stats.digs++;
     if (m.k === 'l') { stats.lines = stats.lines || [0, 0]; stats.lines[s.side]++; }
     if (m.tu) stats.tumen++;

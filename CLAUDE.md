@@ -12,7 +12,7 @@
   of 160; the search was scoring every win as a loss.
 - After any change to the rules or their numbers, re-run the gate and put the numbers,
   with their run counts and ± error, in the commit message and in `docs/KILLGATE.md`.
-- `node sim/check-siege.js` and `node sim/check-waves.js` check the siege and the reinforcements rule by rule; run both after touching either.
+- `node sim/check-siege.js` and `node sim/check-waves.js` check the siege and the reinforcements rule by rule; run both after touching either. `node sim/check-assyria.js` does the same for Assyria (off the page).
 - `SEED=<n>` gives `sim/run.js` new games, and each result prints its seed. A confirming run uses seeds never used before: rounds 53 and 54
   were once reported as new games and were the same ones.
 - On the hill and in the siege both sides start with the standard army, and extra men come as reinforcements (`rules.reserves`, `waveAt`,
