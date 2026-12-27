@@ -457,7 +457,7 @@ onmessage = (ev) => {
   }
   // What the computer knows at this setting: where ground helps it, which formation suits this enemy, how its army fights (src/plans.js).
   const WIT = () => PLANS.WITS[g.depth] || PLANS.WITS[2];
-  const planOf = (sd) => g.map === 'hill' ? null /* round 68 */ : PLANS.planFor(AR()[sd], WIT().lead);
+  const planOf = (sd) => g.map === 'hill' ? null /* round 68 */ : PLANS.planFor(AR()[sd], WIT().lead, WIT().press);
   // On the hill none of the three helped (round 68), so there it lays tiles the old way: its second tile in the middle is rocks, mud or an old kind, a third of the time each.
   const newKind = (i) => i < 2 || i > 3 ? 0 : [0, TER.ROCK, TER.MUD][Math.floor(rng(300 + i)() * 3)];
   const layTile = (t, st, i, r, level) => g.map === 'hill' ? SETUP.terrainPick(t, st.side, r, st.zone, AR()[st.side], newKind(i)) : SETUP.groundPick(t, st.side, r, st.zone, AR(), level);

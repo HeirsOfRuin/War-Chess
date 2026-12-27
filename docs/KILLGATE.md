@@ -1672,3 +1672,20 @@ Every pairing and both seats. "Old" is the computer before rounds 66 and 67, at 
 - **Not slower:** 0.45 s a move with the plan against 0.52 without, 24 positions at depth 3.
 - `sim/check-siege.js` stopped on a man inside the wall "without a way in". He had walked through a breach made by the Hussite gun, which the check did not count. The check was wrong,
   not the rules; it failed the same way on the last two pushed versions.
+
+### Round 69 (2026-12-27): making careful computers finish
+70 of 184 games between two copies of the new computer were drawn. Most were level at every stage: each waited to be 2 points ahead before it struck, so neither did.
+The fix: once it strikes it closes harder, and by turn 80 it strikes whatever the score. Deadlines at turns 30 to 60 cut draws as well but won only 40 to 45%.
+
+Depth 2, one side with the fix against the page's computer, then the page's computer against itself in the same games:
+
+| | Games | Wins with the fix | Drawn with it | Drawn without |
+|---|---|---|---|---|
+| Open field | 1,008 | 48% (±3.1) | 17% | 30% |
+| River | 252 | 48% (±6.2) | 34% | 56% |
+| Village | 252 | 45% (±6.2) | 25% | 37% |
+
+- **It may cost a little strength:** 47.5% (±2.5) over all 1,512.
+- **By army**, against the same games without it (216 each, ±9): Hussites -9, Carthage -8, Vikings -5, Mongols -3, Rome -1, England +3, samurai +3. The Hussites are left out of it: their
+  way is to wait in the fort. Carthage may be luck; watch it.
+- The version as written, with the Hussites left out, is still being checked on new games. **The playtest page does not have it until that is done.**
