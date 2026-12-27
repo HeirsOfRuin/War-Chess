@@ -1451,4 +1451,20 @@ Depth 2, seeds 80000 on. River and village 80 games a cell (±11), hill 60 (±13
 | Holding the hill, foe +40% | 0 | 3 | 40 | 13 | 23 | 25 | **17** |
 
 1. River and hill attack are in range. The village costs them about 11 points and stays "in testing".
-2. **Holding the hill is broken for them.** Being compared with the old army and with other holders.
+2. **Holding the hill is broken for them,** and was before: round 57.
+
+### Round 57: who can hold the hill (2026-12-27)
+Depth 2, seeds 80000 on, 60 games a cell (±6 to 13), a row of six about ±4. The Mongols holding, their wins, %:
+
+| Army, and the attacker's extra troops | VIK | ROM | CAR | ENG | JPN | HUS | Mean |
+|---|---|---|---|---|---|---|---|
+| Old army, +40% | 0 | 7 | 37 | 7 | 13 | 27 | 15 |
+| New army, +40% (on the page) | 0 | 3 | 40 | 13 | 23 | 25 | 17 |
+| New army, +20% | 7 | 10 | 60 | 22 | 15 | 72 | 31 |
+| New army, no extra | 7 | 18 | 70 | 55 | 35 | 73 | 43 |
+
+Other holders at +40%: England v Vikings 13, Vikings v Rome 13, Rome v Carthage 87, Carthage v Hussites 72, Hussites v Samurai 80, Samurai v England 52; mean 53.
+1. **The new army is not the cause:** 15 before, 17 now.
+2. With no extra troops against them the Mongols hold 43% of the time. Not changed: it is the author's call.
+3. **One figure for every attacker does not work.** The average is even and the pairings run from 13% to 87%. A figure for each army, as the siege has, would be the
+   cure; that takes the table of all 42 pairings.
