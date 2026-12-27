@@ -10,7 +10,7 @@ const T = { C: 1, LB: 2, MA: 3, HK: 4, BM: 5, KS: 6, HA: 7, HL: 8, LI: 9, JM: 10
 const NAME = ['', 'Commander', 'Longbowmen', 'Men-at-arms', 'Household knights', 'Billmen', 'Keshig', 'Horse archers', 'Heavy lancers', 'Levied infantry', 'Mounted warriors', 'Retainers', 'Foot archers', 'Followers', 'Hirdmen', 'Champions', 'Bowmen', 'Bondi', 'Legionaries', 'Auxilia', 'Cavalry', 'Scorpions', 'Elephants', 'Numidians', 'African spearmen', 'Slingers', 'Gauls', 'War wagons', 'Flailmen', 'Crossbowmen', 'Hussite horse', 'Ram'];
 const VALUE = [0, 0, 3, 3, 3, 1, 7, 3.5, 4.5, 1, 4, 2.5, 3, 1, 3, 4, 3, 1, 2.5, 1, 3, 5, 5, 3, 3, 3, 1, 3, 1, 3, 3, 0]; // the ram is worth nothing to the rout: it is a machine
 const CAVALRY = new Set([T.HK, T.KS, T.HA, T.HL, T.JM, T.EQ, T.NU, T.HH, T.CH, T.HO]); // elephants are not cavalry: formed foot does not stop them
-[[T.SB, 'Shield-bearers', 2], [T.AB, 'Assyrian archers', 3], [T.CH, 'Heavy chariots', 5], [T.HO, 'Assyrian horse', 3.5], [T.AL, 'Assyrian levy', 1]].forEach(([ty, name, value]) => { NAME[ty] = name; VALUE[ty] = value; });
+[[T.SB, 'Shield-bearers', 2], [T.AB, 'Assyrian archers', 3], [T.CH, 'Heavy chariots', 5], [T.HO, 'Assyrian horse', 3], [T.AL, 'Assyrian levy', 1]].forEach(([ty, name, value]) => { NAME[ty] = name; VALUE[ty] = value; });
 for (let i = 0; i < T.SB; i++) { if (NAME[i] === undefined) NAME[i] = ''; if (VALUE[i] === undefined) VALUE[i] = 0; } // no holes: the bot reads this table all day
 const TER = { NONE: 0, WOODS: 1, MARSH: 2, HILL: 3, PIT: 4, WALL: 5, RIVER: 6, FORD: 7, DITCH: 8, ROCK: 9, MUD: 10, VILLAGE: 11, CART: 12, RAMPART: 13, TOWER: 14, GATE: 15, LADDER: 16, BRIDGE: 20 }; // 17 to 19 are drawn only (art3d/ground.js)
 const DIR8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
@@ -72,10 +72,11 @@ const DEFAULT_RULES = {
   shootCommander: true, // false: the Commander can't be shot, only taken hand to hand
   formedFoot: false,    // foot with friendly foot beside it on its row can't be taken by cavalry
   pair: true,           // Assyria: an archer with a shield-bearer on the next square, in front of him or beside him on his row, can't be shot, as in a shield wall
-  abRange: 3,           // Assyria: archers' shooting range
-  chLine: 3,            // Assyria: how far a heavy chariot drives along a row or column, taking at the end
-  sbAll: false,         // Assyria (under test): shield-bearers step any way, not only along rows and columns
-  chBreaks: false,      // Assyria (under test): a chariot may take a man in formation, but stops there
+  pairHolds: true,      // Assyria: while his shield stands, an archer may shoot with an enemy beside him. This is what makes the pair more than the Viking wall (round 71)
+  abRange: 4,           // Assyria: archers' shooting range
+  chLine: 4,            // Assyria: how far a heavy chariot drives along a row or column, taking at the end
+  sbAll: true,          // Assyria: shield-bearers step any way; false: only along rows and columns
+  chBreaks: true,       // Assyria: a chariot may take a man in formation, but stops there
   rideOn: true,         // Assyria: a chariot that takes a man may go one square further in the same line, if it is empty
   spearWall: false,     // Vikings (under test): enemy cavalry that takes a piece and ends beside a man in the shield wall is struck down
   wagonRange: 2,        // Hussites: how far a war wagon shoots
@@ -424,7 +425,7 @@ function genMoves(s, rules) {
         const rr = r + dr, cc = c + dc; if (!onBoard(rr, cc)) continue;
         const q = sq(rr, cc); if (!b[q] && canLand(q)) add({ k: 'm', f, to: q }, false);
       }
-      if (!engaged(s, f, side)) {
+      if (!engaged(s, f, side) || (rules.pairHolds && ty === T.AB && shielded(s, f, rules))) {
         const tg = []; shotTargets(s, f, side, rangeOf(s, f, rules), tg, rules);
         for (const q of tg) add({ k: 's', f, to: q, st: -1 }, false);
       }
@@ -490,7 +491,7 @@ function genMoves(s, rules) {
         add({ k: 'm', f, to: q }, cav);
         if (halts(s.t[q])) break;
       }
-    } else if (ty === T.SB) { // shield-bearers: 1 along a row or column, taking or not
+    } else if (ty === T.SB) { // shield-bearers: 1 any way, taking or not
       for (const [dr, dc] of rules.sbAll ? DIR8 : DIR4) { const rr = r + dr, cc = c + dc; if (!onBoard(rr, cc)) continue; const q = sq(rr, cc); if ((!b[q] || isEnemy(b[q])) && canLand(q)) add({ k: 'm', f, to: q }, false); }
     } else if (ty === T.HO || ty === T.CH) { // Assyrian horse and chariots: along a row or column, taking at the end; the chariot may ride on
       const may = (q) => pas(q, true) && (ty === T.HO || s.t[q] === TER.GATE || chariotMayEnter(s.t[q]));

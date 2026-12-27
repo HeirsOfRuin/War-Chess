@@ -1,6 +1,6 @@
 # The next army: Assyria (frame, 2026-12-27)
 
-The author: "Begin looking at the next historical army, like Egyptians or Assyrians or something else new". Approved 2026-12-27 ("Yes"), to be begun when the tactics are done. **The rules are built and being measured; not on the page** (`sim/check-assyria.js`).
+The author: "Begin looking at the next historical army, like Egyptians or Assyrians or something else new". Approved 2026-12-27 ("Yes"), to be begun when the tactics are done. **The rules are built and pass their tests; not on the page** (`sim/check-assyria.js`).
 
 ## The recommendation: Assyria, about 700 to 650 BC
 | Candidate | What it would bring that no army here has | Against it |
@@ -16,31 +16,25 @@ The author: "Begin looking at the next historical army, like Egyptians or Assyri
 Every bow here can be shot back at, except behind a Viking wall. Assyria's can't, while its shield stands. **Do you go for the shield, get round it, or wait for the
 chariots to spoil the pair themselves?**
 
-## The army (value 42, a first guess)
+## The army (value 42, as measured in KILLGATE round 71)
 | Unit | Count | Move | Attack | Value |
 |---|---|---|---|---|
 | Commander, under a parasol | 1 | 1 square any direction | Same | n/a |
-| Shield-bearers | 5 | 1 along a row or column | Same | 2 |
-| Archers | 4 | 1 along a row or column | Shoot up to 3 | 3 |
-| Heavy chariots | 2 | Up to 3 in a straight row or column, open ground only | The same, and they ride on (below) | 5 |
-| Horse | 2 | Up to 2 in a straight row or column | Same | 3.5 |
-| Auxiliaries | 3 | 1 forward | 1 diagonally forward | 1 |
+| Shield-bearers | 5 | 1 square any direction | Same | 2 |
+| Archers | 4 | 1 along a row or column | Shoot up to 4 | 3 |
+| Heavy chariots | 2 | Up to 4 in a straight row or column, open ground only | The same, and they ride on (below) | 5 |
+| Horse | 2 | Up to 2 in a straight row or column | Same | 3 |
+| Levy | 4 | 1 forward | 1 diagonally forward | 1 |
 
-17 pieces, the fewest but the Mongols' 14.
+18 pieces. The first guess had shield-bearers who stepped only along rows and columns, archers who shot 3 and chariots that drove 3, and won 4%.
 
 ## Two rules of their own
-1. **The pair.** An archer with a shield-bearer on the next square, in front or beside him, can't be shot, and shoots over him. Two longbowmen or a scorpion still can, as with a shield
-   wall. Take or shoot the shield-bearer and the archer stands bare.
-2. **The chariot rides on.** A chariot that takes a man who isn't formed may go one square further in the same line, if it is empty. Formed foot stop it dead. It can't enter
-   woods, marsh, rocks, mud, a ditch, a pit or a house, so ground beats it.
+1. **The pair.** An archer with a shield-bearer on the next square, in front or beside him, can't be shot, **and goes on shooting with an enemy right beside him**, which silences every other
+   bow. Two longbowmen or a scorpion still can shoot him, as with a shield wall; mud parts the two. Take or shoot the shield-bearer and the archer stands bare.
+2. **The chariot rides on.** A chariot that takes a man may go one square further in the same line, if it is empty. It may take a man in formation, which no other horse can, but he stops it
+   dead. It can't enter woods, marsh, rocks, mud, a ditch, a pit or a house, so ground beats it.
 
 On the siege map they are the ones who should storm: two rams in place of one, and archers in pairs under the wall.
-
-**Two things this frame left open, settled when it was built (2026-12-27):** the chariot counts as cavalry, so it can't take formed foot at all, like every other horse; and mud
-parts a pair, as it breaks the Viking wall.
-
-**The first guess is far too weak:** 4% (±2.8) of 140 games against all seven at depth 2, both sides fighting to a plan. The horse is Rome's cavalry priced half a point dearer, the
-shield-bearers step four ways where other heavy foot step eight, and a 5-point chariot takes 1.2 men a game. Four repairs, each worth 42, are being tried.
 
 ## What the sources say
 Checked by search on 2026-12-27, not yet read in full:
@@ -50,14 +44,14 @@ Checked by search on 2026-12-27, not yet read in full:
   So two chariots, not four.
 - No source gives the make-up of an army or its battle plans. The counts above are a guess for play, and the game should say so.
 
-## What could kill it
-- **The pair is the Viking wall again.** If games play the same against both, drop the pair and rethink.
-- **Chariots that never charge**, because one piece of rough ground stops them: under 2 charges a game, the rule is dead.
-- Then the win rates against all seven, 60 games a row.
+## What could kill it, and what the tests said (round 71)
+- **The pair is the Viking wall again.** It was: stopping arrows alone won nothing (47% with, 47% without). Shooting on with an enemy beside him makes it worth 9 points, so it stays.
+- **Chariots that never charge:** 2.2 charges a game against the 2 asked for. Passed, narrowly.
+- **Win rates against all seven, 60 games each:** 57% (±4.6) over all, from 44% (Mongols) to 62% (England). A little strong; trimmed once the other armies are measured again.
 
 ## Order of work
 1. The tactics plan first (`docs/FRAME-tactics.md`): an army added now would be measured with a mind about to change.
-2. Rules as switches, one roster, two formations, the tests above. Stop if the first fails.
+2. Rules as switches, one roster, two formations, the tests above. Stop if the first fails. **Done 2026-12-27.**
 3. Badges, figures (the chariot is the big one), horn, colours, the rules text, the page.
 
 ## The figures (2026-12-27)

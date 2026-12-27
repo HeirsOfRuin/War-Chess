@@ -35,8 +35,8 @@ const FORMATIONS = {
     { name: 'The road', note: 'Wagons in a column on one side, as on the march; horse on the other.', rows: ['_FWXCXF___', '_FWXFXXHH_', '_FWWFFFF__'] },
   ],
   ASY: [
-    { name: 'Pairs in line', note: 'Archers behind their shield-bearers across the centre, a chariot on each wing.', rows: ['_H__C___H_', '__AA_AA___', 'VLSSLSSSLV'] },
-    { name: 'Chariots at the centre', note: 'The chariots side by side in the middle, pairs on either hand to clear the way.', rows: ['H___C___H_', '_AA_S_AA__', 'LSSVLVSSL_'] },
+    { name: 'Pairs in line', note: 'Archers behind their shield-bearers across the centre, a chariot on each wing.', rows: ['_H__C___H_', '_LAA_AA___', 'VLSSLSSSLV'] },
+    { name: 'Chariots at the centre', note: 'The chariots side by side in the middle, pairs on either hand to clear the way.', rows: ['H___C___H_', '_AA_S_AAL_', 'LSSVLVSS_L'] },
   ],
 };
 for (const army of Object.keys(FORMATIONS)) for (const f of FORMATIONS[army]) f.army = army;
@@ -106,7 +106,7 @@ const ARMY = {
   ROM: { [T.C]: 1, [T.LG]: 8, [T.AX]: 6, [T.EQ]: 2, [T.SC]: 2 },
   CAR: { [T.C]: 1, [T.EL]: 2, [T.NU]: 3, [T.AF]: 3, [T.SL]: 3, [T.GA]: 5 },
   HUS: { [T.C]: 1, [T.WW]: 4, [T.FL]: 9, [T.XB]: 5, [T.HH]: 2 },
-  ASY: { [T.C]: 1, [T.SB]: 5, [T.AB]: 4, [T.CH]: 2, [T.HO]: 2, [T.AL]: 3 },
+  ASY: { [T.C]: 1, [T.SB]: 5, [T.AB]: 4, [T.CH]: 2, [T.HO]: 2, [T.AL]: 4 },
 };
 function checkArmy(board, side, army) {
   const got = {};
@@ -249,6 +249,7 @@ function placeTerrain(t, rng, rules) {
 const KINDS = [TER.WOODS, TER.MARSH, TER.HILL, TER.ROCK, TER.MUD];
 // What a tile on square q is worth to `side`: 1 (Sergeant) sees only what it does for himself; 2 (Captain) half of what it does to the enemy as well; 3 (Marshal) all of it.
 function groundWorth(kind, q, side, armies, level) {
+  if (!GROUND[armies[0]] || !GROUND[armies[1]]) return 0; // Assyria: its ground is not measured yet, so its games are laid at random
   const k = KINDS.indexOf(kind), c = R.colOf(q), flank = c >= 3 && c <= 6 ? 0 : 1, band = (sd) => { const r = sd === 0 ? R.rowOf(q) : 9 - R.rowOf(q); return r <= 2 ? 0 : r <= 4 ? 1 : r <= 6 ? 2 : 3; };
   return GROUND[armies[side]][k][band(side)][flank] - [0, 0, .5, 1][level] * GROUND[armies[1 - side]][k][band(1 - side)][flank];
 }

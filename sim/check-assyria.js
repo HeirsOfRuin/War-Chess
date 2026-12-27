@@ -21,21 +21,24 @@ ok('two longbowmen get through', shoots(pos({ e4: T.AB, d4: T.SB }, { e8: T.LB, 
 ok('so does a bolt', shoots(pos({ e4: T.AB, d4: T.SB }, { e8: T.SC }, 1), 'e8', 'e4'));
 ok('mud parts them', shoots(pos({ e4: T.AB, d4: T.SB }, e5, 1, { d4: TER.MUD }), 'e8', 'e4'));
 ok('the rule off, he is shot', shoots(pos({ e4: T.AB, d4: T.SB }, e5, 1), 'e8', 'e4', rules({ pair: false })));
-ok('he shoots over his own shield', shoots(pos({ e4: T.AB, e5: T.SB }, { e7: T.BM }), 'e4', 'e7') && !shoots(pos({ e4: T.AB }, { e8: T.BM }), 'e4', 'e8'));
+ok('he shoots over his own shield', shoots(pos({ e4: T.AB, e5: T.SB }, { e7: T.BM }), 'e4', 'e7') && !shoots(pos({ e4: T.AB }, { e9: T.BM }), 'e4', 'e9'));
+const bare = rules({ pairHolds: false }), beset = { d4: T.BM }; // an enemy right beside him
+ok('beset, he can\'t shoot', !shoots(pos({ e4: T.AB }, beset), 'e4', 'd4'));
+ok('with his shield up he can, while the rule is on', shoots(pos({ e4: T.AB, e5: T.SB }, beset), 'e4', 'd4') && !shoots(pos({ e4: T.AB, e5: T.SB }, beset), 'e4', 'd4', bare));
 // Movement
 let s = pos({ e4: T.SB, b2: T.HO, h2: T.AL, c5: T.CH }, { e5: T.BM, i3: T.BM, h3: T.BM });
-ok('shield-bearer: rows and columns, taking', goes(s, 'e4', 'e5') && goes(s, 'e4', 'd4') && !goes(s, 'e4', 'd5') && !goes(s, 'e4', 'e6'));
+ok('shield-bearer: 1 any way, taking', goes(s, 'e4', 'e5') && goes(s, 'e4', 'd4') && goes(s, 'e4', 'd5') && !goes(s, 'e4', 'e6'));
 ok('levy: takes on the diagonal, stopped in front', goes(s, 'h2', 'i3') && !goes(s, 'h2', 'h3'));
 ok('horse: 2 along rows and columns', goes(s, 'b2', 'b4') && !goes(s, 'b2', 'b5') && !goes(s, 'b2', 'c3'));
-ok('chariot: 3 along rows and columns', goes(s, 'c5', 'c8') && !goes(s, 'c5', 'c9') && !goes(s, 'c5', 'd6'));
+ok('chariot: 4 along rows and columns', goes(s, 'c5', 'c9') && !goes(s, 'c5', 'c10') && !goes(s, 'c5', 'd6'));
 for (const k of ['WOODS', 'MARSH', 'ROCK', 'MUD', 'DITCH', 'PIT', 'VILLAGE', 'WALL', 'RIVER']) ok('no chariot on ' + k, !goes(pos({ c5: T.CH }, {}, 0, { c6: TER[k] }), 'c5', 'c6') && !goes(pos({ c5: T.CH }, {}, 0, { c6: TER[k] }), 'c5', 'c7'));
 ok('but on a hill and a ford', goes(pos({ c5: T.CH }, {}, 0, { c6: TER.HILL }), 'c5', 'c7') && goes(pos({ c5: T.CH }, {}, 0, { c6: TER.FORD }), 'c5', 'c7'));
 // Riding on
 s = pos({ c5: T.CH }, { c7: T.BM }); ok('it may take and stop', goes(s, 'c5', 'c7')); let m = rides(s, 'c5', 'c7'); ok('or take and ride on', m && m.on === at('c8'));
 s.w[at('c5')] = 1; let z = R.play(s, m, rules()); ok('it ends past him, wound and all', !z.b[at('c5')] && !z.b[at('c7')] && z.b[at('c8')] === T.CH && z.w[at('c8')] === 1 && !z.w[at('c7')] && z.side === 1);
 ok('not onto a man, a wood or off the board', !rides(pos({ c5: T.CH }, { c7: T.BM, c8: T.LB }), 'c5', 'c7') && !rides(pos({ c5: T.CH }, { c7: T.BM }, 0, { c8: TER.WOODS }), 'c5', 'c7') && !rides(pos({ c7: T.CH }, { c10: T.BM }), 'c7', 'c10'));
-ok('formed foot stop it dead', !goes(pos({ c5: T.CH }, { c7: T.BM, d7: T.BM }), 'c5', 'c7') && !rides(pos({ c5: T.CH }, { c7: T.BM, d7: T.BM }), 'c5', 'c7'));
-ok('unless it may break them, and then it stops there', goes(pos({ c5: T.CH }, { c7: T.BM, d7: T.BM }), 'c5', 'c7', rules({ chBreaks: true })) && !rides(pos({ c5: T.CH }, { c7: T.BM, d7: T.BM }), 'c5', 'c7', rules({ chBreaks: true })));
+ok('formed foot are taken but stop it dead', goes(pos({ c5: T.CH }, { c7: T.BM, d7: T.BM }), 'c5', 'c7') && !rides(pos({ c5: T.CH }, { c7: T.BM, d7: T.BM }), 'c5', 'c7'));
+ok('and it leaves them alone with that off', !goes(pos({ c5: T.CH }, { c7: T.BM, d7: T.BM }), 'c5', 'c7', rules({ chBreaks: false })));
 ok('the rule off, it stops where it takes', !rides(pos({ c5: T.CH }, { c7: T.BM }), 'c5', 'c7', rules({ rideOn: false })));
 s = pos({ c8: T.CH }, { c9: T.BM }); m = rides(s, 'c8', 'c9'); ok('on to the last row', m && m.on === at('c10'));
 // Random games

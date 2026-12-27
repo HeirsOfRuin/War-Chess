@@ -1700,3 +1700,41 @@ Replayed 206 of 206. England by rout, 19 left of 42 against 15. No notes. Which 
 - **The bows did it.** Seven of Rome's 13 dead were shot, five of them in those last 38 plies, mostly men who had come on alone.
 - **The scorpions were empty by ply 47:** six bolts, two billmen dead, one longbowman and one man-at-arms wounded. They did nothing for the next 159 plies.
 - **It took 103 turns.** England moved men about and waited to be come at, which is what "attack sooner" is meant to mend.
+
+### Round 70 (2026-12-27): nothing in the tactics notes helps on the hill
+4,200 quick games on the hill at depth 2, the page's own hill rules, both sides caring at random about the 15 things in `src/mind.js`. Holder and attacker were read apart, since they
+want opposite things. The holder won 48%.
+
+- **Holder: none of the 15 stands clear of the noise** (each ±1.4 points a step).
+- **Attacker: one does, keeping formation** (+2.0 ±1.4 a step), and too much of it hurts, so at its best setting it is worth under 1 point. In 30 tries chance alone turns up one or two.
+- **When to strike:** an attacker who waits to be 8 points ahead does worse (-4.2 ±3.5). Waiting for 2 or going in at once makes no clear difference.
+
+So the computer stays as it is on the hill, and this part of the tactics plan is closed. The attacker already has a drill of its own there (gather out of bowshot, then go in together), and
+the holder's ground is given to it: most of what a plan would teach is already done. The three settings differ on the hill only by how far ahead they look, and the page says so.
+
+### Round 71 (2026-12-27): Assyria, from 4% to an army
+Assyria (off the page) against all seven, depth 2, open field, both sides fighting to a plan, tiles and formations at random. Assyria's plan is a guess: what most of the others share.
+
+| Version, each worth 42 | Games | Wins | Charges a game |
+|---|---|---|---|
+| The first guess (`docs/FRAME-assyria.md`) | 140 | 4% (±2.8) | 1.2 |
+| Horse priced 3 and chariot 4, three more levies | 140 | 8% (±4.3) | 1.1 |
+| ... and shield-bearers step any way | 140 | 32% (±7.6) | 1.4 |
+| ... and archers shoot 4 | 140 | 47% (±8.1) | 1.2 |
+| ... and the chariot may take formed foot | 140 | 47% (±8.0) | 1.9 |
+| ... and the chariot drives 4 | 140 | 61% (±8.0) | 2.2 |
+
+**The pair failed its first test.** As framed (an archer beside a shield can't be shot) it changed nothing: 47% with it, 47% without (140 each). Against the armies with bows it saved one
+archer in three games (1.27 lost against 1.65) and the enemy shot somebody else. That is the Viking wall again. So the shield got a second use: while it stands, the archer goes on shooting with an
+enemy right beside him, which no other bow can do. Then, with the chariot back at 5 points and two levies fewer, 420 games each on the same seeds:
+
+| | Wins | ENG | MON | JPN | VIK | ROM | CAR | HUS |
+|---|---|---|---|---|---|---|---|---|
+| **The whole pair** | **57% (±4.6)** | 62 | 44 | 61 | 60 | 61 | 51 | 57 |
+| It only stops arrows | 48% (±4.7) | 45 | 33 | 62 | 45 | 54 | 47 | 52 |
+| No pair | 51% (±4.7) | 52 | 38 | 57 | 48 | 59 | 53 | 52 |
+
+Each enemy is 60 games, about ±12.
+- **The pair passes on its second use only:** +9 points. Archers stand paired 85% of the time.
+- **The chariot passes, just:** 2.2 charges a game against the 2 asked for. It rides on 0.5 times a game; without riding on, 43% (±8.0) against 47%, which is not a clear difference. Watch it.
+- **57% is a little strong.** Not trimmed yet: the other armies are being measured again with the new computer, and 50% means little until that is in.
