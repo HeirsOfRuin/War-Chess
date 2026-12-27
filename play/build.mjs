@@ -26,7 +26,7 @@ const defs = between('<!-- <pieces-defs> -->', '<!-- </pieces-defs> -->');
 const artJs = `const ART = (function () {\n${pieces}\n  return { badge, UNITS, terrain: T };\n})();`;
 
 let page = read('play/page.html');
-for (const [k, v] of [['/*ENGINE*/', engine], ['/*ART*/', artJs], ['<!--DEFS-->', defs]]) {
+for (const [k, v] of [['/*ENGINE*/', engine], ['/*SOUND*/', read('play/sound.js')], ['/*ART*/', artJs], ['<!--DEFS-->', defs]]) {
   if (!page.includes(k)) throw new Error('placeholder missing: ' + k);
   page = page.replace(k, () => v);
 }

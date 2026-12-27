@@ -173,6 +173,25 @@ function commits(s, m, cavFree) {
   return hillGain(m) > 0 || (m.k === 'm' && hillDist(m.f) <= 1);
 }
 
+// Coming on together (playtest 22: the attacker walked into the longbows two or three at a time). Until enough of its men are up, those under
+// the holder's bows or within two squares of it, or the clock is running on, nobody steps into bowshot on his own.
+// Returns the squares under fire while the attacker is still gathering, or null when it is time to go.
+function gathering(s, rules) {
+  const G = rules.hillGather; if (!G || s.ply >= G.late * rules.holdPlies) return null;
+  const fire = new Set(); for (let q = 0; q < SQ; q++) if (s.b[q] && sideOf(s.b[q]) === 0 && R.rangeOf(s, q, rules) > 0) for (const x of R.fieldOfFire(s, q, rules)) fire.add(x);
+  if (!fire.size) return null;
+  let men = 0, up = 0; for (let q = 0; q < SQ; q++) { const p = s.b[q]; if (!p || sideOf(p) !== 1 || typeOf(p) === T.C) continue; men++;
+    let near = false; for (let dr = -2; dr <= 2 && !near; dr++) for (let dc = -2; dc <= 2; dc++) { const r = rowOf(q) + dr, c = colOf(q) + dc; if (r >= 0 && r < 10 && c >= 0 && c < 10 && fire.has(r * 10 + c)) { near = true; break; } } if (near) up++; }
+  return up >= G.share * men ? null : fire;
+}
+// How many men a quiet move walks into bowshot, less those it takes out of it.
+function exposes(s, m, fire) {
+  if (m.k === 'l') { let n = 0; for (let i = 0; i < m.n; i++) n += fire.has(m.to + i) - fire.has(m.f + i); return n; }
+  if (m.k === 'm' && !s.b[m.to]) return fire.has(m.to) - fire.has(m.f);
+  if (m.k === 's' && m.st >= 0) return fire.has(m.st) - fire.has(m.f);
+  return 0;
+}
+
 // ---------- no walking back ----------
 // When nothing can be won, every quiet move scores about the same, and the bot used to let a random number choose
 // (up to 15 either way, when a good quiet step is worth 4 to 12): its men walked to and fro (playtest 13). So the random
@@ -190,7 +209,7 @@ function trail(past, q) {
 function makeSearch(rules, opts) {
   const past = (opts.past || []).slice(-10), backCost = opts.back === undefined ? BACK : opts.back; // past: this side's own last moves
   const rng = mulberry32(opts.seed || 1);
-  let nodes = 0, back = 0;
+  let nodes = 0, back = 0, fire = null; // fire: squares under the holder's bows while the attacker gathers
   const noise = opts.noise === undefined ? NOISE : opts.noise;
   // Taken off a line advance for each man past the first. The evaluation pays every man for his step forward,
   // so a line of 3 was paid three times and walked off good ground: England won 21% v the Mongols, 38% with this.
@@ -250,7 +269,7 @@ function makeSearch(rules, opts) {
     const siege = rules.map === 'siege', attack = (siege || rules.map === 'hill') && s.side === 1 && rate > 0;
     // The holder goes back to the hill as the clock runs, while its lead on it is thin.
     if (rules.map === 'hill' && rules.hillWin === 'value' && s.side === 0) { const hv = R.hillValue(s); back = hv[0] - hv[1] < 4 ? 40 * Math.min(1, s.ply / rules.holdPlies) : 0; } else back = 0;
-    if (attack) { const go = ms.filter((m) => siege ? storms(s, m) : commits(s, m, cav !== null)); if (go.length) { const r = pick(s, go, rate); if (r.score > -WIN / 2) return Object.assign(r, { nodes }); } }
+    if (attack) { fire = siege ? null : gathering(s, rules); const go = ms.filter((m) => siege ? storms(s, m) : commits(s, m, cav !== null) && !(fire && exposes(s, m, fire) > 0) || (fire && m.k === 'm' && exposes(s, m, fire) < 0)); if (go.length) { const r = pick(s, go, rate); if (r.score > -WIN / 2) return Object.assign(r, { nodes }); } }
     return Object.assign(pick(s, ms, 0), { nodes });
   }
   function pick(s, ms, rate) {
@@ -261,6 +280,7 @@ function makeSearch(rules, opts) {
       // the same moves are chosen, in less time.
       let add = (rng() - 0.5) * noise;
       if (rate) add += (cav !== null && m.k !== 'l' && m.k !== 'd' && R.CAVALRY.has(typeOf(s.b[m.f])) ? cav : rate) * (rules.map === 'siege' ? siegeGain(s, m) : hillGain(m));
+      if (rate && fire) add -= (rules.hillGather.cost || 60) * Math.min(0, exposes(s, m, fire));
       if (m.k === 'l') add -= lineCost * (m.n - 1);
       if (backCost && m.k === 'm' && !s.b[m.to] && typeOf(s.b[m.f]) !== T.C && trail(past, m.f).includes(m.to) && !(R.hasQuiver(typeOf(s.b[m.f]), rules) && s.a[m.f] === 0)) add -= backCost; // an empty archer may go back for arrows
       if (back && m.k !== 'd' && typeOf(s.b[m.f]) !== T.C) add += back * hillGain(m);

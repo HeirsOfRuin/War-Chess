@@ -25,6 +25,7 @@
   terrain drawings sit between `// <pieces>` markers there; `npm run play` builds the
   playtest page (`play/page.html` -> `dist/war-chess.html`) with them and with the real
   `src/` rules and `sim/bot.js`. Never copy rules or art into the page by hand.
+- Sounds are `play/sound.js`, made from numbers; `hear()` in `play/page.html` says which move makes which (`docs/STYLE.md`). No sound may warn of a move to come.
 - The grass, the table under the board, each battlefield's light and the ring colours are `art3d/scene.js` (`docs/STYLE.md`, "The setting").
 - The 3D board is `art3d/table.js`, approved 2026-12-24 and framed in `docs/FRAME-art3d.md`. The
   playtest page uses it for all seven armies (`troops.js`, `troops2.js`, shared `parts.js`), in the painted style or in maple or

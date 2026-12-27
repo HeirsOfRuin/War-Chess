@@ -50,3 +50,13 @@ All of it is `art3d/scene.js`; its pictures are drawn by the machine from fixed 
   could not be seen on England's red base.
 - **Phone.** The width runs out before the height, so the picture is drawn 1.25 times as tall (`k` in the camera): ranks stand about 25% further apart and men are taller; a square is no wider.
 - **Cost.** Drawing one frame takes 16 to 24% longer on a machine with no graphics card. Not measured on a phone. The board is only redrawn when something moves.
+
+## Sound and big moments (2026-12-27)
+The author: "While that runs, add the sounds and big moments".
+- **Sound** is `play/sound.js`: every sound is made by the browser from numbers, no recordings. Feet, hooves, wheels, bowstrings, iron, wood, horns and drums; nobody cries out.
+  Each army has its own call on the sort of horn it had (the tunes are invented). Sounds are timed from the 3D board's own clock, so a blow is heard when it is seen.
+- **On by default, one button** in the board's corner turns it off, and the choice is kept. No browser lets a page make a sound before it is touched.
+- **No sound ever warns** of a move to come: the author's rule on warnings holds for the ears too.
+- **Moments.** A ribbon and a horn call for reinforcements, a Commander's fall and a rout. The ribbon lies at the far end of the board from what it tells of.
+- **The end.** The last blow is played at two thirds speed with the camera closer; the beaten army runs for its own edge, the winners raise their weapons, and the result
+  names who each side lost. On carved boards the beaten pieces tip over, as a chess king does. Men who have run stay off the board; Undo brings them back.

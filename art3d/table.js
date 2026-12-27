@@ -98,7 +98,7 @@ export class Table {
     this.ground(s.t); if (!!s.flip !== this.flip) { this.flip = !!s.flip; this.rails.forEach((g, i) => { g.visible = this.flip === !!i; }); this.view(this.v, true); } this.light(s.map);
     const before = this.pieces; this.pieces = s.pieces; this.veil.visible = !!s.veil; this.veil.position.set(0, .3, this.flip ? 3.5 : -3.5);
     if (s.move && s.move.id !== this.moveId) { const was = this.moveId, n = (id) => +String(id).split(':')[1], next = was === -1 || (was !== null && n(s.move.id) === n(was) + 1); this.moveId = s.move.id; this.anim = null; this.settle(); if (next) this.start(s.move, before); } else if (!s.move) { this.moveId = -1; this.anim = null; } // only the next move is played: taking one back or reloading shows the board as it stands
-    this.focus = s.focus || null; this.mine = s.mine === undefined ? -1 : s.mine; this.place(); this.mark(s.marks || [], s.lines || []); this.tagAll(this.focus ? s.marks : []); this.dirty = true;
+    this.fled = s.fled === undefined ? -1 : s.fled; this.focus = s.focus || null; this.mine = s.mine === undefined ? -1 : s.mine; this.place(); this.mark(s.marks || [], s.lines || []); this.tagAll(this.focus ? s.marks : []); this.dirty = true;
   }
   setRings(k) { this.rings = k; if (this.pieces.length) this.place(); this.dirty = true; }
   mark(list, lines) { this.marks.clear(); const lift = { last: .012, field: .016, danger: .02, covered: .02, testudo: .018 };
@@ -143,10 +143,13 @@ export class Table {
     A.run = (m.shot ? A.struck + 220 : A.arrive); A.end = Math.max(A.arrive, A.struck + (A.take ? 640 : 260), late.length ? A.run + 320 + 170 * Math.max(...late.map(far)) : 0, ghosts.length ? A.struck + 640 : 0); A.at = performance.now();
     for (const p of ghosts) { p.falls = A.struck; for (const [a, b] of late) if (p.q !== (m.shot || [])[1]) p.falls = A.run + (A.end - A.run) * Math.min(1, far([a, p.q]) / (far([a, b]) || 1)) * .8; A.end = Math.max(A.end, p.falls + 640); }
     if (m.came) { A.came = new Set(m.came); A.enter = A.end + 80; A.end = A.enter + 1250; } // reinforcements walk in over the edge of the board, last of all
+    // The last blow is played slower and closer. Then the beaten army runs, or its men are held where they stand, and the winners raise their weapons.
+    A.slow = 1; if (m.over) { A.slow = 1.45; A.win = m.over.win; A.routs = m.over.flee ? 1 - m.over.win : -1; A.broke = A.end + 200; A.end = A.broke + 1500;
+      const at = (m.shot || A.take || slides[0] || [])[1]; if (at !== undefined && this.followOn !== false && this.v !== 'plan' && !this.back) { const c = this.c1, x = X(col(at)), z = Z(row(at)); this.back = [c.d * .74, c.d, c.x, c.z]; Object.assign(c, { d: c.d * .74, x: c.x + (x - c.x) * .55, z: c.z + (z - c.z) * .55 }); this.near = [c.x, c.z]; this.dirty = true; } }
     this.anim = A;
   }
   // how long until the board is at rest
-  rest() { return this.anim ? Math.max(0, this.anim.end - (performance.now() - this.anim.at)) : 0; }
+  rest() { return this.anim ? Math.max(0, this.anim.end * this.anim.slow - (performance.now() - this.anim.at)) : 0; }
   setFollow(on) { this.followOn = on; }
   // Zoomed in, the camera slides just far enough to show the whole of a move, and stands back only if it can't be shown at this height. With the whole table in view it stays still.
   follow(qs) {
@@ -159,16 +162,21 @@ export class Table {
     this.c1 = c; if (c.d > d0) this.back = [c.d, d0]; this.stand(); this.dirty = true; return true;
   }
   // after a move the camera stood back for, return to the height the player chose, unless they have moved it since
-  settle() { if (this.back && this.c1.d === this.back[0]) { this.c1.d = this.back[1]; this.dirty = true; } this.back = null; }
+  settle() { if (this.back && this.c1.d === this.back[0]) { this.c1.d = this.back[1]; if (this.back.length > 2 && this.c1.x === this.near[0] && this.c1.z === this.near[1]) Object.assign(this.c1, { x: this.back[2], z: this.back[3] }); this.dirty = true; } this.back = null; }
   // Stand every piece where it is now, part way along its move while one is being played.
   place() {
-    const a = this.anim, t = a ? performance.now() - a.at : 0, part = (from, to) => Math.min(1, Math.max(0, (t - from) / (to - from || 1))), hump = (from, to) => Math.sin(Math.PI * part(from, to)), carved = !!BLOCKS[this.style];
+    const a = this.anim, t = a ? (performance.now() - a.at) / a.slow : 0, part = (from, to) => Math.min(1, Math.max(0, (t - from) / (to - from || 1))), hump = (from, to) => Math.sin(Math.PI * part(from, to)), carved = !!BLOCKS[this.style];
     const spot = (q) => [X(col(q)), this.H(q), Z(row(q))], dir = (q0, q1) => { const x = X(col(q1)) - X(col(q0)), z = Z(row(q1)) - Z(row(q0)), l = Math.hypot(x, z) || 1; return [x / l, z / l, l]; };
     const lean = (o, x, z, an) => { o.tx = (o.tx || 0) + x * an; o.tz = (o.tz || 0) + z * an; }, turnTo = (o, x, z, w) => { o.yaw = Math.atan2(x, z); o.turned = w; };
     // a blow: draw back, throw the weight forward, recover
     const blow = (o, dx, dz, t0) => { lean(o, dx, dz, -.2 * hump(t0, t0 + 200) + .42 * hump(t0 + 150, t0 + 400)); const k = .16 * hump(t0 + 150, t0 + 400); o.x += dx * k; o.z += dz * k; };
     const strike = (o) => { if (!carved) (o.pose ||= {}).hit = t < a.struck ? (t < a.struck - 120 ? part(a.struck - 380, a.struck - 120) : 1 + part(a.struck - 120, a.struck)) : 2 + part(a.struck + 90, a.struck + 400); };
-    const L = this.pieces.map((p) => { const [x, y, z] = spot(p.q), f = this.focus, o = Object.assign({}, p, { x, y: y + (f && f.sel === p.q ? .13 : 0), z, dim: !!f && f.sel !== p.q && !f.near.has(p.q) }); if (!a) return o;
+    if (a && a.broke && t > a.broke - 150) this.settle();
+    const stood = (p) => p.key === 'RM' || p.key === 'TW'; // engines are left behind
+    const L = this.pieces.filter((p) => a || p.side !== this.fled || stood(p)).map((p) => { const [x, y, z] = spot(p.q), f = this.focus, o = Object.assign({}, p, { x, y: y + (f && f.sel === p.q ? .13 : 0), z, dim: !!f && f.sel !== p.q && !f.near.has(p.q) }); if (!a) return o;
+      if (a.broke && t > a.broke && !stood(p)) { const late = (p.q * 37) % 10, own = p.side === 0 ? 1 : -1;
+        if (p.side === a.routs) { const t0 = a.broke + late * 32, k = part(t0, t0 + 1150), gone = Math.max(0, (k - .7) / .3); if (carved) { lean(o, 0, own, 1.42 * k * k); o.sc = 1 - gone; } else { o.z += own * 3 * k * (.5 + .5 * k); o.sc = 1 - gone; o.pose = { go: 4 * k, amt: Math.min(1, 6 * k) }; turnTo(o, 0, own, part(t0 - 40, t0 + 160)); } if (k >= 1) o.sc = .001; return o; }
+        if (p.side === a.win) { const k = part(a.broke + late * 25, a.end - 200); if (carved) o.y += .12 * Math.abs(Math.sin(k * 2 * Math.PI)); else if (k > 0 && k < 1) o.pose = { hit: .5 - .5 * Math.cos(k * 4 * Math.PI) }; } }
       const hurt = a.shot && t < a.struck && (p.q === a.shot[1] || a.late.some((v) => v[1] === p.q && v[0] === a.shot[1])); if (hurt) o.w = !!(a.old.get(a.shot[1]) || p).w; // the wound shows when the shot lands
       if (a.came && a.came.has(p.q)) { const k = part(a.enter, a.enter + 1100), out = p.side === 0 ? 1 : -1; o.z += out * 2 * (1 - k); o.sc = t < a.enter ? .001 : Math.min(1, .3 + k * 4); if (!carved) { o.pose = { go: 2 * k, amt: k > 0 && k < 1 ? Math.min(1, 5 * k, 5 * (1 - k)) : 0 }; turnTo(o, 0, -out, 1 - part(a.end - 180, a.end)); } return o; }
       const sl = a.slides.find((v) => v[1] === p.q), run = !sl && a.late.find((v) => v[1] === p.q);
