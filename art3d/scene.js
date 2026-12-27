@@ -81,4 +81,4 @@ export const LIGHT = {
 };
 LIGHT.river = LIGHT.river1 = LIGHT.ford; LIGHT.siege = LIGHT.hill;
 // Each army's ring is its own colour. An ivory edge is yours, a black edge is theirs.
-export const LIVERY = { ENG: '#d8362a', MON: '#3d8af0', JPN: '#a9adb6', VIK: '#35b968', ROM: '#b45fd0', CAR: '#1fc4bb', HUS: '#eda227' }, EDGE = ['#fff6df', '#0d0907'];
+export const LIVERY = { ENG: '#d8362a', MON: '#3d8af0', JPN: '#a9adb6', VIK: '#35b968', ROM: '#b45fd0', CAR: '#1fc4bb', HUS: '#eda227', ASY: '#f3dfae' }, EDGE = ['#fff6df', '#0d0907'];

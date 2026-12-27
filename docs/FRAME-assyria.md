@@ -1,6 +1,6 @@
 # The next army: Assyria (frame, 2026-12-27)
 
-The author: "Begin looking at the next historical army, like Egyptians or Assyrians or something else new". Approved 2026-12-27 ("Yes"), to be begun when the tactics are done. **The rules are built and pass their tests; not on the page** (`sim/check-assyria.js`).
+The author: "Begin looking at the next historical army, like Egyptians or Assyrians or something else new". Approved 2026-12-27 ("Yes"), to be begun when the tactics are done. **Built, page and all; waiting on the balance of the eight armies** (`sim/check-assyria.js`).
 
 ## The recommendation: Assyria, about 700 to 650 BC
 | Candidate | What it would bring that no army here has | Against it |
@@ -52,13 +52,13 @@ Checked by search on 2026-12-27, not yet read in full:
 ## Order of work
 1. The tactics plan first (`docs/FRAME-tactics.md`): an army added now would be measured with a mind about to change.
 2. Rules as switches, one roster, two formations, the tests above. Stop if the first fails. **Done 2026-12-27.**
-3. Badges, figures (the chariot is the big one), horn, colours, the rules text, the page.
+3. Badges, figures (the chariot is the big one), horn, colours, the rules text, the page. **Built 2026-12-27; goes up when the eight armies are measured.** Left: carved pieces.
 
 ## The figures (2026-12-27)
-The author: "While that runs, start drawing the Assyrian figures". All six are drawn in `art3d/troops3.js`; `art3d/sheet.html` shows them. **They are not on the page**: no badges,
-horn, carved boards or walking yet.
+The author: "While that runs, start drawing the Assyrian figures". All six are drawn in `art3d/troops3.js`; `art3d/sheet.html` shows them. They walk, strike and ride: the
+chariot's wheels turn, its team gallops, and it goes straight over the man it takes. **No carved wood or marble pieces yet** (nor have the Hussites): on those boards they show as painted.
 - **Known by outline:** the general's parasol and tall hat; the reed shield as high as the bearer's chin; the pointed helmet and squared beard; four horses abreast; the levy's curled crest.
 - **Dress is from memory of the palace carvings** and is checked before it is final. The real shield stood taller than the man; this one is cut down so his face shows.
 - **The chariot carries three men, not four:** a driver, an archer, and one who guards the open back. A fourth can't be told apart at this size.
-- **Colours:** burnt orange, blue-green and cream, on a pale sandstone base. A red base was too near England's.
+- **Colours:** burnt orange, blue-green and cream, on a pale sandstone base. A red base was too near England's. The badges are the only pale ones, in a band of rosettes.
 - **Weight:** 14,000 to 22,000 triangles a man or rider (the other armies: 9,000 to 26,000); the chariot 56,000. Not tried on a phone.

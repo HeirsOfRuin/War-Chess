@@ -4,7 +4,7 @@
 <style>html,body{margin:0;height:100%;background:#24150c;overflow:hidden}canvas{display:block}</style><canvas></canvas>
 <script type="module">
 import { THREE, Model } from './kit.js'; import { ASSYRIA } from './troops3.js';
-const Q = new URLSearchParams(location.search), keys = Q.get('only') ? Q.get('only').split(',') : ['C', 'SB', 'AB', 'CH', 'HO', 'AX'], turn = +(Q.get('turn') || .55);
+const Q = new URLSearchParams(location.search), keys = Q.get('only') ? Q.get('only').split(',') : ['C', 'SB', 'AB', 'CH', 'HO', 'AL'], turn = +(Q.get('turn') || .55);
 const gl = new THREE.WebGLRenderer({ canvas: document.querySelector('canvas'), antialias: true, preserveDrawingBuffer: true }); gl.setPixelRatio(devicePixelRatio); gl.setSize(innerWidth, innerHeight); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = .8;
 const sc = new THREE.Scene(); sc.background = new THREE.Color('#3a2414'); sc.add(new THREE.HemisphereLight('#fff3dc', '#8a7350', 1.15)); const sun = new THREE.DirectionalLight('#ffe2b0', 3.1); sun.position.set(-4, 7, 6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 3, bottom: -3 }); sun.shadow.normalBias = .012; sc.add(sun);
 { const room = new THREE.Scene(); room.background = new THREE.Color('#a58d66'); const w = new THREE.Mesh(new THREE.BoxGeometry(9, .1, 9), new THREE.MeshBasicMaterial({ color: '#fff4d8' })); w.position.y = 9; room.add(w); sc.environment = new THREE.PMREMGenerator(gl).fromScene(room, .04).texture; sc.environmentIntensity = .9; }

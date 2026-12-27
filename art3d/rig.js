@@ -21,11 +21,11 @@ function meet(a, b, gap) {
 const box = (v) => { const lo = [9, 9, 9], hi = [-9, -9, -9]; for (let i = 0; i < v.length; i++) { const k = i % 3; if (v[i] < lo[k]) lo[k] = v[i]; if (v[i] > hi[k]) hi[k] = v[i]; } return { lo, hi }; };
 
 // What a man's work is: some hold still to a machine, bowmen shove with the bow, a slinger whirls, a Commander strikes with his left and keeps the standard up.
-const WORK = { SC: 'still', XB: 'still', LB: 'bow', VA: 'bow', FA: 'bow', JM: 'bow', HA: 'bow', SL: 'sling', C: 'lead' };
+const WORK = { SC: 'still', XB: 'still', LB: 'bow', AB: 'bow', VA: 'bow', FA: 'bow', JM: 'bow', HA: 'bow', SL: 'sling', C: 'lead' };
 export function makeRig(model, key) {
   const work = WORK[key] || '';
-  const wagon = !!model.joints.w0, loose = [], hands = wagon ? {} : model.hands || {}; // the wagon's crew ride; only its wheels turn
-  if (wagon) for (const kind of ['paint', 'metal']) for (const p of model.parts[kind]) if (p[3] !== 'w0' && p[3] !== 'w1') p[3] = 'body';
+  const wagon = !!model.joints.w0, loose = [], hands = wagon ? {} : model.hands || {}; // a wagon's or a chariot's crew ride: only the wheels turn, and the team's legs
+  if (wagon) for (const kind of ['paint', 'metal']) for (const p of model.parts[kind]) if (!/^[whk]\d$/.test(p[3] || '')) p[3] = 'body'; // four horses share one set of joints: they turn about the same height, so it serves for all
   for (const kind of ['paint', 'metal']) for (const p of model.parts[kind]) if (p[3] === null) loose.push(Object.assign({ p, v: p[0], held: '' }, box(p[0])));
   // Clothes and armour wrap the body's own axis, or sit small and close to it: never something he holds.
   const worn = (s) => { const w = s.hi.map((h, i) => h - s.lo[i]), c = s.hi.map((h, i) => (h + s.lo[i]) / 2); return (s.lo[0] < 0 && s.hi[0] > 0 && s.lo[2] < 0 && s.hi[2] > 0 && w[0] > .15 && w[2] > .13 && Math.max(...w) < .42) || (Math.hypot(c[0], c[2] + .02) < .135 && Math.max(...w) < .4); };

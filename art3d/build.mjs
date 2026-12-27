@@ -8,7 +8,7 @@ const here = dirname(fileURLToPath(import.meta.url)), root = join(here, '..'), o
 const require = createRequire(import.meta.url), R = require('../src/war.js'), S = require('../src/setup.js'), BOT = require('../sim/bot.js');
 const art = readFileSync(join(root, 'art/direction.html'), 'utf8'), cut = (a, b) => art.slice(art.indexOf(a) + a.length, art.indexOf(b));
 const { badge, UNITS } = new Function(cut('// <pieces>', '// </pieces>').replace(/^[^\n]*\n/, '') + '\nreturn { badge, UNITS };')();
-const KEY = Object.fromEntries(Object.entries(R.T).map(([k, v]) => [v, k])), LET = { ENG: 'E', MON: 'M', JPN: 'J', VIK: 'V', ROM: 'R', CAR: 'C', HUS: 'H' };
+const KEY = Object.fromEntries(Object.entries(R.T).map(([k, v]) => [v, k])), LET = { ENG: 'E', MON: 'M', JPN: 'J', VIK: 'V', ROM: 'R', CAR: 'C', HUS: 'H', ASY: 'A' };
 
 function scene(A, B, map, plies, extra = {}) { // a real position: the test bot plays both sides for this many plies
   const rules = Object.assign({}, R.DEFAULT_RULES, R.V04, { armies: [A, B], map, hillWin: 'value' });
@@ -27,6 +27,6 @@ const scenes = { rome: scene('ROM', 'CAR', 'river', 26, { 33: W.WOODS, 30: W.MAR
 const badges = {}; for (const [a, l] of Object.entries(LET)) for (const [k] of UNITS[l]) badges[a + k] = badge(l, k);
 mkdirSync(join(out, 'vendor'), { recursive: true });
 writeFileSync(join(out, 'data.js'), `// Built by art3d/build.mjs from the real rules and badge art. Don't edit.\nexport const SCENES = ${JSON.stringify(scenes)};\nexport const DEFS = ${JSON.stringify(cut('<!-- <pieces-defs> -->', '<!-- </pieces-defs> -->'))};\nexport const BADGES = ${JSON.stringify(badges)};\n`);
-for (const f of ['index.html', 'main.js', 'table.js', 'kit.js', 'troops.js', 'troops2.js', 'parts.js', 'carve.js', 'ground.js', 'works.js', 'rig.js', 'scene.js', 'vendor/three.module.min.js', 'vendor/three-LICENSE']) copyFileSync(join(here, f), join(out, f));
+for (const f of ['index.html', 'main.js', 'table.js', 'kit.js', 'troops.js', 'troops2.js', 'troops3.js', 'parts.js', 'carve.js', 'ground.js', 'works.js', 'rig.js', 'scene.js', 'vendor/three.module.min.js', 'vendor/three-LICENSE']) copyFileSync(join(here, f), join(out, f));
 console.log('dist/art3d built:', Object.values(scenes).map((s) => s.pieces.length).join(', '), 'pieces');
 await (await import('./block.mjs')).carveAll(); // the carved figures, only when their sources changed

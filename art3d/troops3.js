@@ -1,4 +1,4 @@
-// The troops of Assyria, about 700 to 650 BC (docs/FRAME-assyria.md). From memory of the palace carvings, to be checked. Not in the game yet: art3d/sheet.html shows them.
+// The troops of Assyria, about 700 to 650 BC (docs/FRAME-assyria.md). From memory of the palace carvings, to be checked. art3d/sheet.html shows them close to.
 import { THREE } from './kit.js';
 import { STEEL, IRON, BRONZE, GOLD, WOOD, LINEN, LEATHER, shade, man, spear, discGeo, horse, rider } from './parts.js';
 import { along, seat, saddle, bow, arrows, lamellar, tassel } from './troops2.js';
@@ -84,7 +84,7 @@ export const ASSYRIA = {
       m.at([.21, .24, .08], [.42, 0, 0], 1, () => { m.rod([0, -.3, 0], [0, .52, 0], .013, WOOD).cone([0, .57, 0], .023, .11, STEEL, [0, 0, 0], true, 6); tassel(m, [0, .5, 0], CLAY, 7, .06, .02); });
       m.at([-.04, .1, -.12], [.5, 0, .5], 1, () => arrows(m, [0, 0, 0], [0, 0, 0], 6, NIGHT)); });
   },
-  AX(m) { // the levied spearman of the west: a crested helmet, crossed belts with a bronze plate, a reed shield
+  AL(m) { // the levied spearman of the west: a crested helmet, crossed belts with a bronze plate, a reed shield
     man(m, { tunic: CREAM, trim: NILE, skin: '#a86f48', legs: '#a86f48', wraps: CREAM, shoe: '#3a261a', l: [-.13, .42, .18], r: [.24, .45, .08] }); fringe(m, .222, .164, NILE); m.band(.385, .125, .017, NILE, .84); curls(m, .06); crested(m, CLAY);
     for (const k of [-1, 1]) m.at([0, .492, 0], [0, 0, k * .78], [1, 1, .77], () => m.ring([0, 0, 0], .163, .0115, CLAY, [PI / 2, 0, 0], false)); m.ball([0, .5, .118], [.042, .042, .014], BRONZE, true);
     m.at([-.11, .41, .235], [0, -.15, 0], 1, () => { const R = .185; m.add(discGeo(), LEATHER, [0, 0, -.008], [PI / 2, 0, 0], [R * .97, .022, R * .97]).add(discGeo(), WICKER, [0, 0, 0], [PI / 2, 0, 0], [R, .02, R]); for (let i = 1; i < 6; i++) m.ring([0, 0, .011], R * i / 6, .0125, i % 2 ? shade(WICKER, .8) : WICKER, [0, 0, 0], false); m.ring([0, 0, .006], R, .014, LEATHER, [0, 0, 0], false).ball([0, 0, .02], [.045, .045, .03], BRONZE, true); });

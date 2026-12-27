@@ -7,8 +7,8 @@ import { makeGround, makeFrame, X, Z } from './ground.js';
 import { landMaterial, waterMap, tableTop, smoke, LIGHT, LIVERY, EDGE } from './scene.js';
 import { BLOCKS, carved, carveAttribute, unpackBlock } from './carve.js';
 export const ARMIES = Object.keys(TROOPS); // the armies that have figures
-const ENAMEL = { ENG: '#962a1f', MON: '#24508c', JPN: '#2a231e', VIK: '#2f4d3c', ROM: '#5a2a55', CAR: '#1b6763', HUS: '#a06a18' }, BG = '#24150c', BASE = .1, MAX = 72, ease = (t) => t * t * (3 - 2 * t);
-const MOUNTED = /^(EQ|NU|HK|KS|HA|HL|JM|HH|EL)/;
+const ENAMEL = { ENG: '#962a1f', MON: '#24508c', JPN: '#2a231e', VIK: '#2f4d3c', ROM: '#5a2a55', CAR: '#1b6763', HUS: '#a06a18', ASY: '#c2aa7c' }, BG = '#24150c', BASE = .1, MAX = 72, ease = (t) => t * t * (3 - 2 * t);
+const MOUNTED = /^(EQ|NU|HK|KS|HA|HL|JM|HH|EL|HO|CH)/;
 const row = (q) => Math.floor(q / 10), col = (q) => q % 10;
 const VIEWS = { table: { x: 0, z: .3, y: 0, a: 0, t: .82, d: .92, k: 1 }, low: { x: 0, z: .4, y: .2, a: .5, t: 1.27, d: .62 }, plan: { x: 0, z: 0, y: 0, a: 0, t: .001, d: 1 }, hero: { x: -.4, z: 1.7, y: .4, a: .5, t: 1.14, d: .36 }, foe: { x: 0, z: -2.6, y: .4, a: -.45, t: 1.1, d: .4 }, field: { x: 0, z: .1, y: 0, a: .42, t: .8, d: .74 } }; // hero, foe and field are the setup screen's: your army, the enemy's, the ground
 
@@ -115,7 +115,7 @@ export class Table {
   aim(q) { if (this.aimed === q) return; this.aimed = q; if (!this.aimRing) { this.aimRing = new THREE.Mesh(new THREE.RingGeometry(.44, .5, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .95, depthTest: false })); this.aimRing.renderOrder = 4; this.scene.add(this.aimRing); } this.aimRing.visible = q >= 0; if (q >= 0) this.aimRing.position.set(X(col(q)), this.H(q) + .05, Z(row(q))); this.dirty = true; }
   // On an upright phone a square is about 35 pixels wide, so the men stand larger than their bases. Elephants and wagons
   // fill a square already, and a carved block has its base in it, so they grow less.
-  grow(key, block) { return !this.big || this.v === 'plan' ? 1 : /^(EL|WW|RM|TW)/.test(key) ? 1.1 : block ? 1.18 : /^(EQ|NU|HK|KS|HA|HL|JM|HH)/.test(key) ? 1.42 : 1.55; }
+  grow(key, block) { return !this.big || this.v === 'plan' ? 1 : key === 'CH' ? 1.2 : /^(EL|WW|RM|TW)/.test(key) ? 1.1 : block ? 1.18 : /^(EQ|NU|HK|KS|HA|HL|JM|HH|HO)/.test(key) ? 1.42 : 1.55; }
   put(key, geo, mat, list, turn, dy, group, cast = true, size = 1) {
     let o = this.inst[key]; if (!o) { o = this.inst[key] = new THREE.InstancedMesh(geo, mat, MAX); o.castShadow = cast; o.receiveShadow = true; o.frustumCulled = false; group.add(o); } o.material = mat;
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(), ax = new THREE.Vector3(), lean = new THREE.Quaternion(), n = Math.min(MAX, list.length);
@@ -139,6 +139,7 @@ export class Table {
     const seen = this.followOn === false ? 0 : this.follow([...slides.flat(), ...(m.shot || []), ...(m.hit || []), ...late.flat(), ...(m.came || [])]); if (this.still) return;
     const A = { ghosts, old, slides, late, shot: m.shot, hit: m.hit, lead: seen ? 480 : 0 }, D = Math.max(0, ...slides.map(far)), ridden = slides.some((v) => MOUNTED.test((now.get(v[1]) || {}).key)), walk = D ? 260 + (ridden ? 230 : 330) * D : 0; // a man on foot takes two steps to a square, and they have to be seen
     if (m.shot) { A.loose = A.lead + 260; A.struck = A.loose + 150 + 65 * far(m.shot); A.go = A.struck + 180; A.arrive = A.go + walk; }
+    else if (m.through >= 0) { A.go = A.lead; A.arrive = A.go + walk; let k = 0; while (ease(k) * D < far([slides[0][0], m.through]) - .55) k += .02; A.struck = A.go + walk * k; } // a chariot goes straight over him: he falls when the horses reach him
     else { A.go = A.lead; A.arrive = A.go + walk; A.take = m.hit || (slides.length === 1 && ghosts.some((p) => p.q === slides[0][1]) ? slides[0] : null); A.struck = A.arrive + (A.take ? 380 : 0); }
     A.run = (m.shot ? A.struck + 220 : A.arrive); A.end = Math.max(A.arrive, A.struck + (A.take ? 640 : 260), late.length ? A.run + 320 + 170 * Math.max(...late.map(far)) : 0, ghosts.length ? A.struck + 640 : 0); A.at = performance.now();
     for (const p of ghosts) { p.falls = A.struck; for (const [a, b] of late) if (p.q !== (m.shot || [])[1]) p.falls = A.run + (A.end - A.run) * Math.min(1, far([a, p.q]) / (far([a, b]) || 1)) * .8; A.end = Math.max(A.end, p.falls + 640); }
@@ -184,7 +185,7 @@ export class Table {
         o.x = b[0] + (x - b[0]) * e; o.z = b[2] + (z - b[2]) * e; o.y = b[1] + (y - b[1]) * e;
         const steps = Math.max(1, Math.round(len)), ride = MOUNTED.test(p.key), leap = Math.abs(Math.abs(dx) - Math.abs(dz)) > .01 && Math.abs(dx * dz) > .01, going = k > 0 && k < 1;
         if (carved) o.y += Math.sin(Math.PI * Math.min(1, e)) * .24; // a carved piece is lifted and set down, as a hand would
-        else { o.pose = { go: e * len, amt: Math.min(1, 5 * k, 5 * (1 - k)) * (going ? 1 : 0), back: dx < 0 }; if (going && p.key !== 'WW') lean(o, dx, dz, ride ? .03 : .07); if (stop < 1 && t > a.struck + 330) { const m = part(a.struck + 330, a.struck + 620); o.pose.amt = Math.sin(Math.PI * m); } if (leap) o.y += hump(t0, t1) * .4; }
+        else { o.pose = { go: e * len, amt: Math.min(1, 5 * k, 5 * (1 - k)) * (going ? 1 : 0), back: p.key === 'WW' && dx < 0 }; if (going && p.key !== 'WW') lean(o, dx, dz, ride ? .03 : .07); if (stop < 1 && t > a.struck + 330) { const m = part(a.struck + 330, a.struck + 620); o.pose.amt = Math.sin(Math.PI * m); } if (leap) o.y += hump(t0, t1) * .4; }
         if (!carved) turnTo(o, dx, dz, Math.min(part(t0 - 140, t0 + 60), 1 - part(a.end - 180, a.end)));
         if (a.slides.length === 2 && a.slides[0][0] === a.slides[1][1]) { o.x -= dz * .24 * hump(t0, t1); o.z += dx * .24 * hump(t0, t1); } // two men changing places pass by the right
         if (sl && a.take) { blow(o, dx, dz, a.struck - 230); strike(o); } }
@@ -200,7 +201,7 @@ export class Table {
     if (a && t >= a.end) { this.anim = null; this.settle(); return this.place(); }
     // Your own men stand three-quarters on, so their shields can be seen from behind; riders a little more, to show the horse.
     const face = (p) => { if (p.key === 'RM' || p.key === 'TW') return 0; /* the ram points at the gate */ const y0 = stance(p); if (!p.turned || p.key === 'WW') return y0; let d = (p.yaw - y0) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return y0 + d * ease(p.turned); };
-    const stance = (p) => { if (p.key === 'WW') return ((this.flip ? p.side === 1 : p.side === 0) ? Math.PI : 0) + (this.flip ? Math.PI : 0) + ((p.q * 37) % 10 - 5) * .006; /* broadside on, so two side by side make a wall */ const own = this.flip ? p.side === 1 : p.side === 0, ride = /^(EQ|NU|HK|KS|HA|HL|JM|HH)/.test(p.key); return (own ? Math.PI - .85 - (ride ? .5 : 0) : .28 + (ride ? .75 : 0)) + (this.flip ? Math.PI : 0) + ((p.q * 37) % 10 - 5) * .012; };
+    const stance = (p) => { if (p.key === 'WW') return ((this.flip ? p.side === 1 : p.side === 0) ? Math.PI : 0) + (this.flip ? Math.PI : 0) + ((p.q * 37) % 10 - 5) * .006; /* broadside on, so two side by side make a wall */ const own = this.flip ? p.side === 1 : p.side === 0, ride = /^(EQ|NU|HK|KS|HA|HL|JM|HH|HO)/.test(p.key); return (own ? Math.PI - .85 - (ride ? .5 : 0) : .28 + (ride ? .75 : 0)) + (this.flip ? Math.PI : 0) + ((p.q * 37) % 10 - 5) * .012; };
     const kinds = {}; for (const p of L) (kinds[p.army + p.key] ||= []).push(p);
     for (const k of new Set([...Object.keys(kinds), ...Object.keys(this.built ||= {})])) { this.built[k] ||= this.parts(buildTroop(k.slice(0, 3), k.slice(3))); const list = kinds[k] || [], one = list.length && BLOCKS[this.style] ? this.block(k.slice(0, 3), k.slice(3)) : false; for (const p of list) p.whole = one !== false; if (one) this.put(k + 'block', one, this.surface('block', list[0].side), list, face, 0, this.figures, true, this.grow(k.slice(3), true)); else if (this.inst[k + 'block']) this.inst[k + 'block'].visible = false;
       const all = one === false ? list : [], plain = this.v === 'plan' ? all : all.filter((p) => !p.pose); for (const [m, g] of this.built[k]) this.put(k + m, g, this.surface(m, list[0]?.side), plain, face, BASE, this.figures, true, this.grow(k.slice(3))); this.put(k + 'badge', this.geo.top, this.badgeMat(k.replace(/x$/, ''), list[0]?.side), this.v === 'plan' ? list : all, this.flip ? () => Math.PI : null, BASE * .905, this.tokens, false); }
