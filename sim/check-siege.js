@@ -67,6 +67,15 @@ ok('and out onto any of three squares', ['f4', 'g4', 'h4'].every((q) => goes(s, 
 s = pos({ g4: T.MA, f4: T.MA }, { g5: T.VH }, 0, tw); s.t[at('g5')] = TER.BRIDGE; ok('men on the wall can take him there', goes(s, 'g4', 'g5', tw) && goes(s, 'f4', 'g5', tw)); ok('but drop no stones on him', !R.genMoves(s, tw).some((x) => x.drop));
 s = pos({}, { g5: T.RM, f5: T.VH, g6: T.EQ, h6: T.SC }, 1, tw); s.b[at('g5')] = 0; s.a[at('g5')] = 0; s.t[at('g5')] = TER.BRIDGE; ok('no horse or scorpion in the tower', !goes(s, 'g6', 'g5', tw) && !goes(s, 'h6', 'g5', tw));
 s = pos({ g4: T.BM }, { g5: T.RM, f5: T.VH, h5: T.VH }, 0, tw); for (let i = 0; i < 3; i++) { ok('the tower stands ' + i + ' stones', !!s.b[at('g5')]); s = R.play(s, R.genMoves(s, tw).find((x) => x.drop && x.to === at('g5')), tw); s.side = 0; } ok('three bring it down', !s.b[at('g5')]);
+// the great gun
+const gn = rules(['ENG', 'HUS'], { siegeGun: 1, hillTempo: 0 }), fire = (s) => R.genMoves(s, gn).find((x) => x.act === 'fire'), quietly = (s) => { s.side = 1; const m = R.genMoves(s, gn).find((x) => x.k === 'm' && x.f % 10 === 0 && x.f > 50); const n = R.play(s, m, gn); n.side = 1; return n; };
+s = pos({ g4: T.MA }, { g7: T.RM, e7: T.RM }, 1, gn); ok('the gun is neither ram nor tower', R.isGun(s, at('g7')) && !R.isTower(s, at('g7')) && !R.isGun(s, at('e7'))); ok('it needs a man beside it', !fire(s));
+s = pos({ g4: T.MA }, { g7: T.RM, f8: T.FL, a10: T.HH }, 1, gn); m = fire(s); ok('it shoots at the wall ahead', m && m.to === at('g4')); z = R.play(s, m, gn); z.side = 1; ok('not twice running', !fire(z)); z = quietly(z); ok('loaded again after another move', !!fire(z));
+z = quietly(R.play(z, fire(z), gn)); ok('two hits and it stands', z.t[at('g4')] === TER.RAMPART && z.crack[1] === 2); z = R.play(z, fire(z), gn); ok('three and it is down', z.t[at('g4')] === TER.NONE && z.powder === 3 && !z.crack); ok('the man on it is hurt', z.b[at('g4')] && z.w[at('g4')] === 1);
+s = pos({}, { g7: T.RM, f8: T.FL, g5: T.FL }, 1, gn); ok('not through its own men', !fire(s)); s = pos({}, { g8: T.RM, f8: T.FL }, 1, gn); ok('nor past its range', !fire(s) === (7 - gn.gunRange > 3)); s = pos({}, { h7: T.RM, g8: T.FL }, 1, gn); ok('nor at a wall tower', !fire(s));
+s = pos({}, { g7: T.RM, f8: T.FL, g5: T.WW, f5: T.HH }, 1, gn); s.t[at('g4')] = TER.NONE; ok('wagons and horse go in at the breach', goes(s, 'g5', 'g4', gn) && goes(s, 'f5', 'g4', gn)); s = pos({}, { g7: T.RM, f8: T.FL }, 1, gn); s.powder = 0; ok('no powder, no shot', !fire(s));
+const pv = rules(['ENG', 'HUS'], { pavise: 1 }); s = pos({ d4: T.LB, a4: T.SC }, { d6: T.XB, f6: T.FL }, 0, pv); s.t[at('a4')] = TER.TOWER; ok('no arrow hurts a man behind a pavise', !hits(s, 'd4', 'd6', pv) && hits(s, 'd4', 'f6', pv)); ok('it hurts him without one', hits(s, 'd4', 'd6', rules(['ENG', 'HUS'])));
+s = pos({ c4: T.SC }, { c6: T.XB }, 0, pv); ok('a bolt does', hits(s, 'c4', 'c6', pv));
 // relief
 s = pos({ b2: T.MA }, { c2: T.VC, j9: T.VH }, 1); s.ply = 159; z = R.play(s, gen(s, 'j9').find((x) => x.to === at('i9')), rules()); ok('more inside when relief comes takes the town', z.winner === 1 && z.reason === 'taken');
 s = pos({ b2: T.VC }, { c2: T.VC, j9: T.VH }, 1); s.ply = 159; z = R.play(s, gen(s, 'j9').find((x) => x.to === at('i9')), rules()); ok('level goes to the town', z.winner === 0 && z.reason === 'held');
@@ -75,8 +84,8 @@ console.log(n + ' rule checks passed');
 // Random play: no horse on the wall, no shut gate with an attacker in it, nobody inside without a way in, counts that add up.
 const A = Object.keys(S.FORMATIONS); let plies = 0, ends = {};
 for (let g = 0; g < (+process.argv[2] || 200); g++) {
-  const rng = mulberry32(g + 1), pair = [A[Math.floor(rng() * 7)], A[Math.floor(rng() * 7)]], rl = rules(pair, { hillTempo: 3, siegeTower: g % 2 }), b = new Int8Array(100);
-  S.deploy(b, 0, S.FORMATIONS[pair[0]][0], false); S.deploy(b, 1, S.FORMATIONS[pair[1]][1], true); S.placeRam(b, rl.siegeTower); S.reinforce(b, 1, pair[1], .4);
+  const rng = mulberry32(g + 1), pair = [A[Math.floor(rng() * 7)], A[Math.floor(rng() * 7)]], rl = rules(pair, { hillTempo: 3, siegeTower: g % 3 === 1 ? 1 : 0, siegeGun: g % 3 === 2 ? 1 : 0 }), b = new Int8Array(100);
+  S.deploy(b, 0, S.FORMATIONS[pair[0]][0], false); S.deploy(b, 1, S.FORMATIONS[pair[1]][1], true); S.placeRam(b, rl.siegeTower || rl.siegeGun); S.reinforce(b, 1, pair[1], .4);
   let s = R.newState(b, S.mapTerrain(rl), g % 2, rl), ways = false;
   while (s.winner < 0) {
     const ms = R.genMoves(s, rl); if (!ms.length) break;

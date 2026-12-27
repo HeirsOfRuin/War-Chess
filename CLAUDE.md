@@ -12,6 +12,13 @@
   of 160; the search was scoring every win as a loss.
 - After any change to the rules or their numbers, re-run the gate and put the numbers,
   with their run counts and ± error, in the commit message and in `docs/KILLGATE.md`.
+- `node sim/check-siege.js` and `node sim/check-waves.js` check the siege and the reinforcements rule by rule; run both after touching either.
+- `SEED=<n>` gives `sim/run.js` new games, and each result prints its seed. A confirming run uses seeds never used before: rounds 53 and 54
+  were once reported as new games and were the same ones.
+- On the hill and in the siege both sides start with the standard army, and extra men come as reinforcements (`rules.reserves`, `waveAt`,
+  `setup.reserves`). Never crowd the board at the start instead.
+- A change is pushed together with every document it makes out of date (SPEC, KILLGATE, the FRAME file's status, this file), and
+  the playtest page is updated when what it plays has changed (the author, 2026-12-27: "make sure updates are pushed to keep consistent and accurate").
 - A part that changes nothing is redesigned or removed, never excused.
 - History is from memory until checked; say so beside the claim.
 - Art direction is `art/direction.html`: each army in its own period's art. The badge and
@@ -19,7 +26,7 @@
   playtest page (`play/page.html` -> `dist/war-chess.html`) with them and with the real
   `src/` rules and `sim/bot.js`. Never copy rules or art into the page by hand.
 - The 3D board is `art3d/table.js`, approved 2026-12-24 and framed in `docs/FRAME-art3d.md`. The
-  playtest page uses it for all six armies (`troops.js`, `troops2.js`, shared `parts.js`), in the painted style or in maple or
+  playtest page uses it for all seven armies (`troops.js`, `troops2.js`, shared `parts.js`), in the painted style or in maple or
   marble (`carve.js`; its pieces are separate, simpler sculpts in `carved.js`, cut into one piece by `block.mjs` at build time), with the flat
   board as a choice and as the fallback. It knows no rules: the page's `scene3()` tells it what to draw. `node art3d/build.mjs`
   builds the look sample from the same file. Figures and ground are sculpted in code; `vendor/` is three.js 0.170 (MIT), unedited.

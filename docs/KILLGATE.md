@@ -1468,3 +1468,13 @@ Other holders at +40%: England v Vikings 13, Vikings v Rome 13, Rome v Carthage 
 2. With no extra troops against them the Mongols hold 43% of the time. Not changed: it is the author's call.
 3. **One figure for every attacker does not work.** The average is even and the pairings run from 13% to 87%. A figure for each army, as the siege has, would be the
    cure; that takes the table of all 42 pairings.
+
+### Round 58, a look, not a measurement: why the Hussites can't take a town (2026-12-27)
+Depth 2, reinforcements of 80%, held ladders, 8 battles a row (±35 points: enough to see what happens, not who wins).
+1. **They aren't beaten, they run out of time.** Against Carthage and England 12 of 16 battles ended on the clock with most of the army alive, though the gate was
+   open in 15. In round 55 it was 56 of 80 against Carthage.
+2. **The army is the cause.** 12 of its 42 points are wagons that can't climb or take anything by moving, 15 are crossbowmen who are worth more shooting; the nine
+   men left to storm are 1-point flailmen.
+3. **The bot was tried first.** Not valuing the wagon fort: no better (2 of 8 against 3). Keeping the wagons out of the gaps: worse (3 of 32 with and without a gun),
+   so removed; the turns went to the horse riding about instead. One fault was real and is mended: men stayed beside a gun that had nothing left to shoot at.
+4. **Two tools are built to be measured** (40 battles a cell, four towns): a great gun that opens a breach, and pavises for the crossbowmen. 84 siege rule checks pass.

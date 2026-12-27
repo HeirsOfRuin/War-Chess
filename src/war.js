@@ -87,6 +87,11 @@ const DEFAULT_RULES = {
   lancerCharge: 4,      // the charge: 2 to this many squares in a straight line, capturing at the end
   maxPlies: 300,
   ladderHeld: 0, climbFresh: 0, // being measured (round 54): a ladder with an attacker's foot at its base can't be pushed off; a climber arrives unwounded
+  pavise: 0,            // 1 = the besieger's crossbowmen carry standing shields: outside the wall only a bolt hurts them (under test, for the Hussites)
+  siegeGun: 0,          // 1 = the attacker has a great gun on file g instead of a tower (under test, for the Hussites)
+  gunRange: 4,          // how far it shoots, straight ahead
+  gunHits: 3,           // shots on one length of wall that bring it down
+  gunShots: 6,          // powder for this many
   siegeTower: 0, // 1 = the attacker also has a siege tower, on file g
   gateBlows: 3, ladders: 4, ramHits: 3, stones: 8, // the siege: a first guess, being measured
 };
@@ -107,7 +112,8 @@ function newState(board, terrain, firstSide, rules) {
   if (rules.quiver > 0) for (let q = 0; q < SQ; q++) if (hasQuiver(typeOf(board[q]), rules)) a[q] = rules.quiver;
   for (let q = 0; q < SQ; q++) if (typeOf(board[q]) === T.LG) a[q] = 1; // one pilum each
   // The siege tower is a second machine of the ram's kind (piece numbers stop at 31), told from it by a 1 here. It starts off the gate's file.
-  if (rules.map === 'siege' && rules.siegeTower) for (let q = 0; q < SQ; q++) if (typeOf(board[q]) === T.RM && colOf(q) !== 4) a[q] = 1;
+  // The great gun is told the same way: 2 loaded, 3 being loaded.
+  if (rules.map === 'siege' && (rules.siegeTower || rules.siegeGun)) for (let q = 0; q < SQ; q++) if (typeOf(board[q]) === T.RM && colOf(q) !== 4) a[q] = rules.siegeGun ? 2 : 1;
   return {
     a,                              // arrows left (horse archers) or pilum left (legionaries), by square; moves with the piece
     w: new Int8Array(SQ),           // 1 where the piece is wounded (moves with the piece)
@@ -120,6 +126,7 @@ function newState(board, terrain, firstSide, rules) {
     start: [armyValue(board, 0), armyValue(board, 1)],
     quiet: 0,
     gate: rules.map === 'siege' ? rules.gateBlows : 0, ladders: rules.map === 'siege' ? rules.ladders : 0, stones: rules.map === 'siege' ? rules.stones : 0, // blows the gate still stands, ladders not yet raised, stones not yet dropped
+    powder: rules.map === 'siege' && rules.siegeGun ? rules.gunShots : 0, crack: null, // the great gun's shots left; [square, hits] of the wall it is working on
     res: rules.reserves || null, // men still to come, by side; never written to, only replaced
     winner: -1, reason: '',
   };
@@ -127,7 +134,7 @@ function newState(board, terrain, firstSide, rules) {
 
 function cloneState(s) {
   return { a: s.a.slice(), w: s.w ? s.w.slice() : new Int8Array(SQ), b: s.b.slice(), t: s.t.slice(), side: s.side, ply: s.ply, digs: s.digs.slice(), tumenCd: s.tumenCd.slice(),
-    bonus: s.bonus, bonusN: s.bonusN, any: s.any, tempo: s.tempo, gate: s.gate, ladders: s.ladders, stones: s.stones, res: s.res, came: null, start: s.start, struck: 0, wounded: 0, panic: null, quiet: s.quiet, winner: s.winner, reason: s.reason };
+    bonus: s.bonus, bonusN: s.bonusN, any: s.any, tempo: s.tempo, gate: s.gate, ladders: s.ladders, stones: s.stones, powder: s.powder, crack: s.crack, res: s.res, came: null, start: s.start, struck: 0, wounded: 0, panic: null, quiet: s.quiet, winner: s.winner, reason: s.reason };
 }
 
 // Reinforcements, at the start of a side's turn: down `waveAt` points or more, it is made up to its starting army, never past
@@ -220,6 +227,7 @@ function secondArcher(s, from, q, side, rules) {
   return false;
 }
 // The ram has a crew while one of its own foot stands beside it outside the wall; the tower needs two.
+const isGun = (s, q) => typeOf(s.b[q]) === T.RM && s.a[q] >= 2;
 const isTower = (s, q) => typeOf(s.b[q]) === T.RM && s.a[q] === 1;
 const crewed = (s, q) => DIR8.filter(([dr, dc]) => { const r = rowOf(q) + dr, c = colOf(q) + dc; return onBoard(r, c) && r >= 4 && isFoot(s.b[sq(r, c)]) && sideOf(s.b[sq(r, c)]) === sideOf(s.b[q]); }).length >= (isTower(s, q) ? 2 : 1);
 function insideValue(s) { const v = [0, 0]; for (let q = 0; q < 40; q++) if (s.b[q]) v[sideOf(s.b[q])] += VALUE[typeOf(s.b[q])]; return v; }
@@ -280,7 +288,7 @@ function covered(s, q, rules) {
   const side = 1 - sideOf(s.b[q]), a = volleyOn(s, -1, q, side, rules); return a >= 0 && volleyOn(s, a, q, side, rules) >= 0;
 }
 // Behind boards: a war wagon. Only a scorpion's bolt gets through.
-const boarded = (s, q, rules) => (!!rules.wagonBoards && typeOf(s.b[q]) === T.WW) || typeOf(s.b[q]) === T.RM; // or the ram's roof
+const boarded = (s, q, rules) => (!!rules.wagonBoards && typeOf(s.b[q]) === T.WW) || typeOf(s.b[q]) === T.RM || (!!rules.pavise && rules.map === 'siege' && s.b[q] === T.XB + SIDE && outside(q)); // or the ram's roof, or a pavise
 // Squares an archer at `from` can shoot: straight line, clear path, no woods or wall on the path or
 // target, not a man in a shield wall (unless `boltsPierce` and the shooter is a scorpion, or a `volley`). With `field`, every square the line reaches goes in `out`.
 function shotTargets(s, from, side, range, out, rules, field) {
@@ -474,7 +482,9 @@ function genMoves(s, rules) {
     } else if (ty === T.RM) { // the ram: with a man beside it, 1 forward or sideways, or a blow at the gate
       if (crewed(s, f)) {
         for (const [dr, dc] of isTower(s, f) ? [[fwd, 0]] : [[fwd, 0], [0, 1], [0, -1]]) { const rr = r + dr, cc = c + dc; if (!onBoard(rr, cc) || rr < 4) continue; const q = sq(rr, cc); if (!b[q] && s.t[q] !== TER.BRIDGE && passable(s.t[q], false)) add({ k: 'm', f, to: q }, false); }
-        if (isTower(s, f)) { if (r === 4 && onWall(s.t[sq(3, c)])) add({ k: 'w', act: 'land', f, to: sq(3, c) }, false); }
+        if (isGun(s, f)) { // the great gun: straight ahead at the wall, nobody in between; not the gate, nor a wall tower
+          if (s.a[f] === 2 && s.powder > 0) for (let k = 1; k <= rules.gunRange && r - k >= 3; k++) { const q = sq(r - k, c); if (r - k === 3) { if (s.t[q] === TER.RAMPART || s.t[q] === TER.LADDER) add({ k: 'w', act: 'fire', f, to: q }, false); } else if (b[q] || s.t[q] === TER.BRIDGE) break; }
+        } else if (isTower(s, f)) { if (r === 4 && onWall(s.t[sq(3, c)])) add({ k: 'w', act: 'land', f, to: sq(3, c) }, false); }
         else if (r === 4 && s.t[sq(3, c)] === TER.GATE) add({ k: 'w', act: 'blow', f, to: sq(3, c) }, false);
       }
     } else if (ty === T.BM || ty === T.LI || ty === T.GN || ty === T.VB || ty === T.AX || ty === T.GA || ty === T.FL) {
@@ -532,7 +542,10 @@ function play(s, m, rules) {
   else if (m.k === 'w') {
     if (m.act === 'raise') { n.t[m.to] = TER.LADDER; n.ladders--; } else if (m.act === 'push') n.t[m.to] = TER.RAMPART;
     else if (m.act === 'land') { n.t[m.f] = TER.BRIDGE; n.b[m.f] = 0; n.w[m.f] = 0; n.a[m.f] = 0; } // the tower stays where it stands; foot go up through it
-    else if (--n.gate <= 0) { n.t[m.to] = TER.NONE; n.b[m.f] = 0; n.w[m.f] = 0; } // the gate falls, and the ram has done its work: off the board, out of the gateway
+    else if (m.act === 'fire') { // another move has to come between two shots; the wall comes down at the last hit, and a man on it is hurt in the fall
+      const hits = (s.crack && s.crack[0] === m.to ? s.crack[1] : 0) + 1; n.powder--; n.a[m.f] = 3; n.crack = hits < rules.gunHits ? [m.to, hits] : null;
+      if (hits >= rules.gunHits) { n.t[m.to] = TER.NONE; if (n.b[m.to]) n.w[m.to] = 1; }
+    } else if (--n.gate <= 0) { n.t[m.to] = TER.NONE; n.b[m.f] = 0; n.w[m.f] = 0; } // the gate falls, and the ram has done its work: off the board, out of the gateway
   }
   else if (m.k === 'h') { captured = n.b[m.to]; n.b[m.to] = 0; n.a[m.to] = 0; n.w[m.to] = 0; }
   else if (m.k === 's') {
@@ -547,6 +560,7 @@ function play(s, m, rules) {
     if (hasQuiver(typeOf(n.b[m.to]), rules) && refillSquare(n, m.to, side, rules)) n.a[m.to] = rules.quiver;
     if (side === 1 && rules.map === 'siege') { if (n.t[m.to] === TER.LADDER && outside(m.f) && n.t[m.f] !== TER.BRIDGE) { if (!rules.climbFresh) n.w[m.to] = 1; } else if (n.t[m.to] === TER.GATE) { n.t[m.to] = TER.NONE; n.gate = 0; } } // up a ladder he arrives wounded; in the gateway he throws it open
   }
+  if (side === 1 && s.powder > 0 && m.act !== 'fire') for (let q = 40; q < SQ; q++) if (n.a[q] === 3 && typeOf(n.b[q]) === T.RM) n.a[q] = 2;
   n.quiet = captured || n.wounded || m.k === 'w' ? 0 : n.quiet + 1;
   if (captured && typeOf(captured) === T.C) { n.winner = side; n.reason = 'commander'; n.side = 1 - side; return n; }
   // Set bills: the mover is struck down where it ends, if that is beside the counter foot.
@@ -610,4 +624,4 @@ function play(s, m, rules) {
   return reinforceTurn(n, rules);
 }
 
-module.exports = { V02, V03, V04, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, reinforceTurn, waiting, newState, genMoves, play, refillSquare, hasQuiver, hillValue, doubleTurn, armyOf, SIDE, shielded, testudo, covered, rangeOf, fieldOfFire, chained, onWall, outside, insideValue, crewed, isTower, byWagon, boarded, formed, surrounded };
+module.exports = { V02, V03, V04, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, reinforceTurn, waiting, newState, genMoves, play, refillSquare, hasQuiver, hillValue, doubleTurn, armyOf, SIDE, shielded, testudo, covered, rangeOf, fieldOfFire, chained, onWall, outside, insideValue, crewed, isTower, isGun, byWagon, boarded, formed, surrounded };

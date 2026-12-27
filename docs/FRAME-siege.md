@@ -1,6 +1,15 @@
 # Frame: the siege (2026-12-26)
 
-Status: **steps 1 and 2 are in the rules and being measured; drawn, but off the page.** Differences from the text below, as built: no tiles yet; the
+Status (2026-12-27): **steps 1 and 2 are in the rules, drawn, and off the page.** What has changed since the frame was accepted, and wins over the text below:
+- **Reinforcements, not a larger army** (the author, 2026-12-27; SPEC). Both sides start with the standard army. The attacker, 10 points down, is made up to it again from
+  his men still to come. The amounts are being measured. The "40% more army" below is gone.
+- **Ladders are held:** one can't be pushed off while a man of the attacker's stands at its foot (KILLGATE round 55, passed).
+- **The siege tower** did not pass as everyone's engine (round 55). It is being tested as Rome's alone.
+- **The Hussites' own tools, under test:** a great gun that brings down a length of wall in 3 shots from up to 4 squares, with another move between shots and powder for 6;
+  and pavises, behind which their crossbowmen outside the wall can be hurt only by bolts. Karlštejn, 1422, was bombarded with cannon and throwing engines, not stormed
+  (Lützow, *The Hussite Wars*; the counts of guns differ from source to source).
+
+As first built: Differences from the text below, as built: no tiles yet; the
 Commander keeps off the wall; a man climbs with his own ordinary move, straight or slanting, from the three squares at a ladder's foot; an
 attacker may take a man standing in the gateway, and so gets in; an attacker who reaches the gate from inside opens it; the ram leaves the board when the gate falls,
 so it doesn't block the way; stones can't be dropped from the gateway.
@@ -78,7 +87,7 @@ wins it, unless the attacker's archers clear the wall or the defender rides out.
 ### Winning
 - **Attacker:** take the Commander, break the army, or have more army value inside (wall and rows 1-3) when time runs out.
 - **Defender:** still stand, with more inside, when relief comes. Clock: 160 plies, 80 turns each.
-- The attacker has 40% more army and moves twice every third turn, as on the hill. Both numbers came from measurement there,
+- *(Replaced by reinforcements, see the top.)* The attacker has 40% more army and moves twice every third turn, as on the hill. Both numbers came from measurement there,
   and both will have to be found again here.
 
 ## The armies

@@ -14,7 +14,7 @@ function playGame(seed, depth, rules) {
   deploy(b, 0, FORMATIONS[A0][Math.floor(rng() * FORMATIONS[A0].length)], rng() < 0.5);
   deploy(b, 1, FORMATIONS[A1][Math.floor(rng() * FORMATIONS[A1].length)], rng() < 0.5);
   checkArmy(b, 0, A0); checkArmy(b, 1, A1);
-  if (rules.map === 'siege') { placeRam(b, rules.siegeTower, rules.noRam); if (rules.garrison) garrison(b, A0, rules.garrison); }
+  if (rules.map === 'siege') { placeRam(b, rules.siegeTower || rules.siegeGun, rules.noRam); if (rules.garrison) garrison(b, A0, rules.garrison); }
   if (rules.map === 'hill' || rules.map === 'siege') {
     const extra = rules.attackBonus === 'sized' ? siegeBonus(A0, A1) : rules.attackBonus;
     if (rules.waves) rules = { ...rules, reserves: reserves(A0, A1, extra) }; else if (extra) reinforce(b, 1, A1, extra); // waves: the extra men come as he loses men
@@ -45,12 +45,12 @@ function playGame(seed, depth, rules) {
       else { stats.by[att] = (stats.by[att] || 0) + 1; stats.lost[vic] = (stats.lost[vic] || 0) + 1; }
     }
     if (rules.map === 'siege') {
-      const g = stats.siege = stats.siege || { raise: 0, push: 0, blow: 0, stone: 0, ladder: 0, gate: 0, out: 0, ram: 0, entered: 0, open: 0, land: 0, bridge: 0, tower: 0 };
+      const g = stats.siege = stats.siege || { raise: 0, push: 0, blow: 0, stone: 0, ladder: 0, gate: 0, out: 0, ram: 0, entered: 0, open: 0, land: 0, fire: 0, breach: 0, bridge: 0, tower: 0 };
       if (m.k === 'w') g[m.act]++; if (m.drop) g.stone++;
       const inn = (x) => { let n = 0; for (let q = 0; q < 40; q++) if (x.b[q] && R.sideOf(x.b[q]) === 1) n++; return n; };
       if (m.k === 'm' && before.side === 1 && R.outside(m.f) && !R.outside(m.to)) { g[before.t[m.f] === R.TER.BRIDGE ? 'bridge' : before.t[m.to] === R.TER.LADDER ? 'ladder' : 'gate']++; g.entered = 1; }
       if (m.k === 'm' && before.side === 0 && !R.outside(m.f) && R.outside(m.to)) g.out++;
-      if (before.gate > 0 && s.gate <= 0) g.open = 1;
+      if (before.gate > 0 && s.gate <= 0) g.open = 1; if (m.act === 'fire' && s.t[m.to] === R.TER.NONE) g.breach++;
       if (m.k !== 'w' && before.b[m.to] === R.T.RM + 32 && s.b[m.to] !== R.T.RM + 32) g[R.isTower(before, m.to) ? 'tower' : 'ram'] = 1; // lost before it did its work
     }
     if (s.came) { stats.waves = (stats.waves || 0) + 1; stats.came = (stats.came || 0) + s.came.length; if (!stats.firstWave) stats.firstWave = s.ply; }
