@@ -1688,4 +1688,7 @@ Depth 2, one side with the fix against the page's computer, then the page's comp
 - **It may cost a little strength:** 47.5% (±2.5) over all 1,512.
 - **By army**, against the same games without it (216 each, ±9): Hussites -9, Carthage -8, Vikings -5, Mongols -3, Rome -1, England +3, samurai +3. The Hussites are left out of it: their
   way is to wait in the fort. Carthage may be luck; watch it.
-- The version as written, with the Hussites left out, is still being checked on new games. **The playtest page does not have it until that is done.**
+- **The exact version, Hussites left out, on new games:** 45% (672 games, ±3.8) against the page's computer. With both sides pressing, 14% drawn in the open field (252), 24% on the
+  river (168) and 21% in the village (168).
+- **Off.** It halves the draws and is a few points weaker for it: whoever goes in first at level strength tends to lose by it. The playtest page never had it. Whether livelier and a
+  little weaker is worth having is the author's to say; `press: true` in `WITS` (`src/plans.js`) turns it on.
