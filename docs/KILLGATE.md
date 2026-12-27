@@ -1565,3 +1565,11 @@ Seeds 720000 on, 40 games a cell (±15), 240 a row (±6). The town's wins, %:
 
 The mean is even and the towns are not: 12 to 15% for Carthage, about 70% for England, Rome and the Vikings. Twice the men moves only the Mongols' town. What each town holds with is
 the next thing to change, not the besieger.
+
+### Playtest 21 (2026-12-26): the author's Vikings beat Rome in the village (depth 2)
+His own layout. Replayed 137 of 137 moves; won by taking the Commander, 20 left of 42 against 18.5. No notes.
+1. **Close all the way:** 41 v 41 at ply 15, 28 v 28 at 76, 25 v 21.5 at 99. The three Hirdmen took a scorpion and both cavalry, 11 points; one Champion took 6.
+2. **The ending was earned, not a hung Commander.** Ply 135 (Champion h6 to h8, two squares from the Commander) left Rome no move that saved him. Rome's last mistake was
+   ply 134: 7 of its 37 moves would have held. It takes four plies to see; depth 2 does not and depth 3 does. Left as it is: that is the difference between the levels.
+3. The same win was there two plies earlier (133, Champion to g7) and he played a bowman instead: the only move the bot marks down by more than 2 points.
+4. He asked what a ply was. The page now says turns, never plies.
