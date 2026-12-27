@@ -478,7 +478,7 @@ onmessage = (ev) => {
   // The same squares, marks and taps as the flat board, drawn by art3d/table.js. Its files load only when it is used.
   const B3 = document.getElementById('board3'), HAS3 = ['ENG', 'MON', 'JPN', 'VIK', 'ROM', 'CAR', 'HUS'];
   const FINISH = { painted: 'Painted', maple: 'Maple', marble: 'Marble' };
-  let look = 'solid', finish = 'painted', T3 = null, t3state = '', v3 = 'table', rings = 'blue', chase = 'on'; try { chase = localStorage.getItem('war-chess-chase') || 'on'; rings = localStorage.getItem('war-chess-rings') || 'blue'; look = localStorage.getItem('war-chess-board') || 'solid'; finish = localStorage.getItem('war-chess-finish') || 'painted'; } catch (e) {} if (!FINISH[finish]) finish = 'painted';
+  let look = 'solid', finish = 'painted', T3 = null, t3state = '', v3 = 'table', rings = 'army', chase = 'on'; try { chase = localStorage.getItem('war-chess-chase') || 'on'; rings = localStorage.getItem('war-chess-rings') || 'army'; look = localStorage.getItem('war-chess-board') || 'solid'; finish = localStorage.getItem('war-chess-finish') || 'painted'; } catch (e) {} if (!FINISH[finish]) finish = 'painted';
   const can3 = () => t3state !== 'failed' && AR().every((a) => HAS3.includes(a)), on3 = () => can3() && look === 'solid';
   async function load3() {
     if (t3state) return; t3state = 'loading';
@@ -493,7 +493,7 @@ onmessage = (ev) => {
     const b = (id, txt, on, label) => `<button id="${id}" ${on === null ? '' : `aria-pressed="${on}"`} ${label ? `aria-label="${label}"` : ''}>${txt}</button>`, set = (label, inner) => `<div class="group"><div class="label">${label}</div><div class="set" role="group" aria-label="${label}">${inner}</div></div>`;
     if (t3state === 'failed') return '<p>The 3D board couldn\'t start here, so this is the flat one.</p>';
     return '<div class="views">' + set('Board', b('b3', '3D', on3()) + b('b2', 'Flat', !on3())) + (on3() ? set('Zoom and turn', b('v-in', '+', null, 'Zoom in') + b('v-out', '&minus;', null, 'Zoom out') + b('v-left', '&#8634;', null, 'Turn the board left') + b('v-right', '&#8635;', null, 'Turn the board right'))
-      + set('Camera', b('v-table', 'Table', v3 === 'table') + b('v-low', 'Low', v3 === 'low') + b('v-plan', 'From above', v3 === 'plan')) + set('Pieces', Object.entries(FINISH).map(([k, n]) => b('f-' + k, n, finish === k)).join('')) + set('Rings, yours and theirs', b('r-blue', 'Blue and red', rings === 'blue') + b('r-brass', 'Brass and black', rings === 'brass')) + set('Camera when zoomed in', b('c-on', 'Follows moves', chase === 'on') + b('c-off', 'Stays put', chase === 'off'))
+      + set('Camera', b('v-table', 'Table', v3 === 'table') + b('v-low', 'Low', v3 === 'low') + b('v-plan', 'From above', v3 === 'plan')) + set('Pieces', Object.entries(FINISH).map(([k, n]) => b('f-' + k, n, finish === k)).join('')) + set('Rings, yours and theirs', b('r-army', 'Army colours', rings === 'army') + b('r-blue', 'Blue and red', rings === 'blue') + b('r-brass', 'Brass and black', rings === 'brass')) + set('Camera when zoomed in', b('c-on', 'Follows moves', chase === 'on') + b('c-off', 'Stays put', chase === 'off'))
       + '</div><p class="sub">Drag to move the board, pinch or scroll to zoom. Two fingers, or the right mouse button, turn it. "Table" puts it back.</p>' : '</div>');
   }
   function viewClick(b) {
@@ -524,7 +524,7 @@ onmessage = (ev) => {
     if (ui.mode === 'line') { const ends = new Set(); for (const m of tg) { ends.add(m.f); ends.add(m.f + m.n - 1); } ends.delete(ui.sel); for (const q of ends) marks.push([q, 'end']); }
     else for (const m of tg) { if (m.k === 'd') marks.push([m.to, 'dig']); else if (ui.mode === 'step') marks.push([m.st, 'step']); else if (m.k === 's') marks.push([m.to, 'shot']); else if (m.k === 'x') marks.push([m.to, 'end']); else marks.push([m.to, s.b[m.to] ? 'take' : 'move']); }
     const step = g.phase === 'ground' ? SETUP.terrainSteps(rl)[g.tstep] : null; if (step && step.side === g.player) for (let q = 0; q < 100; q++) if (SETUP.terrainOk(g.t, q, g.player, step.zone, g.kind)) marks.push([q, 'place']);
-    return { t: live ? drawn(s.t) : g.phase === 'muster' ? SETUP.mapTerrain(rl) : g.t, pieces, marks, lines, move, focus: live && ui.sel >= 0 && ui.mode !== 'line' ? { sel: ui.sel, near: new Set(ui.mode === 'step' || ui.mode === 'how' ? [ui.shotTo] : tg.filter((m) => s.b[m.to] && m.k !== 'd').map((m) => m.to)) } : null, flip: flip(), mine: g.phase === 'muster' ? -1 : g.player, veil: g.phase === 'array' };
+    return { map: g.map, t: live ? drawn(s.t) : g.phase === 'muster' ? SETUP.mapTerrain(rl) : g.t, pieces, marks, lines, move, focus: live && ui.sel >= 0 && ui.mode !== 'line' ? { sel: ui.sel, near: new Set(ui.mode === 'step' || ui.mode === 'how' ? [ui.shotTo] : tg.filter((m) => s.b[m.to] && m.k !== 'd').map((m) => m.to)) } : null, flip: flip(), mine: g.phase === 'muster' ? -1 : g.player, veil: g.phase === 'array' };
   }
   // A tap reports the figure under it and the ground under it. A figure you can act on wins, then
   // another of your own men, then ground you can move to: a wrong selection costs nothing, a wrong move does.

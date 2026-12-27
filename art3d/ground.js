@@ -32,11 +32,11 @@ export function makeGround(t) {
     const pit = inside(u, v, [TER.PIT]); if (pit) { const d = Math.hypot((u % 1) - .5, (v % 1) - .5) + wob * .4; h -= .36 * (1 - smooth(.27, .37, d)); h += .05 * smooth(.3, .38, d) * (1 - smooth(.4, .48, d)); }
     return h;
   }
-  const n = N * W, pos = [], col = [], idx = [], A = new THREE.Color('#a8a558'), B = new THREE.Color('#73823f'), C = new THREE.Color(), D = new THREE.Color();
+  const n = N * W, pos = [], col = [], idx = [], soil = [], bareGround = new Set([TER.RIVER, TER.FORD, TER.DITCH, TER.MUD, TER.ROCK, TER.PIT, TER.VILLAGE, TER.CART, TER.WALL]), A = new THREE.Color('#aca763'), B = new THREE.Color('#6f8044'), C = new THREE.Color(), D = new THREE.Color();
   for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) {
     const u = i / N, v = j / N, h = height(Math.min(u, 9.9999), Math.min(v, 9.9999)), c = Math.min(9, Math.floor(u)), r = Math.min(9, Math.floor(v)), k = at(r, c), edge = i % N === 0 || j % N === 0;
     const water = k === TER.RIVER, groove = edge && !water && k !== TER.DITCH;
-    pos.push(u - 5, h - (groove ? .014 : 0), 5 - v);
+    pos.push(u - 5, h - (groove ? .01 : 0), 5 - v);
     const nn = noise(u * 7, v * 7), patch = noise(u * 1.4 + 5, v * 1.4);
     C.copy((r + c) % 2 ? A : B).lerp(D.set('#b99f5c'), patch * .32).offsetHSL(0, 0, (nn - .5) * .07);
     if (k === TER.HILL) { C.lerp(D.set((r + c) % 2 ? '#c4ad60' : '#9c9449'), .65); const e = inside(u, v, [TER.HILL]); if (e < .16) C.lerp(D.set('#8a7450'), .75 - e); }
@@ -50,11 +50,12 @@ export function makeGround(t) {
     if (k === TER.WALL) C.lerp(D.set('#a4946c'), .4);
     if (k === TER.VILLAGE || k === TER.CART) C.lerp(D.set('#a08a5e'), .75 * smooth(0, .3, inside(u, v, [k]))); // trodden earth
     if (k >= TER.RAMPART) C.lerp(D.set('#8f8573'), .8);
-    if (groove) C.multiplyScalar(.52);
+    if (groove) C.multiplyScalar(.66);
+    soil.push(k >= TER.RAMPART ? 1 : bareGround.has(k) ? smooth(0, .16, inside(u, v, [k]) + (nn - .5) * .1) : 0);
     col.push(C.r, C.g, C.b);
   }
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = j * (n + 1) + i, b = a + 1, c = a + n + 1, d = c + 1; idx.push(a, b, d, a, d, c); }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('soil', new THREE.Float32BufferAttribute(soil, 1)); g.setIndex(idx); g.computeVertexNormals();
 
   const m = new Model(true), water = [];
   const rnd = (r, c, i) => hash(r * 13.7 + i * 3.1, c * 9.3 + i * 7.7);
@@ -86,7 +87,7 @@ export function makeGround(t) {
     if (k === TER.BRIDGE) m.at([x, 0, z], [0, 0, 0], 1, () => towerModel(m, '#b03022', true)); // a siege tower at the wall
     if (k === TER.FORD) for (let i = 0; i < 12; i++) { const [a, b] = put(i, .12 + (i % 4) * .1); stone(x + a, H(a, b) + .016, z + b, .04 + rnd(r, c, i) * .04, rnd(r, c, i + 6)); }
     if (k === TER.DITCH) for (let i = 0; i < 5; i++) stake(x - .4 + i * .2, H(-.4 + i * .2, -.42) - .04, z - .4, .7, 0, .2);
-    if (k === TER.NONE) for (let i = 0; i < 3; i++) if (rnd(r, c, i) > .3) { const a = (rnd(r, c, i + 2) - .5) * .86, b = (rnd(r, c, i + 4) - .5) * .86; if (Math.hypot(a, b) < .36) continue; for (let j = 0; j < 4; j++) m.cone([x + a + j * .014, H(a, b) + .03, z + b + (j % 2) * .014], .008, .075, j % 2 ? '#7d8a45' : '#a5a65b', [(j - 1.5) * .18, 0, (j - 1.5) * .2], false, 3); }
+    if (k === TER.NONE) for (let i = 0; i < 3; i++) if (rnd(r, c, i) > .3) { const a = (rnd(r, c, i + 2) - .5) * .86, b = (rnd(r, c, i + 4) - .5) * .86; if (Math.hypot(a, b) < .36) continue; for (let j = 0; j < 6; j++) { const e = j * 1.05, w = .3 + (j % 3) * .14; m.cone([x + a + Math.cos(e) * .022, H(a, b) + .045, z + b + Math.sin(e) * .022], .012, .1 + (j % 3) * .025, ['#5f7434', '#8b9548', '#74863d'][j % 3], [Math.sin(e) * w, 0, -Math.cos(e) * w], false, 3); } }
   }
   if (t.some((k) => k === TER.RIVER)) for (let r = 0; r < W; r++) for (let c = 0; c < W; c++) if ([TER.RIVER, TER.FORD].includes(at(r, c))) water.push([X(c), Z(r), .5, -.085]);
   return { geometry: g, props: m, water, height: (r, c) => ({ [TER.VILLAGE]: .024, [TER.HILL]: .3, [TER.FORD]: -.07, [TER.MARSH]: -.02, [TER.DITCH]: -.225, [TER.MUD]: -.035, [TER.PIT]: .05, [TER.RAMPART]: WALK + .006, [TER.LADDER]: WALK + .006, [TER.TOWER]: TOWER_WALK + .006, [TER.BRIDGE]: WALK + .006, [TER.GATE]: .022, [TER.GATE1]: .022, [TER.GATE2]: .022, [TER.BREACH]: .022 }[at(r, c)] ?? .006), };

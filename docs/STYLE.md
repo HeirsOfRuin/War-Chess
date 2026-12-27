@@ -30,7 +30,7 @@ rules and records on ivory cards.
 ## Built (2026-12-26)
 - **Battle screen.** Walnut rails with a brass line, army badges in the top bar, one brass button, ivory drawers, a walnut tabletop. The status is one
   line at every width: a second line made the bar grow and the board jump, and it only showed with the real lettering loaded.
-- **Rings.** Blue and red still the default; brass and black under View, waiting on the author's eye.
+- **Rings.** Replaced on 2026-12-27, below. Blue and red, and brass and black, stay under View.
 - **Moves.** A painted man rocks as he walks, a horse canters, the striker leans in, the loser topples; a wound shows when the arrow lands. Maple and marble
   pieces are lifted and set down whole, as a hand would. About 0.7 s for a step, 1.3 to 2 s for a capture. The enemy waits until it is over, and so does the
   result. Taking a move back plays nothing. With the phone's "reduce motion" on, pieces don't animate. The figures are single models: arms and legs don't
@@ -38,3 +38,15 @@ rules and records on ivory cards.
 - **Setup.** The two armies picked stand on the real board, on the battlefield picked, above the choices on a phone and beside them on a wide screen. Quick battle
   is the brass button and stays in reach; the rules are an ivory card. The light theme is gone: one look, day and night.
 - **Victory.** The winner's badge, one line on how it ended, then the next battle. Playtest notes fold away under it.
+
+## The setting (2026-12-27)
+The author: "Anything else we can do to improve the art and polish of the design?" then "Yes, start on the ground, lighting, ring colours and phone camera".
+All of it is `art3d/scene.js`; its pictures are drawn by the machine from fixed numbers, nothing is downloaded.
+- **Ground.** Blades of grass, combed two ways on neighbouring squares, worn earth and grit, softer grooves, ripples on water. `soil` on each point of the land says
+  grass or earth.
+- **Table.** Long-grained planks and a campaign map under the board, no real place and no names, kept dark so the board stays the brightest thing. Lamplight falls away to the corners.
+- **Light.** One for each battlefield (`LIGHT`): midday on the open field, late sun and long shadows on the hill, a cool morning at the ford, haze and thin smoke in the village.
+- **Rings.** Each army's own colour (`LIVERY`); an ivory edge is yours, a black edge is theirs. A wounded man's ring is red dashes on ivory for every army: a plain red one
+  could not be seen on England's red base.
+- **Phone.** The width runs out before the height, so the picture is drawn 1.25 times as tall (`k` in the camera): ranks stand about 25% further apart and men are taller; a square is no wider.
+- **Cost.** Drawing one frame takes 16 to 24% longer on a machine with no graphics card. Not measured on a phone. The board is only redrawn when something moves.

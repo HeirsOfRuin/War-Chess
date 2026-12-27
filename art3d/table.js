@@ -4,24 +4,20 @@ import { makeRig, pose, stand } from './rig.js';
 import { THREE } from './kit.js';
 import { buildTroop, TROOPS } from './troops.js';
 import { makeGround, makeFrame, X, Z } from './ground.js';
+import { landMaterial, waterMap, tableTop, smoke, LIGHT, LIVERY, EDGE } from './scene.js';
 import { BLOCKS, carved, carveAttribute, unpackBlock } from './carve.js';
 export const ARMIES = Object.keys(TROOPS); // the armies that have figures
 const ENAMEL = { ENG: '#962a1f', MON: '#24508c', JPN: '#2a231e', VIK: '#2f4d3c', ROM: '#5a2a55', CAR: '#1b6763', HUS: '#a06a18' }, BG = '#24150c', BASE = .1, MAX = 72, ease = (t) => t * t * (3 - 2 * t);
 const MOUNTED = /^(EQ|NU|HK|KS|HA|HL|JM|HH|EL)/;
 const row = (q) => Math.floor(q / 10), col = (q) => q % 10;
-const VIEWS = { table: { x: 0, z: .3, y: 0, a: 0, t: .82, d: .92 }, low: { x: 0, z: .4, y: .2, a: .5, t: 1.27, d: .62 }, plan: { x: 0, z: 0, y: 0, a: 0, t: .001, d: 1 }, hero: { x: -.4, z: 1.7, y: .4, a: .5, t: 1.14, d: .36 }, foe: { x: 0, z: -2.6, y: .4, a: -.45, t: 1.1, d: .4 }, field: { x: 0, z: .1, y: 0, a: .42, t: .8, d: .74 } }; // hero, foe and field are the setup screen's: your army, the enemy's, the ground
+const VIEWS = { table: { x: 0, z: .3, y: 0, a: 0, t: .82, d: .92, k: 1 }, low: { x: 0, z: .4, y: .2, a: .5, t: 1.27, d: .62 }, plan: { x: 0, z: 0, y: 0, a: 0, t: .001, d: 1 }, hero: { x: -.4, z: 1.7, y: .4, a: .5, t: 1.14, d: .36 }, foe: { x: 0, z: -2.6, y: .4, a: -.45, t: 1.1, d: .4 }, field: { x: 0, z: .1, y: 0, a: .42, t: .8, d: .74 } }; // hero, foe and field are the setup screen's: your army, the enemy's, the ground
 
 const DIM = new THREE.Color(.3, .3, .34), LIT = new THREE.Color(1, 1, 1); // while a man is picked up, those not concerned go dark
 
-// The table the board lies on: walnut planks, drawn once from fixed numbers so it never changes between visits.
-function planks() {
-  const N = 1024, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d'); x.fillStyle = '#4a2c18'; x.fillRect(0, 0, N, N);
-  for (let i = 0; i < 16; i++) { const y = i * 64; x.fillStyle = `rgba(${i % 2 ? '255,190,120,.05' : '0,0,0,.1'})`; x.fillRect(0, y, N, 64); x.fillStyle = 'rgba(12,6,2,.75)'; x.fillRect(0, y, N, 2);
-    for (let k = 0; k < 30; k++) { x.strokeStyle = `rgba(20,10,4,${.05 + (k * 7 % 9) / 70})`; x.lineWidth = .5 + (k % 3) / 2; const g = y + 4 + (k * 37 + i * 11) % 57; x.beginPath(); for (let a = 0; a <= 32; a++) x.lineTo(a * 32, g + Math.sin(a * Math.PI / 8 + k + i) * 1.5); x.stroke(); } }
-  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(5, 5); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
-}
-// Whose man is it: [yours, theirs, the man picked up]. The author is trying brass and black against blue and red.
+// Whose man is it, when the rings are not the armies' own colours: [yours, theirs, the man picked up].
 const RINGS = { blue: ['#2f86f0', '#d3321f', '#ffd45e'], brass: ['#ffcf52', '#120d0a', '#ffffff'] };
+
+const dashes = (g) => { g.setIndex([...g.index.array].filter((_, i) => (Math.floor(i / 24) & 1) === 0)); return g; }; // every other eighth of a ring
 
 export class Table {
   // o: badges { 'ROMLG': svg }, defs (the svg gradients they use), embed (inside a page that scrolls), full (that page doesn't scroll: the board has every finger and the wheel)
@@ -31,14 +27,14 @@ export class Table {
     r.setPixelRatio(Math.min(2, devicePixelRatio)); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = .98;
     const sc = this.scene = new THREE.Scene(); sc.background = new THREE.Color(BG); sc.fog = new THREE.Fog(BG, 60, 140); this.cam = new THREE.PerspectiveCamera(32, 1, .1, 160);
     // Light: a low warm sun from the left, sky and table bounce, and a small painted room for the metal to reflect.
-    sc.add(new THREE.HemisphereLight('#fff3dc', '#8a7350', .95)); const sun = this.sun = new THREE.DirectionalLight('#ffe2b0', 3.1); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-    Object.assign(sun.shadow.camera, { left: -7.6, right: 7.6, top: 7.6, bottom: -7.6, near: 2, far: 26 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .018; sun.position.set(-7, 11, 5); sc.add(sun);
+    sc.add(this.sky = new THREE.HemisphereLight('#fff3dc', '#8a7350', .95)); const sun = this.sun = new THREE.DirectionalLight('#ffe2b0', 3.1); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 7.6, bottom: -7.6, near: 2, far: 28 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .018; sun.position.set(-7, 11, 5); sc.add(sun);
     { const room = new THREE.Scene(), wall = (c, p, s) => { const m = new THREE.Mesh(new THREE.BoxGeometry(...s), new THREE.MeshBasicMaterial({ color: c })); m.position.set(...p); room.add(m); };
       room.background = new THREE.Color('#a58d66'); wall('#fff4d8', [0, 9, 0], [9, .1, 9]); wall('#fffaf0', [-9, 3, 3], [.1, 6, 7]); wall('#4a3320', [0, -5, 0], [20, .1, 20]); wall('#6d86a0', [9, 3, -2], [.1, 5, 8]);
       sc.environment = new THREE.PMREMGenerator(r).fromScene(room, .04).texture; sc.environmentIntensity = .95; }
     const std = (p) => new THREE.MeshStandardMaterial(p), glow = (color, opacity) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false });
-    this.mat = { paint: std({ vertexColors: true, roughness: .74, side: THREE.DoubleSide }), metal: std({ vertexColors: true, roughness: .34, metalness: .55, side: THREE.DoubleSide }), land: std({ vertexColors: true, roughness: .95 }),
-      water: std({ color: '#4f8793', roughness: .12, metalness: .1, transparent: true, opacity: .8 }), bog: std({ color: '#4d5a3c', roughness: .15, transparent: true, opacity: .78 }),
+    this.mat = { paint: std({ vertexColors: true, roughness: .74, side: THREE.DoubleSide }), metal: std({ vertexColors: true, roughness: .34, metalness: .55, side: THREE.DoubleSide }), land: landMaterial(),
+      water: std({ color: '#5f97a3', map: waterMap(), roughness: .12, metalness: .1, transparent: true, opacity: .84 }), bog: std({ color: '#4d5a3c', roughness: .15, transparent: true, opacity: .78 }),
       gold: std({ color: '#dba93c', roughness: .3, metalness: .9 }), hurt: std({ color: '#c2281c', roughness: .4, emissive: '#7a120a', emissiveIntensity: .5 }), full: std({ color: '#e0402c', roughness: .4 }), empty: std({ color: '#d9cba8', roughness: .8 }) };
     const flat = (g) => g.rotateX(-Math.PI / 2), frame = new THREE.Shape([[-.44, -.44], [.44, -.44], [.44, .44], [-.44, .44]].map((p) => new THREE.Vector2(...p))); frame.holes.push(new THREE.Path([[-.36, -.36], [-.36, .36], [.36, .36], [.36, -.36]].map((p) => new THREE.Vector2(...p))));
     const disc = flat(new THREE.CircleGeometry(.16, 28)), dot = flat(new THREE.CircleGeometry(.09, 20)), big = flat(new THREE.CircleGeometry(.49, 40)), ring = flat(new THREE.RingGeometry(.415, .485, 44)), square = flat(new THREE.PlaneGeometry(.96, .96)), sqr = flat(new THREE.ShapeGeometry(frame));
@@ -47,7 +43,7 @@ export class Table {
     this.lineMat = { shot: glow('#d0301f', .8), last: glow('#c2482b', .5), panic: glow('#ffd45e', .55) };
     const T = THREE; this.geo = { base: new T.CylinderGeometry(.385, .41, BASE * .8, 36), rim: new T.TorusGeometry(.392, .02, 8, 44).rotateX(Math.PI / 2), low: new T.TorusGeometry(.412, .014, 6, 44).rotateX(Math.PI / 2), top: flat(new T.CircleGeometry(.374, 36)), pip: new T.SphereGeometry(.036, 12, 8), bolt: new T.CylinderGeometry(.02, .02, .34, 8).rotateX(Math.PI / 2) };
     this.style = 'painted'; this.rail = this.parts(makeFrame()).map(([k, g]) => { const m = new THREE.Mesh(g, this.mat[k]); m.userData.k = k; m.receiveShadow = true; sc.add(m); return m; });
-    { const cloth = new THREE.Mesh(new THREE.CircleGeometry(46, 48), std({ map: planks(), roughness: .9 })); cloth.rotation.x = -Math.PI / 2; cloth.position.y = -.56; cloth.receiveShadow = true; sc.add(cloth); }
+    { sc.add(tableTop()); }
     this.field = new THREE.Group(); this.figures = new THREE.Group(); this.tokens = new THREE.Group(); this.marks = new THREE.Group(); sc.add(this.field, this.figures, this.tokens, this.marks);
     this.veil = new THREE.Mesh(new THREE.BoxGeometry(10, .5, 3), glow('#2a160e', .42)); this.veil.visible = false; sc.add(this.veil);
     this.bolt = new THREE.Mesh(this.geo.bolt, this.mat.paint.clone()); this.bolt.material.vertexColors = false; this.bolt.material.color.set('#f3ead6'); this.bolt.visible = false; sc.add(this.bolt);
@@ -80,7 +76,7 @@ export class Table {
   setStyle(st) { this.style = st; const B = BLOCKS[st];
     for (const m of this.rail) m.material = this.surface(m.userData.k === 'metal' ? 'railmetal' : 'rail'); for (const o of this.field.children) if (o.userData.k) o.material = this.surface(o.userData.k);
     for (const [k, painted, cut] of [['move', '#fff6d2', '#1f6f49'], ['sel', '#ffd45e', '#e07c00']]) this.marksKit[k][1].color.set(B ? cut : painted); // cream dots vanish on pale wood and stone
-    this.mat.water.color.set(B ? (B.wood ? '#5f8d92' : '#86a9b4') : '#4f8793'); this.mat.water.opacity = B ? .72 : .8; this.place(); this.dirty = true; }
+    this.mat.water.color.set(B ? (B.wood ? '#73a4aa' : '#9cc0cc') : '#5f97a3'); this.mat.water.opacity = B ? .72 : .84; this.place(); this.dirty = true; }
   label(txt, x, z, k) { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.fillStyle = '#e9cf82'; g.font = '700 46px "Alegreya SC", Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 32, 34);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; const o = new THREE.Mesh(new THREE.PlaneGeometry(.34, .34), new THREE.MeshBasicMaterial({ map: t, transparent: true })); o.rotation.set(-Math.PI / 2, 0, k < 0 ? Math.PI : 0); o.position.set(x, .068, z); this.rails[k < 0 ? 1 : 0].add(o); }
   // The badge printed on a base: what the plan view shows.
@@ -88,15 +84,18 @@ export class Table {
     im.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 256; c.getContext('2d').drawImage(im, 0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (B) { this.badge[id] = carved(this.style, B.sides[side], { map: t, coat: .92 }); this.place(); } else { mat.map = t; mat.color.set('#fff'); mat.needsUpdate = true; } this.dirty = true; };
     im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="2 2 96 96" width="256" height="256">${this.o.defs}${svg}</svg>`); return mat; }
   ground(t) {
-    const key = Array.from(t).join(''); if (key === this.t) return; this.t = key; for (const o of [...this.field.children]) { o.geometry.dispose(); this.field.remove(o); }
+    const key = Array.from(t).join(''); if (key === this.t) return; this.t = key; for (const o of [...this.field.children]) { o.geometry?.dispose(); this.field.remove(o); }
     const G = makeGround(t); this.H = (q) => G.height(row(q), col(q)); const add = (g, m, k) => { const o = new THREE.Mesh(g, k ? this.surface(k) : m); o.userData.k = k; o.receiveShadow = true; this.field.add(o); return o; };
     add(carveAttribute(G.geometry), null, 'land').castShadow = true; for (const [k, g] of this.parts(G.props)) add(g, null, k === 'metal' ? 'propmetal' : 'prop').castShadow = true;
     for (const [x, z, h, y, marsh] of G.water) add((marsh ? new THREE.CircleGeometry(h, 11) : new THREE.PlaneGeometry(h * 2, h * 2)).rotateX(-Math.PI / 2), marsh ? this.mat.bog : this.mat.water).position.set(x, y, z);
+    for (let q = 0; q < 100; q++) if (t[q] === 11) { const o = smoke(X(col(q)) + .12, .62, Z(row(q)), q); o.userData.smoke = true; this.field.add(o); }
   }
+  // The light of the battlefield being fought on.
+  light(map) { const L = LIGHT[map] || LIGHT.open, f = this.flip ? -1 : 1, [c, n, [x, y, z]] = L.sun; this.sun.color.set(c); this.sun.intensity = n; this.sun.position.set(x * f, y, z * f); this.sky.color.set(L.sky[0]); this.sky.groundColor.set(L.sky[1]); this.sky.intensity = L.sky[2]; }
   // s: t (terrain), pieces [{ q, side, army, key, w (wounded), ammo, max }], flip (seen from side 1), marks [[q, kind]], lines [[from, to, kind]],
   // veil (the far three rows hidden), move { id, slides [[from, to]], shot [from, to], late [[from, to]] } played once
   update(s) {
-    this.ground(s.t); if (!!s.flip !== this.flip) { this.flip = !!s.flip; this.rails.forEach((g, i) => { g.visible = this.flip === !!i; }); this.sun.position.set(this.flip ? 7 : -7, 11, this.flip ? -5 : 5); this.view(this.v, true); }
+    this.ground(s.t); if (!!s.flip !== this.flip) { this.flip = !!s.flip; this.rails.forEach((g, i) => { g.visible = this.flip === !!i; }); this.view(this.v, true); } this.light(s.map);
     const before = this.pieces; this.pieces = s.pieces; this.veil.visible = !!s.veil; this.veil.position.set(0, .3, this.flip ? 3.5 : -3.5);
     if (s.move && s.move.id !== this.moveId) { const was = this.moveId, n = (id) => +String(id).split(':')[1], next = was === -1 || (was !== null && n(s.move.id) === n(was) + 1); this.moveId = s.move.id; this.anim = null; this.settle(); if (next) this.start(s.move, before); } else if (!s.move) { this.moveId = -1; this.anim = null; } // only the next move is played: taking one back or reloading shows the board as it stands
     this.focus = s.focus || null; this.mine = s.mine === undefined ? -1 : s.mine; this.place(); this.mark(s.marks || [], s.lines || []); this.tagAll(this.focus ? s.marks : []); this.dirty = true;
@@ -202,21 +201,25 @@ export class Table {
     for (const ar of ARMIES) { const list = L.filter((p) => p.army === ar && disc(p)); this.put('base' + ar, this.geo.base, this.surface('base', list[0]?.side, ar), list, null, BASE * .45, this.tokens); }
     // Two armies can have bases of nearly one colour (Carthage's teal, the Vikings' green), so a flat band says whose man it is.
     if (this.mine < 0) for (const k of ['own', 'foe']) if (this.inst['team' + k]) this.inst['team' + k].visible = false; // no side is yours on the setup screen: the last battle's rings must go
-    if (this.mine >= 0) { this.team ||= { geo: new THREE.RingGeometry(.4, .5, 40).rotateX(-Math.PI / 2), own: new THREE.MeshBasicMaterial({ toneMapped: false }), foe: new THREE.MeshBasicMaterial({ toneMapped: false }) }; const [own, foe, sel] = RINGS[this.rings] || RINGS.blue; this.team.own.color.set(own); this.team.foe.color.set(foe); this.marksKit.sel[1].color.set(sel);
-      for (const k of ['own', 'foe']) this.put('team' + k, this.team.geo, this.team[k], L.filter((p) => (p.side === this.mine) === (k === 'own')), null, .028, this.tokens, false); }
+    if (this.mine < 0) for (const k in this.inst) if (/^(ring|wound)/.test(k)) this.inst[k].visible = false;
+    if (this.mine >= 0) { const T = this.team ||= { band: new THREE.RingGeometry(.4, .478, 40).rotateX(-Math.PI / 2), edge: new THREE.RingGeometry(.474, .508, 40).rotateX(-Math.PI / 2), geo: new THREE.RingGeometry(.4, .5, 40).rotateX(-Math.PI / 2), mats: {}, cut: dashes(new THREE.RingGeometry(.4, .478, 64).rotateX(-Math.PI / 2)) }, flat = (c) => T.mats[c] ||= new THREE.MeshBasicMaterial({ color: c, toneMapped: false }), two = RINGS[this.rings]; this.marksKit.sel[1].color.set(two ? two[2] : '#ffd45e');
+      for (const ar of ARMIES) this.put('ring' + ar, T.band, flat(LIVERY[ar]), two ? [] : L.filter((p) => p.army === ar && !p.w), null, .028, this.tokens, false);
+      const hurt = two ? [] : L.filter((p) => p.w); this.put('woundpale', T.band, flat('#fff6df'), hurt, null, .028, this.tokens, false); this.put('woundred', T.cut, flat('#d3160a'), hurt, null, .031, this.tokens, false); // a wound looks the same on every army: red dashes on ivory
+      ['own', 'foe'].forEach((k, i) => { this.put('team' + k, T.edge, flat(two ? two[i] : EDGE[i]), L.filter((p) => (p.side === this.mine) === !i), null, .029, this.tokens, false); this.inst['team' + k].geometry = two ? T.geo : T.edge; }); }
     for (const sd of [0, 1]) for (const n of ['gold', 'hurt']) { const l = L.filter((p) => p.side === sd && !!p.w === (n === 'hurt') && (disc(p) || n === 'hurt')); this.put('rim' + n + sd, this.geo.rim, this.surface(n, sd), l.filter(disc), null, BASE * .84, this.tokens); this.put('low' + n + sd, this.geo.low, this.surface(n, sd), l, null, .018, this.tokens); }
     const pips = { full: [], empty: [] }, s = this.flip ? -1 : 1; for (const p of L) for (let i = 0; i < (p.max || 0); i++) { const an = (i - (p.max - 1) / 2) * .24; const R = disc(p) ? .36 : .41; pips[i < p.ammo ? 'full' : 'empty'].push(Object.assign({}, p, { ox: Math.sin(an) * R * s, oz: Math.cos(an) * R * s, y: p.y + (disc(p) ? 0 : -.035) })); }
     for (const k of ['full', 'empty']) this.put('pip' + k, this.geo.pip, this.surface(k), pips[k], null, BASE + .015, this.tokens, false);
     this.figures.visible = this.v !== 'plan';
   }
   // ---------- the camera: a point on the table, an angle, a tilt and a distance ----------
-  view(v, jump) { this.v = v; this.moved = false; Object.assign(this.c1, VIEWS[v]); if (v === 'table' && this.o.embed) Object.assign(this.c1, this.fitTable()); else if (v === 'table' && this.cam.aspect < .8) Object.assign(this.c1, { t: .5, z: .5 }); else if (v === 'table' && this.cam.aspect < 1.2) Object.assign(this.c1, { t: .7, z: .25, d: .97 }); if (this.flip) { this.c1.a += Math.PI; this.c1.z *= -1; } if (jump) Object.assign(this.c0, this.c1); this.figures.visible = v !== 'plan'; if (this.pieces.length) this.place(); this.dirty = true; if (this.onView) this.onView(v); }
-  // the page's board: the nearest the camera can stand with the whole table, and the men at the back, in the picture
-  fitTable() { const A = this.cam.aspect, t = this.big ? .55 : A < 1.2 && this.el.clientWidth < 520 ? .62 : .74, K = Math.tan(this.cam.fov * Math.PI / 360), s = Math.sin(t), c = Math.cos(t), e = this.big ? 5.25 : 5.6, pts = [[e, -.4, 5.6], [e, 0, -5.6], [4.6, .95, -4.5]]; // a phone gives the frame's edge to the squares
-    const at = (D, z0) => { let w = 0, lo = 9, hi = -9; for (const [x, y, z] of pts) { const dz = z - z0, d = D - y * c - dz * s, v = (y * s - dz * c) / d / K; w = Math.max(w, x / d / K / A); lo = Math.min(lo, v); hi = Math.max(hi, v); } return [w, lo, hi]; };
-    let D = 40, z = 0; for (let i = 0; i < 60; i++) { const [w, lo, hi] = at(D, z); z -= (hi + lo) / 2 * D * K / c * .6; D *= 1 + (Math.max(w, (hi - lo) / 2) - .94) * .5; } return { t, z, d: D / this.unit() }; }
+  view(v, jump) { this.v = v; this.moved = false; Object.assign(this.c1, { k: 1 }, VIEWS[v]); if (v === 'table' && this.o.embed) Object.assign(this.c1, this.fitTable()); else if (v === 'table' && this.cam.aspect < .8) Object.assign(this.c1, { t: .5, z: .5 }); else if (v === 'table' && this.cam.aspect < 1.2) Object.assign(this.c1, { t: .7, z: .25, d: .97 }); if (this.flip) { this.c1.a += Math.PI; this.c1.z *= -1; } if (jump) Object.assign(this.c0, this.c1); this.figures.visible = v !== 'plan'; if (this.pieces.length) this.place(); this.dirty = true; if (this.onView) this.onView(v); }
+  // The page's board: the nearest the camera can stand with the whole table, and the men at the back, in the picture. On an upright phone the
+  // width is what runs out, so the picture is drawn taller than it is (k), as an old campaign print is: the ranks stand further apart and the men taller.
+  fitTable() { const A = this.cam.aspect, t = this.big ? .58 : A < 1.2 && this.el.clientWidth < 520 ? .62 : .74, k = this.big ? Math.min(1.25, Math.max(1, .92 / A)) : 1, K = Math.tan(this.cam.fov * Math.PI / 360), s = Math.sin(t), c = Math.cos(t), e = this.big ? 5.4 : 5.6, full = this.big ? .985 : .94, pts = [[e, -.4, 5.6], [e, 0, -5.6], [4.6, this.big ? 1.45 : .95, -4.5]]; // a phone gives the frame's edge to the squares
+    const at = (D, z0) => { let w = 0, lo = 9, hi = -9; for (const [x, y, z] of pts) { const dz = z - z0, d = D - y * c - dz * s, v = (y * s - dz * c) / d / K * k; w = Math.max(w, x / d / K / A); lo = Math.min(lo, v); hi = Math.max(hi, v); } return [w, lo, hi]; };
+    let D = 40, z = 0; for (let i = 0; i < 60; i++) { const [w, lo, hi] = at(D, z); z -= (hi + lo) / 2 * D * K / k / c * .6; D *= 1 + (Math.max(w, (hi - lo) / 2) - full) * .5; } return { t, z, k, d: D / this.unit() }; }
   unit() { const k = Math.tan(this.cam.fov * Math.PI / 360), a = this.cam.aspect; return Math.max(6.1 / (k * a), 6.6 / k) * (a < 1.2 ? 1.08 : .96); }
-  look(q, side) { if (this.v === 'plan') this.view('table'); Object.assign(this.c1, { x: X(col(q)), z: Z(row(q)), y: this.H(q) + .46, a: side ? .35 : Math.PI - .95, t: 1.1, d: this.cam.aspect < 1 ? .13 : .2 }); this.dirty = true; }
+  look(q, side) { if (this.v === 'plan') this.view('table'); Object.assign(this.c1, { x: X(col(q)), z: Z(row(q)), y: this.H(q) + .46, a: side ? .35 : Math.PI - .95, t: 1.1, k: 1, d: this.cam.aspect < 1 ? .13 : .2 }); this.dirty = true; }
   zoom(f) { this.c1.d = Math.min(1.25, Math.max(.13, this.c1.d * f)); this.moved = true; this.grip(); this.dirty = true; }
   turn(a) { this.c1.a += a; this.moved = true; this.dirty = true; }
   // On a phone the page has to scroll when the whole board is in view; once zoomed in, a finger moves the board instead.
@@ -225,13 +228,13 @@ export class Table {
   table(cx, cy) { const b = this.el.getBoundingClientRect(), ray = new THREE.Raycaster(); this.cam.updateMatrixWorld(); ray.setFromCamera(new THREE.Vector2((cx - b.left) / b.width * 2 - 1, 1 - (cy - b.top) / b.height * 2), this.cam); const { origin: o, direction: d } = ray.ray; if (d.y > -.06) return null; const k = -o.y / d.y; return [o.x + d.x * k, o.z + d.z * k]; }
   // slide the board so the spot under the finger stays under it
   pan(x0, y0, x1, y1) { const A = this.table(x0, y0), B = this.table(x1, y1); if (!A || !B) return; const lim = (v) => Math.min(5.2, Math.max(-5.2, v)), cap = (v) => Math.min(1.5, Math.max(-1.5, v)); this.c1.x = lim(this.c1.x + cap(A[0] - B[0])); this.c1.z = lim(this.c1.z + cap(A[1] - B[1])); Object.assign(this.c0, { x: this.c1.x, z: this.c1.z }); this.moved = this.dirty = true; this.stand(); }
-  stand() { const c = this.c0, D = this.unit() * c.d, s = Math.sin(c.t); this.cam.position.set(c.x + D * s * Math.sin(c.a), c.y + D * Math.cos(c.t), c.z + D * s * Math.cos(c.a)); this.cam.lookAt(c.x, c.y, c.z); return D; }
-  fit() { const w = this.el.clientWidth, h = this.el.clientHeight; if (!w || !h) return; this.gl.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); this.dirty = true; const big = !!this.o.full && this.cam.aspect < .85; if (big !== !!this.big) { this.big = big; this.cam.fov = big ? 15 : 32; this.cam.updateProjectionMatrix(); /* seen from further off, the far ranks are nearly as large as the near ones */ if (this.pieces.length) this.place(); } if (this.o.embed && this.v === 'table' && !this.moved) this.view('table', true); this.grip(); if (this.up) this.frame(); /* resizing empties the canvas: draw now, or it blinks */ }
+  stand() { const c = this.c0, D = this.unit() * c.d, s = Math.sin(c.t); this.cam.position.set(c.x + D * s * Math.sin(c.a), c.y + D * Math.cos(c.t), c.z + D * s * Math.cos(c.a)); this.cam.lookAt(c.x, c.y, c.z); if (c.k !== this.tall) { this.tall = c.k; this.cam.updateProjectionMatrix(); this.cam.projectionMatrix.elements[5] *= c.k; this.cam.projectionMatrixInverse.copy(this.cam.projectionMatrix).invert(); } return D; }
+  fit() { const w = this.el.clientWidth, h = this.el.clientHeight; if (!w || !h) return; this.gl.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); this.tall = 0; this.dirty = true; const big = !!this.o.full && this.cam.aspect < .85; if (big !== !!this.big) { this.big = big; this.cam.fov = big ? 15 : 32; this.cam.updateProjectionMatrix(); /* seen from further off, the far ranks are nearly as large as the near ones */ if (this.pieces.length) this.place(); } if (this.o.embed && this.v === 'table' && !this.moved) this.view('table', true); this.grip(); if (this.up) this.frame(); /* resizing empties the canvas: draw now, or it blinks */ }
   frame() {
     if (!this.el.clientWidth) return; let mv = false; const tick = performance.now(), pull = 1 - Math.exp(-7 * Math.min(.05, (tick - (this.tick || 0)) / 1000)); this.tick = tick; if (this.anim) { this.place(); this.dirty = true; }
     for (const k in this.c0) { const d = this.c1[k] - this.c0[k]; if (Math.abs(d) > .0004) { this.c0[k] += this.still ? d : d * pull; mv = true; } }
-    if (!mv && !this.dirty) return; this.dirty = false; const D = this.stand();
-    if (this.tags) { this.tags.visible = this.v !== 'plan'; const px = 2 * D * Math.tan(this.cam.fov * Math.PI / 360) / this.el.clientHeight; for (const o of this.tags.children) o.scale.setScalar(Math.min(.95, Math.max(.62, 32 * px))); } this.scene.fog.near = D + 14; this.scene.fog.far = D + 40; this.gl.render(this.scene, this.cam); }
+    if (!mv && !this.dirty) return; this.dirty = false; const D = this.stand(); for (const o of this.field.children) if (o.userData.smoke) o.visible = this.v !== 'plan';
+    if (this.tags) { this.tags.visible = this.v !== 'plan'; const px = 2 * D * Math.tan(this.cam.fov * Math.PI / 360) / this.el.clientHeight; for (const o of this.tags.children) { const n = Math.min(.95, Math.max(.62, 32 * px)); o.scale.set(n, n / this.c0.k, 1); } } this.scene.fog.near = D + 14; this.scene.fog.far = D + 40; this.gl.render(this.scene, this.cam); }
   // One finger or the mouse moves the board. The right button, or Shift, turns it; two fingers move, turn and zoom together.
   input() { const el = this.el, ptr = new Map(); let moved = 0, turning = false;
     const hover = (e) => { if (this.onHover) this.onHover(...(e ? this.hit(e.clientX, e.clientY) : [-1, -1, false])); };
