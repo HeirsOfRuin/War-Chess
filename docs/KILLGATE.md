@@ -1693,3 +1693,10 @@ Depth 2, one side with the fix against the page's computer, then the page's comp
 - **On, at the author's word (2026-12-27):** "Attack sooner. I don't like a bot that never attacks." It halves the draws and is a few points weaker for it: whoever goes in first at level
   strength tends to lose by it. Captain and Marshal have it with every army. That includes the Hussites, who lose the most by it (29% against 38%, 216 games, ±9): left out, they
   would be the bot that never attacks.
+
+### Playtest 24 (2026-12-27): the author's Rome loses to England at depth 2, open field
+Replayed 206 of 206. England by rout, 19 left of 42 against 15. No notes. Which version of the page it was played on is not in the record.
+- **A close game lost at the end.** Rome led 25 to 23 as late as ply 168, and lost ten points in the last 38 plies for four of England's.
+- **The bows did it.** Seven of Rome's 13 dead were shot, five of them in those last 38 plies, mostly men who had come on alone.
+- **The scorpions were empty by ply 47:** six bolts, two billmen dead, one longbowman and one man-at-arms wounded. They did nothing for the next 159 plies.
+- **It took 103 turns.** England moved men about and waited to be come at, which is what "attack sooner" is meant to mend.
