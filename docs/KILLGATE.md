@@ -1573,3 +1573,14 @@ His own layout. Replayed 137 of 137 moves; won by taking the Commander, 20 left 
    ply 134: 7 of its 37 moves would have held. It takes four plies to see; depth 2 does not and depth 3 does. Left as it is: that is the difference between the levels.
 3. The same win was there two plies earlier (133, Champion to g7) and he played a bowman instead: the only move the bot marks down by more than 2 points.
 4. He asked what a ply was. The page now says turns, never plies.
+
+### Playtest 22 (2026-12-26): the author's England holds the hill against Carthage (depth 3)
+The first record with reinforcements set for the matchup. Replayed 135 of 135 moves, the order of the men who came included; Carthage routed at ply 116, 25 left of 42 against 14
+(28 lost at the rout, with 19 points come as reinforcements). No notes.
+1. **The longbows did it.** 47 of his 58 moves were longbowmen, 31 of them shots; they killed 12 of Carthage's 18 dead by arrows, and an elephant sent mad trampled another.
+   The Commander stood behind the hill, and archers went back to him for arrows.
+2. **The computer came in dribbles.** Of its men alive, 2 to 3 were within two squares of an Englishman at most times (6 of 11 at best). It made 56 moves forward and took a man by hand
+   4 times. Its two elephants of the start walked up the middle one after the other and never charged; the third stood on the back rows at the end.
+3. **Both waves came as they should** (plies 34 and 48) and were spent the same way. More men don't help a side that sends them one at a time.
+4. **A computer fault first, not a rule.** Teach the attacker to form up out of bowshot and come on together, then measure the hill again: a better attacker will want fewer
+   reinforcements. Until then the hill's figures are for a computer that attacks badly, and a person who shoots well will hold more often than they say.
