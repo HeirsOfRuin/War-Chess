@@ -47,7 +47,7 @@ Checked by search on 2026-12-27, not yet read in full:
 ## What could kill it, and what the tests said (round 71)
 - **The pair is the Viking wall again.** It was: stopping arrows alone won nothing (47% with, 47% without). Shooting on with an enemy beside him makes it worth 9 points, so it stays.
 - **Chariots that never charge:** 2.2 charges a game against the 2 asked for. Passed, narrowly.
-- **Win rates against all seven, 60 games each:** 57% (±4.6) over all, from 44% (Mongols) to 62% (England). Measured again with all eight armies as the page plays them: 54% (±6) in the open field, 50% (±5) on the river (round 72). Not trimmed. The computer's own ground, formation and plan for Assyria are still a guess, and so are its reinforcements on the hill.
+- **Win rates against all seven, 60 games each:** 57% (±4.6) over all, from 44% (Mongols) to 62% (England). Measured again with all eight armies as the page plays them: 54% (±6) in the open field, 50% (±5) on the river, 60% (±5) in the village (round 72). Not trimmed. The computer's own ground, formation and plan for Assyria are still a guess. Its reinforcements on the hill are measured (round 73): 47% attacking, 41% holding.
 
 ## Order of work
 1. The tactics plan first (`docs/FRAME-tactics.md`): an army added now would be measured with a mind about to change.

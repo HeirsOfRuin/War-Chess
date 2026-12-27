@@ -1741,7 +1741,7 @@ Each enemy is 60 games, about ±12.
 
 ### Round 72 (2026-12-27): all eight armies measured again with the new computer
 Captain on both sides as the page plays it (ground, formation, plan, pressing), depth 2, every pairing from both seats, 40 games a pairing, 1,120 games a map. A cell alone is about ±15.
-Assyria's games had tiles laid at random, since nobody's ground against it is measured. The village and the hill are still being played.
+Assyria's games had tiles laid at random, since nobody's ground against it is measured.
 
 Win rate against the other seven, a draw counting half (±5 to 6):
 
@@ -1749,10 +1749,27 @@ Win rate against the other seven, a draw counting half (±5 to 6):
 |---|---|---|---|---|---|---|---|---|
 | Open field | 51 | 40 | 58 | 55 | **65** | 41 | **35** | 54 |
 | River | **67** | **33** | 51 | 61 | 49 | 47 | 43 | 50 |
+| Village | 60 | **30** | 53 | 59 | 60 | 39 | **38** | 60 |
+| Hill, both seats | 54 | 40 | 48 | 48 | 59 | **37** | 52 | 62 |
 
-- **Assyria passes:** 54% and 50%.
+- **Assyria passes in the open and on the river** (54%, 50%), is a little strong in the village (60%), and **is wrong on the hill**: attacking it wins 80%, holding 45%. Its reinforcements there were never measured,
+  only set at 40% for every enemy (mended in round 73).
 - **The older armies have come apart.** They were tuned with a computer that fought every army alike. Now that each fights to its own plan, Rome leads in the open and England on the river;
-  the Mongols and the Hussites trail on both, and Carthage in the open.
+  the Mongols trail on all four maps, the Hussites on all but the hill, and Carthage in the open, the village and on the hill.
 - **Worst pairings:** in the open Rome beats Carthage 85% and the Vikings beat the Hussites 88%; on the river the Vikings beat the Hussites 85% and Carthage beats the Mongols 82%.
 - **Part of the Hussites' fall was chosen:** pressing the attack cost them 9 points (round 69), and the author wants no bot that never attacks.
 - **No standard army is changed by this.** Changes are to be tested and put to the author.
+
+### Round 73 (2026-12-27): Assyria's reinforcements on the hill, pairing by pairing
+Assyria's 14 hill pairings had stood at 40% extra for the attacker, a guess: attacking, Assyria won 80% (round 72). Fitted as in round 59, depth 2, the hill's own rules.
+Four figures from -40% to +80%, 30 games a cell (1,680 games, seeds 1300000000); then 560 more on new seeds, pooled; then the final figures on 560 new games (seeds 1320000000), 40 a cell (one cell alone about ±15).
+
+| Holder's wins, %, final figures | ENG | MON | JPN | VIK | ROM | CAR | HUS | Mean |
+|---|---|---|---|---|---|---|---|---|
+| Assyria holds | 42 | 35 | 42 | 48 | 30 | 40 | 48 | 41 ±6 |
+| Assyria attacks | 48 | 58 | 65 | 48 | 62 | 62 | 30 | 53 ±6 |
+
+- **Every pairing is between 30 and 65.** Assyria now wins 47% attacking and 41% holding.
+- **Attacking, Assyria needs almost nothing** (0 to 15%; the Mongols get men to hold against it). The Hussites are the exception at 80%.
+- Holding is a little hard for it. Not chased: single cells move by 15 from set to set.
+- The playtest page keeps the old 40% for an Assyrian hill battle already in progress (`dv` 11).
