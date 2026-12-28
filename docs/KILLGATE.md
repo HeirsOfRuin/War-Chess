@@ -2227,3 +2227,11 @@ ENG 40 (33/46), MON 41 (14/69), JPN 43 (41/46), **VIK 66 (46/87)**, ROM 48 (30/6
 - **The hill is not there yet.** The attacker is too strong and four armies are out of range.
 - **More points is not what separates the armies on the hill.** Carthage attacks with 15 points more and wins 32%; the Vikings with 11 and win 87%. So giving every attacker the same points (`attackBonus: 'points10'`, built this day) may move the two seats toward even, but should not be expected to mend the Vikings or Carthage.
 - Neither is on the page. The hill has to be played again with the armoury, once its number of beads is known, since fewer shots will move it.
+
+### Playtest 29 (2026-12-28): the author's Carthage takes Saguntum at depth 2
+Replayed 166 of 166. Carthage won by rout at ply 142 of 160, with 19 of 42 left against 14 (the town breaks at 16.8). Rule set 16, the author's own formation, the four slingers of the new army. No notes. Playtest 28 was the same battle lost on the clock.
+- **It was close.** Carthage was 2.2 points from its own rout when it won, 9 turns before the town would have been relieved. One battle proves no balance, but this is what a good siege should feel like.
+- **What took the town's 28 points:** elephants 10, slingers 9, Gauls 5, African spearmen 3, Numidians 1.
+- **The gate fell at ply 11, as before,** and the first man to stay inside came near ply 130. The last assault, three Gauls in line with two ladders and an elephant behind them, took about 20 plies.
+- **The town came out through its gate** at ply 50 and had a man outside for 28 plies. It lost 7 points out there and 21 inside, so this was not what lost it. Not changed on one game.
+- **Shots: Carthage 10, the town 8.** An armoury of 15 would not have bitten on either side; one of 10 would have been spent by Carthage exactly.
