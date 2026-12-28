@@ -2299,7 +2299,7 @@ The Hussites against the other seven, both seats, three maps, 15 beads, a bolt a
 As round 102, new seeds (1910000000), 84 games an arm (±10). The Hussites win: quivers 60%, quivers and guard 4 51%, beads 41%, **beads and guard 4 40%**.
 
 - **Guard 4 is dropped.** 49% was the best of three on one set of games. It does lose the Commander less often (5% against 11%) and is routed more.
-- **The Hussites' fall is the rule's doing:** over rounds 99 to 103, 53% on quivers (252 games) and 34% on 15 beads (246 games), each ±6.
+- **The Hussites' fall is the rule's doing:** over rounds 99 to 103, 53% on quivers (252 games) and 35% on 15 beads (246 games), each ±6.
 - Nor are they short of shots: at 20 beads they won 21% (round 99, 42 games). What the one stock changes is that a single well-placed archer can shoot all battle. That would favour armies with few archers over one with nine; a guess, being tested with a stock that goes by the army: two or three beads for each archer.
 
 ### Round 104 (2026-12-28): the hill with 15 beads
