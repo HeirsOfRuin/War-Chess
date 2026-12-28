@@ -2110,5 +2110,5 @@ All 56 pairings, 448 new games (112 an army, ±9, seeds 1760000000), holder 53%:
 
 - **Overshot.** The Vikings went from 68% to 39%, Assyria from 35% to 57%. Each pairing had been fitted by itself on 44 games, which is mostly luck, and only two armies' pairings were looked at. Never on the page.
 - **Fitted again, all together:** rounds 85, 87 and 89's 1,832 hill games in one model, where an army's strength on each side is shared by its seven pairings and each pairing may stray a little from that. How far it may stray was
-  chosen by games held back from the fit. It puts the old numbers' true spread at 44 (Assyria) to 60 (the Hussites), not 35 to 68.
+  chosen by games held back from the fit. It puts the old numbers' true spread at 43 (Assyria) to 60 (the Hussites), not 35 to 68.
 - **The rest of rule set 15 is as it was.** To be confirmed on 896 new games (seeds 1790000000) before it goes on the page.
