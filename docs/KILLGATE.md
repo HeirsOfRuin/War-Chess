@@ -2023,3 +2023,23 @@ Random armies of 42 points against each other, 4,000 quick games (depth 1), seed
 - **Worth less:** Rome's cavalry -6.4 ±2.1, heavy chariots -5.1 ±2.6, war wagons -4.3 ±1.7, elephants -4.3 ±2.6, the samurai's foot archers -4.2 ±2.3, Viking bowmen -3.2 ±1.7, household knights -3.2 ±2.3.
 - **The rest within 3 of nothing.**
 - **No price is changed on this.** A computer that looks one move ahead rides horses, chariots and elephants badly. The same games are to be played by the Captain first. The shop stays off the page (add #shop to its address to see it).
+
+### Round 85 (2026-12-28): Hannibal's battles with both ambushes, and the other three maps, rule set 14
+Captain both sides, with the turn-40 attack and the climbing besieger.
+
+**Hannibal's battles** (60 games each, ±13, seeds 1700000000), Carthage's wins: Saguntum 73, the Trebia 52, Trasimene 53, Cannae 52, Zama 52. In the aim of 50 to 70, Saguntum a little over, which an
+opening battle may be. The ambush was sprung in 119 of 120 games, half of them by ply 47 at the Trebia and ply 38 at Trasimene.
+
+**The maps** (448 games each, 112 an army, ±9, seeds 1710000000). The open field is round 81's, played before the turn-40 attack:
+
+| | ENG | MON | JPN | VIK | ROM | CAR | HUS | ASY |
+|---|---|---|---|---|---|---|---|---|
+| Open field | 49 | 55 | 48 | 51 | 55 | 41 | 47 | 50 |
+| River | **72** | 50 | 38 | 53 | 39 | 42 | 62 | 45 |
+| Village | 58 | 46 | 48 | 58 | 52 | 39 | 51 | 48 |
+| The three together (±5) | **60** | 50 | 45 | 54 | 49 | **41** | 53 | 48 |
+| Hill, both seats | 53 | 42 | 40 | **68** | 52 | 53 | 58 | **35** |
+
+- **Six of eight armies are inside 45 to 55 over the three maps.** England is too strong, all of it at the river's ford; Carthage is too weak on every one of them.
+- **The Mongols are mended** on the river and in the village (38 and 37 in round 75).
+- **The hill is even between holder and attacker (52%),** but the Vikings win 68% from either seat, and Assyria 39% holding and 30% attacking. Their reinforcements are to be fitted again.

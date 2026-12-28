@@ -22,8 +22,8 @@ The biggest risk is the third line. Seven more campaigns are 35 battles and abou
 | 1 | The computer waits instead of attacking (open field) | Done 2026-12-28 (round 82), on the page | A |
 | 2 | The computer won't climb the wall (siege) | Done 2026-12-28 (round 83), on the page; no refit needed | A |
 | 3 | The shop | Built, off the page. Quick price check done (round 84), the Captain's to come; the computer's three lists per army not made; not joined to the campaign | A, C |
-| 4 | The Trebia's hidden men | On the page; being measured | A |
-| 5 | Rule set 14 (levies strike in front) | Measured in the open only. River, village, hill, siege and all five of Hannibal's battles are not | A |
+| 4 | The Trebia's hidden men | Done 2026-12-28 (round 85): 52% | A |
+| 5 | Rule set 14 on every map | Measured 2026-12-28 (round 85). Left: England at the ford, Carthage everywhere, the hill for the Vikings and Assyria | A |
 | 6 | The computer attacks badly | Whoever stands off and shoots still beats the Captain 62 to 65 times in 100 | B |
 | 7 | The siege, "in testing" | Two sieges played, both ended on the clock, which the author calls fine. Single pairings rough (±31). The besiegers' last small cut was never measured | B |
 | 8 | The village, "in testing" | Mongols won 37% there and Carthage 39% when last measured (round 75; the Mongols have been strengthened since) | B |
@@ -47,8 +47,8 @@ The biggest risk is the third line. Seven more campaigns are 35 battles and abou
 
 ### Known weak spots in the balance
 - **Carthage is the weakest army:** 41% in the open now, 44% over three maps in round 75. Two mends have failed. It is also the army of the first campaign, so this comes first.
-- **The Mongols** on the river and in the village (38 and 37% before their last change).
-- **The Hussites** a little strong on the hill (63% holding, 60% attacking).
+- **England** wins 72% at the river's ford (round 85).
+- **On the hill** the Vikings win 68% and Assyria 35% (round 85).
 - **Battles are long:** computers take about 105 turns each in the open. Rout comes at 60% of the army lost; an earlier rout line has never been tested since the early rounds.
 
 ## The stages
