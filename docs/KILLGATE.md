@@ -2222,7 +2222,7 @@ ENG 40 (33/46), MON 41 (14/69), JPN 43 (41/46), **VIK 66 (46/87)**, ROM 48 (30/6
 | Ram and tower, two more of each kind | 49% | MON 61, JPN 64, HUS 35 |
 | Ram and great gun | 48% | MON 64 |
 
-- **The siege can be the same for everybody.** Ram and tower with one more of each kind is even within its error, and so is the gun. At ±15 an army, one of eight outside the range is what chance would give. The tower is the one to propose: every one of the eight ages but the Hussites' knew no great gun, and all of them could know a tower.
+- **The siege can be the same for everybody.** Ram and tower with one more of each kind is even within its error, and so is the gun. At ±15 an army, one of eight outside the range is what chance would give. The tower is the one to propose: a great gun is out of place for Rome, Carthage, Assyria and the Vikings, and a wooden tower is not (from memory, not checked).
 - **The Hussites hold a town 66 to 85% and storm one 4 to 19%, with every engine.** They are even over both seats, but a single siege against them is not.
 - **The hill is not there yet.** The attacker is too strong and four armies are out of range.
 - **More points is not what separates the armies on the hill.** Carthage attacks with 15 points more and wins 32%; the Vikings with 11 and win 87%. So giving every attacker the same points (`attackBonus: 'points10'`, built this day) may move the two seats toward even, but should not be expected to mend the Vikings or Carthage.
