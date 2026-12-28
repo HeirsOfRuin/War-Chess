@@ -2418,3 +2418,18 @@ Captain both sides, seeds 2020000000 to 2040000000.
 **Hannibal** (56 games a battle, ±13), Carthage's wins, against what it was on quivers: Saguntum 55 (55), **Trebia 5 (54), Trasimene 37 (65), Cannae 17 (54), Zama 25 (60)**.
 - **Four of the five campaign battles are broken.** Every one of them is against Rome.
 - **Next, at once:** the same with quivers again, to be sure that it is the beads; and at 10 beads with a bolt, or a pilum, taking two.
+
+### Round 114 (2026-12-28): Rome at 10 beads, and what a shot should cost
+Captain both sides. Hannibal's battles: 28 games each (±19), seeds 2050000000. Rome against the other seven in ordinary play: 84 games an arm (±10), seeds 2060000000.
+
+| | Trebia | Trasimene | Cannae | Zama | Rome in ordinary play |
+|---|---|---|---|---|---|
+| Quivers | 53 | 71 | 53 | 71 | 51 to 55 (earlier rounds) |
+| 10 beads, all at one (round 113) | 5 | 37 | 17 | 25 | 78 |
+| 10 beads, a bolt takes 2 | 7 | 35 | 7 | 17 | 59 |
+| **10 beads, a pilum takes 2** | 17 | 64 | 28 | 26 | **54** |
+
+- **It is the beads:** with quivers, in the same code, the campaign stands where it did.
+- **The bolt was the wrong fix.** None of the campaign's Roman armies has a scorpion. Round 100 left the two level, and the campaign settles it: the pilum.
+- **A pilum at two is not enough for the Trebia, Cannae and Zama.** Those Romans were sized against a Carthage with quivers. They are being played a legionary short, and a legionary and an ally short.
+- Not on the page: what a shot costs waits for the author.
