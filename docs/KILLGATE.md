@@ -1902,3 +1902,16 @@ Captain both sides, eight armies, set 12 rules, garrison of 14, ladders held, Ro
 - **Even enough to play in testing:** 43.9% ±4.1 together. The Vikings (73%) and Rome (67%) storm best, England (40%) worst.
 - After it, 5 points of extra were taken off the besiegers of the four weakest towns (Mongols, samurai, Carthage, Assyria) and off the Vikings and Rome when they storm, England's town apart.
   That last step has not been measured. The figures are `SIEGE_EXTRA` in `src/setup.js`.
+
+### Round 78 (2026-12-28): two tries for Carthage
+Carthage against all seven, Captain both sides, open field, river and village, the Mongols as they are, seeds 1530000000.
+
+| | ENG | MON | JPN | VIK | ROM | HUS | ASY | All | Games |
+|---|---|---|---|---|---|---|---|---|---|
+| As it is | 21 | 64 | 46 | 43 | 39 | 61 | 52 | 47 ±6.8 | 193 |
+| Numidians ride down wounded men in formation | 24 | 64 | 52 | 43 | 37 | 61 | 44 | 46 ±6.8 | 193 |
+| Slingers reach 5, not 4 | 46 | 75 | 46 | 30 | 50 | 63 | 73 | 55 ±6.8 | 190 |
+
+- **The Numidians' version does nothing.** Dropped.
+- **Longer slings may mend the England game**, 21 to 46, by outreaching the longbow. The gain together, 8 points, is inside the error (±9.6), and the Mongols and Assyria would suffer for it (75 and 73).
+  Not proven; to be played again on new games beside round 76's Mongols before anyone decides.
