@@ -193,7 +193,9 @@ function placeRam(board, tower, noRam) { if (!noRam) board[sq(6, GATE_FILE)] = R
 // of the side's own army. Above 0 the attacker's, below 0 the holder's. For rules.reserves.
 // 'each': one more man of every kind in the attacker's army, whoever he is and whoever holds, the commonest first ('each2': twice over). No table (KILLGATE round 98).
 const oneOfEach = (army) => Object.entries(ARMY[army]).map(([t, n]) => [+t, n]).filter(([t]) => t !== T.C).sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(([t]) => t);
-function reserves(holder, attacker, extra, dv) { if (extra === 'each') return [[], oneOfEach(attacker)]; if (extra === 'each2') return [[], [...oneOfEach(attacker), ...oneOfEach(attacker)]]; return [extra < 0 ? extraMen(holder, -extra, dv) : [], extra > 0 ? extraMen(attacker, extra, dv) : []]; }
+// 'points10': the same worth of men for every attacker, one of each kind in turn, commonest first, until no kind fits in what is left.
+function upTo(army, n) { const kinds = oneOfEach(army), out = []; let left = n; for (let on = true; on;) { on = false; for (const t of kinds) if (R.VALUE[t] <= left) { out.push(t); left -= R.VALUE[t]; on = true; } } return out; }
+function reserves(holder, attacker, extra, dv) { if (/^points\d+$/.test(extra)) return [[], upTo(attacker, +extra.slice(6))]; if (extra === 'each') return [[], oneOfEach(attacker)]; if (extra === 'each2') return [[], [...oneOfEach(attacker), ...oneOfEach(attacker)]]; return [extra < 0 ? extraMen(holder, -extra, dv) : [], extra > 0 ? extraMen(attacker, extra, dv) : []]; }
 // The hill's figure for each pairing, holder first: what brought it nearest to even (KILLGATE rounds 59, 73, 75 and 79). .8 is the most: more men
 // than that arrive too late to matter. The page works a saved battle's reinforcements out from this table, so a change to it needs a new `dv` there.
 const HILL_EXTRA = {

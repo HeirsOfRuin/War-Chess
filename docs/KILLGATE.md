@@ -2206,3 +2206,24 @@ ENG 42, MON 40, JPN 46, **VIK 70**, ROM 57, **CAR 26**, HUS 59, ASY 60.
 
 - One figure is enough to make the two seats even. Six armies stay within 40 to 60; the Vikings and Carthage don't, and no single figure mends them.
 - **To be played before it is believed,** with the new Carthage. The siege has not been worked out at all.
+
+### Round 98 (2026-12-28): the hill and the siege with the same rules for every army, played
+Rule set 16's armies, quivers, Captain both sides. Every attacker's reinforcements are one more of each kind of man in his army (`attackBonus: 'each'`, 10 to 16 points), in waves. Wins: all, then (holding / attacking).
+
+**The hill**, 60 turns, 448 games, seeds 1860000000. **The holder wins 41% ±5.** Armies ±9:
+ENG 40 (33/46), MON 41 (14/69), JPN 43 (41/46), **VIK 66 (46/87)**, ROM 48 (30/66), **CAR 32 (32/32)**, **HUS 62 (80/44)**, **ASY 64 (51/76)**.
+
+**The siege**, 80 turns, ladder climb 300, garrison made up to 14 foot, 168 games an arm (holder ±7, armies ±15), the same seeds:
+
+| The attacker's engine, whoever he is | Holder wins | Armies outside 40 to 60 |
+|---|---|---|
+| Ram only | 61% | none |
+| Ram and tower | **54%** | JPN 69 |
+| Ram and tower, two more of each kind | 49% | MON 61, JPN 64, HUS 35 |
+| Ram and great gun | 48% | MON 64 |
+
+- **The siege can be the same for everybody.** Ram and tower with one more of each kind is even within its error, and so is the gun. At ±15 an army, one of eight outside the range is what chance would give. The tower is the one to propose: every one of the eight ages but the Hussites' knew no great gun, and all of them could know a tower.
+- **The Hussites hold a town 66 to 85% and storm one 4 to 19%, with every engine.** They are even over both seats, but a single siege against them is not.
+- **The hill is not there yet.** The attacker is too strong and four armies are out of range.
+- **More points is not what separates the armies on the hill.** Carthage attacks with 15 points more and wins 32%; the Vikings with 11 and win 87%. So giving every attacker the same points (`attackBonus: 'points10'`, built this day) may move the two seats toward even, but should not be expected to mend the Vikings or Carthage.
+- Neither is on the page. The hill has to be played again with the armoury, once its number of beads is known, since fewer shots will move it.
