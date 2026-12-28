@@ -34,3 +34,11 @@ men whoever he is: see KILLGATE round 97.
 Ways to make that fair without a table, for the author to choose:
 1. **Leave it.** Some armies hold hills well. Play twice and change sides.
 2. **Bid.** Whoever offers to attack with the fewest reinforcements attacks.
+
+## The armoury (2026-12-28)
+The author: "I want you to change ammo to a central armor stock, that the board would have a sliding tally of beads to help an army keep track."
+
+- Each edge of the board carries a rod with one bead for every shot the army has. A shot, a bolt or a thrown pilum slides one bead to the far end.
+- No man carries a mark for his arrows, and no legionary one for his pilum. That is up to ten tallies fewer for each army.
+- Nobody refills beside the Commander. Ending a move beside a supply cart brings back 3 beads, never past the start.
+- Meant to be the same number for every army, so that one rail fits every box. The number is being measured (10, 15 and 20 against quivers); 15 is only what the drawing uses until then.

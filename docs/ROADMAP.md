@@ -16,7 +16,7 @@ The biggest risk is the third line. Seven more campaigns are 35 battles and abou
 
 ## The order now (2026-12-28, agreed with the author for the board game to come)
 1. **The same army on every battlefield:** the hill and the siege lose everything that depends on which armies are playing (`docs/FRAME-boardgame.md`). Being measured. Never fitted pair by pair again.
-2. **The armoury:** one stock of shots for an army, as beads on a rail, in place of a quiver a man. Built as a switch (`stock` in `src/war.js`), being measured.
+2. **The armoury:** one stock of shots for an army, as beads on a rail, in place of a quiver a man. Built as a switch (`stock` in `src/war.js`), being measured. The rail is drawn on the 3D board and in the bar at the top (rule set 17; the page still plays set 16). `sim/check-armoury.js` holds its rules.
 3. **Shorter battles.** About 105 turns each between computers in the open is too long for a table.
 4. **The computer** (stage B). 5. **Hannibal whole** (stage C). Then a decision on whether the other seven campaigns (stage D) are worth building.
 
