@@ -2405,3 +2405,16 @@ The page's Captain against a computer made to stand off, shoot and never go in, 
 - **Carthage's card should say 12.** At 8 its slingers can't carry a battle; at 12 they shoot as often as with quivers (11.8 a game against 11.9). In ordinary play it won 47% and 52% with 12 beads (rounds 105 and 101, 42 games each) against 38 to 45% with 8.
 - **Beads do not mend the Captain's weakness.** 59% against 65% is inside the error, and a quarter of those games are drawn either way. That stays on the road map as the computer's to learn.
 - The author's 22 shots at the Trebia would have been 12, spent by ply 82 of 139, unless a supply cart was near. Only playing will tell whether that is a better battle.
+
+### Round 113 (2026-12-28): rule set 18 as it was put on the page, 10 beads for every army
+Captain both sides, seeds 2020000000 to 2040000000.
+
+**The open field, the ford and the village,** with the 10-bead games of round 99, 448 games, 112 an army (±9): **ROM 78**, CAR 58, VIK 54, JPN 50, MON 40, ASY 40, HUS 39, ENG 38. Rome is empty in 77% of its games, England in 78%. 94 turns each.
+
+**The siege** (140 games, ±8): the town wins 57%. Armies 37 to 64 (±16). It stands.
+
+**The hill** (140 games, ±8): the holder wins 52%. It stands as between the seats. Armies (±16): **VIK 86, ROM 69**, JPN 62, ASY 60, MON 51, CAR 35, **HUS 17, ENG 16**. Worse for the Hussites than with 18 beads (54).
+
+**Hannibal** (56 games a battle, ±13), Carthage's wins, against what it was on quivers: Saguntum 55 (55), **Trebia 5 (54), Trasimene 37 (65), Cannae 17 (54), Zama 25 (60)**.
+- **Four of the five campaign battles are broken.** Every one of them is against Rome.
+- **Next, at once:** the same with quivers again, to be sure that it is the beads; and at 10 beads with a bolt, or a pilum, taking two.
