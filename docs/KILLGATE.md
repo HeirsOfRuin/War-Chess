@@ -2265,3 +2265,18 @@ Rome against the other seven, both seats, three maps, 15 beads, Captain both sid
 
 - **Either one mends Rome; both together break it.** "Heavy shots cost two" is too much.
 - **The bolt is the one taken on to all eight armies.** The two are level within the error. One big machine costing more is easier to remember than a thrown spear costing more than an arrow, and it leaves the legions their volleys.
+
+### Round 101 (2026-12-28): the armoury with all eight armies, a bolt taking two beads
+As round 99, new seeds (1890000000), 168 games an arm, armies ±15.
+
+| Beads | Turns each | Drawn | ENG | MON | JPN | VIK | ROM | CAR | HUS | ASY |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Quivers | 93 | 4% | 72 | 55 | 36 | 51 | 47 | 34 | 59 | 41 |
+| 12 | 91 | 4% | 52 | 64 | 36 | 59 | 63 | 52 | **29** | 41 |
+| 15 | 92 | 5% | 47 | 47 | 39 | 57 | 60 | 64 | **33** | 50 |
+
+- **Rome is mended** (60 to 63%) and England comes down to even: it runs dry in about 70% of its games.
+- **The Hussites' fall is real.** With round 99: 54% on quivers (84 games) against 27% at 15 beads (78 games, ±11), on all three maps. They shoot as often as before (10 a game against 11).
+- **They lose their Commander twice as often,** 24% of games against 12%. A guess at the cause: empty wagons and crossbows had to come back beside him to refill, and so guarded him. Being tested, with the computer's care for its Commander (`guard`), which the Hussites' plan leaves out.
+- 12 and 15 can't be told apart by balance.
+- **It does not shorten battles:** 91 and 92 turns against 93. Round 99's five turns were not there again.
