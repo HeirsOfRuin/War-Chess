@@ -2235,3 +2235,19 @@ Replayed 166 of 166. Carthage won by rout at ply 142 of 160, with 19 of 42 left 
 - **The gate fell at ply 11, as before,** and the first man to stay inside came near ply 130. The last assault, three Gauls in line with two ladders and an elephant behind them, took about 20 plies.
 - **The town came out through its gate** at ply 50 and had a man outside for 28 plies. It lost 7 points out there and 21 inside, so by points this was not what lost it. By time it did its work: in those 19 moves Carthage shot once and took one man, against 7 shots in the 33 moves before. The author: "it interrupted the momentum of my assault." The sortie stays.
 - **Shots: Carthage 10, the town 8.** An armoury of 15 would not have bitten on either side; one of 10 would have been spent by Carthage exactly.
+
+### Round 99 (2026-12-28): the armoury against quivers
+One stock of shots an army, a bead a shot, bolt or pilum, no refill beside the Commander. All 56 pairings, the open field, the ford and the village in turn, Captain both sides, 168 games an arm (armies ±15), seeds 1870000000.
+
+| Beads | Turns each | Drawn | ENG | MON | JPN | VIK | ROM | CAR | HUS | ASY |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Quivers, as now | 95 | 7% | 55 | 46 | 42 | 53 | 51 | 66 | 48 | 34 |
+| 10 | 94 | 7% | 38 | 40 | 55 | 55 | **77** | 48 | 42 | 40 |
+| 15 | 90 | 1% | 51 | 33 | 40 | 64 | **78** | 61 | **17** | 52 |
+| 20 | 89 | 2% | 63 | 30 | 40 | 58 | **80** | 57 | **21** | 47 |
+
+- **Rome is too strong at every number,** so the number is not the fault. A legionary could throw once and can now throw as often as there are beads; a scorpion had 3 bolts and now has all of them.
+- **The Hussites fall at 15 and 20.** Bolts are the only shots that hurt a wagon, but that is a guess at the cause and only touches their games with Rome.
+- **Shots taken** at 15: England 14, Rome 13, Assyria 11, Carthage and the Hussites 10, Mongols and Vikings 7, samurai 5. England runs dry in 47% of its games, Rome in 42%, the samurai in 2%.
+- **Not much shorter,** 90 turns against 95.
+- **Next:** Rome alone, with a pilum, a bolt, or both taking two beads (`pilumCost`, `boltCost`). That needs no mark on any man.

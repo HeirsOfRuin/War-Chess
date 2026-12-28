@@ -39,6 +39,7 @@ const DEFAULT_RULES = {
   fireOverFriends: false,
   quiver: 0,        // horse-archer shots before refilling; 0 = unlimited (v0.1)
   stock: 0,         // the armoury (the author, 2026-12-28): this many shots for the whole army, a row of beads on the board, in place of a quiver a man. Every shot, bolt and thrown pilum takes one; 0 = quivers
+  pilumCost: 1, boltCost: 1, // with `stock`: beads a thrown pilum and a scorpion's bolt take (being measured)
   cartGives: 3,     // with `stock`: beads an archer brings back by ending a move beside a supply cart, never past the start
   scRefill: true,   // false: a scorpion with a quiver never refills it (round 33)
   refillRows: 2,    // a horse archer refills in its own back rows ...
@@ -183,8 +184,9 @@ const waiting = (s, sd) => (s.res ? s.res[sd].reduce((a, ty) => a + VALUE[ty], 0
 // Quivers: which pieces carry one under these rules.
 const BOWS = new Set([T.LB, T.FA, T.VA, T.JM, T.HA, T.SL, T.WW, T.XB, T.AB]);
 const hasQuiver = (ty, rules) => { if (!(rules.quiver > 0)) return false; const by = rules.quiverFor; return ty === T.SC ? by === 'all' || by === 'SC' : by !== 'SC' && (ty === T.HA || ((by === 'bows' || by === 'all') && BOWS.has(ty))); };
-// Shots the man at q has to call on: his army's armoury, or his own quiver or pilum.
-const loaded = (s, q, rules) => rules.stock ? s.sup[sideOf(s.b[q])] : s.a[q];
+// What one shot of his takes from the armoury, and the shots he has to call on: his army's, or his own quiver or pilum.
+const beads = (ty, rules) => ty === T.LG ? rules.pilumCost : ty === T.SC ? rules.boltCost : 1;
+const loaded = (s, q, rules) => rules.stock ? Math.floor(s.sup[sideOf(s.b[q])] / beads(typeOf(s.b[q]), rules)) : s.a[q];
 const spend = (n, side, k, rules) => { n.sup = n.sup.map((x, i) => i === side ? Math.max(0, Math.min(rules.stock, x + k)) : x); };
 // Army value standing on the hill, by side. The Commander is worth nothing here, as everywhere.
 function hillValue(s) {
@@ -615,7 +617,7 @@ function play(s, m, rules) {
     else if (rules.wounds && !n.w[m.to]) { n.w[m.to] = 1; n.wounded = 1; } // a first shot wounds
     else { captured = n.b[m.to]; n.b[m.to] = 0; n.a[m.to] = 0; n.w[m.to] = 0; }
     if (m.drop) n.stones--;
-    if (!m.drop && (hasQuiver(typeOf(n.b[m.f]), rules) || typeOf(n.b[m.f]) === T.LG)) { if (rules.stock) spend(n, side, -1, rules); else n.a[m.f]--; }
+    if (!m.drop && (hasQuiver(typeOf(n.b[m.f]), rules) || typeOf(n.b[m.f]) === T.LG)) { if (rules.stock) spend(n, side, -beads(typeOf(n.b[m.f]), rules), rules); else n.a[m.f]--; }
     if (m.st >= 0) { n.b[m.st] = n.b[m.f]; n.b[m.f] = 0; n.a[m.st] = n.a[m.f]; n.a[m.f] = 0; n.w[m.st] = n.w[m.f]; n.w[m.f] = 0; }
   } else {
     captured = n.b[m.to]; n.b[m.to] = n.b[m.f]; n.b[m.f] = 0; n.a[m.to] = n.a[m.f]; n.a[m.f] = 0; n.w[m.to] = n.w[m.f]; n.w[m.f] = 0;

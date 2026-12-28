@@ -8,5 +8,6 @@ let n=R.play(s,sh(s).find(m=>m.f===11),rl);c(n.sup.join()==='1,2'&&s.sup.join()=
 n.side=0;let n2=R.play(n,sh(n).find(m=>m.f===13),rl);c(n2.sup[0]===0,'a bolt takes one');n2.side=0;c(!sh(n2).length,'none left: nobody shoots, throws or fires');
 s=mk([[0,T.C],[12,T.SC],[99,T.C+R.SIDE]]);s.sup=[0,2];const nx=R.play(s,R.genMoves(s,rl).find(m=>m.f===12&&m.to===11),rl);c(nx.sup[0]===0,'beside the Commander nothing comes back');
 s=mk([[0,T.C],[42,T.SC],[99,T.C+R.SIDE]],[[54,TER.CART]]);s.sup=[0,2];const ny=R.play(s,R.genMoves(s,rl).find(m=>m.f===42&&m.to===43),rl);c(ny.sup[0]===2,'a cart gives three, never past the start');
+{const r2={...rl,pilumCost:2,boltCost:2};let q=mk([[0,T.C],[11,T.LG],[13,T.SC],[31,T.LG+R.SIDE],[99,T.C+R.SIDE]]);const g=(x)=>R.genMoves(x,r2).filter(m=>m.k==='s');const y=R.play(q,g(q).find(m=>m.f===11),r2);c(y.sup[0]===0,'a pilum at two beads takes two');q.sup=[1,2];c(!g(q).length,'one bead is not enough for a pilum or a bolt at two');}
 console.log(ok,'passed',bad,'failed');
 if (bad) process.exit(1);
