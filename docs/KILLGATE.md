@@ -1990,3 +1990,11 @@ stand off and shoot and never go in, as a careful person does.
 
 - **Standard: the deadline at turn 40** (`PRESS_BY` in `src/plans.js`). As strong as it was, and it comes. In round 69 earlier deadlines cost 5 to 10 points; the levy's front attack may be what changed that.
 - **Still open: whoever stands off and shoots beats the Captain,** 62 to 65 times in 100. The computer goes in now, but it does not yet go in well.
+
+### Playtest 28 (2026-12-28): the author's Carthage fails to take Saguntum at depth 2
+Replayed 186 of 186. The town held for its 80 turns: 19 of 42 left against 37. Rule set 14. The first campaign battle played by the author. No notes.
+- **One man short.** Saguntum breaks at 16.8; it had 19. One more shield-man or spearman (2.5 or 3 points) and it was over.
+- **The gate fell at ply 11 and nobody held a square inside until ply 153,** but for one elephant that rode in alone at ply 19 and was cut down. For most of 100 plies no man of Carthage's stood next to the wall.
+- **The slingers won it, too slowly:** 12 of the town's 23 lost points by shooting, about one man every 12 plies.
+- **The position was won.** The Captain, given Carthage at plies 40, 80 and 110 against the Captain in the town, won 18 of 18.
+- **To ask the author:** whether losing on the clock with twice the army left feels right. The rule is that time is on the town's side; the campaign text should say so before the first turn.
