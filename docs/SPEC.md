@@ -127,6 +127,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-28 | The lake map and hidden men, for Trasimene: four of Hannibal's men start in the woods, and one whole turn brings them all out. Rome's computer isn't told they are there (`docs/FRAME-campaign.md`) | "I think a campaign for each army would be marvelous" |
 | 2026-12-28 | A road map of everything left (`docs/ROADMAP.md`): land what is half built, make the computer worth beating, finish Hannibal, and only then the other seven campaigns | "Review everything we have left to do (items left half finished our unstarted), then write a road map to complete it" |
 | 2026-12-28 | The siege keeps its clock of 80 turns each, though a besieger can lose on it with twice the army left; Yoshitsune and Harald Hardrada are the samurai and Viking leaders | "Nah it was fine"; "Yup" |
+| 2026-12-28 | Carthage's standard army has a fourth slinger in place of its third African (43% to 52% over three maps, 504 games each, ±4.4; KILLGATE rounds 88 and 90). Rome at the Trebia is to be made stronger to answer it. Battles in progress keep the old army; a saved Carthage layout has one African turned into the slinger | "Go ahead with your recommendations" |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 

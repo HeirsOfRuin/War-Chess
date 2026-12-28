@@ -28,8 +28,8 @@ const FORMATIONS = {
     { name: 'Champions forward', note: 'A shorter wall with a gap for the champions; hirdmen and bowmen in the second rank.', rows: ['AB__C__BA_', 'HBAH__HABH', 'BBBK__KBBB'] },
   ],
   CAR: [
-    { name: 'Elephants in front', note: 'Two elephants in the front rank, each with an empty lane behind it to run back through.', rows: ['____C___N_', 'NFS_S__SFN', '_GGEFGEGG_'] },
-    { name: 'The bow at Cannae', note: 'Gauls forward in the centre, Africans on the wings, horse in the rear to ride round.', rows: ['N___CS__NN', 'FS_E__E_SF', '__GGFGGG__'] },
+    { name: 'Elephants in front', note: 'Two elephants in the front rank, each with an empty lane behind it to run back through.', rows: ['____C___N_', 'N_S_SS_SFN', '_GGEFGEGG_'] },
+    { name: 'The bow at Cannae', note: 'Gauls forward in the centre, Africans on the wings, horse in the rear to ride round.', rows: ['N___CSS_NN', '_S_E__E_SF', '__GGFGGG__'] },
   ],
   HUS: [
     { name: 'The fort', note: 'Four wagons chained across the centre, flailmen packed behind them, crossbows over their shoulders.', rows: ['_H_XCXX_H_', '_FXFFFFXF_', '_FFWWWWF__'] },
@@ -66,6 +66,17 @@ function deploy(board, side, formation, mirror) {
   });
 }
 
+// Carthage before rule set 16: a third African where the fourth slinger is now (KILLGATE rounds 88, 90 and 95). A battle begun then keeps its
+// army, its formations and the reinforcements worked out from it.
+const CAR_15 = { army: { [T.C]: 1, [T.EL]: 2, [T.NU]: 3, [T.AF]: 3, [T.SL]: 3, [T.GA]: 5 }, rows: [['____C___N_', 'NFS_S__SFN', '_GGEFGEGG_'], ['N___CS__NN', 'FS_E__E_SF', '__GGFGGG__']] };
+const CAR_15_FORMS = CAR_15.rows.map((rows, i) => ({ ...FORMATIONS.CAR[i], rows }));
+const formsOf = (army, dv = 16) => army === 'CAR' && dv < 16 ? CAR_15_FORMS : FORMATIONS[army];
+// A layout of the player's own from before then: the African furthest back, and of those the first from file a, becomes the new slinger.
+function renew(f) {
+  if (!f || f.army !== 'CAR' || !layoutOk(f, 'CAR', CAR_15_FORMS[0])) return f;
+  const all = f.rows.join(''), i = all.indexOf('F'), now = all.slice(0, i) + 'S' + all.slice(i + 1); return { ...f, rows: [0, 10, 20].map((k) => now.slice(k, k + 10)) };
+}
+
 // A layout of the player's own is a formation like the others: three rows of letters, back rank first, as seen from its own side.
 const copyLayout = (f, mirror) => ({ name: 'Your own', army: f.army, rows: f.rows.map((r) => mirror ? [...r].reverse().join('') : r) });
 // Two squares trade what stands on them; an empty one takes the man. i and j count from the back rank's file a: 0 to 29.
@@ -81,8 +92,8 @@ function layoutOk(f, army, like = FORMATIONS[army][0]) { // like: a bought army'
 // one unit at a time, always the type it has least added of in proportion to its own roster, so the
 // reinforcement has the army's own mix. They stand in the rank in front of the formation, centre
 // outward, then in any empty square behind. No randomness.
-function extraMen(army, frac) {
-  const roster = Object.entries(ARMY[army]).map(([t, n]) => [+t, n]).filter(([t]) => t !== T.C);
+function extraMen(army, frac, dv = 16) {
+  const roster = Object.entries(army === 'CAR' && dv < 16 ? CAR_15.army : ARMY[army]).map(([t, n]) => [+t, n]).filter(([t]) => t !== T.C);
   const base = roster.reduce((a, [t, n]) => a + R.VALUE[t] * n, 0), target = base * frac;
   const added = {}; let value = 0; const list = [];
   for (;;) {
@@ -109,7 +120,7 @@ const ARMY = {
   JPN: { [T.C]: 1, [T.JM]: 4, [T.RT]: 5, [T.FA]: 2, [T.GN]: 7 },
   VIK: { [T.C]: 1, [T.VH]: 4, [T.VC]: 2, [T.VA]: 4, [T.VB]: 10 },
   ROM: { [T.C]: 1, [T.LG]: 8, [T.AX]: 6, [T.EQ]: 2, [T.SC]: 2 },
-  CAR: { [T.C]: 1, [T.EL]: 2, [T.NU]: 3, [T.AF]: 3, [T.SL]: 3, [T.GA]: 5 },
+  CAR: { [T.C]: 1, [T.EL]: 2, [T.NU]: 3, [T.AF]: 2, [T.SL]: 4, [T.GA]: 5 },
   HUS: { [T.C]: 1, [T.WW]: 4, [T.FL]: 9, [T.XB]: 5, [T.HH]: 2 },
   ASY: { [T.C]: 1, [T.SB]: 5, [T.AB]: 4, [T.CH]: 2, [T.HO]: 2, [T.AL]: 4 },
 };
@@ -180,7 +191,7 @@ const TOWER_FILE = 6;
 function placeRam(board, tower, noRam) { if (!noRam) board[sq(6, GATE_FILE)] = R.T.RM + R.SIDE; if (tower) board[sq(6, TOWER_FILE)] = R.T.RM + R.SIDE; }
 // Hold the hill and the siege: men who come later instead of standing on the board at the start (the author, 2026-12-27), as a share
 // of the side's own army. Above 0 the attacker's, below 0 the holder's. For rules.reserves.
-function reserves(holder, attacker, extra) { return [extra < 0 ? extraMen(holder, -extra) : [], extra > 0 ? extraMen(attacker, extra) : []]; }
+function reserves(holder, attacker, extra, dv) { return [extra < 0 ? extraMen(holder, -extra, dv) : [], extra > 0 ? extraMen(attacker, extra, dv) : []]; }
 // The hill's figure for each pairing, holder first: what brought it nearest to even (KILLGATE rounds 59, 73, 75 and 79). .8 is the most: more men
 // than that arrive too late to matter. The page works a saved battle's reinforcements out from this table, so a change to it needs a new `dv` there.
 const HILL_EXTRA = {
@@ -312,4 +323,4 @@ function formPick(army, foe, rng, level) {
 function hide(board, ambush) { if (!ambush) return; const { side, men } = ambush;
   for (const [, ty] of men) { let q = -1; for (let i = 0; i < 100 && q < 0; i++) { const x = side === 0 ? i : 99 - i; if (board[x] === ty + R.SIDE * side) q = x; } if (q < 0) throw new Error('nobody to hide: ' + R.NAME[ty]); board[q] = 0; } }
 
-module.exports = { LETTERS, hide, ARMY, groundWorth, groundPick, formPick, siegeBonus, siegeRules, siegeClock, siegeExtra, hillExtra, hillClock, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
+module.exports = { formsOf, renew, LETTERS, hide, ARMY, groundWorth, groundPick, formPick, siegeBonus, siegeRules, siegeClock, siegeExtra, hillExtra, hillClock, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };

@@ -51,15 +51,16 @@ function anyArmy(army, purse, rng) {
 }
 // Stand a bought army in one of its army's formations: men who weren't bought leave the outside of the rear ranks first, new ones
 // stand as near as they can to others of their kind, in the same rank if there is room.
-function muster(army, men, which = 0) {
-  const letter = Object.fromEntries(Object.entries(S.LETTERS[army]).map(([l, t]) => [t, l])), g = [...S.FORMATIONS[army][which].rows.join('')], out = (i) => Math.abs(i % 10 - 4.5);
+function muster(army, men, which = 0, dv) {
+  const forms = S.formsOf(army, dv);
+  const letter = Object.fromEntries(Object.entries(S.LETTERS[army]).map(([l, t]) => [t, l])), g = [...forms[which].rows.join('')], out = (i) => Math.abs(i % 10 - 4.5);
   const at = (t) => g.map((l, i) => (l === letter[t] ? i : -1)).filter((i) => i >= 0);
   for (const t of kinds(army)) { const here = at(t).sort((a, b) => (a / 10 | 0) - (b / 10 | 0) || out(b) - out(a)); for (let k = here.length - (men[t] || 0); k > 0; k--) g[here.shift()] = '_'; }
   for (const t of kinds(army).sort((a, b) => VALUE[b] - VALUE[a])) for (let k = (men[t] || 0) - at(t).length; k > 0; k--) {
-    const pals = at(t).length ? at(t) : S.FORMATIONS[army][which].rows.join('').split('').map((l, i) => (l === letter[t] ? i : -1)).filter((i) => i >= 0);
+    const pals = at(t).length ? at(t) : forms[which].rows.join('').split('').map((l, i) => (l === letter[t] ? i : -1)).filter((i) => i >= 0);
     const far = (i) => Math.min(...pals.map((p) => Math.abs((p / 10 | 0) - (i / 10 | 0)) * 4 + Math.abs(p % 10 - i % 10)));
     const free = g.map((l, i) => (l === '_' ? i : -1)).filter((i) => i >= 0).sort((a, b) => far(a) - far(b) || out(a) - out(b)); g[free[0]] = letter[t];
   }
-  return { name: S.FORMATIONS[army][which].name, note: '', army, rows: [0, 10, 20].map((k) => g.slice(k, k + 10).join('')) };
+  return { name: forms[which].name, note: '', army, rows: [0, 10, 20].map((k) => g.slice(k, k + 10).join('')) };
 }
 module.exports = { PURSES, PRICE, MOST, FEWEST, price, standard, kinds, cost, heads, onFoot, most, leastFoot, fault, scaled, anyArmy, muster };
