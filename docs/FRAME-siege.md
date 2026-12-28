@@ -1,10 +1,10 @@
 # Frame: the siege (2026-12-26)
 
-Status (2026-12-27): **steps 1 and 2 are in the rules, drawn, and off the page.** What has changed since the frame was accepted, and wins over the text below:
+Status (2026-12-27): **on the playtest page, marked "in testing"** (`setup.siegeRules`, `siegeClock`, `siegeExtra`; KILLGATE round 77). What has changed since the frame was accepted, and wins over the text below:
 - **Reinforcements, not a larger army** (the author, 2026-12-27; SPEC). Both sides start with the standard army. The attacker, 10 points down, is made up to it again from
-  his men still to come. The hill's amounts are set (round 59); the siege's are being measured. The "40% more army" below is gone.
+  his men still to come. The hill's amounts are set (round 59); the siege's are set pairing by pairing (round 77). The "40% more army" below is gone.
 - **Ladders are held:** one can't be pushed off while a man of the attacker's stands at its foot (KILLGATE round 55, passed).
-- **The siege tower** did not pass as everyone's engine (round 55). It is being tested as Rome's alone.
+- **The siege tower** did not pass as everyone's engine (round 55). It is Rome's alone (round 64).
 - **The Hussites' own tool:** a great gun that brings down a length of wall in 3 shots from up to 4 squares, with another move between shots and powder for 6.
   It passed: 14 points, ±7.6, on new games (round 61). Pavises for the crossbowmen changed nothing and are removed. Karlštejn, 1422, was bombarded with cannon and throwing engines, not stormed
   (Lützow, *The Hussite Wars*; the counts of guns differ from source to source).
@@ -14,7 +14,7 @@ Commander keeps off the wall; a man climbs with his own ordinary move, straight 
 attacker may take a man standing in the gateway, and so gets in; an attacker who reaches the gate from inside opens it; the ram leaves the board when the gate falls,
 so it doesn't block the way; stones can't be dropped from the gateway.
 The works are drawn, in 3D and flat (`art3d/works.js`, `art/direction.html`): wall, towers, gate whole, struck once, struck twice and broken, ladder, and one ram for every
-army under its own pennon. Not yet reachable from the page.
+army under its own pennon; the Hussites' great gun; a gap where the gun has brought the wall down.
 The siege tower, as built (`rules.siegeTower`, off until measured): it starts at g7, two files from the ram, and goes 1 forward with two of its own foot beside it. At the
 wall its turn is to let the bridge down, and it stays there for good. Foot climb into it from outside, one at a time, and step out unwounded onto any of the three
 squares of wall before it. A man in it stands level with the wall: men on the wall can take him, archers can shoot him as anyone in the open, stones can't reach him.

@@ -212,13 +212,20 @@ function garrison(board, army, men) {
 // England) and for an army that storms badly. From the tables of rounds 49 and 51, all 42 pairings, not from history.
 const TOWN_HOLDS = { ENG: .15, MON: -.1, JPN: -.1, VIK: .05, ROM: .2, CAR: 0, HUS: .2, ASY: 0 }, STORMS_BADLY = { ENG: .1, MON: 0, JPN: -.05, VIK: 0, ROM: -.05, CAR: .1, HUS: .35, ASY: 0 };
 const siegeBonus = (town, storm) => .4 + TOWN_HOLDS[town] + STORMS_BADLY[storm];
+// What each siege is played with, for the page: the garrison, held ladders, Rome's tower or the Hussites' gun when they storm; and its clock in
+// plies, longer for the gun, which needs time to be rolled up and fired (KILLGATE rounds 55, 61 and 64).
+const siegeRules = (town, storm) => ({ garrison: 14, ladderHeld: 1, siegeTower: storm === 'ROM' ? 1 : 0, siegeGun: storm === 'HUS' ? 1 : 0 });
+const siegeClock = (town, storm) => storm === 'HUS' ? 190 : 160;
+// Reinforcements in a siege, as HILL_EXTRA: town first; above 0 the besieger's, below 0 the town's.
+const SIEGE_EXTRA = {};
+const siegeExtra = (town, storm) => (SIEGE_EXTRA[town] || {})[storm] ?? .4;
 const MAPS = {
   open: { name: 'Open field', note: 'Each side places 2 tiles in the middle.' },
   river: { name: 'River, two fords', test: true, note: 'Two fords 2 squares wide; off the page since round 43, it stalls.' },
   ford: { name: 'River', note: 'A river bends across the middle, crossed at one ford in the centre, 3 squares wide on each bank. Each side then places 2 tiles.' },
   river1: { name: 'River, narrow fords', test: true, note: 'The first river, two fords 1 square wide; replaced 2026-12-26.' },
   hill: { name: 'Hold the hill', note: 'A scenario: the bottom army holds a hill behind a ditch for 60 turns each; the ditch covers only the hill’s front. No tiles.' },
-  siege: { name: 'The siege', test: true, note: 'The bottom army holds a walled town for 80 turns each. The other has a ram and four ladders. No tiles.' },
+  siege: { name: 'Siege (in testing)', trial: true, note: 'One army holds a walled town; the other brings a ram and four ladders. No tiles.' },
   village: { name: 'Village (in testing)', trial: true, note: 'Not yet balanced: horse armies do badly here. A house stands on each flank and two supply carts in the centre. Each side then places 2 tiles.' },
 };
 function mapTerrain(rules) {
@@ -276,4 +283,4 @@ function formPick(army, foe, rng, level) {
   const row = SECOND[army] || {}, v = level >= 2 ? row[foe] || 0 : Object.values(row).reduce((a, x) => a + x, 0) / 6; return Math.abs(v) < 3 ? Math.floor(rng() * 2) : v > 0 ? 1 : 0;
 }
 
-module.exports = { ARMY, groundWorth, groundPick, formPick, siegeBonus, hillExtra, hillClock, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
+module.exports = { ARMY, groundWorth, groundPick, formPick, siegeBonus, siegeRules, siegeClock, siegeExtra, hillExtra, hillClock, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };

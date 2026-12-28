@@ -16,9 +16,10 @@
 - `SEED=<n>` gives `sim/run.js` new games, and each result prints its seed. A confirming run uses seeds never used before: rounds 53 and 54
   were once reported as new games and were the same ones.
 - On the hill and in the siege both sides start with the standard army, and extra men come as reinforcements (`rules.reserves`, `waveAt`,
-  `setup.reserves`). Never crowd the board at the start instead.
+  `setup.reserves`; the figure for each pairing is `HILL_EXTRA` and `SIEGE_EXTRA`). Never crowd the board at the start instead.
 - A change is pushed together with every document it makes out of date (SPEC, KILLGATE, the FRAME file's status, this file), and
   the playtest page is updated when what it plays has changed (the author, 2026-12-27: "make sure updates are pushed to keep consistent and accurate").
+- The campaign and buying an army by value are planned, not built: `docs/FRAME-campaign.md`. Egypt is on hold at the author's word.
 - A part that changes nothing is redesigned or removed, never excused.
 - History is from memory until checked; say so beside the claim.
 - Art direction is `art/direction.html`: each army in its own period's art. The badge and

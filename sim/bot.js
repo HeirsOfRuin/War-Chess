@@ -198,7 +198,8 @@ function exposes(s, m, fire) {
 // When nothing can be won, every quiet move scores about the same, and the bot used to let a random number choose
 // (up to 15 either way, when a good quiet step is worth 4 to 12): its men walked to and fro (playtest 13). So the random
 // number is small now (NOISE), and going back where he just came from costs BACK. Pulling the bot toward the enemy as well
-// was tried five ways and made it weaker each time (KILLGATE round 39).
+// was tried five ways and made it weaker each time (KILLGATE round 39). The Commander pays it too since playtest 25, where he
+// walked c8 to c9 and back for forty turns: he was let off at first, in case he had to dodge, but a real threat outweighs 50 anyway.
 const NOISE = 8, BACK = 50;
 // Where the man at q has stood lately, from his side's last moves (newest last). A shot or a blow ends the trail: he had a reason.
 function trail(past, q) {
@@ -286,7 +287,7 @@ function makeSearch(rules, opts) {
       if (rate && fire) add -= (rules.hillGather.cost || 60) * Math.min(0, exposes(s, m, fire));
       if (plan && c.winner < 0) add += MIND.weigh(MIND.read(c, s.side, rules, go), plan.w) - was;
       if (m.k === 'l') add -= lineCost * (m.n - 1);
-      if (backCost && m.k === 'm' && !s.b[m.to] && typeOf(s.b[m.f]) !== T.C && trail(past, m.f).includes(m.to) && !(R.hasQuiver(typeOf(s.b[m.f]), rules) && s.a[m.f] === 0)) add -= backCost; // an empty archer may go back for arrows
+      if (backCost && m.k === 'm' && !s.b[m.to] && trail(past, m.f).includes(m.to) && !(R.hasQuiver(typeOf(s.b[m.f]), rules) && s.a[m.f] === 0)) add -= backCost; // an empty archer may go back for arrows
       if (back && m.k !== 'd' && typeOf(s.b[m.f]) !== T.C) add += back * hillGain(m);
       const floor = best - add - 1e-6;
       // The first half of a double turn (the tumen, the hill's attacker) is always looked at with its second half: at depth 1 it used to be made blind, and the Mongols won 2%.

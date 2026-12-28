@@ -44,12 +44,17 @@ export function works(m, rnd) {
       for (let i = 0; i < 9; i++) { const k = i % 2 ? 1 : -1; m.ball([x + k * (.33 + rnd(i, 1, 1) * .14), .04, z - .5 + rnd(i, 2, 2) * .8], [.05 + rnd(i, 3, 3) * .03, .04, .05], STONE[i % 4], false, 0); }
     }
   }
+  // Where the great gun has brought the wall down: a slope of its own stone, and the torn ends on either side.
+  function gap(x, z) {
+    for (const k of [-1, 1]) for (let y = 0; y < 5; y++) for (const d of [-.38, -.12, .14, .38]) m.box([x + k * (.455 + .01 * y), .05 + y * .098, z + d], [.09 - y * .012, .09, .25], pick(y, d * 9, k));
+    for (let i = 0; i < 26; i++) { const a = (rnd(i, x, 1) - .5) * .8, b = (rnd(i, z, 2) - .5) * .95, s = .05 + rnd(i, 3, x) * .06; m.box([x + a, .025 + Math.max(0, .1 - Math.abs(b) * .16) * rnd(i, 5, 5), z + b], [s * 1.5, s, s * 1.2], STONE[i % 4], [rnd(i, 6, 1) - .5, rnd(i, 7, 2) * 3, rnd(i, 8, 3) - .5]); }
+  }
   // A pennon on each side of the gate, so it can be picked out from above.
   const pennons = (x, z) => { for (const k of [-1, 1]) m.rod([x + k * .5, WALK, z - .5], [x + k * .5, 1.16, z - .5], .012, '#5b3d24').ball([x + k * .5, 1.17, z - .5], [.02, .02, .02], '#dba93c', true).slab([[0, 0], [0, .17], [.27, .085]], .01, '#b03022', [x + k * .5, .97, z - .505]).slab([[0, .05], [0, .12], [.16, .085]], .014, '#e3c063', [x + k * .5, .97, z - .507]); };
   // Against the outside, to one side of the square so that a man can stand at its foot.
   function ladder(x, z) { const A = [.3, .01, -.8], B = [.3, .86, -.585], w = .075, at = (t, k) => [x + A[0] + k * w, A[1] + (B[1] - A[1]) * t, z + A[2] + (B[2] - A[2]) * t];
     for (const k of [-1, 1]) m.rod(at(0, k), at(1, k), .017, '#a97c48'); for (let i = 1; i < 9; i++) m.rod(at(i / 9, -1), at(i / 9, 1), .011, '#c39a63'); }
-  return { rampart, tower, gate, ladder };
+  return { rampart, tower, gate, ladder, gap };
 }
 
 // The ram: a log with an iron head slung under a roof of planks and wet hides, on four wheels. It points toward +z, at the gate.
@@ -85,6 +90,24 @@ export function towerModel(m, cloth, down = false) {
     for (const k of [-1, 1]) m.box([k * .24, 0, L + .02], [.03, .03, .07], '#3c3a38', [0, 0, 0], true); });
   for (const k of [-1, 1]) { const e = down ? [k * .29, H + .29, d + .27] : [k * .29, H + .38, d + .03]; m.rod([k * w, down ? H : H + .17, -.1], e, .008, '#cbb88e'); }
   m.rod([-w, H, -d], [-w, H + .52, -d], .012, P2).slab([[0, 0], [0, .15], [-.24, .075]], .008, cloth, [-w, H + .36, -d], [0, Math.PI / 2, 0]);
+}
+
+// The great gun: iron staves hooped like a barrel, bedded in a timber block on the ground, a shield of planks before it that swings up to
+// let it fire, and its stone balls beside it. It points toward +z, at the wall.
+export function gunModel(m, cloth) {
+  const P = ['#8a6238', '#7a5532', '#96703f'], P2 = '#5f4126', IRON = '#55585a', HOOP = '#3b3d3f', BALL = ['#b3aa97', '#a0978a', '#bdb5a3'];
+  for (const k of [-1, 1]) { m.box([k * .17, .07, -.02], [.07, .14, .82], P2).box([k * .2, .17, -.12], [.05, .1, .56], P[0]); for (const z of [-.32, .02, .24]) m.rod([k * .21, 0, z], [k * .25, .25, z], .016, P2); }
+  for (const [z, h, i] of [[-.36, .1, 0], [-.1, .1, 1], [.16, .13, 2], [.34, .15, 0]]) m.box([0, h / 2, z], [.4, h, .08], P[i]);
+  for (const [i, h] of [[0, .2], [1, .3]]) m.box([0, h, -.43 - i * .055], [.36, h * .9, .05], P[i]); // the block that takes the kick
+  const A = [0, .22, -.36], B = [0, .32, .42], at = (t) => [0, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t];
+  m.rod(at(0), at(.36), .068, IRON, .068, true).rod(at(.34), at(1), .108, IRON, .118, true).rod(at(1), at(1.004), .072, '#141210', .072); // a narrow chamber, a wide barrel, the bore
+  for (const t of [.03, .16, .3]) m.rod(at(t), at(t + .035), .08, HOOP, .08, true); for (const t of [.36, .47, .58, .69, .8, .94]) m.rod(at(t), at(t + .04), .124, HOOP, .124, true);
+  for (const t of [.2, .55]) { const [, y, z] = at(t), r = t < .3 ? .09 : .13; for (const k of [-1, 1]) m.rod([k * r, y, z], [k * .19, .12, z], .011, '#cbb88e'); m.rod([-r, y + .02, z], [0, y + r, z], .011, '#cbb88e').rod([0, y + r, z], [r, y + .02, z], .011, '#cbb88e'); } // roped down
+  for (const k of [-1, 1]) m.rod([k * .3, 0, .4], [k * .3, .62, .38], .022, P2).rod([k * .3, .5, .38], [k * .24, 0, .12], .014, P2); m.rod([-.32, .6, .385], [.32, .6, .385], .02, P2);
+  m.at([0, .6, .39], [-1.15, 0, 0], 1, () => { for (let i = 0; i < 5; i++) m.box([-.22 + i * .11, -.17, 0], [.104, .34, .025], P[i % 3]); for (const y of [-.06, -.28]) m.box([0, y, .018], [.54, .03, .012], P2); }); // the shield, swung up
+  for (const [x, y, z, i] of [[.36, .065, -.12, 0], [.36, .065, -.26, 1], [.36, .175, -.19, 2], [.36, .065, .02, 1]]) m.ball([x, y, z], [.065, .065, .065], BALL[i], false, 1);
+  m.cyl([-.35, .08, -.24], .065, .065, .16, P[1], [0, 0, 0], false, 14).cyl([-.35, .1, -.24], .068, .068, .014, HOOP, [0, 0, 0], true, 14).cyl([-.35, .163, -.24], .05, .05, .006, '#1d1a17', [0, 0, 0], false, 12); // the powder
+  m.rod([-.24, .1, -.42], [-.24, .92, -.42], .012, P2).slab([[0, 0], [0, .15], [-.24, .075]], .008, cloth, [-.24, .76, -.42], [0, Math.PI / 2, 0]);
 }
 
 // The village: a cottage whose roof has gone, so the man who holds it can be seen from above, and a loaded supply cart. rnd as in works().

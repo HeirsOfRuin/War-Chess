@@ -1852,3 +1852,23 @@ fitted once more, then the final figures on 1,080 new games (seeds 1480000000), 
 - **Even overall:** 50.6% ±3.0. 20 of 36 fall between 35 and 65; the rest run from 23 to 80. The wide cells are not the same from set to set, so they are not chased.
 - **The Hussites are now a little strong on the hill:** 63% holding, 60% attacking (210 games each, ±6.6). Against the samurai and Carthage their attackers already have the most men that help (80%).
 - The Mongols hold 44% and take 52%; Carthage holds 55% and takes 46%.
+
+### Playtest 25 (2026-12-27): the author's Rome loses the village to the samurai Captain
+Replayed 274 of 274. The samurai by rout after 137 turns each, 17 left of 41.5 against 16. Played with rule set 10, so in a page opened before Assyria was added; no notes.
+- **Rome led for most of it** and was level at 17 each with four turns to go. It lost its last points one man at a time: a horseman beside a retainer, an auxiliary beside a mounted warrior.
+- **The samurai Commander walked c8 to c9 and back** for most of the last forty turns. Put to the same 62 positions, the computer as it was this morning still did it 17 times.
+- **Why:** going back where he came from costs a man 50 (round 39), but the Commander was let off, in case he had to dodge. With nothing to win, he was the free move.
+- **Mended:** he pays it too. 4 times in the 62 positions, not 17. New against old, Captain both sides: 51.6% ±5 (335 games, all four battlefields, seeds 1520000000), so it costs nothing. A real
+  threat outweighs 50 in the search, so he still gets out of the way.
+
+### Round 76 (2026-12-27): the Mongol lancers ride down wounded men in formation
+`rideWounded: 'HL'`: the heavy lancers alone may take a wounded man though he stands in formation. In round 74 the lancers and the Keshig together did it and beat Rome 83% of the time.
+Mongols against all seven armies, Captain both sides, open field, river and village, 274 games a row, seeds 1490000000.
+
+| | ENG | JPN | VIK | ROM | CAR | HUS | ASY | Open | River | Village | All |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| As they are | 36 | 44 | 28 | 55 | 21 | 53 | 32 | 38 | 35 | 42 | 38 ±5.5 |
+| Lancers ride down the wounded | 38 | 40 | 41 | 63 | 44 | 71 | 38 | 52 | 42 | 48 | **48 ±5.7** |
+
+- **It works, and no pairing runs away:** 38 to 71, each cell ±15. Draws fall from 9 to 6.
+- **It is how they fought:** the arrows open the line, then the lances go in. Off, waiting on the author's yes.
