@@ -38,6 +38,8 @@ const DEFAULT_RULES = {
   routAt: 0.6,
   fireOverFriends: false,
   quiver: 0,        // horse-archer shots before refilling; 0 = unlimited (v0.1)
+  stock: 0,         // the armoury (the author, 2026-12-28): this many shots for the whole army, a row of beads on the board, in place of a quiver a man. Every shot, bolt and thrown pilum takes one; 0 = quivers
+  cartGives: 3,     // with `stock`: beads an archer brings back by ending a move beside a supply cart, never past the start
   scRefill: true,   // false: a scorpion with a quiver never refills it (round 33)
   refillRows: 2,    // a horse archer refills in its own back rows ...
   quiverFor: 'HA',  // who carries a quiver: 'HA' horse archers only; 'bows' every archer; 'all' every archer and the scorpions; 'SC' scorpions only (never pila)
@@ -139,6 +141,7 @@ function newState(board, terrain, firstSide, rules) {
   if (rules.map === 'siege' && (rules.siegeTower || rules.siegeGun)) for (let q = 0; q < SQ; q++) if (typeOf(board[q]) === T.RM && colOf(q) !== 4) a[q] = rules.siegeGun ? 2 : 1;
   return {
     a,                              // arrows left (horse archers) or pilum left (legionaries), by square; moves with the piece
+    sup: rules.stock ? [rules.stock, rules.stock] : null, // the armoury: shots left, by side; never written to, only replaced
     w: new Int8Array(SQ),           // 1 where the piece is wounded (moves with the piece)
     b: board, t: terrain, side: firstSide, ply: 0,
     digs: [doctrineUses(rules, 0), doctrineUses(rules, 1)], // pits or walls left, by side
@@ -157,7 +160,7 @@ function newState(board, terrain, firstSide, rules) {
 }
 
 function cloneState(s) {
-  return { a: s.a.slice(), w: s.w ? s.w.slice() : new Int8Array(SQ), b: s.b.slice(), t: s.t.slice(), side: s.side, ply: s.ply, digs: s.digs.slice(), tumenCd: s.tumenCd.slice(),
+  return { sup: s.sup, a: s.a.slice(), w: s.w ? s.w.slice() : new Int8Array(SQ), b: s.b.slice(), t: s.t.slice(), side: s.side, ply: s.ply, digs: s.digs.slice(), tumenCd: s.tumenCd.slice(),
     bonus: s.bonus, bonusN: s.bonusN, any: s.any, tempo: s.tempo, gate: s.gate, ladders: s.ladders, stones: s.stones, powder: s.powder, crack: s.crack, res: s.res, came: null, hid: s.hid, start: s.start, struck: 0, wounded: 0, panic: null, quiet: s.quiet, still: Math.max(s.still || 0, s.quiet), winner: s.winner, reason: s.reason }; // still: the longest quiet spell so far
 }
 
@@ -180,6 +183,9 @@ const waiting = (s, sd) => (s.res ? s.res[sd].reduce((a, ty) => a + VALUE[ty], 0
 // Quivers: which pieces carry one under these rules.
 const BOWS = new Set([T.LB, T.FA, T.VA, T.JM, T.HA, T.SL, T.WW, T.XB, T.AB]);
 const hasQuiver = (ty, rules) => { if (!(rules.quiver > 0)) return false; const by = rules.quiverFor; return ty === T.SC ? by === 'all' || by === 'SC' : by !== 'SC' && (ty === T.HA || ((by === 'bows' || by === 'all') && BOWS.has(ty))); };
+// Shots the man at q has to call on: his army's armoury, or his own quiver or pilum.
+const loaded = (s, q, rules) => rules.stock ? s.sup[sideOf(s.b[q])] : s.a[q];
+const spend = (n, side, k, rules) => { n.sup = n.sup.map((x, i) => i === side ? Math.max(0, Math.min(rules.stock, x + k)) : x); };
 // Army value standing on the hill, by side. The Commander is worth nothing here, as everywhere.
 function hillValue(s) {
   const v = [0, 0];
@@ -188,9 +194,10 @@ function hillValue(s) {
 }
 // Where an archer refills: beside its own Commander, or (refillBy 'rows') its own back rows too.
 function refillSquare(s, q, side, rules) {
-  if (rules.scRefill === false && typeOf(s.b[q]) === T.SC) return false; // its bolts are all it has
+  if (!rules.stock && rules.scRefill === false && typeOf(s.b[q]) === T.SC) return false; // its bolts are all it has
   const r = rowOf(q);
   if (DIR8.some(([dr, dc]) => onBoard(r + dr, colOf(q) + dc) && s.t[sq(r + dr, colOf(q) + dc)] === TER.CART)) return true; // a supply cart serves either side
+  if (rules.stock) return false; // nobody refills from the Commander: the armoury is all there is
   if (rules.refillBy === 'cmd') { /* the Commander only */ } else if (side === 0 ? r < rules.refillRows : r >= W - rules.refillRows) return true;
   const c = colOf(q);
   for (const [dr, dc] of DIR8) {
@@ -347,9 +354,9 @@ function shotTargets(s, from, side, range, out, rules, field) {
 // How far the piece at f shoots (0 if it doesn't), counting a hill under it.
 function rangeOf(s, f, rules) {
   const ty = typeOf(s.b[f]);
-  if (rules.quiverFor !== 'HA' && hasQuiver(ty, rules) && s.a[f] <= 0) return 0; // an empty quiver
+  if (rules.quiverFor !== 'HA' && hasQuiver(ty, rules) && loaded(s, f, rules) <= 0) return 0; // an empty quiver
   const base = { [T.LB]: rules.lbRange, [T.FA]: rules.faRange, [T.VA]: rules.vaRange, [T.JM]: rules.jmRange, [T.HA]: rules.haRange, [T.SC]: rules.scRange, [T.SL]: rules.slRange, [T.WW]: rules.wagonRange, [T.XB]: rules.xbRange, [T.AB]: rules.abRange,
-    [T.LG]: s.a[f] > 0 && !testudo(s, f, rules) ? rules.pilumRange : 0 }[ty] || 0;
+    [T.LG]: loaded(s, f, rules) > 0 && !testudo(s, f, rules) ? rules.pilumRange : 0 }[ty] || 0;
   // The hill adds range to bows and pila, not to the scorpion: a bolt-thrower's reach is the machine's.
   return base ? base + ((s.t[f] === TER.HILL || (onWall(s.t[f]) && ty !== T.LG)) && ty !== T.SC ? rules.hillBonus : 0) : 0;
 }
@@ -429,7 +436,7 @@ function genMoves(s, rules) {
       }
       if (ty === T.LG) {
         // The pilum: thrown once a game, up to 2, even with an enemy beside it (it was thrown just before contact).
-        if (s.a[f] > 0) { const tg = []; shotTargets(s, f, side, rangeOf(s, f, rules), tg, rules); for (const q of tg) add({ k: 's', f, to: q, st: -1 }, false); }
+        if (loaded(s, f, rules) > 0) { const tg = []; shotTargets(s, f, side, rangeOf(s, f, rules), tg, rules); for (const q of tg) add({ k: 's', f, to: q, st: -1 }, false); }
         // Line relief: change places with a legionary or auxiliary beside it on a row or column.
         for (const [dr, dc] of DIR4) { const rr = r + dr, cc = c + dc; if (!onBoard(rr, cc)) continue;
           const q = sq(rr, cc), o = b[q]; if (o && sideOf(o) === side && (typeOf(o) === T.LG || typeOf(o) === T.AX) && !(second && moved(q))) add({ k: 'x', f, to: q }, false); }
@@ -478,7 +485,7 @@ function genMoves(s, rules) {
         const tg = []; shotTargets(s, f, side, rangeOf(s, f, rules), tg, rules);
         for (const q of tg) add({ k: 's', f, to: q, st: -1 }, cav);
       }
-      if (ty === T.HA && !engaged(s, f, side) && (!hasQuiver(ty, rules) || s.a[f] > 0)) {
+      if (ty === T.HA && !engaged(s, f, side) && (!hasQuiver(ty, rules) || loaded(s, f, rules) > 0)) {
         const tg = []; shotTargets(s, f, side, rangeOf(s, f, rules), tg, rules);
         for (const q of tg) {
           add({ k: 's', f, to: q, st: -1 }, cav);
@@ -586,7 +593,7 @@ function play(s, m, rules) {
     [n.b[f], n.b[q]] = [n.b[q], n.b[f]]; [n.a[f], n.a[q]] = [n.a[q], n.a[f]]; [n.w[f], n.w[q]] = [n.w[q], n.w[f]];
   } else if (m.k === 'l') {
     for (let i = 0; i < m.n; i++) { const f = m.f + i, q = m.to + i; n.b[q] = n.b[f]; n.b[f] = 0; n.a[q] = n.a[f]; n.a[f] = 0; n.w[q] = n.w[f]; n.w[f] = 0; }
-    for (let i = 0; i < m.n; i++) { const q = m.to + i; if (hasQuiver(typeOf(n.b[q]), rules) && refillSquare(n, q, side, rules)) n.a[q] = rules.quiver; }
+    for (let i = 0; i < m.n; i++) { const q = m.to + i; if (hasQuiver(typeOf(n.b[q]), rules) && refillSquare(n, q, side, rules)) { if (!rules.stock) n.a[q] = rules.quiver; else if (!i) spend(n, side, rules.cartGives, rules); } }
   } else if (m.k === 'd') { n.t[m.to] = armyOf(rules, side) === 'JPN' ? TER.WALL : TER.PIT; n.digs[side]--; }
   else if (m.k === 'w') {
     if (m.act === 'spring') { // out they come; where someone stands on a man's square, he comes out beside it, or waits if there is no room
@@ -608,11 +615,11 @@ function play(s, m, rules) {
     else if (rules.wounds && !n.w[m.to]) { n.w[m.to] = 1; n.wounded = 1; } // a first shot wounds
     else { captured = n.b[m.to]; n.b[m.to] = 0; n.a[m.to] = 0; n.w[m.to] = 0; }
     if (m.drop) n.stones--;
-    if (!m.drop && (hasQuiver(typeOf(n.b[m.f]), rules) || typeOf(n.b[m.f]) === T.LG)) n.a[m.f]--;
+    if (!m.drop && (hasQuiver(typeOf(n.b[m.f]), rules) || typeOf(n.b[m.f]) === T.LG)) { if (rules.stock) spend(n, side, -1, rules); else n.a[m.f]--; }
     if (m.st >= 0) { n.b[m.st] = n.b[m.f]; n.b[m.f] = 0; n.a[m.st] = n.a[m.f]; n.a[m.f] = 0; n.w[m.st] = n.w[m.f]; n.w[m.f] = 0; }
   } else {
     captured = n.b[m.to]; n.b[m.to] = n.b[m.f]; n.b[m.f] = 0; n.a[m.to] = n.a[m.f]; n.a[m.f] = 0; n.w[m.to] = n.w[m.f]; n.w[m.f] = 0;
-    if (hasQuiver(typeOf(n.b[m.to]), rules) && refillSquare(n, m.to, side, rules)) n.a[m.to] = rules.quiver;
+    if (hasQuiver(typeOf(n.b[m.to]), rules) && refillSquare(n, m.to, side, rules)) { if (rules.stock) spend(n, side, rules.cartGives, rules); else n.a[m.to] = rules.quiver; }
     if (m.on >= 0) { n.b[m.on] = n.b[m.to]; n.b[m.to] = 0; n.a[m.on] = n.a[m.to]; n.a[m.to] = 0; n.w[m.on] = n.w[m.to]; n.w[m.to] = 0; } // the chariot rides on
     if (side === 1 && rules.map === 'siege') { if (n.t[m.to] === TER.LADDER && outside(m.f) && n.t[m.f] !== TER.BRIDGE) { if (!rules.climbFresh) n.w[m.to] = 1; } else if (n.t[m.to] === TER.GATE) { n.t[m.to] = TER.NONE; n.gate = 0; } } // up a ladder he arrives wounded; in the gateway he throws it open
   }
@@ -680,4 +687,4 @@ function play(s, m, rules) {
   return reinforceTurn(n, rules);
 }
 
-module.exports = { strength, seenBy, V02, V03, V04, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, reinforceTurn, waiting, newState, genMoves, play, refillSquare, hasQuiver, hillValue, doubleTurn, armyOf, SIDE, shielded, testudo, covered, rangeOf, fieldOfFire, chained, onWall, outside, insideValue, crewed, isTower, isGun, byWagon, boarded, formed, surrounded };
+module.exports = { loaded, strength, seenBy, V02, V03, V04, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, reinforceTurn, waiting, newState, genMoves, play, refillSquare, hasQuiver, hillValue, doubleTurn, armyOf, SIDE, shielded, testudo, covered, rangeOf, fieldOfFire, chained, onWall, outside, insideValue, crewed, isTower, isGun, byWagon, boarded, formed, surrounded };

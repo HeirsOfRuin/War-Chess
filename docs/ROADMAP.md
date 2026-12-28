@@ -14,8 +14,13 @@ replayed. **Half done:** the siege, the shop, Hannibal's campaign. **Only planne
 
 The biggest risk is the third line. Seven more campaigns are 35 battles and about 30 enemy mixes. If the first is not fun from battle to battle, they are 35 copies of the same fault.
 
-**Before stage B (2026-12-28): the same army on every battlefield.** For the board game to come, the hill and the siege lose everything that depends on which armies are playing (`docs/FRAME-boardgame.md`). The armies' own pieces and rules stay.
-The hill and the siege are not fitted pair by pair again.
+## The order now (2026-12-28, agreed with the author for the board game to come)
+1. **The same army on every battlefield:** the hill and the siege lose everything that depends on which armies are playing (`docs/FRAME-boardgame.md`). Being measured. Never fitted pair by pair again.
+2. **The armoury:** one stock of shots for an army, as beads on a rail, in place of a quiver a man. Built as a switch (`stock` in `src/war.js`), being measured.
+3. **Shorter battles.** About 105 turns each between computers in the open is too long for a table.
+4. **The computer** (stage B). 5. **Hannibal whole** (stage C). Then a decision on whether the other seven campaigns (stage D) are worth building.
+
+There is no printed test, since the author can't make one. What is awkward by hand has to be found by asking of every rule what a player would have to remember.
 
 ## Everything open
 

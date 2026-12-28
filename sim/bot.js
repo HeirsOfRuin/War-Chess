@@ -62,7 +62,11 @@ function evaluate(s, rules) {
   const carts = [];
   if (rules.map === 'village') for (let q = 0; q < SQ; q++) { if (s.t[q] === R.TER.CART) carts.push(q); else if (s.t[q] === R.TER.VILLAGE && s.b[q]) e += (sideOf(s.b[q]) === 0 ? 1 : -1) * (R.rangeOf(s, q, rules) > 0 ? 50 : 30); }
   // Quivers: an empty archer is worth less, and wants to ride back toward its Commander, or a supply cart, to refill.
-  if (rules.quiver > 0) for (let q = 0; q < R.SQ; q++) {
+  // The armoury: each bead is worth the same, the last few more; with none left every shooter is only a man who can't fight.
+  if (rules.stock) {
+    const men = [0, 0]; for (let q = 0; q < R.SQ; q++) if (s.b[q] && R.hasQuiver(typeOf(s.b[q]), rules)) men[sideOf(s.b[q])]++;
+    for (const sd of [0, 1]) { const n = s.sup[sd]; e += (sd === 0 ? 1 : -1) * ((men[sd] ? 12 * n + 8 * Math.min(4, n) : 3 * n) - (n ? 0 : 60 * men[sd])); }
+  } else if (rules.quiver > 0) for (let q = 0; q < R.SQ; q++) {
     const p = s.b[q]; if (!p || !R.hasQuiver(typeOf(p), rules)) continue;
     const sd = sideOf(p), sign = sd === 0 ? 1 : -1;
     e += sign * 12 * s.a[q];
@@ -292,7 +296,7 @@ function makeSearch(rules, opts) {
       if (rate && fire) add -= (rules.hillGather.cost || 60) * Math.min(0, exposes(s, m, fire));
       if (plan && c.winner < 0) add += MIND.weigh(MIND.read(c, s.side, rules, go), plan.w) - was;
       if (m.k === 'l') add -= lineCost * (m.n - 1);
-      if (backCost && m.k === 'm' && !s.b[m.to] && trail(past, m.f).includes(m.to) && !(R.hasQuiver(typeOf(s.b[m.f]), rules) && s.a[m.f] === 0)) add -= backCost; // an empty archer may go back for arrows
+      if (backCost && m.k === 'm' && !s.b[m.to] && trail(past, m.f).includes(m.to) && !(!rules.stock && R.hasQuiver(typeOf(s.b[m.f]), rules) && s.a[m.f] === 0)) add -= backCost; // an empty archer may go back for arrows
       if (back && m.k !== 'd' && typeOf(s.b[m.f]) !== T.C) add += back * hillGain(m);
       const floor = best - add - 1e-6;
       // The first half of a double turn (the tumen, the hill's attacker) is always looked at with its second half: at depth 1 it used to be made blind, and the Mongols won 2%.
