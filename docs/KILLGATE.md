@@ -2181,3 +2181,14 @@ All 56 pairings each, 448 games a ford (112 an army, ±9, seeds 1710000000):
 - **The ford is left as it is.** Each change moves the trouble to another army: woods take Assyria to 32, both take the Hussites to 30, and the wider ford leaves England at 67.
 - **The wider ford is the one to come back to** if the river is ever changed: no army falls below 39 and fewest games are drawn. It is not clearly better at these counts.
 - England at the ford stays a known weak spot, 73% ±5 against the field.
+
+### Round 95 (2026-12-28): Hannibal's battles with the proposed Carthage army
+Two Africans and four slingers in place of three and three, waiting on the author. 60 games a battle, ±13, seeds 1700000000 as in round 85, Carthage's wins:
+
+| | Saguntum | The Trebia | Trasimene | Cannae | Zama | All five (±6) |
+|---|---|---|---|---|---|---|
+| Standard army | 73 | 52 | 53 | 52 | 52 | 57 |
+| Proposed | 55 | **78** | 65 | 54 | 60 | 62 |
+
+- **Four of five stay inside 50 to 70.** The Trebia would be too easy and Rome there would need more men.
+- Saguntum is harder with fewer spearmen to storm the wall, though 73 to 55 is about at the edge of what luck gives.
