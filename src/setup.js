@@ -235,7 +235,7 @@ const SIEGE_EXTRA = {
   CAR: { ENG: .4, MON: .15, JPN: .25, VIK: .05, ROM: 0, HUS: .3, ASY: .4 },
   HUS: { ENG: .8, MON: .8, JPN: .8, VIK: .8, ROM: .8, CAR: .8, ASY: .8 },
   ASY: { ENG: .4, MON: .3, JPN: .25, VIK: .25, ROM: .25, CAR: .3, HUS: .3 },
-  SAG: { CAR: .2 }, // the campaign's first battle, meant to be won more often than not (round 79)
+  SAG: { CAR: .3 }, // the campaign's first battle, meant to be won more often than not (round 79)
 };
 const siegeExtra = (town, storm) => (SIEGE_EXTRA[town] || {})[storm] ?? .4;
 const MAPS = {

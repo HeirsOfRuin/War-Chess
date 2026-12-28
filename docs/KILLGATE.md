@@ -1919,9 +1919,20 @@ Carthage against all seven, Captain both sides, open field, river and village, t
 ### Round 79 (2026-12-28): after the Mongols' new rule, and Hannibal's battles for the first time
 Captain both sides, rule set 13.
 - **The hill, the Mongols' 14 pairings** (420 games, three figures each, seeds 1570000000): the holder won 46%. Twelve figures in `HILL_EXTRA` moved, most of them so that fewer men come for the
-  Mongols. The confirming games are still being played. A battle already begun keeps the old ones (`HILL_BEFORE_13`).
+  Mongols. On 168 new games (seeds 1610000000) the holder won 49.4% ±7.6 and the Mongols 52%. A battle already begun keeps the old ones (`HILL_BEFORE_13`).
 - **The siege, the same pairings** (196 games, seeds 1590000000): the town held 51.5% ±7. Left alone.
 - **Carthage's slings to 5, again, beside the new Mongols** (273 games each, seeds 1580000000): 55% ±5.7 against 46% ±5.7. Stronger, but not where it was wanted: England 29 against 28, so round 78's 46 was
   luck. Not adopted. Carthage at 46% is inside the band.
 - **Hannibal's battles, first rosters** (40 games each, ±15, seeds 1600000000), Carthage's wins: Saguntum 78, Trebia 58, Trasimene 40, Cannae 8, Zama 54. The aim is 50 to 70.
-  Rome's 52 points at Cannae were far too many. It is now 26 men worth 44, more of them allies; Trasimene is 38.5, Saguntum's besiegers bring 20% more and not 40%. Being played again.
+- **Re-cut twice**, Carthage's wins:
+
+| Battle | First, 40 games | Second, 50 games | Now, 60 games (±13) | Rome or the town now |
+|---|---|---|---|---|
+| Saguntum | 78 | 46 | 63 | 42 points; your reinforcements are 30% of your army (40, then 20 before) |
+| Trebia | 58 | | 58 (the first 40, ±15) | 42 points |
+| Trasimene | 40 | 50 | 62 | 36 points (42, then 38.5) |
+| Cannae | 8 | 31 | 48 | 24 men worth 39 (28 worth 52, then 26 worth 44) |
+| Zama | 54 | | 54 (the first 40, ±15) | 42 points |
+
+  Seeds 1620000000 and 1630000000. Cannae is the hardest and a little under the aim of 50, on purpose. All five were lost or won by rout as a rule. Trasimene must be measured again once the lake and the hidden men are in.
+- **A point of Rome's army is not worth a point of Carthage's in the open:** at 44 points against 42 Rome won 69%. To remember when the shop sets its prices.

@@ -1,6 +1,6 @@
 # Frame: the campaign, and buying an army (2026-12-27)
 
-Status (2026-12-28): **accepted, step 1 begun.** Hannibal's five battles can be played one by one from the setup screen, marked "in testing". There is no story, pay or shop yet.
+Status (2026-12-28): **accepted, step 1 begun.** Hannibal's five battles can be played one by one from the setup screen, marked "in testing". There is no story, pay or shop yet. Carthage wins them 48 to 63 times in 100 with the Captain on both sides (KILLGATE round 79).
 The author, on the four questions this frame ended with: "Yes make the changes as you suggest. The campaign I think we just use a mix of troops we have already made elsewhere, but repaint them as needed."
 So: Hannibal first; a lost battle is fought again or marched on from, beaten; and **no new army is drawn for the campaign**. Every enemy is a mix of men we have, repainted.
 
@@ -36,7 +36,7 @@ Order proposed: Hannibal, Žižka, Edward III (the same knights in other colours
 | 1 | Saguntum, 219 BC | Siege, you storm | The first lesson in ladders and the ram | Fell after about eight months |
 | 2 | Trebia, December 218 | River, Rome attacks | Rome comes across the ford first; a few of your men start hidden on its flank | The Romans were drawn out onto ground he had chosen |
 | 3 | Trasimene, 217 | New: a lake along one side, woods on the other | You start in the woods, Rome strung out on the shore | A Roman army ambushed on the lakeside path |
-| 4 | Cannae, 216 | Open field, river on one edge | Rome has far more value; you win by getting round it | The larger army was surrounded and destroyed |
+| 4 | Cannae, 216 | Open field, river on one edge | Rome has far more men (24 to 17), though not more value; you win by getting round it | The larger army was surrounded and destroyed |
 | 5 | Zama, 202 | Open field | Rome has the better horse, for once; your elephants are raw | Hannibal lost. **You may win it**, and the ending says what that would have changed |
 
 New ground needed: one map (the lake) and one rule (men who start hidden). The other three are maps we have.
