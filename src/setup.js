@@ -191,7 +191,9 @@ const TOWER_FILE = 6;
 function placeRam(board, tower, noRam) { if (!noRam) board[sq(6, GATE_FILE)] = R.T.RM + R.SIDE; if (tower) board[sq(6, TOWER_FILE)] = R.T.RM + R.SIDE; }
 // Hold the hill and the siege: men who come later instead of standing on the board at the start (the author, 2026-12-27), as a share
 // of the side's own army. Above 0 the attacker's, below 0 the holder's. For rules.reserves.
-function reserves(holder, attacker, extra, dv) { return [extra < 0 ? extraMen(holder, -extra, dv) : [], extra > 0 ? extraMen(attacker, extra, dv) : []]; }
+// 'each': one more man of every kind in the attacker's army, whoever he is and whoever holds, the commonest first ('each2': twice over). No table (KILLGATE round 98).
+const oneOfEach = (army) => Object.entries(ARMY[army]).map(([t, n]) => [+t, n]).filter(([t]) => t !== T.C).sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(([t]) => t);
+function reserves(holder, attacker, extra, dv) { if (extra === 'each') return [[], oneOfEach(attacker)]; if (extra === 'each2') return [[], [...oneOfEach(attacker), ...oneOfEach(attacker)]]; return [extra < 0 ? extraMen(holder, -extra, dv) : [], extra > 0 ? extraMen(attacker, extra, dv) : []]; }
 // The hill's figure for each pairing, holder first: what brought it nearest to even (KILLGATE rounds 59, 73, 75 and 79). .8 is the most: more men
 // than that arrive too late to matter. The page works a saved battle's reinforcements out from this table, so a change to it needs a new `dv` there.
 const HILL_EXTRA = {
@@ -323,4 +325,4 @@ function formPick(army, foe, rng, level) {
 function hide(board, ambush) { if (!ambush) return; const { side, men } = ambush;
   for (const [, ty] of men) { let q = -1; for (let i = 0; i < 100 && q < 0; i++) { const x = side === 0 ? i : 99 - i; if (board[x] === ty + R.SIDE * side) q = x; } if (q < 0) throw new Error('nobody to hide: ' + R.NAME[ty]); board[q] = 0; } }
 
-module.exports = { formsOf, renew, LETTERS, hide, ARMY, groundWorth, groundPick, formPick, siegeBonus, siegeRules, siegeClock, siegeExtra, hillExtra, hillClock, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
+module.exports = { oneOfEach, formsOf, renew, LETTERS, hide, ARMY, groundWorth, groundPick, formPick, siegeBonus, siegeRules, siegeClock, siegeExtra, hillExtra, hillClock, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
