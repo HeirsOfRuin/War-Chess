@@ -2104,3 +2104,11 @@ lancers +4.6 ±3.0, the Keshig -4.5 ±3.9, Numidians -4.1 ±2.6, flailmen +3.4 �
 
 - The Hussite horse moves for the army's sake: with dearer flailmen the standard Hussites would cost more than 42.
 - Being tested again (2,400 games, seeds 1780000000). The mark for this one, set before it is played: no kind is **clearly** past 2.5 points a man, that is, by more than its own error. That is looser than the old mark, and by it round 86's prices would have passed too.
+
+### Round 89 (2026-12-28): round 87's hill numbers fail on new games
+All 56 pairings, 448 new games (112 an army, ±9, seeds 1760000000), holder 53%: ENG 54, MON 54, JPN 51, **VIK 39, ROM 39**, CAR 45, HUS 60, ASY 57.
+
+- **Overshot.** The Vikings went from 68% to 39%, Assyria from 35% to 57%. Each pairing had been fitted by itself on 44 games, which is mostly luck, and only two armies' pairings were looked at. Never on the page.
+- **Fitted again, all together:** rounds 85, 87 and 89's 1,832 hill games in one model, where an army's strength on each side is shared by its seven pairings and each pairing may stray a little from that. How far it may stray was
+  chosen by games held back from the fit. It puts the old numbers' true spread at 44 (Assyria) to 60 (the Hussites), not 35 to 68.
+- **The rest of rule set 15 is as it was.** To be confirmed on 896 new games (seeds 1790000000) before it goes on the page.
