@@ -2112,3 +2112,20 @@ All 56 pairings, 448 new games (112 an army, ±9, seeds 1760000000), holder 53%:
 - **Fitted again, all together:** rounds 85, 87 and 89's 1,832 hill games in one model, where an army's strength on each side is shared by its seven pairings and each pairing may stray a little from that. How far it may stray was
   chosen by games held back from the fit. It puts the old numbers' true spread at 43 (Assyria) to 60 (the Hussites), not 35 to 68.
 - **The rest of rule set 15 is as it was.** To be confirmed on 896 new games (seeds 1790000000) before it goes on the page.
+
+### Round 90 (2026-12-28): Carthage's mix and the ford on new games; the prices miss again
+Captain both sides, rule set 14, seeds 1770000000. In brackets, round 88's games and these together.
+
+| Carthage (open, river, village; 336 games each, ±5.3) | Wins | | England at the ford (210 games each, ±6.8) | Wins | Drawn |
+|---|---|---|---|---|---|
+| Standard: 2 elephants, 3 Numidians, 3 Africans, 3 slingers, 5 Gauls | 45% (43 ±4.4) | | As it is | 75% (73 ±5) | 10% |
+| **One African fewer, one slinger more** | **53%** (52 ±4.4) | | Woods on both banks | 60% (60 ±5) | 21% |
+| A Numidian and an African fewer, two slingers more | 58% (59 ±4.4) | | **One square wider, and the woods** | **56%** | 9% |
+
+- **Carthage, recommended: one slinger for one African.** Five slingers wins too much, and is a stand-off army. The Vikings (35%) and England (21%) still beat the recommended mix. Waits on the author, since it changes a standard
+  army; Hannibal's battles, the hill and the siege would be measured again with it.
+- **The ford, wider and with woods, brings England near even.** What it does to the other seven armies is not known; all 56 pairings are to be played on it (448 games) before it is put to the author.
+
+**The second set of prices** (2,400 games, seeds 1780000000) misses the mark set before it was played: elephants -7.1 ±3.5. Every other kind is inside it; the next furthest are Assyrian horse -5.1 ±3.1 and mounted warriors +4.0 ±2.9.
+Over four rounds at the same price elephants are -2.6 ±1.5, so a good part of that is luck. Elephants 5 to 4.5 and Assyrian horse 2.5 to 2, and one more run (2,400, seeds 1800000000). **That is the last one:** if a kind still misses,
+it goes to the author as it is, not to another round of prices.
