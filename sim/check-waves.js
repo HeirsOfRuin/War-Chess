@@ -20,7 +20,7 @@ ok(s.res[1].length === at(10, .4)[0].res[1].length && s.b.filter(Boolean).length
 ok(x.came.every((q) => !R.hasQuiver(R.typeOf(x.b[q]), base) || x.a[q] === 3), 'archers come with full quivers');
 [s, x] = at(10, .4, true); ok(!x.came && x.res[1].length === s.res[1].length, 'no room: they wait');
 [s, x] = at(10, 0); ok(!x.came, 'no extra: nobody comes'); [s, x] = at(10, -.3); ok(!x.came && x.res[0].length > 0 && !x.res[1].length, 'below 0 the men are the holder\'s');
-for (const [a, ar] of Object.entries(S.FORMATIONS)) { const l = S.reserves('ENG', a, .6)[1]; ok(!l.includes(T.C) && Math.abs(l.reduce((t, y) => t + R.VALUE[y], 0) - .6 * 42) <= 3, a + ': 60% is 60%'); }
+for (const [a, ar] of Object.entries(S.FORMATIONS)) { const l = S.reserves('ENG', a, .6)[1]; ok(!l.includes(T.C) && Math.abs(l.reduce((t, y) => t + R.VALUE[y], 0) - .6 * Object.entries(S.ARMY[a]).reduce((t, [y, n]) => t + R.VALUE[y] * n, 0)) <= 3, a + ': 60% is 60%'); }
 ok(S.hillClock('HUS', 'ENG') === 140 && S.hillClock('ENG', 'HUS') === 140 && S.hillClock('JPN', 'CAR') === 120, 'the Hussites get 70 turns each, nobody else');
 const G = +process.argv[2] || 6, A = Object.keys(S.FORMATIONS); let w = 0, c = 0;
 for (let g = 0; g < G; g++) { const hill = g % 2, r = playGame(g + 1, 1, { ...base, map: hill ? 'hill' : 'siege', holdPlies: hill ? 120 : 160, garrison: 14, ladderHeld: 1, armies: [A[g % 7], A[(g * 3 + 1) % 7]], attackBonus: .6 }); w += r.stats.waves || 0; c += r.stats.came || 0; }

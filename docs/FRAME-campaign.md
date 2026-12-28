@@ -1,6 +1,8 @@
 # Frame: the campaign, and buying an army (2026-12-27)
 
-Status: **planned, not built.** It waits for the author's answers at the end. Nothing here changes the battles already in the game.
+Status (2026-12-28): **accepted, step 1 begun.** Hannibal's five battles can be played one by one from the setup screen, marked "in testing". There is no story, pay or shop yet.
+The author, on the four questions this frame ended with: "Yes make the changes as you suggest. The campaign I think we just use a mix of troops we have already made elsewhere, but repaint them as needed."
+So: Hannibal first; a lost battle is fought again or marched on from, beaten; and **no new army is drawn for the campaign**. Every enemy is a mix of men we have, repainted.
 
 The author: "A campaign mode where you fight through a story of 4 or 5 battles thought history with your chosen army. You follow some famous general or ruler during the
 era of the army, fighting historically accurate enemies and battles. Add that to the docket once we get the base game down. It could even add things like upgrading your
@@ -10,24 +12,23 @@ army as you go. I have been waiting to look at adding a setting to purchase your
 1. **Build one campaign first, whole: Hannibal.** His enemy, Rome, is already an army in the game, and his five battles use the siege, the river and the open field. Everything the
    mode needs gets tested once before it is copied seven times.
 2. **Buying an army by value is the same machine as upgrading one between battles.** Build the shop once; the setup screen and the campaign both open it.
-3. **Draw one new enemy next: the knights of the West**, about 1350 to 1420. England's, the Hussites' and most of the Mongols' battles were fought against knights, men-at-arms and
-   crossbowmen. One army opens three campaigns.
+3. **Enemies are mixes, repainted** (`src/mixes.js`). A mix has its own roster, formations, colours and badge. Its men keep the rules of the army they come from; the army has no special turn of its own.
 
 ## Which campaign fits what we have
-"Ready" means the enemy is an army in the game. "Stand-in" means an existing army fights under another name and colours, and the game says so on the battle's own page.
+"Mix" is where its men would come from. Only Hannibal's are built.
 
-| Army | Who you follow | Battles | Enemy in the game? |
+| Army | Who you follow | Battles | The enemy's mix |
 |---|---|---|---|
-| **Carthage** | Hannibal, 219 to 202 BC | Saguntum (siege), Trebia, Lake Trasimene, Cannae, Zama | **Ready** (Rome) for four; Saguntum needs a stand-in |
-| **The samurai** | Takezaki Suenaga, 1274 to 1281 | Akasaka and Torikai-gata (1274), the wall at Hakata, the raids on the ships, Takashima (1281) | **Ready** (the Mongols), but one enemy all through |
-| **Hussites** | Jan Žižka, 1420 to 1424 | Sudoměř, Vítkov Hill, Kutná Hora, Německý Brod, Malešov | Needs the knights. Vítkov is our hill map almost as it stands |
-| **England** | Edward III, 1346 to 1347 | Caen (storm), Blanchetaque (ford), Crécy (hillside), Calais | Needs the knights. The three middle maps are already ours |
-| **The Mongols** | Subutai, 1223 to 1241 | Kalka River, Vladimir (siege), Mohi (river crossing) | Needs the knights for Mohi; stand-ins for the Rus' |
-| **Assyria** | Sennacherib, 703 to 689 BC | Kish, Eltekeh, Lachish (siege), Halule, Babylon (siege) | Stand-ins for Babylon and Elam. Eltekeh was against Egypt and Kush: on hold with Egypt |
-| **Rome** | Trajan, 101 to 117 | Tapae, Adamclisi, Sarmizegetusa (siege), Hatra (siege) | Needs the Dacians. The weakest fit today |
-| **The Vikings** | Olaf Tryggvason, about 991 to 1000 | Maldon, London (994) | Needs the English; only two land battles found. Consider another leader |
+| **Carthage** | Hannibal, 219 to 202 BC | Saguntum (siege), Trebia, Lake Trasimene, Cannae, Zama | **Built:** Saguntum (Carthage's and Rome's foot), four Romes, with Gauls at the Trebia and Numidians at Zama |
+| **The samurai** | Takezaki Suenaga, 1274 to 1281 | Akasaka and Torikai-gata (1274), the wall at Hakata, the raids on the ships, Takashima (1281) | The Mongols as they are; Chinese and Korean foot from Assyria's shield-bearers and the Mongol levy |
+| **Hussites** | Jan Žižka, 1420 to 1424 | Sudoměř, Vítkov Hill, Kutná Hora, Německý Brod, Malešov | Knights and men-at-arms from England, crossbowmen from the Hussites. Vítkov is our hill map almost as it stands |
+| **England** | Edward III, 1346 to 1347 | Caen (storm), Blanchetaque (ford), Crécy (hillside), Calais | The same knights in French colours. The three middle maps are already ours |
+| **The Mongols** | Subutai, 1223 to 1241 | Kalka River, Vladimir (siege), Mohi (river crossing) | Hungary: knights, crossbowmen, wagons. The Rus': the Viking foot with Mongol-style horse |
+| **Assyria** | Sennacherib, 703 to 689 BC | Kish, Eltekeh, Lachish (siege), Halule, Babylon (siege) | Babylon and Elam from Assyria's own foot and archers, repainted. Eltekeh was against Egypt and Kush: on hold with Egypt |
+| **Rome** | Trajan, 101 to 117 | Tapae, Adamclisi, Sarmizegetusa (siege), Hatra (siege) | Dacians from Vikings and Gauls; Hatra from horse archers and slingers |
+| **The Vikings** | Olaf Tryggvason, about 991 to 1000 | Maldon, London (994) | The English from Viking foot; only two land battles found. Consider another leader |
 
-Order proposed: Hannibal, then the knights and Žižka, then Edward III, Suenaga, Subutai. Rome, Assyria and the Vikings wait for enemies of their own.
+Order proposed: Hannibal, Žižka, Edward III (the same knights in other colours), Subutai, Suenaga, then the rest.
 
 ## Hannibal, battle by battle
 | # | Battle | Map | What makes it that battle | What history did |
@@ -67,13 +68,10 @@ One campaign under way for each army, kept on the device, as a battle is now. Ea
 | 3 | Hannibal's five battles without story, played by the computer | Captain-level play wins each battle 50 to 70% of the time, Cannae and Zama the hardest |
 | 4 | Story pages, pay, replacing the fallen, saving | The author plays it through |
 | 5 | Veterans | Each mark moves the result by 2 to 6 points in 100 |
-| 6 | The knights of the West, then Žižka | As any new army |
+| 6 | Žižka: the knights as a mix, then his five battles | As step 3 |
 
-## Decisions for the author
-1. **Hannibal first?** Recommended, for the reasons at the top.
-2. **Stand-ins?** Recommended: yes, for the odd battle such as Saguntum, always said on the page. The other way is to leave out any battle whose enemy we haven't drawn.
-3. **When you lose:** fight again or march on beaten (recommended), or one life for the whole campaign?
-4. **The knights of the West as the next army?** Recommended. Egypt stays on hold.
+## Decided (the author, 2026-12-28)
+1. Hannibal first. 2. Mixes of our own troops, repainted, always said on the page. 3. When you lose: fight again, or march on beaten with no pay. 4. No separate army of knights; Egypt stays on hold.
 
 ## What was checked, and what wasn't
 Checked in web searches on 2026-12-27, mostly encyclopedias, so good enough to choose by and not yet to write story text from:

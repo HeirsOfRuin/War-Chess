@@ -1,6 +1,7 @@
 // Before the battle: each army's formations and the terrain placement. Pure: every draw comes from the rng passed in.
 'use strict';
 const R = require('./war.js');
+const { MIXES } = require('./mixes.js');
 const { T, TER, sq } = R;
 const { GROUND, SECOND } = require('./ground.js');
 
@@ -39,7 +40,6 @@ const FORMATIONS = {
     { name: 'Chariots at the centre', note: 'The chariots side by side in the middle, pairs on either hand to clear the way.', rows: ['H___C___H_', '_AA_S_AAL_', 'LSSVLVSS_L'] },
   ],
 };
-for (const army of Object.keys(FORMATIONS)) for (const f of FORMATIONS[army]) f.army = army;
 const LETTERS = {
   ENG: { C: T.C, L: T.LB, M: T.MA, K: T.HK, B: T.BM },
   MON: { C: T.C, S: T.KS, A: T.HA, H: T.HL, I: T.LI },
@@ -50,6 +50,11 @@ const LETTERS = {
   HUS: { C: T.C, W: T.WW, F: T.FL, X: T.XB, H: T.HH },
   ASY: { C: T.C, S: T.SB, A: T.AB, V: T.CH, H: T.HO, L: T.AL },
 };
+for (const [k, m] of Object.entries(MIXES)) { // the campaign's mixed armies (src/mixes.js)
+  LETTERS[k] = Object.fromEntries(Object.entries(m.units).map(([l, u]) => [l, u[0]]));
+  FORMATIONS[k] = m.rows.map(([name, note, rows]) => ({ name, note, rows }));
+}
+for (const army of Object.keys(FORMATIONS)) for (const f of FORMATIONS[army]) f.army = army;
 
 function deploy(board, side, formation, mirror) {
   formation.rows.forEach((rowStr, back) => {
@@ -108,6 +113,7 @@ const ARMY = {
   HUS: { [T.C]: 1, [T.WW]: 4, [T.FL]: 9, [T.XB]: 5, [T.HH]: 2 },
   ASY: { [T.C]: 1, [T.SB]: 5, [T.AB]: 4, [T.CH]: 2, [T.HO]: 2, [T.AL]: 4 },
 };
+for (const [k, m] of Object.entries(MIXES)) ARMY[k] = Object.fromEntries(Object.values(m.units).map((u) => [u[0], u[2]]));
 function checkArmy(board, side, army) {
   const got = {};
   for (let q = 0; q < 100; q++) if (board[q] && R.sideOf(board[q]) === side) { const t = R.typeOf(board[q]); got[t] = (got[t] || 0) + 1; }
@@ -204,6 +210,7 @@ const hillClock = (holder, attacker) => holder === 'HUS' || attacker === 'HUS' ?
 // Townsmen: a defender with too few foot to man the wall (the Mongols have 5, Carthage 11, everyone else 14 to 16) gets
 // more of its own 1-point foot, on the free squares nearest the wall, until it has `men`.
 const TOWNSMEN = { ENG: T.BM, MON: T.LI, JPN: T.GN, VIK: T.VB, ROM: T.AX, CAR: T.GA, HUS: T.FL, ASY: T.AL };
+for (const [k, m] of Object.entries(MIXES)) TOWNSMEN[k] = m.men;
 function garrison(board, army, men) {
   let have = 0; for (let q = 0; q < 30; q++) if (board[q] && !R.CAVALRY.has(R.typeOf(board[q])) && ![T.C, T.EL, T.WW, T.SC].includes(R.typeOf(board[q]))) have++;
   for (const r of [2, 1, 0]) for (const c of [4, 5, 3, 6, 2, 7, 1, 8, 0, 9]) if (have < men && !board[sq(r, c)]) { board[sq(r, c)] = TOWNSMEN[army]; have++; }

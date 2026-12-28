@@ -14,6 +14,8 @@ const engine = `function ENGINE() {
   const require = (p) => m[p.replace(/^.*\\//, '').replace(/\\.js$/, '')];
 ${mod('war', 'src/war.js')}
 ${mod('ground', 'src/ground.js')}
+${mod('mixes', 'src/mixes.js')}
+${mod('campaign', 'src/campaign.js')}
 ${mod('setup', 'src/setup.js')}
 ${mod('mind', 'src/mind.js')}
 ${mod('plans', 'src/plans.js')}

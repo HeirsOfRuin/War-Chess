@@ -19,7 +19,7 @@
   `setup.reserves`; the figure for each pairing is `HILL_EXTRA` and `SIEGE_EXTRA`). Never crowd the board at the start instead.
 - A change is pushed together with every document it makes out of date (SPEC, KILLGATE, the FRAME file's status, this file), and
   the playtest page is updated when what it plays has changed (the author, 2026-12-27: "make sure updates are pushed to keep consistent and accurate").
-- The campaign and buying an army by value are planned, not built: `docs/FRAME-campaign.md`. Egypt is on hold at the author's word.
+- The campaign is `docs/FRAME-campaign.md`. Its battles are `src/campaign.js`; its enemies are `src/mixes.js`, men of the eight armies repainted (`enlist` in `art3d/table.js`). Never draw a new army for it (the author, 2026-12-28). Story, pay and the shop are planned, not built. Egypt is on hold at the author's word.
 - A part that changes nothing is redesigned or removed, never excused.
 - History is from memory until checked; say so beside the claim.
 - Art direction is `art/direction.html`: each army in its own period's art. The badge and

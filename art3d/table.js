@@ -1,13 +1,17 @@
 // The table: the 3D board both the game and the look sample use. It knows no rules. It is told what stands where and
 // what to mark, draws it, and says which square was tapped.
 import { makeRig, pose, stand } from './rig.js';
-import { THREE } from './kit.js';
-import { buildTroop, TROOPS } from './troops.js';
+import { THREE, dyer } from './kit.js';
+import { buildTroop, TROOPS, RAM_CLOTH } from './troops.js';
 import { makeGround, makeFrame, X, Z } from './ground.js';
 import { landMaterial, waterMap, tableTop, smoke, LIGHT, LIVERY, EDGE } from './scene.js';
 import { BLOCKS, carved, carveAttribute, unpackBlock } from './carve.js';
 const ENGINE = /^(RM|TW|GG)$/; // the siege's machines
 export const ARMIES = Object.keys(TROOPS); // the armies that have figures
+const LENT = {}; // a campaign army's figures: army + key -> the army each is borrowed from
+// A campaign army (src/mixes.js): men of the armies above in other colours. from: key -> the army he is drawn as.
+export function enlist(code, mix, from) { if (TROOPS[code]) return; TROOPS[code] = {}; ARMIES.push(code); LIVERY[code] = mix.livery; ENAMEL[code] = mix.base; RAM_CLOTH[code] = mix.base;
+  for (const [key, army] of Object.entries(from)) for (const k of key === 'LG' ? ['LG', 'LGx'] : [key]) { LENT[code + k] = army; TROOPS[code][k] = (m) => { const was = m.dye; m.dye = dyer(mix.paint); TROOPS[army][k](m); m.dye = was; }; } }
 const ENAMEL = { ENG: '#962a1f', MON: '#24508c', JPN: '#2a231e', VIK: '#2f4d3c', ROM: '#5a2a55', CAR: '#1b6763', HUS: '#a06a18', ASY: '#c2aa7c' }, BG = '#24150c', BASE = .1, MAX = 72, ease = (t) => t * t * (3 - 2 * t);
 const MOUNTED = /^(EQ|NU|HK|KS|HA|HL|JM|HH|EL|HO|CH)/;
 const row = (q) => Math.floor(q / 10), col = (q) => q % 10;
@@ -73,7 +77,7 @@ export class Table {
   }
   // The carved boards use whole blocks (block.mjs), fetched an army at a time when first needed. If they can't be had,
   // the assembled figures stand in, in the same wood or stone.
-  block(army, key) { const all = this.blocks ||= {}, k = army + key; if (!(army in all)) { all[army] = null; import(`./blocks/${army}.js`).then((m) => { all[army] = m.default; }, () => { all[army] = {}; }).then(() => { this.place(); this.dirty = true; }); } const b = all[army]; if (!b) return null; return b[key] ? (this.cutGeo ||= {})[k] ||= unpackBlock(b[key]) : false; }
+  block(army, key) { army = LENT[army + key] || army; const all = this.blocks ||= {}, k = army + key; if (!(army in all)) { all[army] = null; import(`./blocks/${army}.js`).then((m) => { all[army] = m.default; }, () => { all[army] = {}; }).then(() => { this.place(); this.dirty = true; }); } const b = all[army]; if (!b) return null; return b[key] ? (this.cutGeo ||= {})[k] ||= unpackBlock(b[key]) : false; }
   setStyle(st) { this.style = st; const B = BLOCKS[st];
     for (const m of this.rail) m.material = this.surface(m.userData.k === 'metal' ? 'railmetal' : 'rail'); for (const o of this.field.children) if (o.userData.k) o.material = this.surface(o.userData.k);
     for (const [k, painted, cut] of [['move', '#fff6d2', '#1f6f49'], ['sel', '#ffd45e', '#e07c00']]) this.marksKit[k][1].color.set(B ? cut : painted); // cream dots vanish on pale wood and stone

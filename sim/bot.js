@@ -50,7 +50,7 @@ function evaluate(s, rules) {
   if ((rules.armies || []).includes('VIK') && rules.shieldWall) for (let q = 0; q < SQ; q++) if (R.shielded(s, q, rules)) e += (sideOf(s.b[q]) === 0 ? 1 : -1) * (rules.wallBot === undefined ? 40 : rules.wallBot);
   if (rules.pair && (rules.armies || []).includes('ASY')) for (let q = 0; q < SQ; q++) if (typeOf(s.b[q]) === T.AB && R.shielded(s, q, rules)) e += (sideOf(s.b[q]) === 0 ? 1 : -1) * 40; // and so is a pair
   // The testudo: four legionaries in a square, worth keeping while the enemy has archers.
-  if (rules.testudo && (rules.armies || []).includes('ROM')) for (let q = 0; q < SQ; q++) if (R.testudo(s, q, rules)) e += (sideOf(s.b[q]) === 0 ? 1 : -1) * (rules.testudoBot === undefined ? 20 : rules.testudoBot);
+  if (rules.testudo && ((rules.armies || []).includes('ROM') || rules.mixed)) for (let q = 0; q < SQ; q++) if (R.testudo(s, q, rules)) e += (sideOf(s.b[q]) === 0 ? 1 : -1) * (rules.testudoBot === undefined ? 20 : rules.testudoBot);
   // The wagon fort: wagons are worth keeping chained, and flailmen beside them.
   if ((rules.armies || []).includes('HUS')) for (let q = 0; q < SQ; q++) {
     const p = s.b[q]; if (!p) continue; const ty = typeOf(p), sg = sideOf(p) === 0 ? 1 : -1;

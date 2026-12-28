@@ -2,6 +2,7 @@
 // sides cared at random (KILLGATE round 67), -2 to 2; only what made a difference is written down. `go` notes count once it is time to strike.
 'use strict';
 const { NOTES } = require('./mind.js');
+const { MIXES } = require('./mixes.js');
 const PLANS = {
   ENG: { bare: -2, form: 2, shy: -2, wide: -2, mass: -2, guard: 2, close: -2, massGo: 2, closeGo: 2 },
   MON: { bare: -2, aim: 2, wide: -2, hurt: -2, prey: 2, close: -2, massGo: 2, closeGo: 2 },
@@ -19,7 +20,7 @@ const UNIT = 14; // hundredths of a point of army value, for one man doing it, a
 // The author: "Attack sooner. I don't like a bot that never attacks." So every army has it, the Hussites too, though they lose the most by it.
 const PRESS = { closeGo: 5, massGo: 4 }, PRESS_BY = 160;
 function planFor(army, lead, press) {
-  const own = PLANS[army]; if (!own) return null; const care = press ? { ...own, ...PRESS } : own;
+  const own = PLANS[army] || PLANS[(MIXES[army] || {}).plan]; if (!own) return null; const care = press ? { ...own, ...PRESS } : own;
   return { w: NOTES.map((n) => UNIT * (care[n] || 0)), lead, patience: 24, by: press ? PRESS_BY : 0 };
 }
 // What each difficulty setting knows (docs/FRAME-tactics.md), by how many moves ahead it looks: 1 Sergeant, 2 Captain, 3 Marshal.

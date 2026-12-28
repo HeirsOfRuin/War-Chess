@@ -1,7 +1,7 @@
 // The troops of Rome and Carthage; the other five armies are in troops2.js. A unit's outline has to be known from
 // above and behind at the size of a phone square: shield, spear, horse, elephant, machine.
 import { ramModel, towerModel, gunModel } from './works.js';
-const RAM_CLOTH = { ENG: '#b03022', MON: '#2b5da8', JPN: '#c5402a', VIK: '#3f6a50', ROM: '#7a2f6f', CAR: '#1f8a84', HUS: '#1f1a17', ASY: '#2e8f86' };
+export const RAM_CLOTH = { ENG: '#b03022', MON: '#2b5da8', JPN: '#c5402a', VIK: '#3f6a50', ROM: '#7a2f6f', CAR: '#1f8a84', HUS: '#1f1a17', ASY: '#2e8f86' };
 import { THREE, Model } from './kit.js';
 import { STEEL, IRON, BRONZE, GOLD, WOOD, SKIN, SKIN2, HAIR, RED, LINEN, TEAL, LEATHER, OCHRE, shade, straps, man, cape, strap, mail, spear, oval, discGeo, galea, corselet, horse, rider } from './parts.js';
 import { MORE } from './troops2.js';

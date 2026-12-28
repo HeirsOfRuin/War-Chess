@@ -728,8 +728,8 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
     for (const x of [10, 21]) s += `<rect x="${x}" y="41" width="5" height="19" fill="${SV2}" stroke="${DK}" stroke-width="1.4"/>`; for (const x of [33, 47, 61, 75]) s += `<rect x="${x}" y="33.5" width="6" height="34" fill="${SV2}" stroke="${DK}" stroke-width="1.4"/>`;
     s += `<ellipse cx="90" cy="50.5" rx="5" ry="15.5" fill="${SV2}" stroke="${DK}" stroke-width="2"/><ellipse cx="90.6" cy="50.5" rx="3" ry="9.5" fill="#1d1510"/></g>`;
     for (const [x, y] of [[80, 85], [94, 85], [87, 74]]) s += `<circle cx="${x}" cy="${y}" r="7.6" fill="#c9bfa8" stroke="${DK}" stroke-width="2.2"/>`; return s; };
-  function badge(side, key) {
-    const field = `url(#enamel${side})`, band = { E: '#5a1712', M: '#122746', J: '#3a2a1c', V: '#3b2a1a', R: '#2a1428', C: '#0c3a3a', H: '#2a1d10', A: '#173f55' }[side];
+  function badge(side, key, paint = '') { // paint: a campaign army's own enamel
+    const field = paint || `url(#enamel${side})`, band = paint ? '#241710' : { E: '#5a1712', M: '#122746', J: '#3a2a1c', V: '#3b2a1a', R: '#2a1428', C: '#0c3a3a', H: '#2a1d10', A: '#173f55' }[side];
     const em = key === 'RM' ? RAM() : key === 'TW' ? TW() : key === 'GG' ? GG() : { E, M, J, V, R: RO, C: CA, H: HU, A: AS }[side][key]();
     return `<circle cx="50" cy="51.5" r="48" fill="#000" opacity=".22"/>
       <circle cx="50" cy="50" r="48" fill="${GOLD}"/><circle cx="50" cy="50" r="46.2" fill="${band}"/>
