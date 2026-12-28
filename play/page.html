@@ -146,6 +146,8 @@ select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .thinking::after { animation: none; content: '...'; } }
 .group { display: grid; gap: 8px; }
 .group > .label { font: 500 14px/1.2 var(--font-display); color: var(--ink-soft); letter-spacing: .03em; }
+.stall { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 6px 22px; margin-top: 10px; }
+.stall > div { display: grid; grid-template-columns: 40px 1fr 44px 28px 44px; gap: 8px; align-items: center; } .stall svg { width: 40px; height: 40px; } .stall small { display: block; opacity: .75; } .stall b { text-align: center; font-size: 19px; } .stall button { min-height: 44px; padding: 0; font-size: 22px; }
 .choices { display: flex; flex-wrap: wrap; gap: 8px; }
 .choice { position: relative; }
 .choice input { position: absolute; opacity: 0; inset: 0; margin: 0; }
@@ -231,7 +233,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
 /*ART*/
 /*SOUND*/
 {
-  const ENG = ENGINE(), R = ENG.war, SETUP = ENG.setup, BOT = ENG.bot, PLANS = ENG.plans, MIXES = ENG.mixes.MIXES, { CAMPAIGNS, battleOf, ambushOf } = ENG.campaign;
+  const ENG = ENGINE(), R = ENG.war, SETUP = ENG.setup, BOT = ENG.bot, PLANS = ENG.plans, SHOP = ENG.shop, MIXES = ENG.mixes.MIXES, { CAMPAIGNS, battleOf, ambushOf } = ENG.campaign;
   const { T, TER, sq, rowOf, colOf, typeOf, sideOf } = R;
   const KEY = ['', 'C', 'LB', 'MA', 'HK', 'BM', 'KS', 'HA', 'HL', 'LI', 'JM', 'RT', 'FA', 'GN', 'VH', 'VC', 'VA', 'VB', 'LG', 'AX', 'EQ', 'SC', 'EL', 'NU', 'AF', 'SL', 'GA', 'WW', 'FL', 'XB', 'HH', 'RM']; Object.assign(KEY, { [T.SB]: 'SB', [T.AB]: 'AB', [T.CH]: 'CH', [T.HO]: 'HO', [T.AL]: 'AL' });
   const NAMES = { ENG: ['England', 'England', 'England wins', 'is'], MON: ['the Mongols', 'The Mongols', 'The Mongols win', 'are'], JPN: ['the samurai', 'The samurai', 'The samurai win', 'are'], VIK: ['the Vikings', 'The Vikings', 'The Vikings win', 'are'], ROM: ['Rome', 'Rome', 'Rome wins', 'is'], CAR: ['Carthage', 'Carthage', 'Carthage wins', 'is'], HUS: ['the Hussites', 'The Hussites', 'The Hussites win', 'are'], ASY: ['Assyria', 'Assyria', 'Assyria wins', 'is'] };
@@ -323,7 +325,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   const fresh = () => ({
     phase: 'muster', player: 0, depth: 2, first: 'toss', lb: 4, quiver: 3, over: true, counter: 'BM', bm: 'line', ha: 2, own: 0, adv: 3, qall: true, qsc: 'once', hw: 'value', lan: 'ride', bolt: true, tempo: 3, more: 'std', dv: 2, mine: 'ENG', foe: 'MON', ver: 'v03', map: 'open', role: 'def', battle: '',
     seed: (Math.random() * 1e9) | 0, t: Array(100).fill(0), tstep: 0, kind: TER.WOODS,
-    form: 0, mirror: false, eform: 0, emirror: false, firstSide: 0, b0: null, moves: [], notes: '',
+    purse: 0, buys: {}, form: 0, mirror: false, eform: 0, emirror: false, firstSide: 0, b0: null, moves: [], notes: '',
   });
   let g = fresh(), s = null, ui = { sel: -1, mode: '', shotTo: -1, tumen: false }, thinking = false, token = 0;
   // A save made before rule sets existed was played under v0.2: say so, or it would replay under v0.3.
@@ -374,7 +376,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
     const sec = m !== 'pass' && st.bonus >= 0 && st.any ? ' (second move)' : '';
     if (m === 'pass') return st.any ? 'No second move' : 'No second cavalry move';
     if (m.k === 'd') return `${AR()[st.side] === 'JPN' ? 'Wall built' : 'Pit dug'} at ${name(m.to)}${sec}`;
-    if (m.act === 'spring') return `The ambush is sprung: ${st.hid.map(([, ty]) => manName(ty, st.side)).join(', ')} come out of the woods`;
+    if (m.act === 'spring') return `The ambush is sprung: ${st.hid.map(([, ty]) => manName(ty, st.side)).join(', ')} come out of ${rules().ambush.where}`;
     const who = unitName(st, m.f), vic = st.b[m.to] ? unitName(st, m.to) : '';
     if (m.k === 'w') { const left = next ? next.gate : 0, hits = next && next.crack ? next.crack[1] : 0;
       return { raise: `${who} ${name(m.f)} raise a ladder against the wall at ${name(m.to)}`, push: `${who} push the ladder off the wall at ${name(m.to)}`, blow: 'Ram strikes the gate' + (left > 0 ? `; ${left} more to break it` : ', and it falls'), land: `Siege tower lets down its bridge on the wall at ${name(m.to)}`, fire: `Great gun hits the wall at ${name(m.to)}` + (hits ? `; ${rules().gunHits - hits} more to bring it down` : ', and brings it down') }[m.act] + sec; }
@@ -508,9 +510,15 @@ onmessage = (ev) => {
   }
   // ---------- your own layout: the third formation, kept for each army between battles ----------
   const OWN = 2, LAYOUTS = 'war-chess-layouts'; let layouts = {}; try { layouts = JSON.parse(localStorage.getItem(LAYOUTS) || '{}') || {}; } catch (e) {}
-  const formOf = (sd) => { const a = AR()[sd], F = SETUP.FORMATIONS[a]; if (sd !== g.player) return F[g.eform]; return g.form === OWN ? (SETUP.layoutOk(g.own2, a) ? g.own2 : SETUP.copyLayout(F[0])) : F[g.form] || F[0]; };
+  // An army bought by value (src/shop.js): both sides get the same purse, on the maps where neither side has more men than the other.
+  const buying = () => !!g.purse && !HOLD() && !g.battle;
+  const bought = (sd) => { const a = AR()[sd]; return sd === g.player && (g.buys[g.purse] || {})[a] || SHOP.scaled(a, g.purse); };
+  const setForm = (sd, i) => buying() ? SHOP.muster(AR()[sd], bought(sd), i) : SETUP.FORMATIONS[AR()[sd]][i];
+  const purseFault = () => buying() ? SHOP.fault(g.mine, bought(g.player), g.purse) : '';
+  const ownKey = (a) => a + (buying() ? '$' : '');
+  const formOf = (sd) => { const a = AR()[sd]; if (sd !== g.player) return setForm(sd, g.eform); return g.form === OWN ? (SETUP.layoutOk(g.own2, a, setForm(sd, 0)) ? g.own2 : SETUP.copyLayout(setForm(sd, 0))) : setForm(sd, g.form) || setForm(sd, 0); };
   const mirrorOf = (sd) => sd === g.player ? g.form !== OWN && g.mirror : g.emirror;
-  const keepOwn = (f) => { g.own2 = f; g.form = OWN; g.mirror = false; layouts[f.army] = f; try { localStorage.setItem(LAYOUTS, JSON.stringify(layouts)); } catch (e) {} };
+  const keepOwn = (f) => { g.own2 = f; g.form = OWN; g.mirror = false; layouts[ownKey(f.army)] = f; try { localStorage.setItem(LAYOUTS, JSON.stringify(layouts)); } catch (e) {} };
   const spotOf = (q) => { const r = g.player === 0 ? rowOf(q) : 9 - rowOf(q); return r <= 2 ? r * 10 + colOf(q) : -1; }; // 0 to 29, from the back rank's file a
   function arrange(q) {
     const i = spotOf(q), f = SETUP.copyLayout(formOf(g.player), mirrorOf(g.player)), man = i >= 0 && f.rows.join('')[i] !== '_';
@@ -524,7 +532,7 @@ onmessage = (ev) => {
     const b = new Int8Array(100);
     SETUP.deploy(b, g.player, formOf(g.player), mirrorOf(g.player));
     SETUP.deploy(b, 1 - g.player, formOf(1 - g.player), g.emirror);
-    SETUP.checkArmy(b, 0, AR()[0]); SETUP.checkArmy(b, 1, AR()[1]);
+    if (!buying()) { SETUP.checkArmy(b, 0, AR()[0]); SETUP.checkArmy(b, 1, AR()[1]); }
     if (rules().attackBonus) SETUP.reinforce(b, 1, AR()[1], rules().attackBonus);
     outfit(b, 0); outfit(b, 1);
     g.b0 = Array.from(b);
@@ -588,7 +596,7 @@ onmessage = (ev) => {
   function scene3() {
     const live = s && (g.phase === 'play' || g.phase === 'over'), marks = [], lines = [], tg = targets(), rl = rules(); let move = null, b = null;
     if (g.phase === 'array') { b = new Int8Array(100); SETUP.deploy(b, g.player, formOf(g.player), mirrorOf(g.player)); if (g.player === 1 && rl.attackBonus) SETUP.reinforce(b, 1, AR()[1], rl.attackBonus); outfit(b, g.player); } else if (live) b = s.b;
-    if (g.phase === 'muster') { b = new Int8Array(100); for (const sd of [0, 1]) { SETUP.deploy(b, sd, SETUP.FORMATIONS[AR()[sd]][0], false); outfit(b, sd); } }
+    if (g.phase === 'muster') { b = new Int8Array(100); for (const sd of [0, 1]) { SETUP.deploy(b, sd, setForm(sd, 0), false); outfit(b, sd); } }
     const pieces = []; if (b) for (let q = 0; q < 100; q++) if (b[q]) { const ty = typeOf(b[q]), quiv = live && R.hasQuiver(ty, rl); pieces.push({ q, side: sideOf(b[q]), army: AR()[sideOf(b[q])], key: keyAt(q, b[q]) + (live && ty === T.LG && !s.a[q] ? 'x' : ''), w: !!(live && s.w[q]), ammo: quiv ? s.a[q] : 0, max: quiv ? g.quiver : 0 }); }
     if (live && lastMove && lastMove !== 'pass') { const m = lastMove, id = g.seed + ':' + g.moves.length;
       const run = m.act === 'spring' ? [] : m.k === 'd' || m.k === 'w' ? [] : m.k === 'l' ? Array.from({ length: m.n }, (_, i) => [m.f + i, m.to + i]) : m.k === 'h' ? [] : m.k === 'x' ? [[m.f, m.to], [m.to, m.f]] : m.k === 's' ? (m.st >= 0 ? [[m.f, m.st]] : []) : [[m.f, m.on >= 0 ? m.on : m.to]];
@@ -760,6 +768,12 @@ onmessage = (ev) => {
     ['lan', 'Lancers', [['ride', 'Ride 2, charge 2 or 3'], ['leap', 'Knight\'s move, charge up to 4']], V3],
     ['bolt', 'Scorpions into a shield wall', [[true, 'Yes'], [false, 'No']], V3],
   ];
+  // The shop: what each man costs and how many you take. The dock's buttons wait until the list is allowed.
+  function stall() {
+    const a = g.mine, men = bought(g.player), f = purseFault(), left = g.purse - SHOP.cost(men), num = (x) => String(x).replace('.5', '½').replace(/^0½/, '½');
+    return `<div class="stall">${SHOP.kinds(a).map((ty) => `<div>${badgeSvg(ty + R.SIDE * g.player)}<span>${R.NAME[ty]}<small>${num(SHOP.price(ty))} each</small></span><button data-buy="${ty}" data-n="-1" aria-label="One fewer ${R.NAME[ty]}" ${men[ty] > 0 ? '' : 'disabled'}>−</button><b>${men[ty] || 0}</b><button data-buy="${ty}" data-n="1" aria-label="One more ${R.NAME[ty]}" ${(men[ty] || 0) < SHOP.most(a, ty, g.purse) ? '' : 'disabled'}>+</button></div>`).join('')}</div>
+      <p class="sub" role="status"><b>${num(SHOP.cost(men))} of ${g.purse} points, ${SHOP.heads(men)} men.</b> ${f ? `${f}.` : left >= 1 ? `${num(left)} left to spend.` : ''} The enemy has the same purse.</p><button id="usual">Back to the usual mix</button>`;
+  }
   const changed = () => OPTIONS.filter((o) => (!o[3] || o[3]()) && String(g[o[0]]) !== String(STD[o[0]]));
   let moreOpen = false;
   function renderMuster() {
@@ -767,6 +781,7 @@ onmessage = (ev) => {
     put($('setup'), `${restoreNote ? `<p class="status">${restoreNote}</p>` : ''}
       <div class="group"><div class="label">Your army</div><div class="flags">${ARMIES.map((a) => radio('mine', a, g.mine, NAMES[a][1].replace('The ', '').replace('samurai', 'Samurai'), armyBadge(a))).join('')}</div></div>
       <div class="group"><div class="label">The enemy</div><div class="flags">${ARMIES.filter((a) => a !== g.mine).map((a) => radio('foe', a, g.foe, NAMES[a][1].replace('The ', '').replace('samurai', 'Samurai'), armyBadge(a))).join('')}</div></div>
+      ${HOLD() || g.battle ? '' : `<div class="group"><div class="label">Size of the armies (buying is in testing)</div><div class="choices">${radio('purse', 0, g.purse, 'Standard')}${SHOP.PURSES.map((n) => radio('purse', n, g.purse, `Buy, ${n} points`)).join('')}</div>${buying() ? stall() : ''}</div>`}
       <div class="group"><div class="label">Enemy commander</div><div class="choices">${STRENGTH.map(([d, n]) => radio('depth', d, g.depth, n)).join('')}</div><p class="sub">${HOLD() ? 'Here the three differ only in how far they look ahead: one, two or three moves' : STRENGTH.find((x) => x[0] === g.depth)[2]}.</p></div>
       <div class="group"><div class="label">Battlefield</div><div class="choices">${Object.entries(SETUP.MAPS).filter(([, m]) => !m.test).map(([k, m]) => radio('map', k, g.map, m.name)).join('')}</div>
         ${HOLD() ? `<div class="choices">${radio('role', 'def', g.role, g.map === 'siege' ? 'You hold the town' : 'You hold the hill')}${radio('role', 'att', g.role, 'You attack it')}</div>` : ''}</div>
@@ -778,7 +793,7 @@ onmessage = (ev) => {
       <details id="more" ${moreOpen ? 'open' : ''}><summary>More options</summary>
         <div class="opts">${OPTIONS.filter((o) => !o[3] || o[3]()).map(([k, label, vals]) => `<label class="${String(g[k]) !== String(STD[k]) ? 'changed' : ''}">${label}<select name="${k}">${vals.map(([v, t]) => `<option value="${v}" ${String(v) === String(g[k]) ? 'selected' : ''}>${esc(typeof t === 'function' ? t() : t)}</option>`).join('')}</select></label>`).join('')}</div></details>
       ${ch.length ? `<div class="row"><p class="sub">Changed from standard: ${ch.map((o) => o[1].toLowerCase()).join(', ')}.</p><button id="reset">Back to standard</button></div>` : '<p class="sub">Standard rules, coin toss for the first move.</p>'}
-      <div class="go"><button id="go">${HOLD() ? 'Choose formation' : 'Choose the ground'}</button><button class="primary" id="quick">Quick battle</button></div>`);
+      <div class="go"><button id="go" ${purseFault() ? 'disabled' : ''}>${HOLD() ? 'Choose formation' : 'Choose the ground'}</button><button class="primary" id="quick" ${purseFault() ? 'disabled' : ''}>Quick battle</button></div>`);
     $('more').ontoggle = (e) => { moreOpen = e.target.open; };
   }
   // Who has men on the way, on the hill or at the town, said before the battle is chosen.
@@ -791,7 +806,7 @@ onmessage = (ev) => {
     if (rl.map === 'siege') { const v = R.insideValue(s); t = `Inside the walls: ${nm(0, 1)} ${v[0]}, ${nm(1, 1)} ${v[1]}. ${word(Math.ceil(Math.max(0, rl.holdPlies - s.ply) / 2), 'turn')} each left.`; }
     if (s.tempo > 0) { const n = s.tempo - (s.side === 1 ? 1 : 0); t += ` ${nm(1, 1)} ${nm(1, 3) === 'is' ? 'moves' : 'move'} twice ${s.bonus >= 0 && s.any || !n ? 'this turn' : n === 1 && s.side === 0 ? 'next turn' : `in ${word(n, 'turn')}`}.`; }
     for (const sd of [1, 0]) { const v = R.waiting(s, sd); if (v) { const d = rl.waveAt - (s.start[sd] - R.armyValue(s.b, sd)); t += ` ${sd === g.player ? 'Your' : 'Enemy'} reinforcements (${v}): ${d > 0 ? `after ${d} more lost` : 'next turn'}.`; } }
-    if (s.hid && rl.ambush.side === g.player) t += ` Hidden in the woods: ${count(s.hid.map((x) => x[1]), g.player)}.`;
+    if (s.hid && rl.ambush.side === g.player) t += ` Hidden in ${rl.ambush.where}: ${count(s.hid.map((x) => x[1]), g.player)}.`;
     return t.trim();
   }
   function statusHtml() {
@@ -942,15 +957,17 @@ onmessage = (ev) => {
     if (el.name === 'mine') { g.mine = v; g.form = 0; if (g.foe === v) g.foe = ARMIES.find((a) => a !== v); } else if (el.name === 'foe') { g.foe = v; g.eform = 0; } else if (el.name === 'depth') g.depth = +v; else if (el.name === 'first') g.first = v;
     else if (el.name === 'map') { g.map = v; g.player = HOLD() && g.role === 'att' ? 1 : 0; } else if (el.name === 'role') { g.role = v; g.player = v === 'att' ? 1 : 0; }
     else if (el.name === 'ver') g.ver = v; else if (el.name === 'lb') g.lb = +v; else if (el.name === 'quiver') g.quiver = +v; else if (el.name === 'over') g.over = v === 'true'; else if (el.name === 'lan') g.lan = v; else if (el.name === 'tempo') g.tempo = +v; else if (el.name === 'more') g.more = v === 'std' ? v : +v; else if (el.name === 'qsc') g.qsc = v === 'once' ? v : v === 'true'; else if (el.name === 'bolt') g.bolt = v === 'true';
-    else if (el.name === 'kind') g.kind = +v;
+    else if (el.name === 'kind') g.kind = +v; else if (el.name === 'purse') { g.purse = +v; g.form = 0; }
     else if (el.name === 'counter') g.counter = v; else if (el.name === 'bm') g.bm = v;
-    else if (el.name === 'ha') g.ha = +v; else if (el.name === 'own') g.own = +v; else if (el.name === 'adv') g.adv = +v; else if (el.name === 'hw') g.hw = v; else if (el.name === 'form') { ui.sel = -1; if (+v === OWN) { const a = AR()[g.player]; keepOwn(SETUP.layoutOk(layouts[a], a) ? layouts[a] : SETUP.copyLayout(formOf(g.player), mirrorOf(g.player))); } else g.form = +v; }
+    else if (el.name === 'ha') g.ha = +v; else if (el.name === 'own') g.own = +v; else if (el.name === 'adv') g.adv = +v; else if (el.name === 'hw') g.hw = v; else if (el.name === 'form') { ui.sel = -1; if (+v === OWN) { const a = AR()[g.player]; keepOwn(SETUP.layoutOk(layouts[ownKey(a)], a, setForm(g.player, 0)) ? layouts[ownKey(a)] : SETUP.copyLayout(formOf(g.player), mirrorOf(g.player))); } else g.form = +v; }
     save(); render(); const at = { mine: 'hero', foe: 'foe', map: 'field', role: 'hero', battle: 'foe' }[el.name]; if (at && g.phase === 'muster') heroLook(at);
   });
   P.addEventListener('input', (ev) => { if (ev.target.id === 'notes') { g.notes = ev.target.value; save(); } });
   P.addEventListener('click', (ev) => {
     const b = ev.target.closest('button'); if (!b) return;
-    if (b.id === 'go') startGround();
+    if (b.dataset.buy) { const men = { ...bought(g.player) }, ty = +b.dataset.buy; men[ty] = Math.max(0, (men[ty] || 0) + +b.dataset.n); (g.buys[g.purse] = g.buys[g.purse] || {})[g.mine] = men; g.form = 0; save(); render(); }
+    else if (b.id === 'usual') { delete (g.buys[g.purse] || {})[g.mine]; save(); render(); }
+    else if (b.id === 'go') startGround();
     else if (b.id === 'quick') { startGround(); layRest(); g.form = Math.floor(Math.random() * SETUP.FORMATIONS[AR()[g.player]].length); g.mirror = Math.random() < .5; begin(); }
     else if (b.id === 'rest') layRest();
     else if (b.id === 'back') { g.phase = 'muster'; ui.sel = -1; g.seed = (Math.random() * 1e9) | 0; g.t = Array(100).fill(0); shut(); save(); render(); }
@@ -972,7 +989,7 @@ onmessage = (ev) => {
     else if (b.id === 'undo') undo();
     else if (b.id === 'copy') copyRecord();
     else if (b.id === 'new' && g.phase === 'play' && g.moves.length && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Give up this battle?'; }
-    else if (b.id === 'new') { shut(); SFX.stop(); clearTimeout(momentT); $('moment').hidden = true; token++; thinking = false; const keep = { map: g.map, role: g.role, player: g.player, ver: g.ver, mine: g.mine, foe: g.foe, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm, ha: g.ha, own: g.own, adv: g.adv, hw: g.hw, qall: g.qall, lan: g.lan, bolt: g.bolt, tempo: g.tempo, more: g.more, qsc: g.qsc, dv: g.dv, battle: g.battle }; newDefaults(keep); g = Object.assign(fresh(), keep); s = null; lastMove = null; ui = { sel: -1, mode: '', shotTo: -1, tumen: false }; save(); render(); }
+    else if (b.id === 'new') { shut(); SFX.stop(); clearTimeout(momentT); $('moment').hidden = true; token++; thinking = false; const keep = { map: g.map, role: g.role, player: g.player, ver: g.ver, mine: g.mine, foe: g.foe, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm, ha: g.ha, own: g.own, adv: g.adv, hw: g.hw, qall: g.qall, lan: g.lan, bolt: g.bolt, tempo: g.tempo, more: g.more, qsc: g.qsc, dv: g.dv, battle: g.battle, purse: g.purse, buys: g.buys }; newDefaults(keep); g = Object.assign(fresh(), keep); s = null; lastMove = null; ui = { sel: -1, mode: '', shotTo: -1, tumen: false }; save(); render(); }
   });
 
   // Take back to the last time it was your move at the start of a turn.
@@ -988,7 +1005,7 @@ onmessage = (ev) => {
     const d = new Date(), date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     const terr = []; for (let q = 0; q < 100; q++) if (g.t[q]) terr.push(`${TNAME[g.t[q]]} ${name(q)}`);
     const pits = []; if (s) for (let q = 0; q < 100; q++) if (s.t[q] === TER.PIT) pits.push(name(q));
-    const fm = (sd) => { if (sd === g.player && g.form === OWN) return `your own (from the back rank, file a first: ${formOf(sd).rows.join(' / ')})`; const i = sd === g.player ? g.form : g.eform, mi = sd === g.player ? g.mirror : g.emirror; return SETUP.FORMATIONS[AR()[sd]][i].name + (mi ? ' (mirrored)' : ''); };
+    const fm = (sd) => { if (buying()) return `${g.purse} points: ${Object.entries(bought(sd)).filter((x) => x[1]).map(([t, n]) => `${n} ${R.NAME[t]}`).join(', ')} (from the back rank, file a first: ${SETUP.copyLayout(formOf(sd), mirrorOf(sd)).rows.join(' / ')})`; if (sd === g.player && g.form === OWN) return `your own (from the back rank, file a first: ${formOf(sd).rows.join(' / ')})`; const i = sd === g.player ? g.form : g.eform, mi = sd === g.player ? g.mirror : g.emirror; return SETUP.FORMATIONS[AR()[sd]][i].name + (mi ? ' (mirrored)' : ''); };
     const lines = logLines(); let out = [];
     out.push('Campus Martius playtest record', `Date: ${date}`,
       `You: ${nm(g.player, 1)}. Enemy: ${nm(1 - g.player, 1)}, ${STRENGTH.find((x) => x[0] === g.depth)[1]} (depth ${g.depth}). First move: ${nm(g.firstSide, 1)}.`,
@@ -1033,7 +1050,7 @@ onmessage = (ev) => {
       if (ok && g.phase === 'over' && st.winner < 0) ok = false;
     } catch (e) { ok = false; }
     if (ok) { s = replay(); lastMove = g.moves[g.moves.length - 1] || null; }
-    else { const keep = { map: g.map, role: g.role, player: g.player, ver: g.ver, mine: g.mine, foe: g.foe, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm, ha: g.ha, own: g.own, adv: g.adv, hw: g.hw, qall: g.qall, lan: g.lan, bolt: g.bolt, tempo: g.tempo, more: g.more, qsc: g.qsc, dv: g.dv, battle: g.battle }; newDefaults(keep);
+    else { const keep = { map: g.map, role: g.role, player: g.player, ver: g.ver, mine: g.mine, foe: g.foe, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm, ha: g.ha, own: g.own, adv: g.adv, hw: g.hw, qall: g.qall, lan: g.lan, bolt: g.bolt, tempo: g.tempo, more: g.more, qsc: g.qsc, dv: g.dv, battle: g.battle, purse: g.purse, buys: g.buys }; newDefaults(keep);
       g = Object.assign(fresh(), keep); s = null; restoreNote = 'Your saved game could not be restored under the current rules, so a new battle is ready.'; save(); }
   } else if (g.phase === 'play' || g.phase === 'over') g = fresh();
   render();

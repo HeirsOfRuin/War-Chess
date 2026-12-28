@@ -12,9 +12,10 @@ function playGame(seed, depth, rules) {
   placeTerrain(t, rng, rules);
   const [A0, A1] = rules.armies;
   const lv = rules.forms || [0, 0], pick = (a, foe, l) => FORMATIONS[a][l ? formPick(a, foe, rng, l) : Math.floor(rng() * FORMATIONS[a].length)];
-  deploy(b, 0, pick(A0, A1, lv[0]), rng() < 0.5);
-  deploy(b, 1, pick(A1, A0, lv[1]), rng() < 0.5);
-  checkArmy(b, 0, A0); checkArmy(b, 1, A1);
+  const own = rules.layouts || []; // a bought army's rows (src/shop.js muster), or nothing
+  deploy(b, 0, own[0] || pick(A0, A1, lv[0]), rng() < 0.5);
+  deploy(b, 1, own[1] || pick(A1, A0, lv[1]), rng() < 0.5);
+  if (!own[0]) checkArmy(b, 0, A0); if (!own[1]) checkArmy(b, 1, A1);
   hide(b, rules.ambush);
   if (rules.map === 'siege') { placeRam(b, rules.siegeTower || rules.siegeGun, rules.noRam); if (rules.garrison) garrison(b, A0, rules.garrison); }
   if (rules.map === 'hill' || rules.map === 'siege') {

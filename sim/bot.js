@@ -278,7 +278,7 @@ function makeSearch(rules, opts) {
     return Object.assign(pick(s, ms, 0), { nodes });
   }
   function pick(s, ms, rate) {
-    let bestM = ms[0], best = -Infinity; const go = plan && (MIND.striking(s, s.side, plan.lead, plan.behind) || s.quiet >= (plan.patience || 999) || s.ply >= (plan.by || 999)), was = plan ? MIND.weigh(MIND.read(s, s.side, rules, go), plan.w) : 0;
+    let bestM = ms[0], best = -Infinity; const go = plan && (MIND.striking(s, s.side, plan.lead, plan.behind) || (plan.keep ? Math.max(s.still || 0, s.quiet) : s.quiet) >= (plan.patience || 999) || s.ply >= (plan.by || 999)), was = plan ? MIND.weigh(MIND.read(s, s.side, rules, go), plan.w) : 0;
     for (const m of ms) {
       const c = child(s, m);
       // What is added to the searched score. A move whose score can't beat the best even with it is cut off early:

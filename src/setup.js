@@ -71,10 +71,10 @@ const copyLayout = (f, mirror) => ({ name: 'Your own', army: f.army, rows: f.row
 // Two squares trade what stands on them; an empty one takes the man. i and j count from the back rank's file a: 0 to 29.
 function swapLayout(f, i, j) { const all = [...f.rows.join('')]; [all[i], all[j]] = [all[j], all[i]]; return { ...f, rows: [0, 10, 20].map((k) => all.slice(k, k + 10).join('')) }; }
 // Is a saved layout this army, whole? Anything else (an old roster, a damaged save) is thrown away, not mended.
-function layoutOk(f, army) {
+function layoutOk(f, army, like = FORMATIONS[army][0]) { // like: a bought army's muster, to hold the same men as
   if (!f || f.army !== army || !Array.isArray(f.rows) || f.rows.length !== 3 || f.rows.some((r) => typeof r !== 'string' || r.length !== 10)) return false;
   const count = (rows) => [...rows.join('')].filter((c) => c !== '_').sort().join('');
-  return count(f.rows) === count(FORMATIONS[army][0].rows);
+  return count(f.rows) === count(like.rows);
 }
 
 // Hold the hill: the attacker (side 1) gets `rules.attackBonus` more army value (0.4 = 40% more), added
@@ -310,4 +310,4 @@ function formPick(army, foe, rng, level) {
 function hide(board, ambush) { if (!ambush) return; const { side, men } = ambush;
   for (const [, ty] of men) { let q = -1; for (let i = 0; i < 100 && q < 0; i++) { const x = side === 0 ? i : 99 - i; if (board[x] === ty + R.SIDE * side) q = x; } if (q < 0) throw new Error('nobody to hide: ' + R.NAME[ty]); board[q] = 0; } }
 
-module.exports = { hide, ARMY, groundWorth, groundPick, formPick, siegeBonus, siegeRules, siegeClock, siegeExtra, hillExtra, hillClock, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
+module.exports = { LETTERS, hide, ARMY, groundWorth, groundPick, formPick, siegeBonus, siegeRules, siegeClock, siegeExtra, hillExtra, hillClock, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };

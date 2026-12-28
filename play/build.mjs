@@ -17,6 +17,7 @@ ${mod('ground', 'src/ground.js')}
 ${mod('mixes', 'src/mixes.js')}
 ${mod('campaign', 'src/campaign.js')}
 ${mod('setup', 'src/setup.js')}
+${mod('shop', 'src/shop.js')}
 ${mod('mind', 'src/mind.js')}
 ${mod('plans', 'src/plans.js')}
 ${mod('bot', 'sim/bot.js')}

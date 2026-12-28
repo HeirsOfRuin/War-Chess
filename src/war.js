@@ -157,7 +157,7 @@ function newState(board, terrain, firstSide, rules) {
 
 function cloneState(s) {
   return { a: s.a.slice(), w: s.w ? s.w.slice() : new Int8Array(SQ), b: s.b.slice(), t: s.t.slice(), side: s.side, ply: s.ply, digs: s.digs.slice(), tumenCd: s.tumenCd.slice(),
-    bonus: s.bonus, bonusN: s.bonusN, any: s.any, tempo: s.tempo, gate: s.gate, ladders: s.ladders, stones: s.stones, powder: s.powder, crack: s.crack, res: s.res, came: null, hid: s.hid, start: s.start, struck: 0, wounded: 0, panic: null, quiet: s.quiet, winner: s.winner, reason: s.reason };
+    bonus: s.bonus, bonusN: s.bonusN, any: s.any, tempo: s.tempo, gate: s.gate, ladders: s.ladders, stones: s.stones, powder: s.powder, crack: s.crack, res: s.res, came: null, hid: s.hid, start: s.start, struck: 0, wounded: 0, panic: null, quiet: s.quiet, still: Math.max(s.still || 0, s.quiet), winner: s.winner, reason: s.reason }; // still: the longest quiet spell so far
 }
 
 // Reinforcements, at the start of a side's turn: down `waveAt` points or more, it is made up to its starting army, never past

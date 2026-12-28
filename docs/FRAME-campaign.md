@@ -109,7 +109,7 @@ Eltekeh, against Egypt and Kush, is left out while Egypt is on hold.
 | # | Battle | Map | What makes it that battle | What history did |
 |---|---|---|---|---|
 | 1 | Saguntum, 219 BC | Siege, you storm | The first lesson in ladders and the ram | Fell after about eight months |
-| 2 | Trebia, December 218 | River, Rome attacks | Rome comes across the ford first; a few of your men start hidden on its flank | The Romans were drawn out onto ground he had chosen |
+| 2 | Trebia, December 218 | River, Rome attacks | Rome comes across the ford first; one Numidian and two bands of Gauls start hidden in reeds on Rome's own bank (built 2026-12-28) | The Romans were drawn out onto ground he had chosen |
 | 3 | Trasimene, 217 | The lake (built 2026-12-28): water along one side, woods on the other | Two Numidians and two bands of Gauls start hidden in the woods; one whole turn brings them all out | A Roman army ambushed on the lakeside path |
 | 4 | Cannae, 216 | Open field, river on one edge | Rome has far more men (24 to 17), though not more value; you win by getting round it | The larger army was surrounded and destroyed |
 | 5 | Zama, 202 | Open field | Rome has the better horse, for once; your elephants are raw | Hannibal lost. **You may win it**, and the ending says what that would have changed |
@@ -128,7 +128,9 @@ New ground needed: one map (the lake) and one rule (men who start hidden). The o
 ## The shop: an army by value
 - **Prices are the values the game already uses** (a longbowman 3, billmen 1, an elephant 5). They came from measurement, not from history.
 - **Setup setting: standard army, or your own up to 30, 42 or 54 points.** Both sides get the same purse. The computer buys from three lists measured for each army.
-- **Limits, so nobody brings eight elephants:** one Commander; 12 to 24 men; no more than two of a kind above the standard army for anything worth 3 or more; at least a third of the points in foot.
+- **Limits, so nobody brings eight elephants:** one Commander and 9 to 23 men; no more than two of a kind above the usual number for anything worth 3 or more, eight for the rest (at 54 points the
+  usual number is stretched to the purse first); and at least half the share of points the standard army spends on foot. A third for everybody was the first idea, and it shut out the Mongols' own army.
+- **Built 2026-12-28** (`src/shop.js`, `node sim/check-shop.js`), on the open field, the river and the village. The computer brings its usual mix, cut or stretched to the purse; the three measured lists come after the prices are checked.
 - **The risk is real.** A set army is balanced once; a bought one has thousands of forms, and one of them will be too strong. So before it goes on the page, the computer plays armies of random
   purchases against each other, and any unit whose extra copies keep winning gets dearer or a lower limit. The prices are only right if a point buys the same everywhere.
 
