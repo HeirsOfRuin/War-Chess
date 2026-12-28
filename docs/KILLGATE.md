@@ -1955,3 +1955,15 @@ It strikes when 2 (or 4) points down as well, against the page's Captain; open f
 
 ### Hidden men and the lake (2026-12-28)
 `node sim/check-ambush.js`: 12 checks passed; 12 random games, 2,992 plies, nobody in the water, Rome never called the ambush. Trasimene has not been measured since they went in.
+
+### Round 81 (2026-12-28): the levy takes the enemy straight in front (`levyFront`, rule set 14)
+Every pairing of the eight armies, open field, Captain both sides, the same seeds (1650000000) with the rule and without it: 448 games each, 112 for each army (±9).
+
+| | ENG | MON | JPN | VIK | ROM | CAR | HUS | ASY | Drawn | Taken by levies, of all taken |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Diagonals only | 48 | 52 | 50 | 48 | 59 | 44 | 48 | 48 | 6% | 4.7 of 21.0 |
+| All three in front | 49 | 55 | 48 | 51 | 55 | 41 | 47 | 50 | 3% | 5.6 of 21.0 |
+
+- **No army moved by more than the error.** Rome came nearer the middle; fewer games are drawn; levies do a fifth more of the killing.
+- **Carthage at 41 is the lowest** and the one to watch. It was 44 without the rule, so the rule is not the cause.
+- The hill, the siege, the river and the village have not been measured with it.
