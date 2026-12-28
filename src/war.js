@@ -105,6 +105,7 @@ const DEFAULT_RULES = {
   maxPlies: 300,
   ladderHeld: 0, climbFresh: 0, // being measured (round 54): a ladder with an attacker's foot at its base can't be pushed off; a climber arrives unwounded
   siegeGun: 0,          // 1 = the attacker has a great gun on file g instead of a tower (under test, for the Hussites)
+  climb: 0,             // the computer storming a town: how much more a move over the wall is worth to it at the last turn (hundredths of a point), growing from 0 at the first
   gunRange: 4,          // how far it shoots, straight ahead
   gunHits: 3,           // shots on one length of wall that bring it down
   gunShots: 6,          // powder for this many

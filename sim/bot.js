@@ -146,9 +146,10 @@ function siegeGain(s, m) {
   return g;
 }
 // Storming: take, shoot, work the engines, or come closer. Horsemen and the Commander's own safety are left to the search.
-function storms(s, m) {
+function storms(s, m, climb) {
   if (m.k === 's' || m.k === 'h' || m.k === 'w') return true;
   if (m.k === 'd') return false;
+  if (m.k === 'x' && climb) return s.w[m.f] !== s.w[m.to]; // only to bring a fresh man up for a wounded one: playtest 27's Romans changed places nine times and never climbed
   if (m.k === 'm' && s.b[m.to]) return true;
   const ty = typeOf(s.b[m.f]); if (ty === T.C) return false;
   if (R.CAVALRY.has(ty) || ty === T.EL || ty === T.WW || rowOf(m.f) <= 4) return true;
@@ -274,10 +275,11 @@ function makeSearch(rules, opts) {
     const siege = rules.map === 'siege', attack = (siege || rules.map === 'hill') && s.side === 1 && rate > 0;
     // The holder goes back to the hill as the clock runs, while its lead on it is thin.
     if (rules.map === 'hill' && rules.hillWin === 'value' && s.side === 0) { const hv = R.hillValue(s); back = hv[0] - hv[1] < 4 ? 40 * Math.min(1, s.ply / rules.holdPlies) : 0; } else back = 0;
-    if (attack) { fire = siege ? null : gathering(s, rules); const go = ms.filter((m) => siege ? storms(s, m) : commits(s, m, cav !== null) && !(fire && exposes(s, m, fire) > 0) || (fire && m.k === 'm' && exposes(s, m, fire) < 0)); if (go.length) { const r = pick(s, go, rate); if (r.score > -WIN / 2) return Object.assign(r, { nodes }); } }
+    if (attack) { fire = siege ? null : gathering(s, rules); const go = ms.filter((m) => siege ? storms(s, m, rules.climb) : commits(s, m, cav !== null) && !(fire && exposes(s, m, fire) > 0) || (fire && m.k === 'm' && exposes(s, m, fire) < 0)); if (go.length) { const r = pick(s, go, rate); if (r.score > -WIN / 2) return Object.assign(r, { nodes }); } }
     return Object.assign(pick(s, ms, 0), { nodes });
   }
   function pick(s, ms, rate) {
+    const siege = rules.map === 'siege';
     let bestM = ms[0], best = -Infinity; const go = plan && (MIND.striking(s, s.side, plan.lead, plan.behind) || (plan.keep ? Math.max(s.still || 0, s.quiet) : s.quiet) >= (plan.patience || 999) || s.ply >= (plan.by || 999)), was = plan ? MIND.weigh(MIND.read(s, s.side, rules, go), plan.w) : 0;
     for (const m of ms) {
       const c = child(s, m);
@@ -285,6 +287,8 @@ function makeSearch(rules, opts) {
       // the same moves are chosen, in less time.
       let add = (rng() - 0.5) * noise;
       if (rate) add += (cav !== null && m.k !== 'l' && m.k !== 'd' && R.CAVALRY.has(typeOf(s.b[m.f])) ? cav : rate) * (rules.map === 'siege' ? siegeGain(s, m) : hillGain(m));
+      // Over the wall: a short search sees the first man up a ladder cut down and never sends him. The later it is, the more it is worth to go in.
+      if (rate && siege && rules.climb && m.k === 'm' && rowOf(m.to) <= 3 && rowOf(m.to) < rowOf(m.f)) add += rules.climb * Math.min(1, s.ply / rules.holdPlies);
       if (rate && fire) add -= (rules.hillGather.cost || 60) * Math.min(0, exposes(s, m, fire));
       if (plan && c.winner < 0) add += MIND.weigh(MIND.read(c, s.side, rules, go), plan.w) - was;
       if (m.k === 'l') add -= lineCost * (m.n - 1);

@@ -1967,3 +1967,11 @@ Every pairing of the eight armies, open field, Captain both sides, the same seed
 - **No army moved by more than the error.** Rome came nearer the middle; fewer games are drawn; levies do a fifth more of the killing.
 - **Carthage at 41 is the lowest** and the one to watch. It was 44 without the rule, so the rule is not the cause.
 - The hill, the siege, the river and the village have not been measured with it.
+
+### Playtest 27 (2026-12-28): the author's England holds the town against Rome at depth 2
+Replayed 186 of 186. Held to the end, 80 turns each, England 29 of 42 left against 32.5. Rule set 13. No notes.
+- **Not one Roman got inside.** From ply 48 the gate was one blow from breaking; Rome had lost its ram at ply 28, to a sortie by the men-at-arms, and its tower to stones at ply 44.
+- **Two or three ladders stood for most of the last 100 plies and one man climbed**, at ply 113; he was cut down at once. After ply 60 Rome changed places nine times.
+- **Why:** it looks two moves ahead, sees the first man up cut down, and never sends him. On all 50 of its later turns there was a way in; asked again, today's computer takes it once.
+- **Being tested** (`climb` in `src/war.js`, off until measured): going over the wall is worth more the later it is, and places are changed only to bring a fresh man up for a wounded one. From the
+  same 50 positions it goes in 9 times at a weight of 150, 20 at 300, 39 at 600.
