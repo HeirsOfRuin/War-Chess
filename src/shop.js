@@ -5,7 +5,10 @@ const R = require('./war.js'), S = require('./setup.js');
 const { T, VALUE } = R;
 const PURSES = [30, 42, 54], MOST = 23, FEWEST = 9; // men, beside the Commander
 const HORSED = new Set([...R.CAVALRY, T.EL, T.WW]); // everything else is foot
-const PRICE = {}; // where a point of value turns out not to buy a point of army, by type (empty until measured)
+// Where a point of value didn't buy a point of army (KILLGATE rounds 84 and 86). Only the shop's price: the rout still counts the value, or every
+// recorded battle would end elsewhere.
+const PRICE = { [T.VC]: 5, [T.SL]: 3.5, [T.LG]: 3, [T.AB]: 3.5, [T.JM]: 4.5, [T.XB]: 3.5, // worth more than their value
+  [T.EQ]: 2, [T.SC]: 4, [T.CH]: 4, [T.WW]: 2, [T.HK]: 2.5, [T.VA]: 2.5, [T.AF]: 2.5, [T.FA]: 2 }; // worth less
 const price = (ty) => PRICE[ty] || VALUE[ty];
 const standard = (army) => { const m = { ...S.ARMY[army] }; delete m[T.C]; return m; };
 const kinds = (army) => Object.keys(standard(army)).map(Number);

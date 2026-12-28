@@ -2043,3 +2043,20 @@ opening battle may be. The ambush was sprung in 119 of 120 games, half of them b
 - **Six of eight armies are inside 45 to 55 over the three maps.** England is too strong, all of it at the river's ford; Carthage is too weak on every one of them.
 - **The Mongols are mended** on the river and in the village (38 and 37 in round 75).
 - **The hill is even between holder and attacker (52%),** but the Vikings win 68% from either seat, and Assyria 39% holding and 30% attacking. Their reinforcements are to be fitted again.
+
+### Round 86 (2026-12-28): the shop's prices, by the Captain
+Round 84's test at depth 2: 2,400 games of random armies of 42 points, seeds 1720000000, 600 an army. The Captain and the quick games agree in direction on every man priced below.
+What one more of a kind did, in points of 100, and the price set from both rounds (`PRICE` in `src/shop.js`; half a point for a middling miss, a whole one for a big miss):
+
+| Worth more | One more did | Price | | Worth less | One more did | Price |
+|---|---|---|---|---|---|---|
+| Champions | +7.5 ±3.2 | 4 to 5 | | Rome's cavalry | -8.7 ±2.9 | 3 to 2 |
+| Legionaries | +5.1 ±1.6 | 2.5 to 3 | | Scorpions | -7.0 ±3.3 | 5 to 4 |
+| Assyrian archers | +5.1 ±2.2 | 3 to 3.5 | | War wagons | -6.5 ±2.3 | 3 to 2 |
+| Slingers | +4.2 ±2.5 | 3 to 3.5 | | Heavy chariots | -6.4 ±3.5 | 5 to 4 |
+| Mounted warriors | +4.0 ±2.4 | 4 to 4.5 | | Samurai foot archers | -5.8 ±3.0 | 3 to 2 |
+| Crossbowmen | +3.5 ±2.1 | 3 to 3.5 | | Household knights | -4.7 ±3.1 | 3 to 2.5 |
+| | | | | Viking bowmen, African spearmen | -4.6 ±2.5 | 3 to 2.5 |
+
+- **Only the shop's prices change.** The rout still counts the old values, so the standard armies and every recorded battle stay as they are. Each standard army costs 40 to 42 at the new prices.
+- **Being tested on new games.** Passes when two more of a kind move no army past 55%.
