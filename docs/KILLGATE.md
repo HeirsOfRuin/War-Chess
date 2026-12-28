@@ -2294,3 +2294,22 @@ The Hussites against the other seven, both seats, three maps, 15 beads, a bolt a
 - **The guess of round 101 was wrong.** Refilling did not keep men beside him: 3.1 with quivers, 3.0 without. What does bring them down is not known.
 - **The fall is smaller than it looked:** over rounds 99, 101 and 102 together, 49% on quivers (168 games) and 31% on 15 beads (162 games).
 - **Guarding him is a good mend all the same,** and it is the computer's play, not a rule. Guard 4 is the best of three tried on the same games, so it is played again on new ones before it is used, with quivers too.
+
+### Round 103 (2026-12-28): the guard does not hold up
+As round 102, new seeds (1910000000), 84 games an arm (±10). The Hussites win: quivers 60%, quivers and guard 4 51%, beads 41%, **beads and guard 4 40%**.
+
+- **Guard 4 is dropped.** 49% was the best of three on one set of games. It does lose the Commander less often (5% against 11%) and is routed more.
+- **The Hussites' fall is the rule's doing:** over rounds 99 to 103, 53% on quivers (252 games) and 34% on 15 beads (246 games), each ±6.
+- Nor are they short of shots: at 20 beads they won 21% (round 99, 42 games). What the one stock changes is that a single well-placed archer can shoot all battle. That would favour armies with few archers over one with nine; a guess, being tested with a stock that goes by the army: two or three beads for each archer.
+
+### Round 104 (2026-12-28): the hill with 15 beads
+Rules of round 98 with 15 beads, a bolt at two, 60 turns, 112 games an arm (holder ±9), seeds 1920000000. The holder wins:
+
+| Reinforcements | One of each kind | 10 points | 8 points | 10 points, coming only when 14 are lost |
+|---|---|---|---|---|
+| | 33% | 35% | 41% | 41% |
+
+All 448 games together, (holding / attacking): ENG 29 (18/39), MON 40 (20/61), JPN 46 (30/62), **VIK 78 (73/82)**, **ROM 69 (52/86)**, CAR 37 (30/43), HUS 43 (45/41), ASY 59 (39/79). Armies ±9.
+
+- **How many men come, and when, hardly matters.** None of the four brings it to even.
+- **Next:** the attacker's two moves every third turn, taken away, with and without reinforcements. It was given him when the computer could not attack, and it is one more thing to keep count of at a table.

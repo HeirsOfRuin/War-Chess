@@ -142,7 +142,7 @@ function newState(board, terrain, firstSide, rules) {
   if (rules.map === 'siege' && (rules.siegeTower || rules.siegeGun)) for (let q = 0; q < SQ; q++) if (typeOf(board[q]) === T.RM && colOf(q) !== 4) a[q] = rules.siegeGun ? 2 : 1;
   return {
     a,                              // arrows left (horse archers) or pilum left (legionaries), by square; moves with the piece
-    sup: rules.stock ? [rules.stock, rules.stock] : null, // the armoury: shots left, by side; never written to, only replaced
+    sup: rules.stock ? [stockOf(rules, 0), stockOf(rules, 1)] : null, // the armoury: shots left, by side; never written to, only replaced
     w: new Int8Array(SQ),           // 1 where the piece is wounded (moves with the piece)
     b: board, t: terrain, side: firstSide, ply: 0,
     digs: [doctrineUses(rules, 0), doctrineUses(rules, 1)], // pits or walls left, by side
@@ -187,7 +187,8 @@ const hasQuiver = (ty, rules) => { if (!(rules.quiver > 0)) return false; const 
 // What one shot of his takes from the armoury, and the shots he has to call on: his army's, or his own quiver or pilum.
 const beads = (ty, rules) => ty === T.LG ? rules.pilumCost : ty === T.SC ? rules.boltCost : 1;
 const loaded = (s, q, rules) => rules.stock ? Math.floor(s.sup[sideOf(s.b[q])] / beads(typeOf(s.b[q]), rules)) : s.a[q];
-const spend = (n, side, k, rules) => { n.sup = n.sup.map((x, i) => i === side ? Math.max(0, Math.min(rules.stock, x + k)) : x); };
+const stockOf = (rules, side) => Array.isArray(rules.stock) ? rules.stock[side] : rules.stock; // one number for both, or one a side
+const spend = (n, side, k, rules) => { n.sup = n.sup.map((x, i) => i === side ? Math.max(0, Math.min(stockOf(rules, side), x + k)) : x); };
 // Army value standing on the hill, by side. The Commander is worth nothing here, as everywhere.
 function hillValue(s) {
   const v = [0, 0];
