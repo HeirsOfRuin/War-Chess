@@ -2165,3 +2165,19 @@ heavy chariots -4.1 ±3.0, Assyrian horse -3.9 ±3.3. **The shop is opened.** Wh
 - **A miss.** The mark was every army between 42 and 58; England won 93 of 224, one short.
 - **Used all the same,** because what it replaces is worse: 35 to 68, against 41.5 to 58. The mark isn't moved, and the hill stays open in the roadmap.
 - **No fourth refit yet.** If Carthage's army changes, its fourteen pairings have to be fitted again anyway; England and Rome holding the hill (34 and 35) are to be looked at then. Rome held against the Mongols in 1 game of 16.
+
+### Round 94 (2026-12-28): the wider ford and the woods apart
+All 56 pairings each, 448 games a ford (112 an army, ±9, seeds 1710000000):
+
+| | ENG | MON | JPN | VIK | ROM | CAR | HUS | ASY | Spread | Drawn |
+|---|---|---|---|---|---|---|---|---|---|---|
+| As it is | 72 | 50 | 38 | 53 | 39 | 42 | 62 | 45 | 11 | 7% |
+| One square wider | 67 | 45 | 39 | 59 | 48 | 51 | 48 | 44 | 8 | 2% |
+| Woods on both banks | 59 | 52 | 46 | 60 | 45 | 53 | 54 | 32 | 9 | 12% |
+| Both | 55 | 48 | 57 | 61 | 57 | 54 | 30 | 39 | 10 | 6% |
+
+(Spread: how far the armies lie from 50, in points. Luck alone gives about 5.)
+
+- **The ford is left as it is.** Each change moves the trouble to another army: woods take Assyria to 32, both take the Hussites to 30, and the wider ford leaves England at 67.
+- **The wider ford is the one to come back to** if the river is ever changed: no army falls below 39 and fewest games are drawn. It is not clearly better at these counts.
+- England at the ford stays a known weak spot, 73% ±5 against the field.
