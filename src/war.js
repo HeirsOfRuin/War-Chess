@@ -90,7 +90,7 @@ const DEFAULT_RULES = {
   eqLine: 0,            // the same for Rome's cavalry
   ksRide: 4,            // how far the Keshig rides; 3 since the Mongols have two of them (round 47)
   cavCross: false,      // those two ride along rows and columns only, not diagonals (round 46)
-  rideWounded: false,   // Mongol lancers and Keshig may take a wounded man in formation: the bow opens the line for the lance (round 47); 'HL' the lancers alone (round 76)
+  rideWounded: false,   // Mongol lancers and Keshig may take a wounded man in formation: the bow opens the line for the lance (round 47); 'HL' the lancers alone, 'NU' the Numidians (round 76)
   lancerNear: false,    // Mongol lancers may also take a man right beside them (standard since round 74)
   flLine: false,        // Hussite flailmen move 1 along a row or column, as billmen do (standard since round 74)
   gaLine: false,        // the same for Carthage's Gauls (standard since round 74)
@@ -399,7 +399,7 @@ function genMoves(s, rules) {
   const moved = (q) => q >= s.bonus && q < s.bonus + s.bonusN;
   const tumenReady = army === 'MON' && !bonus && s.tumenCd[side] <= 0 && !doubleTurn(s); // never three moves in a turn
   const add = (m, cav) => {
-    if (cav && rules.formedFoot && m.k === 'm' && b[m.to] && formed(s, m.to, rules) && !(rules.chBreaks && typeOf(b[m.f]) === T.CH && !(m.on >= 0)) && !(rules.rideWounded && s.w && s.w[m.to] && (typeOf(b[m.f]) === T.HL || (typeOf(b[m.f]) === T.KS && rules.rideWounded !== 'HL')))) return; // formed foot: cavalry can't take it
+    if (cav && rules.formedFoot && m.k === 'm' && b[m.to] && formed(s, m.to, rules) && !(rules.chBreaks && typeOf(b[m.f]) === T.CH && !(m.on >= 0)) && !(rules.rideWounded && s.w && s.w[m.to] && (rules.rideWounded === true ? typeOf(b[m.f]) === T.HL || typeOf(b[m.f]) === T.KS : typeOf(b[m.f]) === T[rules.rideWounded]))) return; // formed foot: cavalry can't take it
     if (cav && rules.elephantFear && m.k === 'm' && typeOf(b[m.to]) === T.EL) return; // horses won't close with an elephant
     if (cav && m.k === 'm' && b[m.to] && chained(s, m.to, rules)) return; // nor break a chain of wagons
     out.push(m);

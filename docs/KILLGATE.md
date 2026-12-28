@@ -1872,3 +1872,33 @@ Mongols against all seven armies, Captain both sides, open field, river and vill
 
 - **It works, and no pairing runs away:** 38 to 71, each cell ±15. Draws fall from 9 to 6.
 - **It is how they fought:** the arrows open the line, then the lances go in. Off, waiting on the author's yes.
+
+### Round 77 (2026-12-28): the siege, all 56 pairings, with reinforcements
+Captain both sides, eight armies, set 12 rules, garrison of 14, ladders held, Rome's tower and the Hussites' gun when they storm. The besieger's men come when he is 10 points down.
+
+| Extra men | Games | Town holds |
+|---|---|---|
+| None | 448 | 74% |
+| 40% of the army | 448 | 39% |
+| 80% | 448 | 40% |
+
+- **Past 40% more men change nothing:** the battle is over before they come. So the most any besieger gets is 45%, but for one case.
+- **The Hussite town held 88%** whatever was sent (168 games): the wagons sit inside until time runs out. At 110 turns each, not 80, with 80% more men, it held 45% ±13 (56 games). Double
+  moves every other turn did less (66% ±13). So a siege of the Hussites lasts 110 turns each.
+- **The first figures were too low.** A straight line through the table above gave small numbers, and on 490 new games the town held 68% ±4.4: under about 30% extra the men hardly matter.
+- **Refitted on 1,666 games, then played on 560 new ones** (seeds 1560000000), 10 a cell, each cell ±31. Town's wins, %:
+
+| Holds \ storms | ENG | MON | JPN | VIK | ROM | CAR | HUS | ASY | All |
+|---|---|---|---|---|---|---|---|---|---|
+| ENG | | 90 | 40 | 30 | 50 | 50 | 60 | 70 | 56 |
+| MON | 40 | | 20 | 20 | 50 | 30 | 40 | 40 | 34 |
+| JPN | 60 | 20 | | 20 | 20 | 90 | 20 | 20 | 36 |
+| VIK | 60 | 50 | 50 | | 30 | 30 | 60 | 70 | 50 |
+| ROM | 90 | 40 | 10 | 50 | | 50 | 40 | 40 | 46 |
+| CAR | 40 | 60 | 40 | 50 | 20 | | 10 | 50 | 39 |
+| HUS | 90 | 70 | 50 | 10 | 40 | 60 | | 60 | 54 |
+| ASY | 40 | 50 | 40 | 10 | 20 | 60 | 40 | | 37 |
+
+- **Even enough to play in testing:** 43.9% ±4.1 together. The Vikings (73%) and Rome (67%) storm best, England (40%) worst.
+- After it, 5 points of extra were taken off the besiegers of the four weakest towns (Mongols, samurai, Carthage, Assyria) and off the Vikings and Rome when they storm, England's town apart.
+  That last step has not been measured. The figures are `SIEGE_EXTRA` in `src/setup.js`.

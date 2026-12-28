@@ -213,11 +213,20 @@ function garrison(board, army, men) {
 const TOWN_HOLDS = { ENG: .15, MON: -.1, JPN: -.1, VIK: .05, ROM: .2, CAR: 0, HUS: .2, ASY: 0 }, STORMS_BADLY = { ENG: .1, MON: 0, JPN: -.05, VIK: 0, ROM: -.05, CAR: .1, HUS: .35, ASY: 0 };
 const siegeBonus = (town, storm) => .4 + TOWN_HOLDS[town] + STORMS_BADLY[storm];
 // What each siege is played with, for the page: the garrison, held ladders, Rome's tower or the Hussites' gun when they storm; and its clock in
-// plies, longer for the gun, which needs time to be rolled up and fired (KILLGATE rounds 55, 61 and 64).
+// plies, longer for the gun, which needs time to be rolled up and fired, and against the Hussites' wagons, who otherwise sit it out (KILLGATE rounds 55, 61, 64 and 77).
 const siegeRules = (town, storm) => ({ garrison: 14, ladderHeld: 1, siegeTower: storm === 'ROM' ? 1 : 0, siegeGun: storm === 'HUS' ? 1 : 0 });
-const siegeClock = (town, storm) => storm === 'HUS' ? 190 : 160;
+const siegeClock = (town, storm) => town === 'HUS' ? 220 : storm === 'HUS' ? 190 : 160;
 // Reinforcements in a siege, as HILL_EXTRA: town first; above 0 the besieger's, below 0 the town's.
-const SIEGE_EXTRA = {};
+const SIEGE_EXTRA = {
+  ENG: { MON: .3, JPN: .25, VIK: .15, ROM: .25, CAR: .45, HUS: .4, ASY: .3 },
+  MON: { ENG: .35, JPN: .2, VIK: .1, ROM: .1, CAR: .15, HUS: .25, ASY: .25 },
+  JPN: { ENG: .3, MON: .15, VIK: .1, ROM: .1, CAR: .35, HUS: .3, ASY: .25 },
+  VIK: { ENG: .4, MON: .15, JPN: .25, ROM: .1, CAR: .25, HUS: .45, ASY: .25 },
+  ROM: { ENG: .45, MON: .25, JPN: .45, VIK: .3, CAR: .4, HUS: .45, ASY: .4 },
+  CAR: { ENG: .4, MON: .15, JPN: .25, VIK: .05, ROM: 0, HUS: .3, ASY: .4 },
+  HUS: { ENG: .8, MON: .8, JPN: .8, VIK: .8, ROM: .8, CAR: .8, ASY: .8 },
+  ASY: { ENG: .4, MON: .3, JPN: .25, VIK: .25, ROM: .25, CAR: .3, HUS: .3 },
+};
 const siegeExtra = (town, storm) => (SIEGE_EXTRA[town] || {})[storm] ?? .4;
 const MAPS = {
   open: { name: 'Open field', note: 'Each side places 2 tiles in the middle.' },

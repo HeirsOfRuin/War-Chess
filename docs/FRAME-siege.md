@@ -1,6 +1,6 @@
 # Frame: the siege (2026-12-26)
 
-Status (2026-12-27): **on the playtest page, marked "in testing"** (`setup.siegeRules`, `siegeClock`, `siegeExtra`; KILLGATE round 77). What has changed since the frame was accepted, and wins over the text below:
+Status (2026-12-27): **on the playtest page, marked "in testing"** (`setup.siegeRules`, `siegeClock`, `siegeExtra`; KILLGATE round 77). 80 turns each, 95 when the Hussites storm, 110 when they hold. What has changed since the frame was accepted, and wins over the text below:
 - **Reinforcements, not a larger army** (the author, 2026-12-27; SPEC). Both sides start with the standard army. The attacker, 10 points down, is made up to it again from
   his men still to come. The hill's amounts are set (round 59); the siege's are set pairing by pairing (round 77). The "40% more army" below is gone.
 - **Ladders are held:** one can't be pushed off while a man of the attacker's stands at its foot (KILLGATE round 55, passed).
