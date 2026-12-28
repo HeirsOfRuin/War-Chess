@@ -3,6 +3,7 @@
 - Read `docs/SPEC.md` first in every new session (the rules and every decision in the
   author's words), then `docs/KILLGATE.md` (what the numbers showed). Do not re-derive
   either from chat.
+- `docs/ROADMAP.md` is all the open work and its order. Read it before starting anything; strike an item off in the commit that finishes it.
 - Built with the HeirsOfRuin game-building skills (`Game-Workshop/skills/`). Read
   `game-building/SKILL.md` before writing game logic.
 - The rules are `src/war.js`, pure: no DOM, no `Math.random`. The bot and the batch
@@ -19,7 +20,7 @@
   `setup.reserves`; the figure for each pairing is `HILL_EXTRA` and `SIEGE_EXTRA`). Never crowd the board at the start instead.
 - A change is pushed together with every document it makes out of date (SPEC, KILLGATE, the FRAME file's status, this file), and
   the playtest page is updated when what it plays has changed (the author, 2026-12-27: "make sure updates are pushed to keep consistent and accurate").
-- The campaign is `docs/FRAME-campaign.md`. Its battles are `src/campaign.js`; its enemies are `src/mixes.js`, men of the eight armies repainted (`enlist` in `art3d/table.js`). Never draw a new army for it (the author, 2026-12-28). Story, pay and the shop are planned, not built. Egypt is on hold at the author's word.
+- The campaign is `docs/FRAME-campaign.md`. Its battles are `src/campaign.js`; its enemies are `src/mixes.js`, men of the eight armies repainted (`enlist` in `art3d/table.js`). Never draw a new army for it (the author, 2026-12-28). Story and pay are planned, not built; the shop (`src/shop.js`) is built and off the page until its prices are measured. Egypt is on hold at the author's word.
 - A part that changes nothing is redesigned or removed, never excused.
 - History is from memory until checked; say so beside the claim.
 - Art direction is `art/direction.html`: each army in its own period's art. The badge and

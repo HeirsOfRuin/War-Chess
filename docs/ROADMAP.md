@@ -1,0 +1,111 @@
+# Road map: everything left, and the order to finish it in (2026-12-28)
+
+The author: "Review everything we have left to do (items left half finished our unstarted), then write a road map to complete it."
+Read from every document in `docs/`, the code and the last 28 playtests. This file is the list of open work: an item is struck off here in the same commit that finishes it.
+
+## Where the game stands
+**Done:** eight armies, six battlefields (four finished, the siege and the village in testing), three settings of computer, the painted 3D board with moving figures and sounds, your own layouts, a playtest record that can be
+replayed. **Half done:** the siege, the shop, Hannibal's campaign. **Only planned:** the other seven campaigns.
+
+**The recommendation: finish in this order, and start nothing new until each gate is passed.**
+1. Make the computer worth beating.
+2. Finish Hannibal whole.
+3. You play Hannibal through, and that decides whether the other seven are built, and how.
+
+The biggest risk is the third line. Seven more campaigns are 35 battles and about 30 enemy mixes. If the first is not fun from battle to battle, they are 35 copies of the same fault.
+
+## Everything open
+
+### Half finished
+| # | Item | What is left | Stage |
+|---|---|---|---|
+| 1 | The computer waits instead of attacking (open field) | Changed to turn 40; being confirmed on new games; not on the page | A |
+| 2 | The computer won't climb the wall (siege) | Fix written, being tested at four strengths; then the reinforcements refitted; not on the page | A |
+| 3 | The shop | Built, off the page. Prices unchecked; the computer's three lists per army not made; not joined to the campaign | A, C |
+| 4 | The Trebia's hidden men | Built, off the page, not measured | A |
+| 5 | Rule set 14 (levies strike in front) | Measured in the open only. River, village, hill, siege and all five of Hannibal's battles are not | A |
+| 6 | The computer attacks badly | Whoever stands off and shoots still beats the Captain 62 to 65 times in 100 | B |
+| 7 | The siege, "in testing" | Fun not settled: two sieges played, both ended on the clock. Single pairings rough (±31). The besiegers' last small cut was never measured | B |
+| 8 | The village, "in testing" | Mongols won 37% there and Carthage 39% when last measured (round 75; the Mongols have been strengthened since) | B |
+| 9 | Hannibal's campaign | Five battles playable singly. No story, pay, fallen, saving, or order from one to the next | C |
+| 10 | Assyria | Has no ground, formation or plan data of its own (its plan is what most of the others share); no carved pieces; the two rams its frame promised for the siege were never built | B, E |
+| 11 | Carved wood and marble | Missing for the Hussites and Assyria: they show as painted among carved men | E |
+| 12 | Rome in Hannibal's battles | Wears armour three hundred years too late; only the colours change | E |
+
+### Not started
+| # | Item | Stage |
+|---|---|---|
+| 13 | Veterans (one small mark a unit, at most three) | C, last |
+| 14 | Seven campaigns: Žižka, Edward III, Yoshitsune, Subutai, Trajan, Sennacherib, Harald | D |
+| 15 | Rules some of those need: start surrounded (Kutná Hora), hidden riders in a siege (Ichi-no-Tani), a wall-breaker for the Mongols (Kiev), holding a river crossing (Stamford Bridge) | D |
+| 16 | History checks. Everything marked * in the campaign plan; the armies' rosters and dress. Encyclopedias are good enough to choose by, not to write story from | C, D |
+| 17 | Phone speed and battery: never timed on a real phone | E |
+| 18 | Playing without a connection | E |
+| 19 | Moving your saves to another device | E, if wanted |
+| 20 | Rules and records on ivory cards everywhere (`docs/STYLE.md`); faint signs of the fight on the ground (offered, not approved) | E |
+| 21 | Old rule choices under More options (v0.2, unlimited arrows, the leap): remove, or keep for old games only | E |
+
+### Known weak spots in the balance
+- **Carthage is the weakest army:** 41% in the open now, 44% over three maps in round 75. Two mends have failed. It is also the army of the first campaign, so this comes first.
+- **The Mongols** on the river and in the village (38 and 37% before their last change).
+- **The Hussites** a little strong on the hill (63% holding, 60% attacking).
+- **Battles are long:** computers take about 105 turns each in the open. Rout comes at 60% of the army lost; an earlier rout line has never been tested since the early rounds.
+
+## The stages
+
+### A. Land what is in the air
+1. Turn-40 attack confirmed, siege fix chosen and the siege refitted, both on the page.
+2. Rule set 14 measured on the river, the village, the hill and the siege; figures that moved refitted.
+3. Shop prices checked, wrong ones corrected, shop on the page.
+4. All five of Hannibal's battles measured again and re-cut to 50 to 70% for the Captain, Cannae and Zama the hardest.
+
+**Gate:** every army between 45 and 55% over the open field, river and village together; the town holds 45 to 55%; no unit's extra copies win above 55%. Nothing half built is left off the page.
+
+### B. A computer worth beating, and a siege worth playing
+1. **Teach it to attack a man who stands off:** come on together, by the covered side, at the archers whose arrows are spent. Measured against the stand-off opponent, which now exists. Target: 50%, from 35%.
+2. **Carthage,** with that computer; then a change to the army only if it still trails.
+3. **The siege's clock,** on the author's answer (below). Then take "in testing" off the siege and the village, or take the maps off.
+4. **Assyria's own ground, formations and plan.**
+5. **Shorter battles:** test the rout at 50% against 60%. A change to the rules, so the author's to accept.
+
+**Gate:** the author loses to the Captain about as often as not, and says the computer comes at them.
+
+### C. Hannibal, whole
+1. Check the history of the five battles in proper sources; only then the story pages.
+2. Before and after each battle: a page of three or four sentences. The introduction says what the clock is and who is coming.
+3. One army through all five: pay, the shop between battles, half price for the fallen, fight again or march on beaten.
+4. Saving, and a record of the whole campaign to copy.
+5. The computer plays 200 whole campaigns, to see that a bad first battle does not doom the rest and a good one does not decide it.
+6. Veterans last, and only if the campaign holds up without them.
+
+**Gate: the author plays all five in a row.** Did you want the next battle? Did the shop matter? Did losing hurt without ending it? If not, C is mended before anything in D is begun.
+
+### D. The other seven
+Two at a time, each pair sharing work, and a look at the end of each pair at whether to go on.
+
+| Pair | Why together | New work |
+|---|---|---|
+| Žižka and Edward III | The same knights and crossbowmen | Holding until dark; starting surrounded |
+| Yoshitsune and Subutai | Both use the lake map, hidden men or crossings | Hidden riders in a siege; a wall-breaker |
+| Trajan and Sennacherib | Our Rome and our Assyria, three sieges between them and the most ready-made men | Sennacherib leaves out Egypt |
+| Harald | The most battles from memory only, so the most checking | Holding a crossing |
+
+**For each:** history checked, mixes repainted, battles measured to 50 to 70%, story, one play through by the author.
+
+### E. Finish
+Carved pieces for the two armies; the Republic's armour; phone speed; playing offline; the ivory cards; old options cleared out; every document read against the game. This can fill gaps while the
+author is playing through a gate, but it never goes ahead of A to C.
+
+### Parked, and what would bring each back
+- **Egypt:** the author's word.
+- **Catapults, mining, starving a town out:** the siege passing gate B.
+- **Release to others:** the author's word; then a check on the name, store pages, and a teaching battle for someone who has never seen it.
+
+## How long
+- **Measuring is not what holds us up:** about 60 games a minute in the open and 50 in the siege, so a campaign's three rounds of balancing (about 700 games) take a quarter of an hour.
+- **Hannibal's five battles went from plan to balanced in under three hours** of Claude's working time, before story. The later campaigns should be quicker, new rules aside.
+- **The author's playing is the slow part.** Five battles of 80 turns or more, seven more times. That is the reason for the gate after C, and for testing shorter battles in B.
+
+## Waiting on the author
+1. **The siege's clock:** at Saguntum you had 37 points to the town's 19 and lost on time. Fair, or cheap? Recommended: keep the clock, say "relief is coming, 80 turns" before the battle, and give Saguntum 100.
+2. **Two leaders:** Yoshitsune for Suenaga, Harald Hardrada for Olaf. Recommended, and taken unless you say otherwise.

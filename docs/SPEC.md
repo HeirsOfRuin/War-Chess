@@ -125,6 +125,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-28 | **A campaign for each of the eight armies**, five battles each: Hannibal, Žižka, Edward III, Yoshitsune, Subutai, Sennacherib, Trajan, Harald Hardrada (`docs/FRAME-campaign.md`). The leaders are recommendations and the author's to change; Hannibal is finished whole first | "I think a campaign for each army would be marvelous, each following a famous general or ruler" |
 | 2026-12-28 | **The one-point foot take an enemy on any of the three squares in front of them**, not only the two diagonals (`levyFront`, rule set 14): levied infantry, billmen, followers, bondi, auxilia, Gauls, flailmen, the Assyrian levy. They still only step onto an empty square. Round 81: no army moved by more than the error, and draws fell from 6% to 3% | "levy troops (also like gauld and auxiliary) need to be able to attack all 3 tiles in front of them, not just the diagonal attacks. Not having the front to attack is painful and silly on a realistic stand point" |
 | 2026-12-28 | The lake map and hidden men, for Trasimene: four of Hannibal's men start in the woods, and one whole turn brings them all out. Rome's computer isn't told they are there (`docs/FRAME-campaign.md`) | "I think a campaign for each army would be marvelous" |
+| 2026-12-28 | A road map of everything left (`docs/ROADMAP.md`): land what is half built, make the computer worth beating, finish Hannibal, and only then the other seven campaigns | "Review everything we have left to do (items left half finished our unstarted), then write a road map to complete it" |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 
@@ -256,7 +257,7 @@ invasions were made for Takezaki Suenaga around 1293. A mounted warrior that bot
 and fights is a game choice. Eight quick games at depth 1 suggest the samurai may be strong
 (4 of 4 against the Mongols, 3 of 4 against England); the kill gate will say.
 
-### The Vikings, 10th century (army value 42; draft, not yet measured)
+### The Vikings, 10th century (army value 42)
 
 | Unit | Count | Move | Attack | Value |
 |---|---|---|---|---|
@@ -282,7 +283,7 @@ battle line; the hird and the bondi; a raven banner carried by Viking armies (th
 Anglo-Saxon Chronicle, 878); no Viking-age helmet with horns (the Gjermundbu helmet, 10th
 century). The broad "Dane axe" on the hirdmen's badge is more 11th century than 10th.
 
-### Rome, 2nd century (army value 42; draft, not yet measured)
+### Rome, 2nd century (army value 42)
 
 | Unit | Count | Move | Attack | Value |
 |---|---|---|---|---|
@@ -349,7 +350,6 @@ winter in Italy, so elephants beside the Cannae line is a game choice.
   points down. On the playtest page you choose to hold or to attack.
 
 ## Open questions
-1. Does shoot-then-step stay? (The kill gate measures it.)
-2. Is 60% the right rout line?
-3. Checkmate or capture-the-Commander for the release rules?
-4. Which army is third? (Kamakura samurai is the natural pick: the Mongol invasions of 1274 and 1281.)
+All open work, and what waits on the author, is in `docs/ROADMAP.md`.
+- Is 60% the right rout line? (Road map, stage B.)
+- Checkmate, or taking the Commander, if the game is ever released?

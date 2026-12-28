@@ -24,7 +24,7 @@ chariots to spoil the pair themselves?**
 | Archers | 4 | 1 along a row or column | Shoot up to 4 | 3 |
 | Heavy chariots | 2 | Up to 4 in a straight row or column, open ground only | The same, and they ride on (below) | 5 |
 | Horse | 2 | Up to 2 in a straight row or column | Same | 3 |
-| Levy | 4 | 1 forward | 1 diagonally forward | 1 |
+| Levy | 4 | 1 forward | 1 forward, straight or diagonally (rule set 14) | 1 |
 
 18 pieces. The first guess had shield-bearers who stepped only along rows and columns, archers who shot 3 and chariots that drove 3, and won 4%.
 
