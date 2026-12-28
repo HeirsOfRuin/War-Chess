@@ -2153,3 +2153,15 @@ heavy chariots -4.1 ±3.0, Assyrian horse -3.9 ±3.3. **The shop is opened.** Wh
 | Wider, with woods | 55 | 48 | 57 | 61 | 57 | 54 | **30** | 39 |
 
 - **Not recommended.** It mends England, Japan, Rome and Carthage and breaks the Hussites. The two halves are to be played apart, 448 games each.
+
+### Round 93 (2026-12-28): the hill's third refit misses its mark by one game, and is used
+896 new games (224 an army, ±6.5, seeds 1810000000), holder 46%:
+
+| | ENG | MON | JPN | VIK | ROM | CAR | HUS | ASY |
+|---|---|---|---|---|---|---|---|---|
+| Rule set 14 (round 85, 112 games each, ±9) | 53 | 42 | 40 | 68 | 52 | 53 | 58 | 35 |
+| **Third refit** | 41.5 | 58 | 46 | 50 | 43 | 49 | 58 | 55 |
+
+- **A miss.** The mark was every army between 42 and 58; England won 93 of 224, one short.
+- **Used all the same,** because what it replaces is worse: 35 to 68, against 41.5 to 58. The mark isn't moved, and the hill stays open in the roadmap.
+- **No fourth refit yet.** If Carthage's army changes, its fourteen pairings have to be fitted again anyway; England and Rome holding the hill (34 and 35) are to be looked at then. Rome held against the Mongols in 1 game of 16.
