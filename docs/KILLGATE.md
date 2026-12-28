@@ -2192,3 +2192,10 @@ Two Africans and four slingers in place of three and three, waiting on the autho
 
 - **Four of five stay inside 50 to 70.** The Trebia would be too easy and Rome there would need more men.
 - Saguntum is harder with fewer spearmen to storm the wall, though 73 to 55 is about at the edge of what luck gives.
+
+### Round 96 (2026-12-28): the new Carthage at the Trebia and in the siege; the hill run stopped
+Rule set 16, Captain both sides. **The Trebia** (100 games each, ±10, seeds 1820000000), Carthage's wins against Rome with 2 points more 78%, **3.5 points more 54%**, 5 more 37%. The middle one is used: a legionary and an
+auxiliary more. **The siege** (168 games a seat, ±7.5, seeds 1830000000): Carthage holds a town 65% and storms one 45%; its figures are left alone.
+
+**The hill was stopped at 42 of 672 games and will not be fitted by pairing again.** The author, the same day: "I don't want too many expections and special set ups for each army. I want this to eventually be a boardgame." 56 numbers
+for the hill and 56 for the siege cannot be printed on a card. See `docs/FRAME-boardgame.md`.

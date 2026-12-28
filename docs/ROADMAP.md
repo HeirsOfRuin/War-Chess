@@ -14,6 +14,9 @@ replayed. **Half done:** the siege, the shop, Hannibal's campaign. **Only planne
 
 The biggest risk is the third line. Seven more campaigns are 35 battles and about 30 enemy mixes. If the first is not fun from battle to battle, they are 35 copies of the same fault.
 
+**Before stage B (2026-12-28): the board game.** The author wants a boxed game with few exceptions (`docs/FRAME-boardgame.md`). If the proposal is accepted it comes before B, C and D, since each of them would otherwise be built on rules that will change.
+The hill and the siege are not fitted pair by pair again.
+
 ## Everything open
 
 ### Half finished
