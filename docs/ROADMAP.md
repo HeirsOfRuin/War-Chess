@@ -48,7 +48,7 @@ The biggest risk is the third line. Seven more campaigns are 35 battles and abou
 ### Known weak spots in the balance
 - **Carthage is the weakest army:** 41% in the open now, 44% over three maps in round 75. Two mends have failed. It is also the army of the first campaign, so this comes first.
 - **England** wins 72% at the river's ford (round 85).
-- **On the hill** the Vikings win 68% and Assyria 35% (round 85).
+- **On the hill** the Vikings won 68% and Assyria 35% (round 85). Fitted again (round 87), being confirmed on new games.
 - **Battles are long:** computers take about 105 turns each in the open. Rout comes at 60% of the army lost; an earlier rout line has never been tested since the early rounds.
 
 ## The stages

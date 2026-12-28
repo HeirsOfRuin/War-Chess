@@ -2060,3 +2060,16 @@ What one more of a kind did, in points of 100, and the price set from both round
 
 - **Only the shop's prices change.** The rout still counts the old values, so the standard armies and every recorded battle stay as they are. Each standard army costs 40 to 42 at the new prices.
 - **Being tested on new games.** Passes when two more of a kind move no army past 55%.
+
+### Round 87 (2026-12-28): the hill fitted again for the Vikings and Assyria
+The 26 pairings with either of them, their help cut or raised by 0, .15 and .3 (936 games, seeds 1730000000), read together with round 85's 208:
+
+| Change | Vikings win | Assyria wins |
+|---|---|---|
+| None | 61% (280 games, ±6) | 36% (280, ±6) |
+| .15 against the Vikings, for Assyria | 34% (168, ±8) | 62% (168, ±8) |
+| .3 | 18% (168, ±8) | 77% (168, ±8) |
+
+- **.1 of help moves the result about 14 points,** so the changes are small: 23 of 56 pairings move, most by .05 to .15 (`HILL_EXTRA` in `src/setup.js`).
+- **Rule set 15.** A battle already under way keeps the numbers it began with.
+- **Not yet confirmed.** All 56 pairings are to be played on new games (448, seeds 1760000000), since the fit was made on these.

@@ -184,14 +184,14 @@ function reserves(holder, attacker, extra) { return [extra < 0 ? extraMen(holder
 // The hill's figure for each pairing, holder first: what brought it nearest to even (KILLGATE rounds 59, 73, 75 and 79). .8 is the most: more men
 // than that arrive too late to matter. The page works a saved battle's reinforcements out from this table, so a change to it needs a new `dv` there.
 const HILL_EXTRA = {
-  ENG: { MON: .25, JPN: .2, VIK: -.05, ROM: 0, CAR: .5, HUS: .6, ASY: .15 },
-  MON: { ENG: .05, JPN: .05, VIK: -.3, ROM: -.15, CAR: .35, HUS: .1, ASY: -.25 },
-  JPN: { ENG: .3, MON: .15, VIK: .05, ROM: .15, CAR: .5, HUS: .6, ASY: .05 },
-  VIK: { ENG: .35, MON: .3, JPN: .35, ROM: .05, CAR: .4, HUS: .5, ASY: .05 },
-  ROM: { ENG: .3, MON: .15, JPN: .2, VIK: .1, CAR: .35, HUS: .55, ASY: .05 },
-  CAR: { ENG: .05, MON: .35, JPN: 0, VIK: -.2, ROM: -.2, HUS: .45, ASY: -.05 },
-  HUS: { ENG: .8, MON: .2, JPN: .8, VIK: .15, ROM: .45, CAR: .8, ASY: .8 },
-  ASY: { ENG: .4, MON: .1, JPN: .65, VIK: .15, ROM: .25, CAR: .6, HUS: .5 },
+  ENG: { MON: .25, JPN: .2, VIK: -.1, ROM: 0, CAR: .5, HUS: .6, ASY: .15 },
+  MON: { ENG: .05, JPN: .05, VIK: -.4, ROM: -.15, CAR: .35, HUS: .1, ASY: -.1 },
+  JPN: { ENG: .3, MON: .15, VIK: 0, ROM: .15, CAR: .5, HUS: .6, ASY: .15 },
+  VIK: { ENG: .45, MON: .4, JPN: .4, ROM: .1, CAR: .45, HUS: .6, ASY: .15 },
+  ROM: { ENG: .3, MON: .15, JPN: .2, VIK: .05, CAR: .35, HUS: .55, ASY: .2 },
+  CAR: { ENG: .05, MON: .35, JPN: 0, VIK: -.3, ROM: -.2, HUS: .45, ASY: 0 },
+  HUS: { ENG: .8, MON: .2, JPN: .8, VIK: .1, ROM: .45, CAR: .8, ASY: .8 },
+  ASY: { ENG: .25, MON: .1, JPN: .55, VIK: .05, ROM: .2, CAR: .45, HUS: .4 },
 };
 // The figures before round 74 changed the Mongols, the Hussites and Carthage: only for a battle that was already being played.
 const HILL_BEFORE_12 = {
@@ -206,7 +206,9 @@ const HILL_BEFORE_12 = {
 };
 // The same, before the Mongols' lancers rode down wounded men in formation (round 79): the pairings that changed.
 const HILL_BEFORE_13 = { ENG: { MON: .35 }, MON: { ENG: .15, VIK: -.4, CAR: .4, ASY: .1, HUS: .15 }, JPN: { MON: .2 }, VIK: { MON: .4 }, ROM: { MON: .05 }, CAR: { MON: .15 }, HUS: { MON: .5 }, ASY: { MON: .2 } };
-const hillExtra = (holder, attacker, dv = 13) => (dv === 12 ? (HILL_BEFORE_13[holder] || {})[attacker] : undefined) ?? ((dv < 12 ? HILL_BEFORE_12 : HILL_EXTRA)[holder] || {})[attacker] ?? .4;
+// The same, before the Vikings' and Assyria's pairings were fitted again (round 87).
+const HILL_BEFORE_15 = { ENG: { VIK: -.05 }, MON: { VIK: -.3, ASY: -.25 }, JPN: { VIK: .05, ASY: .05 }, VIK: { ENG: .35, MON: .3, JPN: .35, ROM: .05, CAR: .4, HUS: .5, ASY: .05 }, ROM: { VIK: .1, ASY: .05 }, CAR: { VIK: -.2, ASY: -.05 }, HUS: { VIK: .15 }, ASY: { ENG: .4, JPN: .65, VIK: .15, ROM: .25, CAR: .6, HUS: .5 } };
+const hillExtra = (holder, attacker, dv = 15) => { const at = t => (t[holder] || {})[attacker]; return (dv < 12 ? at(HILL_BEFORE_12) : (dv < 13 ? at(HILL_BEFORE_13) : undefined) ?? (dv < 15 ? at(HILL_BEFORE_15) : undefined) ?? at(HILL_EXTRA)) ?? .4; };
 // How long a hill battle lasts, in plies. The Hussites, all wagons and foot, ran out of time instead of being beaten (KILLGATE round 62).
 const hillClock = (holder, attacker) => holder === 'HUS' || attacker === 'HUS' ? 140 : 120;
 // Townsmen: a defender with too few foot to man the wall (the Mongols have 5, Carthage 11, everyone else 14 to 16) gets
