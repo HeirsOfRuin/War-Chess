@@ -2377,3 +2377,11 @@ As round 109, 112 games an arm (holder ±9), seeds 1980000000.
 - **Both are even within the error, and the first is the one to take on:** the author wants men arriving on the hill, and it is the same for both sides and all armies. "Every other turn" is also easier to keep than every third.
 - **The armies are not even** (±18): VIK 75, ASY 75, HUS 53, ROM 60, MON 46, JPN 42, **CAR 25, ENG 21**.
 - **Next:** it is played again on new seeds, and with the armies' own plans, which the computer leaves out on the hill (round 68, under other rules).
+
+### Round 111 (2026-12-28): the even hill again, and with the armies' own plans
+The rule of round 110, new seeds (1990000000), 168 games an arm (holder ±7, armies ±15).
+
+- **The seats are even: confirmed.** 52% again, 53% ±6 over both rounds (280 games).
+- **The armies' plans do not even the armies out.** With them the holder wins 47%; England 38 for 28, Vikings 64 for 78, but Carthage 23 for 40 and Rome 64 for 45, all inside the error. Left out, as before.
+- **The armies over both rounds** (70 games each, ±12), (holding / attacking): **VIK 77 (77/77)**, ASY 63 (63/63), HUS 54 (74/34), JPN 54 (57/51), ROM 51 (60/43), MON 40 (31/49), CAR 34 (37/31), **ENG 26 (23/29)**.
+- **What the pair-by-pair figures bought:** on the page's hill of today the armies stand between 41.5 and 58. One rule for all costs that. The Vikings and England are the price, and no change to the reinforcements has moved them. Not on the page; it waits for the author.
