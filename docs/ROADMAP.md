@@ -23,7 +23,7 @@ The biggest risk is the third line. Seven more campaigns are 35 battles and abou
 | 2 | The computer won't climb the wall (siege) | Done 2026-12-28 (round 83), on the page; no refit needed | A |
 | 3 | The shop | Prices pass (round 92), open from the setup screen. Left: the computer's three lists per army; joined to the campaign | A, C |
 | 4 | The Trebia's hidden men | Done 2026-12-28 (round 85): 52% | A |
-| 5 | Rule set 14 on every map | Measured 2026-12-28 (round 85). Left: England at the ford, Carthage everywhere, the hill for the Vikings and Assyria | A |
+| 5 | Rule set 14 on every map | Measured 2026-12-28 (round 85). Left: England at the ford (tried, left as it is), the hill for England and Rome | A |
 | 6 | The computer attacks badly | Whoever stands off and shoots still beats the Captain 62 to 65 times in 100 | B |
 | 7 | The siege, "in testing" | Two sieges played, both ended on the clock, which the author calls fine. Single pairings rough (±31). The besiegers' last small cut was never measured | B |
 | 8 | The village, "in testing" | Mongols won 37% there and Carthage 39% when last measured (round 75; the Mongols have been strengthened since) | B |
@@ -46,7 +46,7 @@ The biggest risk is the third line. Seven more campaigns are 35 battles and abou
 | 21 | Old rule choices under More options (v0.2, unlimited arrows, the leap): remove, or keep for old games only | E |
 
 ### Known weak spots in the balance
-- **Carthage is the weakest army:** 41% in the open now, 44% over three maps in round 75. Two mends have failed. It is also the army of the first campaign, so this comes first.
+- **Carthage** was the weakest army at 43% over three maps. A fourth slinger for the third African takes it to 52% (rule set 16). The Vikings and England still beat it.
 - **England** wins 73% at the river's ford. A wider ford, woods, and both together were tried (rounds 90, 92, 94); each moved the trouble to another army, so the ford is left as it is.
 - **On the hill** the Vikings won 68% and Assyria 35% (round 85). Fitted three times; the third runs from 41.5% (England) to 58%, one game short of its mark, and is on the page (round 93). Left: England and Rome holding, to be fitted with Carthage's new army if it is accepted. The Hussites hold over 80% against the samurai and Carthage at the most help there is.
 - **Battles are long:** computers take about 105 turns each in the open. Rout comes at 60% of the army lost; an earlier rout line has never been tested since the early rounds.
@@ -63,7 +63,7 @@ The biggest risk is the third line. Seven more campaigns are 35 battles and abou
 
 ### B. A computer worth beating, and a siege worth playing
 1. **Teach it to attack a man who stands off:** come on together, by the covered side, at the archers whose arrows are spent. Measured against the stand-off opponent, which now exists. Target: 50%, from 35%.
-2. **Carthage,** with that computer; then a change to the army only if it still trails.
+2. ~~Carthage~~ Done 2026-12-28 by changing the army (rounds 88, 90), in place of waiting for that computer.
 3. **The siege's clock stays at 80 turns** (the author: "it was fine"). Take "in testing" off the siege and the village, or take the maps off.
 4. **Assyria's own ground, formations and plan.**
 5. **Shorter battles:** test the rout at 50% against 60%. A change to the rules, so the author's to accept.

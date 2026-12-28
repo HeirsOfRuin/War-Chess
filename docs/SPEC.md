@@ -316,8 +316,8 @@ long-standing idea about Roman fighting, argued over by historians. Scorpion val
 | Commander | 1 | 1 square any direction | Same | — |
 | Elephants | 2 | 1 or 2 along a row or column | Up to 4 to take (2 before round 34); formed foot doesn't stop it | 5 |
 | Numidians (cavalry) | 3 | Up to 4 (3 before round 74) in a straight line, to empty squares | 1 square any direction | 3 |
-| African spearmen | 3 | 1 square any direction | Same | 3 |
-| Slingers (Balearic) | 3 (2 before round 34) | 1 square along a row or column, to an empty square | Shoot up to 4 (3 before) | 3 |
+| African spearmen | 2 (3 before set 16) | 1 square any direction | Same | 3 |
+| Slingers (Balearic) | 4 (3 before set 16, 2 before round 34) | 1 square along a row or column, to an empty square | Shoot up to 4 (3 before) | 3 |
 | Gauls | 5 (8 before round 34) | 1 along a row or column (1 forward before round 74) | 1 forward, straight or diagonally (diagonally only before set 14) | 1 |
 
 **Doctrine: Envelopment** (`envelop`). An enemy between two Carthaginian pieces on opposite sides of it (row,
