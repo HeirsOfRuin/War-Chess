@@ -2129,3 +2129,14 @@ Captain both sides, rule set 14, seeds 1770000000. In brackets, round 88's games
 **The second set of prices** (2,400 games, seeds 1780000000) misses the mark set before it was played: elephants -7.1 ±3.5. Every other kind is inside it; the next furthest are Assyrian horse -5.1 ±3.1 and mounted warriors +4.0 ±2.9.
 Over four rounds at the same price elephants are -2.6 ±1.5, so a good part of that is luck. Elephants 5 to 4.5 and Assyrian horse 2.5 to 2, and one more run (2,400, seeds 1800000000). **That is the last one:** if a kind still misses,
 it goes to the author as it is, not to another round of prices.
+
+### Round 91 (2026-12-28): the hill's second refit is even on the whole but not army by army
+896 new games (224 an army, ±6.5, seeds 1790000000), holder 50%: ENG **38**, MON 57, JPN 51, VIK 49, ROM 54, CAR **38**, HUS **62**, ASY 51. Foretold: 48 to 54 for all. Not on the page.
+
+- **The fault was in the fit.** It took a step of .1 in the help as worth 11.8 points. Counting only changes inside one pairing it is about 15 (3.6 a point of men). The help had already been set larger where the attacker was weaker, and the
+  fit laid part of that on the men themselves.
+- **Not a slip in the runs:** the code was the same, and the 32 pairings with the same men coming in this run and an earlier one agree as well as chance allows (chi-squared 29.8). Even the mended fit foretells 49 for England in
+  this run, so some of its 38 was luck.
+- **Fitted a third time,** from all 2,728 hill games, on the points of men who really come.
+- **Two pairings cannot be mended with men:** the Hussites hold against the samurai and against Carthage over 80% of the time at the most help there is.
+- **To be confirmed on 896 new games** (seeds 1810000000). The mark, set before they are played: every army between 42 and 58, the holder between 45 and 55.
