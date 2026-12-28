@@ -223,7 +223,7 @@ const TOWN_HOLDS = { ENG: .15, MON: -.1, JPN: -.1, VIK: .05, ROM: .2, CAR: 0, HU
 const siegeBonus = (town, storm) => .4 + TOWN_HOLDS[town] + STORMS_BADLY[storm];
 // What each siege is played with, for the page: the garrison, held ladders, Rome's tower or the Hussites' gun when they storm; and its clock in
 // plies, longer for the gun, which needs time to be rolled up and fired, and against the Hussites' wagons, who otherwise sit it out (KILLGATE rounds 55, 61, 64 and 77).
-const siegeRules = (town, storm) => ({ garrison: 14, ladderHeld: 1, siegeTower: storm === 'ROM' ? 1 : 0, siegeGun: storm === 'HUS' ? 1 : 0 });
+const siegeRules = (town, storm) => ({ garrison: 14, ladderHeld: 1, climb: 300, siegeTower: storm === 'ROM' ? 1 : 0, siegeGun: storm === 'HUS' ? 1 : 0 });
 const siegeClock = (town, storm) => town === 'HUS' ? 220 : storm === 'HUS' ? 190 : 160;
 // Reinforcements in a siege, as HILL_EXTRA: town first; above 0 the besieger's, below 0 the town's.
 const SIEGE_EXTRA = {

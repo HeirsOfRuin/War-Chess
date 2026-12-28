@@ -1998,3 +1998,17 @@ Replayed 186 of 186. The town held for its 80 turns: 19 of 42 left against 37. R
 - **The slingers won it, too slowly:** 12 of the town's 23 lost points by shooting, about one man every 12 plies.
 - **The position was won.** The Captain, given Carthage at plies 40, 80 and 110 against the Captain in the town, won 18 of 18.
 - **Losing on the clock with twice the army left:** the author, asked, "it was fine". It stays. The campaign's text should still say before the first turn that time is on the town's side.
+
+### Round 83 (2026-12-28): a storming computer that goes over the wall
+`climb` (playtest 27), all 56 pairings twice, Captain both sides, rule set 14, seeds 1680000000, 112 games each (±9):
+
+| Weight | Town holds | Ended by rout | By the Commander | On the clock |
+|---|---|---|---|---|
+| 0, as it was | 54% | 57 | 14 | 41 |
+| 150 | 51% | 57 | 20 | 35 |
+| **300** | 49% | 52 | 25 | 35 |
+| 600 | 62% | 58 | 19 | 35 |
+
+- **Standard: 300.** No weaker than before, and from playtest 27's 50 positions it goes in 20 times, not once. At 600 it throws men away.
+- **The siege stays even with the levies' new attack** (49%), so the reinforcements are left as they are.
+- Between computers somebody always got in, with or without it. Only a person who stands behind his ladders showed the fault.

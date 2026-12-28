@@ -169,4 +169,6 @@ Checked on 2026-12-28, encyclopedias again:
 - Harald: the guard, Sicily with Maniakes, Bulgaria, Fulford on 20 September and Stamford Bridge on 25 September 1066: [English Heritage](https://www.english-heritage.org.uk/learn/histories/1066-and-the-norman-conquest/northern-battles-1066/), [TheCollector](https://www.thecollector.com/harald-hadrada-last-viking/).
 - Trebia: about 2,000 hidden men under Mago, foot as well as horse: [History of War](https://www.historyofwar.org/articles/battles_trebia.html). Trasimene: light troops hidden in woods on the heights: [Livius](https://www.livius.org/articles/battle/lake-trasimene/).
 
-From memory and not yet checked: everything marked * above; Malešov, Kish, Halule, Adamclisi, Hatra; the hidden men at the Trebia; how good Hannibal's horse and elephants were at Zama; every army's size.
+What Hannibal's story pages may say is in `docs/HISTORY-hannibal.md`.
+
+From memory and not yet checked: everything marked * above; Malešov, Kish, Halule, Adamclisi, Hatra; how good Hannibal's horse and elephants were at Zama; every army's size.
