@@ -2280,3 +2280,17 @@ As round 99, new seeds (1890000000), 168 games an arm, armies ±15.
 - **They lose their Commander twice as often,** 24% of games against 12%. A guess at the cause: empty wagons and crossbows had to come back beside him to refill, and so guarded him. Being tested, with the computer's care for its Commander (`guard`), which the Hussites' plan leaves out.
 - 12 and 15 can't be told apart by balance.
 - **It does not shorten battles:** 91 and 92 turns against 93. Round 99's five turns were not there again.
+
+### Round 102 (2026-12-28): why the Hussites fall with beads
+The Hussites against the other seven, both seats, three maps, 15 beads, a bolt at two, 84 games an arm (±10), seeds 1900000000. `guard` is how much the computer cares for foot and flails beside its own Commander.
+
+| | HUS wins | Commander lost | Routed | Men beside him |
+|---|---|---|---|---|
+| Quivers | 44% | 10% | 41% | 3.1 |
+| Beads | 35% | 13% | 48% | 3.0 |
+| Beads, guard 2 | 45% | 7% | 45% | 3.9 |
+| Beads, guard 4 | **49%** | 5% | 41% | 4.3 |
+
+- **The guess of round 101 was wrong.** Refilling did not keep men beside him: 3.1 with quivers, 3.0 without. What does bring them down is not known.
+- **The fall is smaller than it looked:** over rounds 99, 101 and 102 together, 49% on quivers (168 games) and 31% on 15 beads (162 games).
+- **Guarding him is a good mend all the same,** and it is the computer's play, not a rule. Guard 4 is the best of three tried on the same games, so it is played again on new ones before it is used, with quivers too.
