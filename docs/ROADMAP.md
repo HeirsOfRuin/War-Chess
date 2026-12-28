@@ -21,7 +21,7 @@ The biggest risk is the third line. Seven more campaigns are 35 battles and abou
 |---|---|---|---|
 | 1 | The computer waits instead of attacking (open field) | Done 2026-12-28 (round 82), on the page | A |
 | 2 | The computer won't climb the wall (siege) | Done 2026-12-28 (round 83), on the page; no refit needed | A |
-| 3 | The shop | Built, off the page. Quick price check done (round 84), the Captain's to come; the computer's three lists per army not made; not joined to the campaign | A, C |
+| 3 | The shop | Built, off the page. Prices set twice (rounds 86, 88), second set being tested; the computer's three lists per army not made; not joined to the campaign | A, C |
 | 4 | The Trebia's hidden men | Done 2026-12-28 (round 85): 52% | A |
 | 5 | Rule set 14 on every map | Measured 2026-12-28 (round 85). Left: England at the ford, Carthage everywhere, the hill for the Vikings and Assyria | A |
 | 6 | The computer attacks badly | Whoever stands off and shoots still beats the Captain 62 to 65 times in 100 | B |

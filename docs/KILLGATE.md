@@ -2073,3 +2073,34 @@ The 26 pairings with either of them, their help cut or raised by 0, .15 and .3 (
 - **.1 of help moves the result about 14 points,** so the changes are small: 23 of 56 pairings move, most by .05 to .15 (`HILL_EXTRA` in `src/setup.js`).
 - **Rule set 15.** A battle already under way keeps the numbers it began with.
 - **Not yet confirmed.** All 56 pairings are to be played on new games (448, seeds 1760000000), since the fit was made on these.
+
+### Round 88 (2026-12-28): Carthage's mix, England's ford and the second look at prices
+Captain both sides, rule set 14, seeds 1740000000 (Carthage and the ford) and 1750000000 (prices).
+
+**Carthage** (168 games a mix over the open field, river and village, ±7.6; all 42 points at the old values). Men: elephants, Numidians, Africans, slingers, Gauls.
+
+| Mix | Wins |
+|---|---|
+| 2, 3, 3, 3, 5 (standard) | 40% |
+| 2, 2, 3, 4, 5 | 47% |
+| 2, 3, 2, 4, 5 | 49% |
+| 2, 3, 2, 3, 8 | 48% |
+| **2, 2, 2, 5, 5** | 62% |
+
+**The ford** (England against each of the others, 168 games each, ±7.6): as it is 72%; one square wider 64%; two woods on each bank 59%, but 17% of those games are drawn, against 8%.
+
+- **Nothing is changed yet.** The best of four tries always looks better than it is. The standard army, 2-3-2-4-5 and 2-2-2-5-5 are being played again on new games (336 each, seeds 1770000000), with the ford as it is, with woods, and with both changes (210 each).
+- **A worry the numbers cannot settle:** five slingers is a stand-off army, and the Captain is known to be weak against those (round 82).
+
+**The new prices** (round 86's, 2,400 new games, 600 an army): better, not passed. The mark was two more of a kind moving no army past 55%, so about 2.5 points a man. The furthest out were heavy chariots -4.7 ±3.1,
+lancers +4.6 ±3.0, the Keshig -4.5 ±3.9, Numidians -4.1 ±2.6, flailmen +3.4 ±1.3; the worst before was -8.7. At ±3 a man, some will miss that mark by luck alone, so a price moves only where every round agreed.
+
+| | One more did | Price | | | One more did | Price |
+|---|---|---|---|---|---|---|
+| Flailmen | +2.8 ±0.7 (rounds 84, 86, 88) | 1 to 1.5 | | Numidians | -3.0 ±1.3 (all three) | 3 to 2.5 |
+| Lancers | +2.6 ±1.5 (all three) | 4.5 to 5 | | Assyrian horse | -3.1 ±1.5 (all three) | 3 to 2.5 |
+| Heavy chariots | -4.7 ±3.1 (at 4) | 4 to 3.5 | | Horse archers | -1.7 ±1.2 (all three) | 3.5 to 3 |
+| War wagons | -3.2 ±2.3 (at 2) | 2 to 1.5 | | Hussite horse | -1.7 ±3.5, inside the error | 3 to 2.5 |
+
+- The Hussite horse moves for the army's sake: with dearer flailmen the standard Hussites would cost more than 42.
+- Being tested again (2,400 games, seeds 1780000000). The mark for this one, set before it is played: no kind is **clearly** past 2.5 points a man, that is, by more than its own error. That is looser than the old mark, and by it round 86's prices would have passed too.
