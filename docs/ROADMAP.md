@@ -25,7 +25,7 @@ The biggest risk is the third line. Seven more campaigns are 35 battles and abou
 | 4 | The Trebia's hidden men | Built, off the page, not measured | A |
 | 5 | Rule set 14 (levies strike in front) | Measured in the open only. River, village, hill, siege and all five of Hannibal's battles are not | A |
 | 6 | The computer attacks badly | Whoever stands off and shoots still beats the Captain 62 to 65 times in 100 | B |
-| 7 | The siege, "in testing" | Fun not settled: two sieges played, both ended on the clock. Single pairings rough (±31). The besiegers' last small cut was never measured | B |
+| 7 | The siege, "in testing" | Two sieges played, both ended on the clock, which the author calls fine. Single pairings rough (±31). The besiegers' last small cut was never measured | B |
 | 8 | The village, "in testing" | Mongols won 37% there and Carthage 39% when last measured (round 75; the Mongols have been strengthened since) | B |
 | 9 | Hannibal's campaign | Five battles playable singly. No story, pay, fallen, saving, or order from one to the next | C |
 | 10 | Assyria | Has no ground, formation or plan data of its own (its plan is what most of the others share); no carved pieces; the two rams its frame promised for the siege were never built | B, E |
@@ -64,7 +64,7 @@ The biggest risk is the third line. Seven more campaigns are 35 battles and abou
 ### B. A computer worth beating, and a siege worth playing
 1. **Teach it to attack a man who stands off:** come on together, by the covered side, at the archers whose arrows are spent. Measured against the stand-off opponent, which now exists. Target: 50%, from 35%.
 2. **Carthage,** with that computer; then a change to the army only if it still trails.
-3. **The siege's clock,** on the author's answer (below). Then take "in testing" off the siege and the village, or take the maps off.
+3. **The siege's clock stays at 80 turns** (the author: "it was fine"). Take "in testing" off the siege and the village, or take the maps off.
 4. **Assyria's own ground, formations and plan.**
 5. **Shorter battles:** test the rout at 50% against 60%. A change to the rules, so the author's to accept.
 
@@ -107,5 +107,4 @@ author is playing through a gate, but it never goes ahead of A to C.
 - **The author's playing is the slow part.** Five battles of 80 turns or more, seven more times. That is the reason for the gate after C, and for testing shorter battles in B.
 
 ## Waiting on the author
-1. **The siege's clock:** at Saguntum you had 37 points to the town's 19 and lost on time. Fair, or cheap? Recommended: keep the clock, say "relief is coming, 80 turns" before the battle, and give Saguntum 100.
-2. **Two leaders:** Yoshitsune for Suenaga, Harald Hardrada for Olaf. Recommended, and taken unless you say otherwise.
+Nothing now. Answered 2026-12-28: losing Saguntum on the clock "was fine", so the siege keeps its 80 turns; and Yoshitsune and Harald Hardrada stand ("Yup").

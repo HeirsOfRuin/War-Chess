@@ -126,6 +126,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-28 | **The one-point foot take an enemy on any of the three squares in front of them**, not only the two diagonals (`levyFront`, rule set 14): levied infantry, billmen, followers, bondi, auxilia, Gauls, flailmen, the Assyrian levy. They still only step onto an empty square. Round 81: no army moved by more than the error, and draws fell from 6% to 3% | "levy troops (also like gauld and auxiliary) need to be able to attack all 3 tiles in front of them, not just the diagonal attacks. Not having the front to attack is painful and silly on a realistic stand point" |
 | 2026-12-28 | The lake map and hidden men, for Trasimene: four of Hannibal's men start in the woods, and one whole turn brings them all out. Rome's computer isn't told they are there (`docs/FRAME-campaign.md`) | "I think a campaign for each army would be marvelous" |
 | 2026-12-28 | A road map of everything left (`docs/ROADMAP.md`): land what is half built, make the computer worth beating, finish Hannibal, and only then the other seven campaigns | "Review everything we have left to do (items left half finished our unstarted), then write a road map to complete it" |
+| 2026-12-28 | The siege keeps its clock of 80 turns each, though a besieger can lose on it with twice the army left; Yoshitsune and Harald Hardrada are the samurai and Viking leaders | "Nah it was fine"; "Yup" |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 

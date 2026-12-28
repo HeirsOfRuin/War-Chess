@@ -1997,4 +1997,4 @@ Replayed 186 of 186. The town held for its 80 turns: 19 of 42 left against 37. R
 - **The gate fell at ply 11 and nobody held a square inside until ply 153,** but for one elephant that rode in alone at ply 19 and was cut down. For most of 100 plies no man of Carthage's stood next to the wall.
 - **The slingers won it, too slowly:** 12 of the town's 23 lost points by shooting, about one man every 12 plies.
 - **The position was won.** The Captain, given Carthage at plies 40, 80 and 110 against the Captain in the town, won 18 of 18.
-- **To ask the author:** whether losing on the clock with twice the army left feels right. The rule is that time is on the town's side; the campaign text should say so before the first turn.
+- **Losing on the clock with twice the army left:** the author, asked, "it was fine". It stays. The campaign's text should still say before the first turn that time is on the town's side.
