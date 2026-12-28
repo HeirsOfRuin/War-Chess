@@ -2313,3 +2313,26 @@ All 448 games together, (holding / attacking): ENG 29 (18/39), MON 40 (20/61), J
 
 - **How many men come, and when, hardly matters.** None of the four brings it to even.
 - **Next:** the attacker's two moves every third turn, taken away, with and without reinforcements. It was given him when the computer could not attack, and it is one more thing to keep count of at a table.
+
+### Round 105 (2026-12-28): beads by the number of archers
+Two or three beads for each archer, and one for each legionary; every shot takes one, a bolt too. All 56 pairings, three maps, 168 games an arm (armies ±15), seeds 1930000000.
+
+| Beads | Turns each | ENG | MON | JPN | VIK | ROM | CAR | HUS | ASY |
+|---|---|---|---|---|---|---|---|---|---|
+| Three an archer (12 to 27) | 90 | 65 | 33 | 40 | 55 | **76** | 47 | 45 | 35 |
+| **Two an archer** (8, 12 or 18) | 91 | 50 | 45 | 55 | 48 | **78** | 45 | **51** | **25** |
+
+- **The Hussites are even again at two,** with 18 beads, and six of the eight stand between 45 and 55. At ±15 that is closer than the armies are proved to be.
+- **Rome has too many at 12** (with a bolt at one), and **Assyria too few at 8**: it spent them all in 57% of its games.
+- **Next, a number on each army's card:** Mongols, Vikings, Carthage and Rome 8, England, the samurai and Assyria 12, the Hussites 18, and every shot one bead. Rome is also tried at 12 with a bolt at two.
+
+### Round 106 (2026-12-28): the hill without the double move
+15 beads, a bolt at two, the seeds of round 104, 112 games an arm (±9). The holder wins:
+
+| | No reinforcements | 10 points | One of each kind |
+|---|---|---|---|
+| Two moves every third turn | 66% | 35% | 33% |
+| One move a turn | not played | 80% | 75% |
+
+- **The double move is worth about 40 points, and cannot simply go.** Without it the attack does not get up the hill: 66 to 69 of 112 games run out the clock.
+- **Between the two lies even:** the double move less often, or fewer men with it. Every fourth turn, every fifth, and 5 points of men are being played, with the beads of the card above.
