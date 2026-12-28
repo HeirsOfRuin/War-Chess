@@ -122,6 +122,9 @@ Mongols. Digital, played against an engine.
 | 2026-12-28 | **The Mongols' heavy lancers may take a wounded man though he stands in formation** (`rideWounded: 'HL'`, rule set 13; round 76: 38% to 48%) | "Yes make the changes as you suggest" |
 | 2026-12-28 | **The campaign's enemies are mixes of men already in the game, repainted** (`src/mixes.js`); no new army is drawn for it. Hannibal first; a lost battle is fought again or marched on from | "The campaign I think we just use a mix of troops we have already made elsewhere, but repaint them as needed" |
 | 2026-12-28 | Hannibal's five battles on the setup screen, in testing, one at a time (`src/campaign.js`). The lake and the ambush at Trasimene are not built | same |
+| 2026-12-28 | **A campaign for each of the eight armies**, five battles each: Hannibal, Žižka, Edward III, Yoshitsune, Subutai, Sennacherib, Trajan, Harald Hardrada (`docs/FRAME-campaign.md`). The leaders are recommendations and the author's to change; Hannibal is finished whole first | "I think a campaign for each army would be marvelous, each following a famous general or ruler" |
+| 2026-12-28 | **The one-point foot take an enemy on any of the three squares in front of them**, not only the two diagonals (`levyFront`, rule set 14): levied infantry, billmen, followers, bondi, auxilia, Gauls, flailmen, the Assyrian levy. They still only step onto an empty square. Its effect on the balance is being measured (round 81) | "levy troops (also like gauld and auxiliary) need to be able to attack all 3 tiles in front of them, not just the diagonal attacks. Not having the front to attack is painful and silly on a realistic stand point" |
+| 2026-12-28 | The lake map and hidden men, for Trasimene: four of Hannibal's men start in the woods, and one whole turn brings them all out. Rome's computer isn't told they are there (`docs/FRAME-campaign.md`) | "I think a campaign for each army would be marvelous" |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 
@@ -185,7 +188,7 @@ around it can't shoot.
 | Longbowmen | 6 | 1 square along a row or column, to an empty square | Shoot up to 3 | 3 |
 | Dismounted men-at-arms | 4 | 1 square any direction | Same | 3 |
 | Household knights (cavalry) | 2 | Up to 2 along a row or column (until 2026-12-26: a knight's move) | Same | 3 |
-| Billmen | 6 | 1 along a row or column | 1 diagonally forward | 1 |
+| Billmen | 6 | 1 along a row or column | 1 forward, straight or diagonally (diagonally only before set 14) | 1 |
 
 **Doctrine: Prepared ground.** Twice per game, as a whole turn, dig a pit on an empty
 square next to a longbowman. Cavalry can't enter or cross a pit.
@@ -204,7 +207,7 @@ England gets pits instead. Pits at Crécy are from memory, not yet checked.
 | Keshig (cavalry) | 2 | Up to 3 in a straight line (4 until round 47, when there was one) | Same | 7 |
 | Horse archers (cavalry) | 4 | Up to 3 in a straight line, to empty squares | Shoot up to 2, then may step 1 square | 3.5 |
 | Heavy lancers (cavalry) | 2 | Up to 2 in a straight line, to empty squares | **Charge** only: up to 3 in a straight line through empty squares, capturing at the end. It may take a **wounded** man in formation (since round 76). (Until round 74: never a piece right beside it.) (Until playtest 9: a knight's move, or a charge of up to 4) | 4.5 |
-| Levied infantry | 5 | 1 forward | 1 diagonally forward | 1 |
+| Levied infantry | 5 | 1 forward | 1 forward, straight or diagonally (diagonally only before set 14) | 1 |
 
 **Quivers of 3 for every archer (under test, round 24).** Longbowmen, Viking bowmen, foot archers,
 mounted warriors and horse archers each carry 3 shots. An archer refills to 3 by ending a move
@@ -240,7 +243,7 @@ not a claim. Both bows had long reach.
 | Mounted warriors (cavalry) | 4 | Up to 2 in a straight line | Same, or shoot up to 2, no step (3 before round 34) | 4 |
 | Retainers (naginata) | 5 | 1 square any direction | Same | 2.5 |
 | Foot archers | 2 | 1 square along a row or column, to an empty square | Shoot up to 2 | 3 |
-| Followers | 7 | 1 forward | 1 diagonally forward | 1 |
+| Followers | 7 | 1 forward | 1 forward, straight or diagonally (diagonally only before set 14) | 1 |
 
 **Doctrine: Stone wall.** Twice per game, as a whole turn, build a wall on an empty square
 in the samurai's own half next to one of their foot (retainer, foot archer or follower).
@@ -261,7 +264,7 @@ and fights is a game choice. Eight quick games at depth 1 suggest the samurai ma
 | Hirdmen (the jarl's household) | 4 | 1 square any direction | Same | 3 |
 | Champions | 2 | Up to 2 in a straight line, on foot | Same | 4 |
 | Bowmen | 4 | 1 square along a row or column, to an empty square | Shoot up to 3 (2 before round 37) | 3 |
-| Bondi (free farmers, spear and shield) | 10 | 1 forward | 1 diagonally forward | 1 |
+| Bondi (free farmers, spear and shield) | 10 | 1 forward | 1 forward, straight or diagonally (diagonally only before set 14) | 1 |
 
 The only army without cavalry, and the largest (21 pieces).
 
@@ -285,7 +288,7 @@ century). The broad "Dane axe" on the hirdmen's badge is more 11th century than 
 |---|---|---|---|---|
 | Commander | 1 | 1 square any direction | Same | — |
 | Legionaries | 8 | 1 square any direction | Same, or throw a pilum up to 2, once a game | 2.5 |
-| Auxilia | 6 | 1 square along a row or column, to an empty square | 1 diagonally forward | 1 |
+| Auxilia | 6 | 1 square along a row or column, to an empty square | 1 forward, straight or diagonally (diagonally only before set 14) | 1 |
 | Cavalry | 2 | Up to 2 along a row or column (until 2026-12-26: a knight's move) | Same | 3 |
 | Scorpions | 2 | 1 square along a row or column, to an empty square | Shoot up to 5; a hill adds nothing; a shield wall doesn't stop it | 5 |
 
@@ -312,7 +315,7 @@ long-standing idea about Roman fighting, argued over by historians. Scorpion val
 | Numidians (cavalry) | 3 | Up to 4 (3 before round 74) in a straight line, to empty squares | 1 square any direction | 3 |
 | African spearmen | 3 | 1 square any direction | Same | 3 |
 | Slingers (Balearic) | 3 (2 before round 34) | 1 square along a row or column, to an empty square | Shoot up to 4 (3 before) | 3 |
-| Gauls | 5 (8 before round 34) | 1 along a row or column (1 forward before round 74) | 1 diagonally forward | 1 |
+| Gauls | 5 (8 before round 34) | 1 along a row or column (1 forward before round 74) | 1 forward, straight or diagonally (diagonally only before set 14) | 1 |
 
 **Doctrine: Envelopment** (`envelop`). An enemy between two Carthaginian pieces on opposite sides of it (row,
 column or diagonal) has no formation and no shield wall. The attacker counts as one of the two. So the Gauls

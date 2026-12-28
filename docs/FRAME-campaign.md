@@ -14,28 +14,103 @@ army as you go. I have been waiting to look at adding a setting to purchase your
 2. **Buying an army by value is the same machine as upgrading one between battles.** Build the shop once; the setup screen and the campaign both open it.
 3. **Enemies are mixes, repainted** (`src/mixes.js`). A mix has its own roster, formations, colours and badge. Its men keep the rules of the army they come from; the army has no special turn of its own.
 
-## Which campaign fits what we have
-"Mix" is where its men would come from. Only Hannibal's are built.
+## A campaign for each army
+The author, 2026-12-28: "I think a campaign for each army would be marvelous, each following a famous general or ruler." So all eight, each following one person, five battles each.
+"Mix" is whose men the enemy is made of. Only Hannibal's are built. A battle marked * is known from memory only and must be checked before it is built.
 
-| Army | Who you follow | Battles | The enemy's mix |
-|---|---|---|---|
-| **Carthage** | Hannibal, 219 to 202 BC | Saguntum (siege), Trebia, Lake Trasimene, Cannae, Zama | **Built:** Saguntum (Carthage's and Rome's foot), four Romes, with Gauls at the Trebia and Numidians at Zama |
-| **The samurai** | Takezaki Suenaga, 1274 to 1281 | Akasaka and Torikai-gata (1274), the wall at Hakata, the raids on the ships, Takashima (1281) | The Mongols as they are; Chinese and Korean foot from Assyria's shield-bearers and the Mongol levy |
-| **Hussites** | Jan Žižka, 1420 to 1424 | Sudoměř, Vítkov Hill, Kutná Hora, Německý Brod, Malešov | Knights and men-at-arms from England, crossbowmen from the Hussites. Vítkov is our hill map almost as it stands |
-| **England** | Edward III, 1346 to 1347 | Caen (storm), Blanchetaque (ford), Crécy (hillside), Calais | The same knights in French colours. The three middle maps are already ours |
-| **The Mongols** | Subutai, 1223 to 1241 | Kalka River, Vladimir (siege), Mohi (river crossing) | Hungary: knights, crossbowmen, wagons. The Rus': the Viking foot with Mongol-style horse |
-| **Assyria** | Sennacherib, 703 to 689 BC | Kish, Eltekeh, Lachish (siege), Halule, Babylon (siege) | Babylon and Elam from Assyria's own foot and archers, repainted. Eltekeh was against Egypt and Kush: on hold with Egypt |
-| **Rome** | Trajan, 101 to 117 | Tapae, Adamclisi, Sarmizegetusa (siege), Hatra (siege) | Dacians from Vikings and Gauls; Hatra from horse archers and slingers |
-| **The Vikings** | Olaf Tryggvason, about 991 to 1000 | Maldon, London (994) | The English from Viking foot; only two land battles found. Consider another leader |
+| Army | Who you follow | Why this one |
+|---|---|---|
+| Carthage | **Hannibal**, 219 to 202 BC | Built first, whole; the rest copy what works |
+| The Hussites | **Jan Žižka**, 1420 to 1424 | Outnumbered every time; wagons, hills and dams. Said never to have lost |
+| England | **Edward III**, 1333 to 1347 | Chosen ground and longbows: exactly what our England does |
+| The samurai | **Minamoto no Yoshitsune**, 1184 to 1189 | The most famous of all samurai, bold to the edge of folly, hunted down by his own brother. Replaces Takezaki Suenaga, who had one enemy and is little known |
+| The Mongols | **Subutai**, 1223 to 1241 | Khan's general rather than khan; a different enemy in every battle |
+| Assyria | **Sennacherib**, 703 to 689 BC | Two great sieges, and carvings of one of them |
+| Rome | **Trajan**, 101 to 117 | Our Rome is his Rome. Ends in a failure, as Hannibal's does |
+| The Vikings | **Harald Hardrada**, 1030 to 1066 | Exile, the emperor's guard, king, and the last great Viking dead in England. Replaces Olaf Tryggvason, who had two land battles |
 
-Order proposed: Hannibal, Žižka, Edward III (the same knights in other colours), Subutai, Suenaga, then the rest.
+### Žižka (Hussites)
+| # | Battle | Map | The enemy's mix | What makes it that battle |
+|---|---|---|---|---|
+| 1 | Sudoměř, March 1420 | Open, water on one side (the lake map) | Knights (England), few and dear | A few hundred on a narrow dam against heavy horse; hold until dark |
+| 2 | Vítkov Hill, July 1420 | Hill, you hold | Knights and crossbowmen | A handful behind earth and timber |
+| 3 | Kutná Hora, December 1421 | Open | Knights, crossbowmen, Hungarian horse (Mongol horse archers) | Surrounded; break out with the guns |
+| 4 | Německý Brod, January 1422 | Siege, you storm | Town foot, crossbowmen | The chase after it, and the town taken |
+| 5 | Malešov, June 1424 | Hill, you hold | Prague's men: **other Hussites**, wagons and all | Rock-filled wagons rolled down on them as they crossed the valley |
+
+### Edward III (England)
+| # | Battle | Map | The enemy's mix | What makes it that battle |
+|---|---|---|---|---|
+| 1 | Halidon Hill, 1333 | Hill, you hold | Scots: spearmen (Carthage's, Viking bondi) | The army that will win Crécy is invented here |
+| 2 | Caen, July 1346 | Siege, you storm | French town foot, crossbowmen | Taken in a day |
+| 3 | Blanchetaque, August 1346 | River, you cross | French men-at-arms, crossbowmen | A tidal ford, held against you |
+| 4 | Crécy, August 1346 | Hill, you hold | Many knights, crossbowmen in front | Charge after charge |
+| 5 | Calais, 1346 to 1347 | Siege, you hold the lines * | The French relief army | The end of the road, eleven months of it |
+
+### Yoshitsune (the samurai)
+| # | Battle | Map | The enemy's mix | What makes it that battle |
+|---|---|---|---|---|
+| 1 | Uji, 1184 | River, you cross | Samurai against samurai: Yoshinaka's men | Riders into the water at the broken bridge |
+| 2 | Awazu, 1184 | Open, snow or mud * | The same, few and desperate | Yoshinaka's last stand |
+| 3 | Ichi-no-Tani, 1184 | Siege, you storm, with hidden riders | The Taira | Down the cliff behind the fort |
+| 4 | Yashima, 1185 | Lake map, the sea on one side | The Taira on the beach | A small force lands behind them and lights fires to look large |
+| 5 | Koromogawa, 1189 | Hill, you hold | His brother's allies, far more of them * | He is betrayed. Holding out is the win; the ending is his |
+
+Dan-no-ura was fought in ships, so it is told on a story page, not played.
+
+### Subutai (the Mongols)
+| # | Battle | Map | The enemy's mix | What makes it that battle |
+|---|---|---|---|---|
+| 1 | Kalka River, 1223 | River | The Rus': Viking foot, light horse | They chase you to the river; turn on them there |
+| 2 | Sanfeng, 1232 * | Open, mud for snow | The Jin: Assyrian shield-pairs, heavy lancers | A starved army caught in the snow |
+| 3 | Vladimir, 1238 | Siege, you storm | The Rus' behind timber walls | Burned in February |
+| 4 | Kiev, 1240 | Siege, you storm, with the gun's rules for a stone-thrower | Town foot, bowmen | The wall battered down |
+| 5 | Mohi, 1241 | River, you cross | Hungary: knights, crossbowmen, wagons | Held at the bridge at night, and gone round |
+
+### Sennacherib (Assyria)
+| # | Battle | Map | The enemy's mix | What makes it that battle |
+|---|---|---|---|---|
+| 1 | Kish, 703 BC | Open | Babylon and Elam: Assyria's own foot, more bowmen | The rebel prince runs |
+| 2 | Lachish, 701 BC | Siege, you storm | Judah: slingers, bowmen, town foot | The siege his palace walls show |
+| 3 | The Elamite war, 694 to 693 BC * | River | Elam: bowmen, light chariots | His son is taken |
+| 4 | Halule, 691 BC | Open | All of them together, many chariots | He claimed a great win. It may not have been one |
+| 5 | Babylon, 689 BC | Siege, you storm | Babylon | The city destroyed. The ending says what that cost him |
+
+Eltekeh, against Egypt and Kush, is left out while Egypt is on hold.
+
+### Trajan (Rome)
+| # | Battle | Map | The enemy's mix | What makes it that battle |
+|---|---|---|---|---|
+| 1 | Tapae, 101 | Open, woods | Dacians: Viking champions, Gauls | Fought in a pass, in a storm * |
+| 2 | Adamclisi, 102 * | Village | Dacians and Sarmatian lancers | They strike far behind the front |
+| 3 | Sarmizegetusa, 106 | Siege, you storm | Dacians on the wall | The mountain capital |
+| 4 | Ctesiphon, 116 * | River, you cross | Parthia: horse archers, lancers | The furthest east Rome ever took |
+| 5 | Hatra, 117 | Siege, you storm | Slingers, bowmen, horse | **He failed.** You may take it |
+
+### Harald Hardrada (the Vikings)
+| # | Battle | Map | The enemy's mix | What makes it that battle |
+|---|---|---|---|---|
+| 1 | Stiklestad, 1030 * | Open | Norwegian farmers: Vikings against Vikings | He is fifteen, and on the losing side |
+| 2 | Sicily, about 1038 | Siege, you storm | Slingers, light horse, town foot | The emperor's guard; the tale of the birds set alight |
+| 3 | Bulgaria, about 1040 | Hill, you attack | Slavic foot, horse | The revolt put down |
+| 4 | Fulford, 20 September 1066 | Lake map, marsh | English earls: axemen and farmers | His last win |
+| 5 | Stamford Bridge, 25 September 1066 | River, you hold the crossing | Harold's army: household axemen, many | Caught without armour. He died there. You may not |
+
+### What they share
+- **New ground, two pieces for all eight:** the lake map (Trasimene, Sudoměř, Yashima, Fulford) and hidden men (Trebia, Trasimene, Ichi-no-Tani). Both are built for Hannibal.
+- **About 30 mixes.** Hannibal's five took three rounds of games to come right. The same men come round again: the knights serve Žižka, Edward and Subutai.
+- **An army that meets its own kind** (Malešov, Awazu, Stiklestad) needs the repaint most: the two sides must never look alike.
+- **Two in each campaign are defeats or half-defeats in history.** The game lets you win them, and the ending says what really happened.
+- **Not in the game:** a siege tool that throws stones, a tide, snow. The nearest rule we have is used, and the battle's page says so.
+
+**Order:** Hannibal finished whole (lake, hidden men, story, shop). Then Žižka and Edward III, who share the knights. Then Yoshitsune, Subutai, Trajan, Sennacherib, Harald.
 
 ## Hannibal, battle by battle
 | # | Battle | Map | What makes it that battle | What history did |
 |---|---|---|---|---|
 | 1 | Saguntum, 219 BC | Siege, you storm | The first lesson in ladders and the ram | Fell after about eight months |
 | 2 | Trebia, December 218 | River, Rome attacks | Rome comes across the ford first; a few of your men start hidden on its flank | The Romans were drawn out onto ground he had chosen |
-| 3 | Trasimene, 217 | New: a lake along one side, woods on the other | You start in the woods, Rome strung out on the shore | A Roman army ambushed on the lakeside path |
+| 3 | Trasimene, 217 | The lake (built 2026-12-28): water along one side, woods on the other | Two Numidians and two bands of Gauls start hidden in the woods; one whole turn brings them all out | A Roman army ambushed on the lakeside path |
 | 4 | Cannae, 216 | Open field, river on one edge | Rome has far more men (24 to 17), though not more value; you win by getting round it | The larger army was surrounded and destroyed |
 | 5 | Zama, 202 | Open field | Rome has the better horse, for once; your elephants are raw | Hannibal lost. **You may win it**, and the ending says what that would have changed |
 
@@ -82,4 +157,14 @@ Checked in web searches on 2026-12-27, mostly encyclopedias, so good enough to c
 - Suenaga, Akasaka and Torikai-gata, and the wall built after 1274: [Nippon.com](https://www.nippon.com/en/japan-topics/c13702/the-battle-of-bun%E2%80%99ei-the-first-mongol-invasion-of-japan.html). That he led men at Takashima is not settled.
 - Kalka 1223 and Mohi 1241: [Mohi](https://en.wikipedia.org/wiki/Battle_of_Mohi). Eltekeh, Lachish, Babylon in 703 and 689: [World History Encyclopedia](https://www.worldhistory.org/sennacherib). Tapae and Sarmizegetusa: [Trajan's Dacian Wars](https://en.wikipedia.org/wiki/Trajan%27s_Dacian_Wars). Whether Olaf was at Maldon is disputed: [Maldon](https://penelope.uchicago.edu/~grout/encyclopaedia_romana/Britannia/anglo-saxon/maldon/tryggvason.html).
 
-From memory and not yet checked: Malešov, Kish, Halule, Adamclisi, Hatra; the hidden men at the Trebia; how good Hannibal's horse and elephants were at Zama; every army's size.
+Checked on 2026-12-28, encyclopedias again:
+- Sudoměř (knights against wagons on a dam, ended by night and fog): [Sudoměř](https://en.wikipedia.org/wiki/Battle_of_Sudom%C4%9B%C5%99). Malešov (7 June 1424, rock-filled wagons rolled downhill): [Malešov](https://en.wikipedia.org/wiki/Battle_of_Male%C5%A1ov). Německý Brod: [Radio Prague](https://english.radio.cz/node/8738591).
+- Halidon Hill as the pattern for Crécy, and Genoese crossbowmen at both Blanchetaque and Crécy: [The Past](https://the-past.com/feature/the-battle-of-crecy-26-august-1346/), [World History Encyclopedia](https://www.worldhistory.org/article/1510/battle-of-crecy/).
+- Yoshitsune: Uji, Awazu, the attack from behind at Ichi-no-Tani, Yashima taken from the land, and his end at the Koromo river in 1189: [Yoshitsune](https://www.newworldencyclopedia.org/entry/Yoshitsune), [Ichi-no-Tani](https://en.wikipedia.org/wiki/Battle_of_Ichi-no-Tani), [Yashima](https://en.wikipedia.org/wiki/Battle_of_Yashima).
+- Subutai at Kalka, Kiev and Mohi, where crossbowmen held the bridge at night: [HistoryNet](https://historynet.com/right-hand-khan/), [the invasion of Europe](https://en.wikipedia.org/wiki/Mongol_invasion_of_Europe).
+- Sennacherib: Kish 703, Lachish 701, Halule 691 (won at heavy cost, says one), Babylon 689: [World History Encyclopedia](https://www.worldhistory.org/Sennacherib/), [Universalis](https://www.universalis.fr/encyclopedie/sennacherib-sin-ahe-eriba/).
+- Trajan: Tapae 101, Sarmizegetusa 106, the failure at Hatra: [Dacian Wars](https://en.wikipedia.org/wiki/Trajan%27s_Dacian_Wars), [Trajan](https://www.worldhistory.org/Trajan/).
+- Harald: the guard, Sicily with Maniakes, Bulgaria, Fulford on 20 September and Stamford Bridge on 25 September 1066: [English Heritage](https://www.english-heritage.org.uk/learn/histories/1066-and-the-norman-conquest/northern-battles-1066/), [TheCollector](https://www.thecollector.com/harald-hadrada-last-viking/).
+- Trebia: about 2,000 hidden men under Mago, foot as well as horse: [History of War](https://www.historyofwar.org/articles/battles_trebia.html). Trasimene: light troops hidden in woods on the heights: [Livius](https://www.livius.org/articles/battle/lake-trasimene/).
+
+From memory and not yet checked: everything marked * above; Malešov, Kish, Halule, Adamclisi, Hatra; the hidden men at the Trebia; how good Hannibal's horse and elephants were at Zama; every army's size.

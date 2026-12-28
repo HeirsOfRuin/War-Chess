@@ -39,6 +39,7 @@ function evaluate(s, rules) {
     if (ec >= 0 && ty !== T.C) { const d = Math.max(Math.abs(rowOf(ec) - r), Math.abs(colOf(ec) - c)); pos += Math.max(0, 6 - d) * 3; }
     e += sign * pos;
   }
+  if (s.hid) { const v = 100 * (R.strength(s, rules.ambush.side, rules) - R.armyValue(s.b, rules.ambush.side)); if (rules.ambush.side) v1 += v; else v0 += v; }
   if (s.res) { v0 += 100 * R.waiting(s, 0); v1 += 100 * R.waiting(s, 1); } // men still to come count, or a capture that brings them on would look like a loss
   // value relative to the rout line: losing value hurts more as you approach the break point
   const left0 = v0 / (s.start[0] * 100), left1 = v1 / (s.start[1] * 100);
@@ -263,7 +264,7 @@ function makeSearch(rules, opts) {
     }
     return best;
   }
-  function choose(s) { const p = think(s); if (p) past.push(p.move); if (past.length > 10) past.shift(); return p; }
+  function choose(s0) { const s = R.seenBy(s0, s0.side, rules), p = think(s); if (p) past.push(p.move); if (past.length > 10) past.shift(); return p; }
   function think(s) {
     nodes = 0;
     let ms = moves(s, rules);
@@ -277,7 +278,7 @@ function makeSearch(rules, opts) {
     return Object.assign(pick(s, ms, 0), { nodes });
   }
   function pick(s, ms, rate) {
-    let bestM = ms[0], best = -Infinity; const go = plan && (MIND.striking(s, s.side, plan.lead) || s.quiet >= (plan.patience || 999) || s.ply >= (plan.by || 999)), was = plan ? MIND.weigh(MIND.read(s, s.side, rules, go), plan.w) : 0;
+    let bestM = ms[0], best = -Infinity; const go = plan && (MIND.striking(s, s.side, plan.lead, plan.behind) || s.quiet >= (plan.patience || 999) || s.ply >= (plan.by || 999)), was = plan ? MIND.weigh(MIND.read(s, s.side, rules, go), plan.w) : 0;
     for (const m of ms) {
       const c = child(s, m);
       // What is added to the searched score. A move whose score can't beat the best even with it is cut off early:

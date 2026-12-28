@@ -4,7 +4,7 @@
 const R = require('../src/war.js');
 const { makeSearch, mulberry32, pass, trail } = require('./bot.js');
 
-const { formPick, FORMATIONS, deploy, checkArmy, placeTerrain, reinforce, placeRam, garrison, siegeBonus, reserves } = require('../src/setup.js');
+const { hide, formPick, FORMATIONS, deploy, checkArmy, placeTerrain, reinforce, placeRam, garrison, siegeBonus, reserves } = require('../src/setup.js');
 
 function playGame(seed, depth, rules) {
   const rng = mulberry32(seed * 7919 + 13);
@@ -15,6 +15,7 @@ function playGame(seed, depth, rules) {
   deploy(b, 0, pick(A0, A1, lv[0]), rng() < 0.5);
   deploy(b, 1, pick(A1, A0, lv[1]), rng() < 0.5);
   checkArmy(b, 0, A0); checkArmy(b, 1, A1);
+  hide(b, rules.ambush);
   if (rules.map === 'siege') { placeRam(b, rules.siegeTower || rules.siegeGun, rules.noRam); if (rules.garrison) garrison(b, A0, rules.garrison); }
   if (rules.map === 'hill' || rules.map === 'siege') {
     const extra = rules.attackBonus === 'sized' ? siegeBonus(A0, A1) : rules.attackBonus;
@@ -37,7 +38,7 @@ function playGame(seed, depth, rules) {
     if ((m.k === 'm' || m.k === 'l') && R.typeOf(s.b[m.f]) === R.T.WW) { stats.wagonMoves = (stats.wagonMoves || 0) + 1; if (m.k === 'l') stats.rolls = (stats.rolls || 0) + 1; }
     if (R.typeOf(s.b[m.f]) === R.T.CH && s.b[m.to]) { stats.charges = (stats.charges || 0) + 1; if (m.on >= 0) stats.rideOns = (stats.rideOns || 0) + 1; }
     if (rules.armies.includes('ASY')) for (let q = 0; q < 100; q++) if (R.typeOf(s.b[q]) === R.T.AB) { stats.bows = (stats.bows || 0) + 1; if (R.shielded(s, q, rules)) stats.paired = (stats.paired || 0) + 1; }
-    if (m.k === 'd') stats.digs++;
+    if (m.k === 'd') stats.digs++; if (m.act === 'spring') stats.sprung = s.ply;
     if (m.k === 'l') { stats.lines = stats.lines || [0, 0]; stats.lines[s.side]++; }
     if (m.tu) stats.tumen++;
     const before = s;
@@ -60,7 +61,7 @@ function playGame(seed, depth, rules) {
     if (s.struck) stats.struck++;
     if (s.panic) { stats.panics = (stats.panics || 0) + 1; stats.trampled = (stats.trampled || 0) + s.panic.trampled.length; }
   }
-  return { seed, first, winner: s.winner, reason: s.reason, plies: s.ply, left: [R.armyValue(s.b, 0), R.armyValue(s.b, 1)], stats };
+  return { seed, first, winner: s.winner, reason: s.reason, plies: s.ply, left: [0, 1].map((sd) => R.strength(s, sd, rules)), stats };
 }
 
 if (require.main === module) {

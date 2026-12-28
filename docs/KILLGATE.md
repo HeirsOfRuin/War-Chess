@@ -1936,3 +1936,22 @@ Captain both sides, rule set 13.
 
   Seeds 1620000000 and 1630000000. Cannae is the hardest and a little under the aim of 50, on purpose. All five were lost or won by rout as a rule. Trasimene must be measured again once the lake and the hidden men are in.
 - **A point of Rome's army is not worth a point of Carthage's in the open:** at 44 points against 42 Rome won 69%. To remember when the shop sets its prices.
+
+### Playtest 26 (2026-12-28): the author's Assyria beats Carthage at depth 2, open field
+Replayed 184 of 184. Assyria by rout, 21 of 42 left against 14. Rule set 12, the author's own layout, no notes.
+- **Carthage's computer never came forward.** From the first ply to ply 160 not one of its men stood past its own middle, and on average they drew back: 1.35 rows out at the start, 0.25 at ply 160.
+- **It was level for a long time** (39 each at ply 64, 31 to 27 at ply 128) and lost by being shot at while it waited.
+- **Why it waited:** it strikes when 2 points ahead, after 24 quiet plies, or at ply 160. The author's bows broke the quiet over and over, and it was never ahead.
+
+### Round 80 (2026-12-28): a computer that also goes in when it falls behind. Not adopted
+It strikes when 2 (or 4) points down as well, against the page's Captain; open field, river and village, seeds 1640000000, stopped early:
+
+| Goes in when behind by | Games | Won | Drawn |
+|---|---|---|---|
+| 2 points | 96 | 39% ±10 | 7% |
+| 4 points | 95 | 44% ±10 | 11% |
+
+- **It plays worse,** as in round 69: whoever goes in at a disadvantage loses by it. `behind` stays in `src/mind.js`, off, to be tried again now that the levy can fight what is in front of it (rule set 14).
+
+### Hidden men and the lake (2026-12-28)
+`node sim/check-ambush.js`: 12 checks passed; 12 random games, 2,992 plies, nobody in the water, Rome never called the ambush. Trasimene has not been measured since they went in.

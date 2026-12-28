@@ -56,9 +56,9 @@ function read(s, side, rules, go) {
   v[go ? 12 : 0] = bare; v[go ? 13 : 5] = mass; v[go ? 14 : 10] = close;
   return v;
 }
-// Time to strike: the enemy has lost `lead` points more than we have, or half his way to the rout.
-function striking(s, side, lead) {
-  const a = R.armyValue(s.b, side), b = R.armyValue(s.b, 1 - side); return (s.start[1 - side] - b) - (s.start[side] - a) >= lead || b < s.start[1 - side] * .6;
+// Time to strike: the enemy has lost `lead` points more than we have, or half his way to the rout; or we have lost `behind` more than he has, and waiting is what costs us.
+function striking(s, side, lead, behind = 0) {
+  const hid = s.hid ? s.hid.reduce((t, [, ty]) => t + R.VALUE[ty], 0) : 0, a = R.armyValue(s.b, side) + hid, b = R.armyValue(s.b, 1 - side), up = (s.start[1 - side] - b) - (s.start[side] - a); return up >= lead || (behind > 0 && up <= -behind) || b < s.start[1 - side] * .6;
 }
 const weigh = (v, w) => { let t = 0; for (let i = 0; i < N; i++) t += v[i] * w[i]; return t; };
 

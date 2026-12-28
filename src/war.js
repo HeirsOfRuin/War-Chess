@@ -29,7 +29,7 @@ const typeOf = (p) => p & 95, sideOf = (p) => (p >> 5) & 1;
 const V02 = { counter: 'BM', fireOverFriends: true, lbRange: 4 };
 const V03 = { fireOverFriends: true, lbRange: 4, wounds: true, shootCommander: false, formedFoot: true, advance: 3, lancer: 'ride', lancerCharge: 3, boltsPierce: true, hillTempo: 3 }; // formed foot replaces set bills
 // The standard since 2026-12-24: quivers for all, scorpions' bolts for good, and the round 34 numbers for the samurai and Carthage.
-const V04 = { ...V03, quiver: 3, quiverFor: 'all', refillBy: 'cmd', scRefill: false, jmRange: 2, slRange: 4, elCharge: 4, volley: true, vaRange: 3, xbRange: 4, wagonBoards: true, volleyXb: true, bmMove: 'line', testudo: true, hkLine: 2, eqLine: 2, cavCross: true, ksRide: 3, lancerNear: true, flLine: true, gaLine: true, nuRide: 4, elephantPanic: 1, rideWounded: 'HL' }; // volley and the Vikings' longer bow: round 37; the next three are the Hussites': round 38; billmen in line: round 40; knights and Rome's cavalry ride along rows and columns: round 46; two Keshig that ride 3: round 47
+const V04 = { ...V03, quiver: 3, quiverFor: 'all', refillBy: 'cmd', scRefill: false, jmRange: 2, slRange: 4, elCharge: 4, volley: true, vaRange: 3, xbRange: 4, wagonBoards: true, volleyXb: true, bmMove: 'line', testudo: true, hkLine: 2, eqLine: 2, cavCross: true, ksRide: 3, lancerNear: true, flLine: true, gaLine: true, nuRide: 4, elephantPanic: 1, rideWounded: 'HL', levyFront: true }; // volley and the Vikings' longer bow: round 37; the next three are the Hussites': round 38; billmen in line: round 40; knights and Rome's cavalry ride along rows and columns: round 46; two Keshig that ride 3: round 47
 const DEFAULT_RULES = {
   lbRange: 3, haRange: 2, hillBonus: 1,
   haStepAfterShot: true,
@@ -60,6 +60,8 @@ const DEFAULT_RULES = {
   envelop: true,        // Carthage: an enemy between two Carthaginian pieces on opposite sides of it has no formation and no shield wall
   map: 'open',          // 'open'; 'river' (a river across the middle, two fords two squares wide), 'ford' (the same river, one wide ford in the middle); 'hill' (hold the hill)
   attackBonus: 0,       // 'hill': the attacker gets this much more army value (0.4 = 40%), set up by setup.reinforce
+  levyFront: false,     // the one-point foot (billmen, levies, followers, bondi, auxilia, Gauls, flailmen) also take the enemy straight in front, not only on the two forward diagonals
+  ambush: null,         // men who start hidden: { side, men: [[square, type], ...] } (setup.ambushOf); as a whole turn they all step out where they stand
   reserves: null,       // 'hill' and 'siege': men waiting off the board, [side 0's, side 1's], lists of piece types in the order they come (setup.reserves)
   waveAt: 10,           // a side this many points below its starting army is made up to it again from its reserves
   advance: 0,           // advance the line: up to this many foot side by side step forward together as one move (0 = off)
@@ -121,6 +123,12 @@ function armyValue(b, side) {
   return v;
 }
 
+const worth = (men) => men.reduce((a, [, ty]) => a + VALUE[ty], 0);
+// What an army still has: the men on the board and those in hiding.
+const strength = (s, sd, rules) => armyValue(s.b, sd) + (s.hid && rules.ambush.side === sd ? worth(s.hid) : 0);
+// The state as a side knows it: it is never told of the other's hidden men, only that his army looks smaller.
+function seenBy(s, sd, rules) { if (!s.hid || rules.ambush.side === sd) return s; const n = cloneState(s), o = 1 - sd; n.start = s.start.slice(); n.start[o] -= worth(rules.ambush.men); n.hid = null; return n; }
+
 function newState(board, terrain, firstSide, rules) {
   const a = new Int8Array(SQ);
   if (rules.quiver > 0) for (let q = 0; q < SQ; q++) if (hasQuiver(typeOf(board[q]), rules)) a[q] = rules.quiver;
@@ -137,7 +145,8 @@ function newState(board, terrain, firstSide, rules) {
     bonus: -1,                      // square of the first piece moved in a Tumen or double turn; -1 if none
     bonusN: 1, any: 0,              // men moved from that square along the row (a line); any 1 = a double turn: the second piece may be of any kind
     tempo: rules.map === 'hill' || rules.map === 'siege' ? rules.hillTempo || 0 : 0, // the hill attacker's turns until its double turn (1 = this one)
-    start: [armyValue(board, 0), armyValue(board, 1)],
+    hid: rules.ambush ? rules.ambush.men : null, // the hidden men; never written to, only replaced
+    start: [0, 1].map((sd) => armyValue(board, sd) + (rules.ambush && rules.ambush.side === sd ? worth(rules.ambush.men) : 0)),
     quiet: 0,
     gate: rules.map === 'siege' ? rules.gateBlows : 0, ladders: rules.map === 'siege' ? rules.ladders : 0, stones: rules.map === 'siege' ? rules.stones : 0, // blows the gate still stands, ladders not yet raised, stones not yet dropped
     powder: rules.map === 'siege' && rules.siegeGun ? rules.gunShots : 0, crack: null, // the great gun's shots left; [square, hits] of the wall it is working on
@@ -148,7 +157,7 @@ function newState(board, terrain, firstSide, rules) {
 
 function cloneState(s) {
   return { a: s.a.slice(), w: s.w ? s.w.slice() : new Int8Array(SQ), b: s.b.slice(), t: s.t.slice(), side: s.side, ply: s.ply, digs: s.digs.slice(), tumenCd: s.tumenCd.slice(),
-    bonus: s.bonus, bonusN: s.bonusN, any: s.any, tempo: s.tempo, gate: s.gate, ladders: s.ladders, stones: s.stones, powder: s.powder, crack: s.crack, res: s.res, came: null, start: s.start, struck: 0, wounded: 0, panic: null, quiet: s.quiet, winner: s.winner, reason: s.reason };
+    bonus: s.bonus, bonusN: s.bonusN, any: s.any, tempo: s.tempo, gate: s.gate, ladders: s.ladders, stones: s.stones, powder: s.powder, crack: s.crack, res: s.res, came: null, hid: s.hid, start: s.start, struck: 0, wounded: 0, panic: null, quiet: s.quiet, winner: s.winner, reason: s.reason };
 }
 
 // Reinforcements, at the start of a side's turn: down `waveAt` points or more, it is made up to its starting army, never past
@@ -530,7 +539,7 @@ function genMoves(s, rules) {
       if ((ty === T.BM && rules.bmMove === 'line') || ty === T.AX || (ty === T.FL && rules.flLine) || (ty === T.GA && rules.gaLine)) {
         for (const [dr, dc] of DIR4) { const r2 = r + dr, c2 = c + dc; if (onBoard(r2, c2) && !b[sq(r2, c2)] && canLand(sq(r2, c2))) add({ k: 'm', f, to: sq(r2, c2) }, false); }
       } else if (onBoard(rr, c) && !b[sq(rr, c)] && canLand(sq(rr, c))) add({ k: 'm', f, to: sq(rr, c) }, false);
-      for (const dc of [-1, 1]) if (onBoard(rr, c + dc) && isEnemy(b[sq(rr, c + dc)]) && (!siege || canLand(sq(rr, c + dc)))) add({ k: 'm', f, to: sq(rr, c + dc) }, false);
+      for (const dc of rules.levyFront ? [-1, 0, 1] : [-1, 1]) if (onBoard(rr, c + dc) && isEnemy(b[sq(rr, c + dc)]) && (!siege || canLand(sq(rr, c + dc)))) add({ k: 'm', f, to: sq(rr, c + dc) }, false);
       // The strike from the wagons: he takes an enemy next to him and stays where he is.
       if (ty === T.FL && rules.wagonStrike && byWagon(s, f, side)) for (const [dr, dc] of DIR8) if (onBoard(r + dr, c + dc) && isEnemy(b[sq(r + dr, c + dc)]) && !(siege && parted(s, f, sq(r + dr, c + dc)))) add({ k: 'h', f, to: sq(r + dr, c + dc) }, false);
     }
@@ -548,6 +557,7 @@ function genMoves(s, rules) {
       if (n >= 2) out.push({ k: 'l', f, to: sq(rowOf(f) + fwd, colOf(f)), n });
     }
   }
+  if (s.hid && rules.ambush.side === side && !bonus) out.push({ k: 'w', act: 'spring', f: -1, to: s.hid[0][0] });
   // England digs pits next to a longbowman; the samurai build a wall in their own half next to their foot.
   if ((army === 'ENG' || army === 'JPN') && (!bonus || second) && s.digs[side] > 0) {
     const seen = new Set(), by = army === 'ENG' ? [T.LB] : [T.RT, T.FA, T.GN];
@@ -578,7 +588,13 @@ function play(s, m, rules) {
     for (let i = 0; i < m.n; i++) { const q = m.to + i; if (hasQuiver(typeOf(n.b[q]), rules) && refillSquare(n, q, side, rules)) n.a[q] = rules.quiver; }
   } else if (m.k === 'd') { n.t[m.to] = armyOf(rules, side) === 'JPN' ? TER.WALL : TER.PIT; n.digs[side]--; }
   else if (m.k === 'w') {
-    if (m.act === 'raise') { n.t[m.to] = TER.LADDER; n.ladders--; } else if (m.act === 'push') n.t[m.to] = TER.RAMPART;
+    if (m.act === 'spring') { // out they come; where someone stands on a man's square, he comes out beside it, or waits if there is no room
+      const left = [], came = []; n.quiet = 0;
+      for (const [q0, ty] of s.hid) { const near = [q0].concat(DIR8.filter(([dr, dc]) => onBoard(rowOf(q0) + dr, colOf(q0) + dc)).map(([dr, dc]) => sq(rowOf(q0) + dr, colOf(q0) + dc)));
+        const q = near.find((x) => !n.b[x] && passable(n.t[x], CAVALRY.has(ty)) && !s.hid.some(([h]) => h === x && x !== q0)); if (q === undefined) { left.push([q0, ty]); continue; }
+        n.b[q] = ty + SIDE * side; n.w[q] = 0; n.a[q] = ty === T.LG ? 1 : hasQuiver(ty, rules) ? rules.quiver : 0; came.push(q); }
+      n.hid = left.length ? left : null; n.came = came.length ? came : null;
+    } else if (m.act === 'raise') { n.t[m.to] = TER.LADDER; n.ladders--; } else if (m.act === 'push') n.t[m.to] = TER.RAMPART;
     else if (m.act === 'land') { n.t[m.f] = TER.BRIDGE; n.b[m.f] = 0; n.w[m.f] = 0; n.a[m.f] = 0; } // the tower stays where it stands; foot go up through it
     else if (m.act === 'fire') { // another move has to come between two shots; the wall comes down at the last hit, and a man on it is hurt in the fall
       const hits = (s.crack && s.crack[0] === m.to ? s.crack[1] : 0) + 1; n.powder--; n.a[m.f] = 3; n.crack = hits < rules.gunHits ? [m.to, hits] : null;
@@ -626,13 +642,13 @@ function play(s, m, rules) {
       n.b[q] = n.b[at]; n.b[at] = 0; n.a[q] = 0; n.w[q] = 1; n.w[at] = 0; at = q;
     }
     if (at !== m.to) n.panic = { f: m.to, to: at, trampled };
-    if (trampled.length) for (const sd of [own, 1 - own]) if (armyValue(n.b, sd) <= n.start[sd] * (1 - rules.routAt)) { n.winner = 1 - sd; n.reason = 'rout'; n.side = 1 - side; return n; }
+    if (trampled.length) for (const sd of [own, 1 - own]) if (strength(n, sd, rules) <= n.start[sd] * (1 - rules.routAt)) { n.winner = 1 - sd; n.reason = 'rout'; n.side = 1 - side; return n; }
   }
   if (captured) {
     const foe = 1 - side;
-    if (armyValue(n.b, foe) <= n.start[foe] * (1 - rules.routAt)) { n.winner = side; n.reason = 'rout'; n.side = 1 - side; return n; }
+    if (strength(n, foe, rules) <= n.start[foe] * (1 - rules.routAt)) { n.winner = side; n.reason = 'rout'; n.side = 1 - side; return n; }
   }
-  if (struck && armyValue(n.b, side) <= n.start[side] * (1 - rules.routAt)) { n.winner = 1 - side; n.reason = 'rout'; n.side = 1 - side; return n; }
+  if (struck && strength(n, side, rules) <= n.start[side] * (1 - rules.routAt)) { n.winner = 1 - side; n.reason = 'rout'; n.side = 1 - side; return n; }
   const ended = m.k === 's' && m.st >= 0 ? m.st : (m.k === 's' || m.k === 'h' || m.k === 'w' ? m.f : m.on >= 0 ? m.on : m.to);
   if (side === 1 && s.tempo > 0 && s.bonus < 0) {
     const twice = doubleTurn(s);
@@ -663,4 +679,4 @@ function play(s, m, rules) {
   return reinforceTurn(n, rules);
 }
 
-module.exports = { V02, V03, V04, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, reinforceTurn, waiting, newState, genMoves, play, refillSquare, hasQuiver, hillValue, doubleTurn, armyOf, SIDE, shielded, testudo, covered, rangeOf, fieldOfFire, chained, onWall, outside, insideValue, crewed, isTower, isGun, byWagon, boarded, formed, surrounded };
+module.exports = { strength, seenBy, V02, V03, V04, W, SQ, T, NAME, VALUE, CAVALRY, TER, DEFAULT_RULES, sq, rowOf, colOf, typeOf, sideOf, armyValue, reinforceTurn, waiting, newState, genMoves, play, refillSquare, hasQuiver, hillValue, doubleTurn, armyOf, SIDE, shielded, testudo, covered, rangeOf, fieldOfFire, chained, onWall, outside, insideValue, crewed, isTower, isGun, byWagon, boarded, formed, surrounded };

@@ -245,6 +245,7 @@ const MAPS = {
   river1: { name: 'River, narrow fords', test: true, note: 'The first river, two fords 1 square wide; replaced 2026-12-26.' },
   hill: { name: 'Hold the hill', note: 'A scenario: the bottom army holds a hill behind a ditch for 60 turns each; the ditch covers only the hill’s front. No tiles.' },
   siege: { name: 'Siege (in testing)', trial: true, note: 'One army holds a walled town; the other brings a ram and four ladders. No tiles.' },
+  lake: { name: 'Lake', test: true, note: 'A lake along one side and woods along the other. No tiles.' }, // the campaign's (docs/FRAME-campaign.md)
   village: { name: 'Village (in testing)', trial: true, note: 'Not yet balanced: horse armies do badly here. A house stands on each flank and two supply carts in the centre. Each side then places 2 tiles.' },
 };
 function mapTerrain(rules) {
@@ -254,6 +255,9 @@ function mapTerrain(rules) {
     for (let c = 4; c <= 9; c++) t[sq(5, c)] = TER.RIVER;
     // Fords by their squares on row 5 (index 4); row 6 is the same seen from the other side.
     for (const c of { river1: [1], river: [1, 2], ford: [3, 4, 5] }[map]) t[sq(4, c)] = t[sq(5, 9 - c)] = TER.FORD;
+  } else if (map === 'lake') { // the shore bends in and out; the woods stand on the slope across the road
+    for (const [r, c] of [[3, 8], [3, 9], [4, 7], [4, 8], [4, 9], [5, 8], [5, 9], [6, 8], [6, 9]]) t[sq(r, c)] = TER.RIVER;
+    for (const [r, c] of [[3, 0], [4, 0], [4, 1], [5, 0], [5, 1], [6, 0]]) t[sq(r, c)] = TER.WOODS;
   } else if (map === 'village') { // the same seen from either side
     // houses on the flanks, carts in the middle: with the houses at e5 and f6 (round 42) whoever reached the centre held everything
     if (rules.villageAt === 'centre') { t[sq(4, 4)] = t[sq(5, 5)] = TER.VILLAGE; t[sq(4, 8)] = t[sq(5, 1)] = TER.CART; }
@@ -271,7 +275,7 @@ function mapTerrain(rules) {
 // tiles in its own half, taking turns again.
 const TERRAIN_ORDER = [0, 1, 0, 1];
 function terrainSteps(rules) {
-  if (rules && (rules.map === 'hill' || rules.map === 'siege')) return []; // the scenario's ground is fixed
+  if (rules && (rules.map === 'hill' || rules.map === 'siege' || rules.map === 'lake')) return []; // the scenario's ground is fixed
   const steps = TERRAIN_ORDER.map((side) => ({ side, zone: 'mid' }));
   for (let i = 0; i < ((rules && rules.ownTiles) || 0); i++) steps.push({ side: 0, zone: 'own' }, { side: 1, zone: 'own' });
   return steps;
@@ -302,4 +306,8 @@ function formPick(army, foe, rng, level) {
   const row = SECOND[army] || {}, v = level >= 2 ? row[foe] || 0 : Object.values(row).reduce((a, x) => a + x, 0) / 6; return Math.abs(v) < 3 ? Math.floor(rng() * 2) : v > 0 ? 1 : 0;
 }
 
-module.exports = { ARMY, groundWorth, groundPick, formPick, siegeBonus, siegeRules, siegeClock, siegeExtra, hillExtra, hillClock, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
+// Hidden men (rules.ambush): `men` is a list of [square, type]. They are the side's own, so they leave the ranks: the rearmost of each kind first.
+function hide(board, ambush) { if (!ambush) return; const { side, men } = ambush;
+  for (const [, ty] of men) { let q = -1; for (let i = 0; i < 100 && q < 0; i++) { const x = side === 0 ? i : 99 - i; if (board[x] === ty + R.SIDE * side) q = x; } if (q < 0) throw new Error('nobody to hide: ' + R.NAME[ty]); board[q] = 0; } }
+
+module.exports = { hide, ARMY, groundWorth, groundPick, formPick, siegeBonus, siegeRules, siegeClock, siegeExtra, hillExtra, hillClock, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
