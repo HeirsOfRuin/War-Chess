@@ -2233,5 +2233,5 @@ Replayed 166 of 166. Carthage won by rout at ply 142 of 160, with 19 of 42 left 
 - **It was close.** Carthage was 2.2 points from its own rout when it won, 9 turns before the town would have been relieved. One battle proves no balance, but this is what a good siege should feel like.
 - **What took the town's 28 points:** elephants 10, slingers 9, Gauls 5, African spearmen 3, Numidians 1.
 - **The gate fell at ply 11, as before,** and the first man to stay inside came near ply 130. The last assault, three Gauls in line with two ladders and an elephant behind them, took about 20 plies.
-- **The town came out through its gate** at ply 50 and had a man outside for 28 plies. It lost 7 points out there and 21 inside, so this was not what lost it. Not changed on one game.
+- **The town came out through its gate** at ply 50 and had a man outside for 28 plies. It lost 7 points out there and 21 inside, so by points this was not what lost it. By time it did its work: in those 19 moves Carthage shot once and took one man, against 7 shots in the 33 moves before. The author: "it interrupted the momentum of my assault." The sortie stays.
 - **Shots: Carthage 10, the town 8.** An armoury of 15 would not have bitten on either side; one of 10 would have been spent by Carthage exactly.

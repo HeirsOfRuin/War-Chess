@@ -238,10 +238,13 @@ function garrison(board, army, men) {
 // England) and for an army that storms badly. From the tables of rounds 49 and 51, all 42 pairings, not from history.
 const TOWN_HOLDS = { ENG: .15, MON: -.1, JPN: -.1, VIK: .05, ROM: .2, CAR: 0, HUS: .2, ASY: 0 }, STORMS_BADLY = { ENG: .1, MON: 0, JPN: -.05, VIK: 0, ROM: -.05, CAR: .1, HUS: .35, ASY: 0 };
 const siegeBonus = (town, storm) => .4 + TOWN_HOLDS[town] + STORMS_BADLY[storm];
+// From rule set 17 a siege is the same whoever plays it (the author, 2026-12-28: "I like your plan for 1 tower and 1 ram each"): a ram and a tower, 80
+// turns each, and one more of each kind of man for the besieger (KILLGATE round 98). Before that, and in the campaign, it went by the armies:
+const evenSiege = (town, storm, dv) => dv >= 17 && town in TOWN_HOLDS && storm in TOWN_HOLDS;
 // What each siege is played with, for the page: the garrison, held ladders, Rome's tower or the Hussites' gun when they storm; and its clock in
 // plies, longer for the gun, which needs time to be rolled up and fired, and against the Hussites' wagons, who otherwise sit it out (KILLGATE rounds 55, 61, 64 and 77).
-const siegeRules = (town, storm) => ({ garrison: 14, ladderHeld: 1, climb: 300, siegeTower: storm === 'ROM' ? 1 : 0, siegeGun: storm === 'HUS' ? 1 : 0 });
-const siegeClock = (town, storm) => town === 'HUS' ? 220 : storm === 'HUS' ? 190 : 160;
+const siegeRules = (town, storm, dv = 17) => { const e = evenSiege(town, storm, dv); return { garrison: 14, ladderHeld: 1, climb: 300, siegeTower: e || storm === 'ROM' ? 1 : 0, siegeGun: !e && storm === 'HUS' ? 1 : 0 }; };
+const siegeClock = (town, storm, dv = 17) => evenSiege(town, storm, dv) ? 160 : town === 'HUS' ? 220 : storm === 'HUS' ? 190 : 160;
 // Reinforcements in a siege, as HILL_EXTRA: town first; above 0 the besieger's, below 0 the town's.
 const SIEGE_EXTRA = {
   ENG: { MON: .3, JPN: .25, VIK: .15, ROM: .25, CAR: .45, HUS: .4, ASY: .3 },
@@ -254,7 +257,7 @@ const SIEGE_EXTRA = {
   ASY: { ENG: .4, MON: .3, JPN: .25, VIK: .25, ROM: .25, CAR: .3, HUS: .3 },
   SAG: { CAR: .3 }, // the campaign's first battle, meant to be won more often than not (round 79)
 };
-const siegeExtra = (town, storm) => (SIEGE_EXTRA[town] || {})[storm] ?? .4;
+const siegeExtra = (town, storm, dv = 17) => evenSiege(town, storm, dv) ? 'each' : (SIEGE_EXTRA[town] || {})[storm] ?? .4;
 const MAPS = {
   open: { name: 'Open field', note: 'Each side places 2 tiles in the middle.' },
   river: { name: 'River, two fords', test: true, note: 'Two fords 2 squares wide; off the page since round 43, it stalls.' },

@@ -15,8 +15,8 @@ replayed. **Half done:** the siege, the shop, Hannibal's campaign. **Only planne
 The biggest risk is the third line. Seven more campaigns are 35 battles and about 30 enemy mixes. If the first is not fun from battle to battle, they are 35 copies of the same fault.
 
 ## The order now (2026-12-28, agreed with the author for the board game to come)
-1. **The same army on every battlefield:** the hill and the siege lose everything that depends on which armies are playing (`docs/FRAME-boardgame.md`). **The siege is there** (KILLGATE round 98: ram and tower for everybody, holder 54% ±7); it waits for the author's yes. **The hill is not** (holder 41% ±5, four armies out of range); it is played again once the armoury's number is known. Never fitted pair by pair again.
-2. **The armoury:** one stock of shots for an army, as beads on a rail, in place of a quiver a man. Built as a switch (`stock` in `src/war.js`), being measured. The rail is drawn on the 3D board and in the bar at the top (rule set 17; the page still plays set 16). `sim/check-armoury.js` holds its rules.
+1. **The same army on every battlefield:** the hill and the siege lose everything that depends on which armies are playing (`docs/FRAME-boardgame.md`). **The siege is there** (KILLGATE round 98: ram and tower for everybody, holder 54% ±7); on the page since rule set 17. **The hill is not** (holder 41% ±5, four armies out of range); it is played again once the armoury's number is known. Never fitted pair by pair again.
+2. **The armoury:** one stock of shots for an army, as beads on a rail, in place of a quiver a man. Built as a switch (`stock` in `src/war.js`), being measured. The rail is drawn on the 3D board and in the bar at the top (from rule set 18; the page plays set 17). `sim/check-armoury.js` holds its rules.
 3. **Shorter battles.** About 105 turns each between computers in the open is too long for a table.
 4. **The computer** (stage B). 5. **Hannibal whole** (stage C). Then a decision on whether the other seven campaigns (stage D) are worth building.
 
