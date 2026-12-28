@@ -4,7 +4,7 @@ The author: "Review everything we have left to do (items left half finished our 
 Read from every document in `docs/`, the code and the last 28 playtests. This file is the list of open work: an item is struck off here in the same commit that finishes it.
 
 ## Where the game stands
-**Done:** eight armies, six battlefields (four finished, the siege and the village in testing), three settings of computer, the painted 3D board with moving figures and sounds, your own layouts, a playtest record that can be
+**Done:** eight armies, five battlefields (the siege and the village still in testing) and a lake for the campaign, three settings of computer, the painted 3D board with moving figures and sounds, your own layouts, a playtest record that can be
 replayed. **Half done:** the siege, the shop, Hannibal's campaign. **Only planned:** the other seven campaigns.
 
 **The recommendation: finish in this order, and start nothing new until each gate is passed.**
