@@ -2012,3 +2012,14 @@ Replayed 186 of 186. The town held for its 80 turns: 19 of 42 left against 37. R
 - **Standard: 300.** No weaker than before, and from playtest 27's 50 positions it goes in 20 times, not once. At 600 it throws men away.
 - **The siege stays even with the levies' new attack** (49%), so the reinforcements are left as they are.
 - Between computers somebody always got in, with or without it. Only a person who stands behind his ladders showed the fault.
+
+**Round 82, confirmed on new games** (seeds 1690000000, open field, river and village in turn, 336 games): striking by turn 40 won 47.3% ±5.3 against striking by turn 80 (open 47, river 50, village 44, about ±9 each);
+7% drawn. It may cost a point or two. Kept, for the reason in round 69: the author wants a computer that comes.
+
+### Round 84 (2026-12-28): the shop's prices, a first look
+Random armies of 42 points against each other, 4,000 quick games (depth 1), seeds 1670000000, about 1,000 an army. What one more of a kind did to the win rate, in points of 100, with the purse the same (so in place of other men):
+
+- **Worth more than they cost:** slingers +5.8 ±1.9, champions +3.7 ±2.3, Assyrian archers +3.6 ±1.6, mounted warriors +2.8 ±1.9, flailmen +2.6 ±1.0, legionaries +2.3 ±1.2.
+- **Worth less:** Rome's cavalry -6.4 ±2.1, heavy chariots -5.1 ±2.6, war wagons -4.3 ±1.7, elephants -4.3 ±2.6, the samurai's foot archers -4.2 ±2.3, Viking bowmen -3.2 ±1.7, household knights -3.2 ±2.3.
+- **The rest within 3 of nothing.**
+- **No price is changed on this.** A computer that looks one move ahead rides horses, chariots and elephants badly. The same games are to be played by the Captain first. The shop stays off the page (add #shop to its address to see it).

@@ -19,10 +19,10 @@ The biggest risk is the third line. Seven more campaigns are 35 battles and abou
 ### Half finished
 | # | Item | What is left | Stage |
 |---|---|---|---|
-| 1 | The computer waits instead of attacking (open field) | Changed to turn 40; being confirmed on new games; not on the page | A |
-| 2 | The computer won't climb the wall (siege) | Fix written, being tested at four strengths; then the reinforcements refitted; not on the page | A |
-| 3 | The shop | Built, off the page. Prices unchecked; the computer's three lists per army not made; not joined to the campaign | A, C |
-| 4 | The Trebia's hidden men | Built, off the page, not measured | A |
+| 1 | The computer waits instead of attacking (open field) | Done 2026-12-28 (round 82), on the page | A |
+| 2 | The computer won't climb the wall (siege) | Done 2026-12-28 (round 83), on the page; no refit needed | A |
+| 3 | The shop | Built, off the page. Quick price check done (round 84), the Captain's to come; the computer's three lists per army not made; not joined to the campaign | A, C |
+| 4 | The Trebia's hidden men | On the page; being measured | A |
 | 5 | Rule set 14 (levies strike in front) | Measured in the open only. River, village, hill, siege and all five of Hannibal's battles are not | A |
 | 6 | The computer attacks badly | Whoever stands off and shoots still beats the Captain 62 to 65 times in 100 | B |
 | 7 | The siege, "in testing" | Two sieges played, both ended on the clock, which the author calls fine. Single pairings rough (±31). The besiegers' last small cut was never measured | B |
