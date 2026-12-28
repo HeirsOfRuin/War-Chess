@@ -2365,3 +2365,15 @@ The card's beads (round 107), 112 games an arm (holder ±9), seeds 1970000000.
 - **The holder's own reinforcements are worth as much as the attacker's:** 66% with none (round 106), 33% with the attacker's only, 68% with both.
 - All 336 games (holding / attacking): ENG 38 (55/21), MON 48 (60/36), JPN 49 (81/17), **VIK 80 (95/64)**, ROM 44 (62/26), CAR 38 (62/14), HUS 44 (79/10), ASY 60 (76/43). Armies ±11. Six stand within 40 to 60 or two points of it; the Vikings do not, on any hill tried.
 - **Next:** the double move every second turn, with reinforcements for both sides and with none.
+
+### Round 110 (2026-12-28): the hill, two moves every second turn
+As round 109, 112 games an arm (holder ±9), seeds 1980000000.
+
+| The attacker moves twice every second turn, and | Holder wins | Run to the clock |
+|---|---|---|
+| **both sides get one more of each kind** | **52%** | 12 |
+| nobody is reinforced | 45% | 1 |
+
+- **Both are even within the error, and the first is the one to take on:** the author wants men arriving on the hill, and it is the same for both sides and all armies. "Every other turn" is also easier to keep than every third.
+- **The armies are not even** (±18): VIK 75, ASY 75, HUS 53, ROM 60, MON 46, JPN 42, **CAR 25, ENG 21**.
+- **Next:** it is played again on new seeds, and with the armies' own plans, which the computer leaves out on the hill (round 68, under other rules).
