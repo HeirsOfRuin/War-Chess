@@ -2336,3 +2336,22 @@ Two or three beads for each archer, and one for each legionary; every shot takes
 
 - **The double move is worth about 40 points, and cannot simply go.** Without it the attack does not get up the hill: 66 to 69 of 112 games run out the clock.
 - **Between the two lies even:** the double move less often, or fewer men with it. Every fourth turn, every fifth, and 5 points of men are being played, with the beads of the card above.
+
+### Round 107 (2026-12-28): a bead number on each army's card
+Every shot, bolt and pilum one bead; no refill but at a supply cart. All 56 pairings, three maps, Captain both sides, 336 games, 84 an army (±11), seeds 1940000000. 94 turns each, 5% drawn.
+
+| | ENG | MON | JPN | VIK | ROM | CAR | HUS | ASY |
+|---|---|---|---|---|---|---|---|---|
+| Beads | 12 | 8 | 12 | 8 | 8 | 8 | 18 | 12 |
+| Wins | 42 | 44 | 57 | 66 | 53 | 38 | 49 | 47 |
+| Shots a game | 11.7 | 6.1 | 6.3 | 5.8 | 8.1 | 7.2 | 11.2 | 10.5 |
+| Spent them all | 67% | 25% | 8% | 26% | 80% | 55% | 9% | 41% |
+
+- **Every army but the Vikings (66) and Carthage (38) is within 40 to 60,** and those two are out by less than the error. With round 105, where they had the same 8 beads: Vikings 60, Carthage 40 (126 games each, ±9).
+- **No worse than quivers,** where rounds 99 and 101 put England at 64 and Assyria at 38.
+- **The bolt needs no price of its own.** Rome at 12 with a bolt at two wins 55% ±11 (84 games, seeds 1950000000): no better than 8 beads and no extra rule.
+
+### Round 108 (2026-12-28): the hill between the two
+The card's beads, 60 turns, 112 games an arm (holder ±9), seeds 1960000000. The holder wins: one of each kind and a double move every fourth turn 33%, every fifth 37%; 5 points of men and every third turn 42%.
+- **Still the attacker's.** No army figure is worth reading at 28 games, but over the hill's last 11 arms the Vikings are always between 71 and 85 and Carthage mostly under 45.
+- **Next:** one of each kind for both sides, which is one rule less to remember than reinforcements for one; and the siege again with beads.
