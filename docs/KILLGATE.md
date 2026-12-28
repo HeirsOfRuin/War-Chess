@@ -2140,3 +2140,16 @@ it goes to the author as it is, not to another round of prices.
 - **Fitted a third time,** from all 2,728 hill games, on the points of men who really come.
 - **Two pairings cannot be mended with men:** the Hussites hold against the samurai and against Carthage over 80% of the time at the most help there is.
 - **To be confirmed on 896 new games** (seeds 1810000000). The mark, set before they are played: every army between 42 and 58, the holder between 45 and 55.
+
+### Round 92 (2026-12-28): the shop's prices pass; the wider, wooded ford does not
+**Prices**, the last run (2,400 games, 600 an army, seeds 1800000000, Captain both sides): no kind is clearly past 2.5 points a man, the mark round 88 set. Furthest out: mounted warriors +4.8 ±3.0, Rome's cavalry -4.5 ±4.0,
+heavy chariots -4.1 ±3.0, Assyrian horse -3.9 ±3.3. **The shop is opened.** What it doesn't promise: random armies are not even against each other (Carthage 58%, the Hussites 34%, ±4), because the Hussites' own mix does much of their work.
+
+**The ford one square wider with woods on both banks**, all 56 pairings, 448 games (112 an army, ±9, seeds 1710000000, the same as round 85's):
+
+| | ENG | MON | JPN | VIK | ROM | CAR | HUS | ASY |
+|---|---|---|---|---|---|---|---|---|
+| As it is (round 85) | 72 | 50 | 38 | 53 | 39 | 42 | 62 | 45 |
+| Wider, with woods | 55 | 48 | 57 | 61 | 57 | 54 | **30** | 39 |
+
+- **Not recommended.** It mends England, Japan, Rome and Carthage and breaks the Hussites. The two halves are to be played apart, 448 games each.

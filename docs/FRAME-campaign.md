@@ -130,7 +130,7 @@ New ground needed: one map (the lake) and one rule (men who start hidden). The o
 - **Setup setting: standard army, or your own up to 30, 42 or 54 points.** Both sides get the same purse. The computer buys from three lists measured for each army.
 - **Limits, so nobody brings eight elephants:** one Commander and 9 to 23 men; no more than two of a kind above the usual number for anything worth 3 or more, eight for the rest (at 54 points the
   usual number is stretched to the purse first); and at least half the share of points the standard army spends on foot. A third for everybody was the first idea, and it shut out the Mongols' own army.
-- **Built 2026-12-28** (`src/shop.js`, `node sim/check-shop.js`), on the open field, the river and the village. The computer brings its usual mix, cut or stretched to the purse; the three measured lists come after the prices are checked.
+- **Built 2026-12-28** (`src/shop.js`, `node sim/check-shop.js`), on the open field, the river and the village. The computer brings its usual mix, cut or stretched to the purse; the prices passed on 2026-12-28 (KILLGATE round 92); the three measured lists are still to be made.
 - **The risk is real.** A set army is balanced once; a bought one has thousands of forms, and one of them will be too strong. So before it goes on the page, the computer plays armies of random
   purchases against each other, and any unit whose extra copies keep winning gets dearer or a lower limit. The prices are only right if a point buys the same everywhere.
 
@@ -140,7 +140,7 @@ One campaign under way for each army, kept on the device, as a battle is now. Ea
 ## Build order
 | Step | What | Passes when |
 |---|---|---|
-| 1 | The shop on the setup screen, standard limits | Random bought armies: no unit's extra copies win above 55% |
+| 1 | The shop on the setup screen, standard limits | Random bought armies: no unit's extra copies win above 55%. Passed on a looser mark set in KILLGATE round 88: no kind clearly past 2.5 points a man, beyond its own error |
 | 2 | Hidden men and the lake map | Rule checks pass; Trasimene can be won by either side |
 | 3 | Hannibal's five battles without story, played by the computer | Captain-level play wins each battle 50 to 70% of the time, Cannae and Zama the hardest |
 | 4 | Story pages, pay, replacing the fallen, saving | The author plays it through |

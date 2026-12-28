@@ -21,7 +21,7 @@ The biggest risk is the third line. Seven more campaigns are 35 battles and abou
 |---|---|---|---|
 | 1 | The computer waits instead of attacking (open field) | Done 2026-12-28 (round 82), on the page | A |
 | 2 | The computer won't climb the wall (siege) | Done 2026-12-28 (round 83), on the page; no refit needed | A |
-| 3 | The shop | Built, off the page. Prices set twice (rounds 86, 88), second set missed on elephants (round 90), last run being played; the computer's three lists per army not made; not joined to the campaign | A, C |
+| 3 | The shop | Prices pass (round 92), open from the setup screen. Left: the computer's three lists per army; joined to the campaign | A, C |
 | 4 | The Trebia's hidden men | Done 2026-12-28 (round 85): 52% | A |
 | 5 | Rule set 14 on every map | Measured 2026-12-28 (round 85). Left: England at the ford, Carthage everywhere, the hill for the Vikings and Assyria | A |
 | 6 | The computer attacks badly | Whoever stands off and shoots still beats the Captain 62 to 65 times in 100 | B |
@@ -47,7 +47,7 @@ The biggest risk is the third line. Seven more campaigns are 35 battles and abou
 
 ### Known weak spots in the balance
 - **Carthage is the weakest army:** 41% in the open now, 44% over three maps in round 75. Two mends have failed. It is also the army of the first campaign, so this comes first.
-- **England** wins 73% at the river's ford. A wider ford with woods on both banks brings that to 56% (round 90); the other armies are being measured on it.
+- **England** wins 73% at the river's ford. A wider ford with woods on both banks brings that to 55% but drops the Hussites from 62% to 30% (round 92); the two changes are being played apart.
 - **On the hill** the Vikings won 68% and Assyria 35% (round 85). Two refits failed on new games (rounds 89 and 91); the third, from all 2,728 hill games, is being confirmed. The Hussites hold over 80% against the samurai and Carthage at the most help there is.
 - **Battles are long:** computers take about 105 turns each in the open. Rout comes at 60% of the army lost; an earlier rout line has never been tested since the early rounds.
 

@@ -511,8 +511,7 @@ onmessage = (ev) => {
   // ---------- your own layout: the third formation, kept for each army between battles ----------
   const OWN = 2, LAYOUTS = 'war-chess-layouts'; let layouts = {}; try { layouts = JSON.parse(localStorage.getItem(LAYOUTS) || '{}') || {}; } catch (e) {}
   // An army bought by value (src/shop.js): both sides get the same purse, on the maps where neither side has more men than the other.
-  const SELLING = /[?#&]shop\b/.test(location.href); // the shop opens to everyone when its prices pass (docs/ROADMAP.md, stage A); until then add #shop to the address
-  const buying = () => SELLING && !!g.purse && !HOLD() && !g.battle;
+  const buying = () => !!g.purse && !HOLD() && !g.battle;
   const bought = (sd) => { const a = AR()[sd]; return sd === g.player && (g.buys[g.purse] || {})[a] || SHOP.scaled(a, g.purse); };
   const setForm = (sd, i) => buying() ? SHOP.muster(AR()[sd], bought(sd), i) : SETUP.FORMATIONS[AR()[sd]][i];
   const purseFault = () => buying() ? SHOP.fault(g.mine, bought(g.player), g.purse) : '';
@@ -782,7 +781,7 @@ onmessage = (ev) => {
     put($('setup'), `${restoreNote ? `<p class="status">${restoreNote}</p>` : ''}
       <div class="group"><div class="label">Your army</div><div class="flags">${ARMIES.map((a) => radio('mine', a, g.mine, NAMES[a][1].replace('The ', '').replace('samurai', 'Samurai'), armyBadge(a))).join('')}</div></div>
       <div class="group"><div class="label">The enemy</div><div class="flags">${ARMIES.filter((a) => a !== g.mine).map((a) => radio('foe', a, g.foe, NAMES[a][1].replace('The ', '').replace('samurai', 'Samurai'), armyBadge(a))).join('')}</div></div>
-      ${!SELLING || HOLD() || g.battle ? '' : `<div class="group"><div class="label">Size of the armies (buying is in testing)</div><div class="choices">${radio('purse', 0, g.purse, 'Standard')}${SHOP.PURSES.map((n) => radio('purse', n, g.purse, `Buy, ${n} points`)).join('')}</div>${buying() ? stall() : ''}</div>`}
+      ${HOLD() || g.battle ? '' : `<div class="group"><div class="label">Size of the armies (buying is in testing)</div><div class="choices">${radio('purse', 0, g.purse, 'Standard')}${SHOP.PURSES.map((n) => radio('purse', n, g.purse, `Buy, ${n} points`)).join('')}</div>${buying() ? stall() : ''}</div>`}
       <div class="group"><div class="label">Enemy commander</div><div class="choices">${STRENGTH.map(([d, n]) => radio('depth', d, g.depth, n)).join('')}</div><p class="sub">${HOLD() ? 'Here the three differ only in how far they look ahead: one, two or three moves' : STRENGTH.find((x) => x[0] === g.depth)[2]}.</p></div>
       <div class="group"><div class="label">Battlefield</div><div class="choices">${Object.entries(SETUP.MAPS).filter(([, m]) => !m.test).map(([k, m]) => radio('map', k, g.map, m.name)).join('')}</div>
         ${HOLD() ? `<div class="choices">${radio('role', 'def', g.role, g.map === 'siege' ? 'You hold the town' : 'You hold the hill')}${radio('role', 'att', g.role, 'You attack it')}</div>` : ''}</div>
