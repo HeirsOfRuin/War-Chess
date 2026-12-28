@@ -405,7 +405,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
     for (const m of g.moves) {
       if (st.bonus < 0) turn++;
       const next = m === 'pass' ? BOT.pass(st) : R.play(st, m, rl);
-      out.push([turn, st.side, describe(st, m, next) + (next.came ? `. Reinforcements for ${nm(next.side, 1)}: ${count(next.came.map((q) => typeOf(next.b[q])), next.side)}` : '')]);
+      out.push([turn, st.side, describe(st, m, next) + (next.came && m.act !== 'spring' ? `. Reinforcements for ${nm(next.side, 1)}: ${count(next.came.map((q) => typeOf(next.b[q])), next.side)}` : '')]);
       st = next;
     }
     return out;

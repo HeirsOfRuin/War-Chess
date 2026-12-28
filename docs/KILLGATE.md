@@ -2385,3 +2385,11 @@ The rule of round 110, new seeds (1990000000), 168 games an arm (holder ±7, arm
 - **The armies' plans do not even the armies out.** With them the holder wins 47%; England 38 for 28, Vikings 64 for 78, but Carthage 23 for 40 and Rome 64 for 45, all inside the error. Left out, as before.
 - **The armies over both rounds** (70 games each, ±12), (holding / attacking): **VIK 77 (77/77)**, ASY 63 (63/63), HUS 54 (74/34), JPN 54 (57/51), ROM 51 (60/43), MON 40 (31/49), CAR 34 (37/31), **ENG 26 (23/29)**.
 - **What the pair-by-pair figures bought:** on the page's hill of today the armies stand between 41.5 and 58. One rule for all costs that. The Vikings and England are the price, and no change to the reinforcements has moved them. Not on the page; it waits for the author.
+
+### Playtest 30 (2026-12-28): the author's Carthage wins the Trebia at depth 2
+Replayed 140 of 140. Won by rout at ply 139: 27 of 42 left against 16.5 of 45.5. Rule set 16, the author's own formation, the stronger Rome. No notes.
+- **What took Rome's 29 points:** slingers 11 by shooting, elephants 7.5, Gauls 5, Numidians 3, spearmen 2.5. Rome took 11 of its 15 hand to hand.
+- **The author shot 22 times,** 8 of them kills; Rome threw 5 pila. The computer's Carthage shoots 7 to 12 times a game. On round 107's card (8 beads) the author would have been empty at ply 66 of 139, with the battle still level.
+- **So a bead number cannot be read off the computer's games alone.** Being played: the Captain against somebody who stands off and shoots, as the author does, with Carthage at 8 and at 12.
+- **The ambush did its work at the last:** three men sprung at ply 137, and a Gaul of theirs took the legionary that broke Rome.
+- **A fault in the record:** the author's ambush was written down as "Reinforcements for Rome". Mended.
