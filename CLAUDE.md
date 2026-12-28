@@ -40,4 +40,4 @@
 - Decisions go in the SPEC's dated table with the author's words quoted.
 - Scratch files are `tools/_*` or `*.tmp.*` and are never committed.
 - Do not open a pull request unless the author asks.
-- **It is to be a board game** (the author, 2026-12-28; `docs/FRAME-boardgame.md`). Before adding or tuning a rule, ask if two people could play it from a printed card. No number that depends on which two armies are playing, no new exception for one army.
+- **It is to be a board game** (the author, 2026-12-28; `docs/FRAME-boardgame.md`). The armies' own pieces and rules stay ("I like the uniqueness of each army"), but an army is the same on every battlefield: no reinforcements, clock, engine or set-up that depends on which armies are playing. Campaign battles may have their own armies.

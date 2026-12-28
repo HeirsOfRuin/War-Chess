@@ -2199,3 +2199,10 @@ auxiliary more. **The siege** (168 games a seat, ±7.5, seeds 1830000000): Carth
 
 **The hill was stopped at 42 of 672 games and will not be fitted by pairing again.** The author, the same day: "I don't want too many expections and special set ups for each army. I want this to eventually be a boardgame." 56 numbers
 for the hill and 56 for the siege cannot be printed on a card. See `docs/FRAME-boardgame.md`.
+
+### Round 97 (2026-12-28): the hill with one figure for everybody, worked out and not played
+From the fit of rounds 85 to 91 (2,728 games, the old Carthage), not a run of its own. The attacker is given a quarter more men (about 10 points) whoever he is; the holder then wins 49%:
+ENG 42, MON 40, JPN 46, **VIK 70**, ROM 57, **CAR 26**, HUS 59, ASY 60.
+
+- One figure is enough to make the two seats even. Six armies stay within 40 to 60; the Vikings and Carthage don't, and no single figure mends them.
+- **To be played before it is believed,** with the new Carthage. The siege has not been worked out at all.
