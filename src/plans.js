@@ -16,9 +16,10 @@ const PLANS = {
 const UNIT = 14; // hundredths of a point of army value, for one man doing it, at a care of 1
 // The plan the bot is given (opts.plan). Changing it for each enemy was tried from the same games and won no more (65% against 69%, round 67),
 // so what a setting knows of its enemy goes into the ground and the formation, and into when it strikes.
-// press: once it strikes it closes harder, and by turn 80 (ply 160) it strikes whatever the score. It halves the draws and costs a few points in 100 of strength (round 69).
+// press: once it strikes it closes harder, and by turn 40 (ply 80) it strikes whatever the score. Turn 80 until round 82: against
+// somebody who stands off and shoots, as the author does, it waited to be shot, and 32% of those games were drawn against 18% now.
 // The author: "Attack sooner. I don't like a bot that never attacks." So every army has it, the Hussites too, though they lose the most by it.
-const PRESS = { closeGo: 5, massGo: 4 }, PRESS_BY = 160;
+const PRESS = { closeGo: 5, massGo: 4 }, PRESS_BY = 80;
 function planFor(army, lead, press) {
   const own = PLANS[army] || PLANS[(MIXES[army] || {}).plan]; if (!own) return null; const care = press ? { ...own, ...PRESS } : own;
   return { w: NOTES.map((n) => UNIT * (care[n] || 0)), lead, patience: 24, by: press ? PRESS_BY : 0 };

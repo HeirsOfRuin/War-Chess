@@ -1975,3 +1975,18 @@ Replayed 186 of 186. Held to the end, 80 turns each, England 29 of 42 left again
 - **Why:** it looks two moves ahead, sees the first man up cut down, and never sends him. On all 50 of its later turns there was a way in; asked again, today's computer takes it once.
 - **Being tested** (`climb` in `src/war.js`, off until measured): going over the wall is worth more the later it is, and places are changed only to bring a fresh man up for a wounded one. From the
   same 50 positions it goes in 9 times at a weight of 150, 20 at 300, 39 at 600.
+
+### Round 82 (2026-12-28): a computer that stops waiting
+Playtest 26's Carthage never came forward. Four mends, the open field, all eight armies, 112 games each (±9), seeds 1660000000, rule set 14. Each played the page's Captain, and an opponent made to
+stand off and shoot and never go in, as a careful person does.
+
+| | Won against the Captain | Won against the one that stands off | Drawn there | Rows forward at ply 120 |
+|---|---|---|---|---|
+| As it was | | 38% | 32% | 1.91 |
+| **Strikes by turn 40, not 80** | 51% | 35% | 18% | 2.31 |
+| Isn't paid to back away | 55% | 33% | 24% | 2.07 |
+| Waits 12 quiet plies, not 24, and never calls the attack off | 33% | 42% | 13% | 2.49 |
+| Both of the last two | 38% | 26% | 11% | 2.51 |
+
+- **Standard: the deadline at turn 40** (`PRESS_BY` in `src/plans.js`). As strong as it was, and it comes. In round 69 earlier deadlines cost 5 to 10 points; the levy's front attack may be what changed that.
+- **Still open: whoever stands off and shoots beats the Captain,** 62 to 65 times in 100. The computer goes in now, but it does not yet go in well.
