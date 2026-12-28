@@ -2353,5 +2353,15 @@ Every shot, bolt and pilum one bead; no refill but at a supply cart. All 56 pair
 
 ### Round 108 (2026-12-28): the hill between the two
 The card's beads, 60 turns, 112 games an arm (holder ±9), seeds 1960000000. The holder wins: one of each kind and a double move every fourth turn 33%, every fifth 37%; 5 points of men and every third turn 42%.
-- **Still the attacker's.** No army figure is worth reading at 28 games, but over the hill's last 11 arms the Vikings are always between 71 and 85 and Carthage mostly under 45.
+- **Still the attacker's.** No army figure is worth reading at 28 games, but over the last 10 arms of the hill the Vikings are always between 71 and 85 and Carthage mostly under 45.
 - **Next:** one of each kind for both sides, which is one rule less to remember than reinforcements for one; and the siege again with beads.
+
+### Round 109 (2026-12-28): the siege with beads, and a hill where both sides are reinforced
+The card's beads (round 107), 112 games an arm (holder ±9), seeds 1970000000.
+
+**The siege of rule set 17 stands with beads:** the town wins 55% (54% with quivers, round 98). 68 turns each.
+
+**The hill,** one of each kind for both sides: the holder wins 68% with a double move every third turn, 73% every fourth, 71% every fifth.
+- **The holder's own reinforcements are worth as much as the attacker's:** 66% with none (round 106), 33% with the attacker's only, 68% with both.
+- All 336 games (holding / attacking): ENG 38 (55/21), MON 48 (60/36), JPN 49 (81/17), **VIK 80 (95/64)**, ROM 44 (62/26), CAR 38 (62/14), HUS 44 (79/10), ASY 60 (76/43). Armies ±11. Six stand within 40 to 60 or two points of it; the Vikings do not, on any hill tried.
+- **Next:** the double move every second turn, with reinforcements for both sides and with none.
