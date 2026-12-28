@@ -2389,7 +2389,19 @@ The rule of round 110, new seeds (1990000000), 168 games an arm (holder ±7, arm
 ### Playtest 30 (2026-12-28): the author's Carthage wins the Trebia at depth 2
 Replayed 140 of 140. Won by rout at ply 139: 27 of 42 left against 16.5 of 45.5. Rule set 16, the author's own formation, the stronger Rome. No notes.
 - **What took Rome's 29 points:** slingers 11 by shooting, elephants 7.5, Gauls 5, Numidians 3, spearmen 2.5. Rome took 11 of its 15 hand to hand.
-- **The author shot 22 times,** 8 of them kills; Rome threw 5 pila. The computer's Carthage shoots 7 to 12 times a game. On round 107's card (8 beads) the author would have been empty at ply 66 of 139, with the battle still level.
+- **The author shot 22 times,** 8 of them kills; Rome threw 5 pila. The computer's Carthage shoots 7 to 12 times a game. On round 107's card (8 beads) the author would have been empty after ply 60 of 139, with the battle still level.
 - **So a bead number cannot be read off the computer's games alone.** Being played: the Captain against somebody who stands off and shoots, as the author does, with Carthage at 8 and at 12.
 - **The ambush did its work at the last:** three men sprung at ply 137, and a Gaul of theirs took the legionary that broke Rome.
 - **A fault in the record:** the author's ambush was written down as "Reinforcements for Rome". Mended.
+
+### Round 112 (2026-12-28): beads against somebody who stands off and shoots
+The page's Captain against a computer made to stand off, shoot and never go in, as the author partly does. Three maps, both seats, seeds 2000000000 and 2010000000. The one that stands off wins:
+
+| | Quivers | Carthage at 8 beads | Carthage at 12 |
+|---|---|---|---|
+| Carthage standing off, 56 games an arm (±13) | 67% | 45% | **57%** |
+| Any army standing off, 112 games an arm (±9) | 65% | not played | 59% |
+
+- **Carthage's card should say 12.** At 8 its slingers can't carry a battle; at 12 they shoot as often as with quivers (11.8 a game against 11.9). In ordinary play it won 47% and 52% with 12 beads (rounds 105 and 101, 42 games each) against 38 to 45% with 8.
+- **Beads do not mend the Captain's weakness.** 59% against 65% is inside the error, and a quarter of those games are drawn either way. That stays on the road map as the computer's to learn.
+- The author's 22 shots at the Trebia would have been 12, spent by ply 82 of 139, unless a supply cart was near. Only playing will tell whether that is a better battle.
