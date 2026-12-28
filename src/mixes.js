@@ -16,8 +16,8 @@ const LEGION = (name, n, rows, more = {}) => ({ name, plan: 'ROM', livery: '#c05
   units: { C: [T.C, 'ROM', 1, 'Consul'], L: [T.LG, 'ROM', n[0], 'Legionaries'], X: [T.AX, 'ROM', n[1], 'Italian allies'], Q: [T.EQ, 'ROM', n[2], 'Horsemen'], ...more } });
 Object.assign(MIXES, {
   TRB: LEGION('Rome at the Trebia', [8, 6, 4], [['Two lines', 'Legionaries in a double line, allies on the wings, horse outside them.', ['Q___C___QQ', 'QGXLLLLXG_', 'XGXLLLLXGX']], ['Horse in reserve', 'All four horsemen behind the line.', ['__QQCQQ___', 'X_GLLLLX_X', 'XGXLLLLXGG']]], { G: [T.GA, 'CAR', 4, 'Gauls'] }),
-  TRS: LEGION('Rome at Trasimene', [10, 8, 3], [['On the march', 'Strung out along the shore, foot in the middle.', ['Q___C___QQ', 'XX_LLLL_XX', 'XXLLLLLLXX']], ['Closed up', 'The legions two deep.', ['_Q_QCQ____', 'X_LLLLLX_X', 'XXXLLLLLXX']]]),
-  CNN: LEGION('Rome at Cannae', [14, 11, 2], [['The great column', 'Legions packed behind one another.', ['XX_LCLL_XQ', 'QXLLLLLLXX', 'XXXLLLLLXX']], ['A broader front', 'More men in the first line.', ['Q_LLCLLL_Q', 'XXXLLLLXXX', 'XXXLLLLLXX']]]),
+  TRS: LEGION('Rome at Trasimene', [9, 7, 3], [['On the march', 'Strung out along the shore, foot in the middle.', ['Q___C___QQ', 'X__LLLL__X', 'XXLLLLLXXX']], ['Closed up', 'The legions two deep.', ['_Q_QCQ____', 'X_LLLL___X', 'XXLLLLLXXX']]]),
+  CNN: LEGION('Rome at Cannae', [10, 13, 2], [['The great column', 'Legions packed behind one another, allies to either side.', ['_X_LCL__XQ', 'QXXLLLLXXX', 'XXXLLLLXXX']], ['A broader front', 'More men in the first line.', ['QX__CL_X_Q', 'XXXLLLLXXX', 'XXLLLLLXXX']]]),
   ZAM: LEGION('Rome at Zama', [8, 7, 2], [['Lanes for the elephants', 'Gaps left through the line; Masinissa\'s riders on one wing.', ['N___C___QQ', 'N_LLX_LL_X', 'NXLLXXLLXX']], ['Two lines', 'Legionaries in a double line, horse on both wings.', ['NN__C___QQ', 'N_XLLLLX__', 'XX_LLLLXXX']]], { N: [T.NU, 'CAR', 3, 'Masinissa\'s riders'] }),
 });
 module.exports = { MIXES };

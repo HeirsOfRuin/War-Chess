@@ -181,17 +181,17 @@ function placeRam(board, tower, noRam) { if (!noRam) board[sq(6, GATE_FILE)] = R
 // Hold the hill and the siege: men who come later instead of standing on the board at the start (the author, 2026-12-27), as a share
 // of the side's own army. Above 0 the attacker's, below 0 the holder's. For rules.reserves.
 function reserves(holder, attacker, extra) { return [extra < 0 ? extraMen(holder, -extra) : [], extra > 0 ? extraMen(attacker, extra) : []]; }
-// The hill's figure for each pairing, holder first: what brought it nearest to even (KILLGATE rounds 59, 73 and 75). .8 is the most: more men
+// The hill's figure for each pairing, holder first: what brought it nearest to even (KILLGATE rounds 59, 73, 75 and 79). .8 is the most: more men
 // than that arrive too late to matter. The page works a saved battle's reinforcements out from this table, so a change to it needs a new `dv` there.
 const HILL_EXTRA = {
-  ENG: { MON: .35, JPN: .2, VIK: -.05, ROM: 0, CAR: .5, HUS: .6, ASY: .15 },
-  MON: { ENG: .15, JPN: .05, VIK: -.4, ROM: -.15, CAR: .4, HUS: .15, ASY: .1 },
-  JPN: { ENG: .3, MON: .2, VIK: .05, ROM: .15, CAR: .5, HUS: .6, ASY: .05 },
-  VIK: { ENG: .35, MON: .4, JPN: .35, ROM: .05, CAR: .4, HUS: .5, ASY: .05 },
-  ROM: { ENG: .3, MON: .05, JPN: .2, VIK: .1, CAR: .35, HUS: .55, ASY: .05 },
-  CAR: { ENG: .05, MON: .15, JPN: 0, VIK: -.2, ROM: -.2, HUS: .45, ASY: -.05 },
-  HUS: { ENG: .8, MON: .5, JPN: .8, VIK: .15, ROM: .45, CAR: .8, ASY: .8 },
-  ASY: { ENG: .4, MON: .2, JPN: .65, VIK: .15, ROM: .25, CAR: .6, HUS: .5 },
+  ENG: { MON: .25, JPN: .2, VIK: -.05, ROM: 0, CAR: .5, HUS: .6, ASY: .15 },
+  MON: { ENG: .05, JPN: .05, VIK: -.3, ROM: -.15, CAR: .35, HUS: .1, ASY: -.25 },
+  JPN: { ENG: .3, MON: .15, VIK: .05, ROM: .15, CAR: .5, HUS: .6, ASY: .05 },
+  VIK: { ENG: .35, MON: .3, JPN: .35, ROM: .05, CAR: .4, HUS: .5, ASY: .05 },
+  ROM: { ENG: .3, MON: .15, JPN: .2, VIK: .1, CAR: .35, HUS: .55, ASY: .05 },
+  CAR: { ENG: .05, MON: .35, JPN: 0, VIK: -.2, ROM: -.2, HUS: .45, ASY: -.05 },
+  HUS: { ENG: .8, MON: .2, JPN: .8, VIK: .15, ROM: .45, CAR: .8, ASY: .8 },
+  ASY: { ENG: .4, MON: .1, JPN: .65, VIK: .15, ROM: .25, CAR: .6, HUS: .5 },
 };
 // The figures before round 74 changed the Mongols, the Hussites and Carthage: only for a battle that was already being played.
 const HILL_BEFORE_12 = {
@@ -204,7 +204,9 @@ const HILL_BEFORE_12 = {
   HUS: { ENG: .8, MON: .4, JPN: .8, VIK: .1, ROM: .75, CAR: .8, ASY: .8 },
   ASY: { ENG: .4, MON: .25, JPN: .65, VIK: .15, ROM: .25, CAR: .8, HUS: .65 },
 };
-const hillExtra = (holder, attacker, before12) => ((before12 ? HILL_BEFORE_12 : HILL_EXTRA)[holder] || {})[attacker] ?? .4;
+// The same, before the Mongols' lancers rode down wounded men in formation (round 79): the pairings that changed.
+const HILL_BEFORE_13 = { ENG: { MON: .35 }, MON: { ENG: .15, VIK: -.4, CAR: .4, ASY: .1, HUS: .15 }, JPN: { MON: .2 }, VIK: { MON: .4 }, ROM: { MON: .05 }, CAR: { MON: .15 }, HUS: { MON: .5 }, ASY: { MON: .2 } };
+const hillExtra = (holder, attacker, dv = 13) => (dv === 12 ? (HILL_BEFORE_13[holder] || {})[attacker] : undefined) ?? ((dv < 12 ? HILL_BEFORE_12 : HILL_EXTRA)[holder] || {})[attacker] ?? .4;
 // How long a hill battle lasts, in plies. The Hussites, all wagons and foot, ran out of time instead of being beaten (KILLGATE round 62).
 const hillClock = (holder, attacker) => holder === 'HUS' || attacker === 'HUS' ? 140 : 120;
 // Townsmen: a defender with too few foot to man the wall (the Mongols have 5, Carthage 11, everyone else 14 to 16) gets
@@ -233,6 +235,7 @@ const SIEGE_EXTRA = {
   CAR: { ENG: .4, MON: .15, JPN: .25, VIK: .05, ROM: 0, HUS: .3, ASY: .4 },
   HUS: { ENG: .8, MON: .8, JPN: .8, VIK: .8, ROM: .8, CAR: .8, ASY: .8 },
   ASY: { ENG: .4, MON: .3, JPN: .25, VIK: .25, ROM: .25, CAR: .3, HUS: .3 },
+  SAG: { CAR: .2 }, // the campaign's first battle, meant to be won more often than not (round 79)
 };
 const siegeExtra = (town, storm) => (SIEGE_EXTRA[town] || {})[storm] ?? .4;
 const MAPS = {

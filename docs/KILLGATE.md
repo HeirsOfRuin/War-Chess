@@ -1915,3 +1915,13 @@ Carthage against all seven, Captain both sides, open field, river and village, t
 - **The Numidians' version does nothing.** Dropped.
 - **Longer slings may mend the England game**, 21 to 46, by outreaching the longbow. The gain together, 8 points, is inside the error (±9.6), and the Mongols and Assyria would suffer for it (75 and 73).
   Not proven; to be played again on new games beside round 76's Mongols before anyone decides.
+
+### Round 79 (2026-12-28): after the Mongols' new rule, and Hannibal's battles for the first time
+Captain both sides, rule set 13.
+- **The hill, the Mongols' 14 pairings** (420 games, three figures each, seeds 1570000000): the holder won 46%. Twelve figures in `HILL_EXTRA` moved, most of them so that fewer men come for the
+  Mongols. The confirming games are still being played. A battle already begun keeps the old ones (`HILL_BEFORE_13`).
+- **The siege, the same pairings** (196 games, seeds 1590000000): the town held 51.5% ±7. Left alone.
+- **Carthage's slings to 5, again, beside the new Mongols** (273 games each, seeds 1580000000): 55% ±5.7 against 46% ±5.7. Stronger, but not where it was wanted: England 29 against 28, so round 78's 46 was
+  luck. Not adopted. Carthage at 46% is inside the band.
+- **Hannibal's battles, first rosters** (40 games each, ±15, seeds 1600000000), Carthage's wins: Saguntum 78, Trebia 58, Trasimene 40, Cannae 8, Zama 54. The aim is 50 to 70.
+  Rome's 52 points at Cannae were far too many. It is now 26 men worth 44, more of them allies; Trasimene is 38.5, Saguntum's besiegers bring 20% more and not 40%. Being played again.

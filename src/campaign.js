@@ -7,7 +7,7 @@ const CAMPAIGNS = {
     { id: 'saguntum', name: 'Saguntum', year: '219 BC', foe: 'SAG', map: 'siege', role: 'att', note: 'A walled town in Spain, allied to Rome. It held out for about eight months, and its fall began the war.' },
     { id: 'trebia', name: 'Trebia', year: '218 BC', foe: 'TRB', map: 'ford', role: 'def', note: 'December. The Romans waded a cold river to reach ground Hannibal had chosen.' },
     { id: 'trasimene', name: 'Trasimene', year: '217 BC', foe: 'TRS', map: 'open', role: 'def', note: 'A Roman army caught on the march beside a lake. The lake and the ambush are not built yet: for now it is an open field.' },
-    { id: 'cannae', name: 'Cannae', year: '216 BC', foe: 'CNN', map: 'open', role: 'def', note: 'Rome brings far more men than you, packed deep. You can\'t outweigh them; get round them.' },
+    { id: 'cannae', name: 'Cannae', year: '216 BC', foe: 'CNN', map: 'open', role: 'def', note: 'Rome brings half as many men again as you, packed deep. Don\'t meet them head on; get round them.' },
     { id: 'zama', name: 'Zama', year: '202 BC', foe: 'ZAM', map: 'open', role: 'def', note: 'The Numidians ride for Rome now, and lanes stand open for your elephants. Hannibal lost here.' },
   ] },
 };
