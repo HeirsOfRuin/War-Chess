@@ -223,9 +223,13 @@ const HILL_BEFORE_12 = {
 const HILL_BEFORE_13 = { ENG: { MON: .35 }, MON: { ENG: .15, VIK: -.4, CAR: .4, ASY: .1, HUS: .15 }, JPN: { MON: .2 }, VIK: { MON: .4 }, ROM: { MON: .05 }, CAR: { MON: .15 }, HUS: { MON: .5 }, ASY: { MON: .2 } };
 // The same, before every pairing was fitted again from 2,728 games (round 91): the pairings that changed.
 const HILL_BEFORE_15 = { ENG: { MON: .25, JPN: .2, ROM: 0, HUS: .6 }, MON: { ENG: .05, JPN: .05, VIK: -.3, ROM: -.15, CAR: .35, ASY: -.25 }, JPN: { ENG: .3, MON: .15, VIK: .05, HUS: .6, ASY: .05 }, VIK: { ENG: .35, MON: .3, JPN: .35, ROM: .05, CAR: .4, ASY: .05 }, ROM: { ENG: .3, MON: .15, JPN: .2, CAR: .35, HUS: .55, ASY: .05 }, CAR: { MON: .35, JPN: 0, VIK: -.2, ROM: -.2, HUS: .45, ASY: -.05 }, HUS: { MON: .2, ROM: .45, ASY: .8 }, ASY: { ENG: .4, MON: .1, JPN: .65, VIK: .15, CAR: .6, HUS: .5 } };
-const hillExtra = (holder, attacker, dv = 15) => { const at = t => (t[holder] || {})[attacker]; return (dv < 12 ? at(HILL_BEFORE_12) : (dv < 13 ? at(HILL_BEFORE_13) : undefined) ?? (dv < 15 ? at(HILL_BEFORE_15) : undefined) ?? at(HILL_EXTRA)) ?? .4; };
+// From rule set 18 the hill is the same whoever plays it (the author, 2026-12-28): one more of each kind of man for both sides, 60 turns each, and the attacker
+// moves twice every other turn (KILLGATE rounds 110 and 111).
+const evenHill = (dv) => dv >= 18;
+const hillTempo = (dv) => evenHill(dv) ? 2 : 3;
+const hillExtra = (holder, attacker, dv = 18) => { if (evenHill(dv)) return 'both'; const at = t => (t[holder] || {})[attacker]; return (dv < 12 ? at(HILL_BEFORE_12) : (dv < 13 ? at(HILL_BEFORE_13) : undefined) ?? (dv < 15 ? at(HILL_BEFORE_15) : undefined) ?? at(HILL_EXTRA)) ?? .4; };
 // How long a hill battle lasts, in plies. The Hussites, all wagons and foot, ran out of time instead of being beaten (KILLGATE round 62).
-const hillClock = (holder, attacker) => holder === 'HUS' || attacker === 'HUS' ? 140 : 120;
+const hillClock = (holder, attacker, dv = 18) => !evenHill(dv) && (holder === 'HUS' || attacker === 'HUS') ? 140 : 120;
 // Townsmen: a defender with too few foot to man the wall (the Mongols have 5, Carthage 11, everyone else 14 to 16) gets
 // more of its own 1-point foot, on the free squares nearest the wall, until it has `men`.
 const TOWNSMEN = { ENG: T.BM, MON: T.LI, JPN: T.GN, VIK: T.VB, ROM: T.AX, CAR: T.GA, HUS: T.FL, ASY: T.AL };
@@ -263,8 +267,8 @@ const MAPS = {
   river: { name: 'River, two fords', test: true, note: 'Two fords 2 squares wide; off the page since round 43, it stalls.' },
   ford: { name: 'River', note: 'A river bends across the middle, crossed at one ford in the centre, 3 squares wide on each bank. Each side then places 2 tiles.' },
   river1: { name: 'River, narrow fords', test: true, note: 'The first river, two fords 1 square wide; replaced 2026-12-26.' },
-  hill: { name: 'Hold the hill', note: 'A scenario: the bottom army holds a hill behind a ditch for 60 turns each; the ditch covers only the hill’s front. No tiles.' },
-  siege: { name: 'Siege (in testing)', trial: true, note: 'One army holds a walled town; the other brings a ram and four ladders. No tiles.' },
+  hill: { name: 'Hold the hill (in testing)', trial: true, note: 'Some armies hold or take a hill far better than others: the Vikings best, England worst. The bottom army holds a hill behind a ditch for 60 turns each; the ditch covers only the hill’s front. No tiles.' },
+  siege: { name: 'Siege (in testing)', trial: true, note: 'One army holds a walled town; the other brings a ram, a siege tower and four ladders. No tiles.' },
   lake: { name: 'Lake', test: true, note: 'A lake along one side and woods along the other. No tiles.' }, // the campaign's (docs/FRAME-campaign.md)
   village: { name: 'Village (in testing)', trial: true, note: 'Not yet balanced: horse armies do badly here. A house stands on each flank and two supply carts in the centre. Each side then places 2 tiles.' },
 };
@@ -330,4 +334,4 @@ function formPick(army, foe, rng, level) {
 function hide(board, ambush) { if (!ambush) return; const { side, men } = ambush;
   for (const [, ty] of men) { let q = -1; for (let i = 0; i < 100 && q < 0; i++) { const x = side === 0 ? i : 99 - i; if (board[x] === ty + R.SIDE * side) q = x; } if (q < 0) throw new Error('nobody to hide: ' + R.NAME[ty]); board[q] = 0; } }
 
-module.exports = { oneOfEach, formsOf, renew, LETTERS, hide, ARMY, groundWorth, groundPick, formPick, siegeBonus, siegeRules, siegeClock, siegeExtra, hillExtra, hillClock, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
+module.exports = { oneOfEach, formsOf, renew, LETTERS, hide, ARMY, groundWorth, groundPick, formPick, siegeBonus, siegeRules, siegeClock, siegeExtra, hillExtra, hillClock, hillTempo, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };

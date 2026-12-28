@@ -134,6 +134,8 @@ Mongols. Digital, played against an engine.
 | 2026-12-28 | The road map is reordered for the board game: hill and siege the same for every army, the armoury, shorter battles, then the computer, then Hannibal. No printed test: the author plays it on the page | "Sure. But I wont be able to print it and test it" |
 | 2026-12-28 | Rule set 17: every siege has the same tools, a ram and a tower, 80 turns each, and one more of each kind of man for the besieger. The Hussites' great gun leaves the page. The campaign's Saguntum stays as it was until it has been measured with a tower | "I like your plan for 1 tower and 1 ram each" |
 | 2026-12-28 | The computer keeps its sorties. In playtest 29 the one it made cost the author's assault its pace: 1 shot in 19 moves, against 7 in the 33 before | "A sortie is always bad, it interrupted the momentum of my assault" (read as: bad for the besieger) |
+| 2026-12-28 | Rule set 18, ammunition: 10 beads for every army, one for every shot, bolt or pilum; no refill but 3 at a supply cart. The recommendation had been 18, 12 or 8 by the army; the author chose one number for all | "All the beads are at 10" |
+| 2026-12-28 | Rule set 18, the hill, the same for every army: both sides have one more of each kind of man to come, the attacker moves twice every other turn, 60 turns each. Marked in testing, since the Vikings do far better on it than England | "The hill improvements as you suggest" |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 
