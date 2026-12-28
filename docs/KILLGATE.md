@@ -2251,3 +2251,17 @@ One stock of shots an army, a bead a shot, bolt or pilum, no refill beside the C
 - **Shots taken** at 15: England 14, Rome 13, Assyria 11, Carthage and the Hussites 10, Mongols and Vikings 7, samurai 5. England runs dry in 47% of its games, Rome in 42%, the samurai in 2%.
 - **Not much shorter,** 90 turns against 95.
 - **Next:** Rome alone, with a pilum, a bolt, or both taking two beads (`pilumCost`, `boltCost`). That needs no mark on any man.
+
+### Round 100 (2026-12-28): Rome's pila and bolts
+Rome against the other seven, both seats, three maps, 15 beads, Captain both sides, 84 games an arm (±10), seeds 1880000000.
+
+| | Rome wins | Pila a game | Bolts a game | Turns each |
+|---|---|---|---|---|
+| Quivers, as now | 55% | 5.2 | 3.7 | 105 |
+| A bead for everything | **73%** | 8.1 | 5.2 | 97 |
+| A pilum takes 2 | 55% | 4.6 | 5.2 | 97 |
+| **A bolt takes 2** | **58%** | 7.7 | 3.1 | 95 |
+| Both take 2 | 39% | 4.2 | 2.9 | 97 |
+
+- **Either one mends Rome; both together break it.** "Heavy shots cost two" is too much.
+- **The bolt is the one taken on to all eight armies.** The two are level within the error. One big machine costing more is easier to remember than a thrown spear costing more than an arrow, and it leaves the legions their volleys.
