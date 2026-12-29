@@ -100,22 +100,30 @@ export class Table {
   // s: t (terrain), pieces [{ q, side, army, key, w (wounded), ammo, max }], flip (seen from side 1), marks [[q, kind]], lines [[from, to, kind]],
   // veil (the far three rows hidden), move { id, slides [[from, to]], shot [from, to], late [[from, to]] } played once
   update(s) {
-    this.ground(s.t); if (!!s.flip !== this.flip) { this.flip = !!s.flip; this.rails.forEach((g, i) => { g.visible = this.flip === !!i; }); this.view(this.v, true); } this.light(s.map); this.beads(s.stock || null);
+    this.ground(s.t); if (!!s.flip !== this.flip) { this.flip = !!s.flip; this.rails.forEach((g, i) => { g.visible = this.flip === !!i; }); this.view(this.v, true); } this.light(s.map);
     const before = this.pieces; this.pieces = s.pieces; this.veil.visible = !!s.veil; this.veil.position.set(0, .3, this.flip ? 3.5 : -3.5);
     if (s.move && s.move.id !== this.moveId) { const was = this.moveId, n = (id) => +String(id).split(':')[1], next = was === -1 || (was !== null && n(s.move.id) === n(was) + 1); this.moveId = s.move.id; this.anim = null; this.settle(); if (next) this.start(s.move, before); } else if (!s.move) { this.moveId = -1; this.anim = null; } // only the next move is played: taking one back or reloading shows the board as it stands
+    this.beads(s.stock || null);
     this.fled = s.fled === undefined ? -1 : s.fled; this.focus = s.focus || null; this.mine = s.mine === undefined ? -1 : s.mine; this.place(); this.mark(s.marks || [], s.lines || []); this.tagAll(this.focus || s.tags ? s.marks : []); this.dirty = true;
   }
   // The armoury: a brass rod along each army's edge with a bead for every shot. A spent bead slides to the far end. a: { n: [left, left], max, army: [code, code] }
   beads(a) {
     const id = a ? a.max + a.army.join() : ''; if (id !== this.beadId) { this.beadId = id; if (this.rack) this.scene.remove(this.rack); this.rack = null; this.bead = null; if (!a) return;
-      const rack = this.rack = new THREE.Group(), g = new THREE.SphereGeometry(.098, 18, 12).scale(.78, 1, 1), rod = new THREE.CylinderGeometry(.022, .022, 9.7, 10).rotateZ(Math.PI / 2), post = new THREE.CylinderGeometry(.045, .06, .2, 12), knob = new THREE.SphereGeometry(.06, 14, 10); this.bead = [[], []];
-      for (const sd of [0, 1]) { const z = sd ? -5.53 : 5.53, add = (geo, m, x, y) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; rack.add(o); return o; }, m = new THREE.MeshStandardMaterial({ color: ENAMEL[a.army[sd]], roughness: .25, metalness: .1 });
+      const rack = this.rack = new THREE.Group(), g = new THREE.SphereGeometry(.105, 18, 12).scale(.78, 1, 1), rod = new THREE.CylinderGeometry(.022, .022, 9.7, 10).rotateZ(Math.PI / 2), post = new THREE.CylinderGeometry(.045, .06, .2, 12), knob = new THREE.SphereGeometry(.06, 14, 10); this.bead = [[], []];
+      for (const sd of [0, 1]) { const z = sd ? -5.6 : 5.6, add = (geo, m, x, y) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; rack.add(o); return o; }, m = new THREE.MeshStandardMaterial({ color: ENAMEL[a.army[sd]], roughness: .25, metalness: .1 });
         add(rod, this.mat.gold, 0, .19); for (const x of [-4.86, 4.86]) { add(post, this.mat.gold, x, .15); add(knob, this.mat.gold, x, .27); } for (let i = 0; i < a.max; i++) this.bead[sd].push(add(g, m, 0, .19)); }
       this.scene.add(rack); this.beadAt = null; }
-    if (a) { const jump = !this.beadAt; this.beadAt = a.n; if (jump) this.slide(1); }
+    if (!a) return; const was = this.beadAt, n = a.max, gap = Math.min(.22, 4.5 / n), A = this.anim, now = performance.now(); this.beadAt = [...a.n];
+    for (const sd of [0, 1]) { const own = sd ? -1 : 1, from = was ? was[sd] : a.n[sd], to = a.n[sd]; if (was && from === to) continue; // a side whose count stands leaves its beads alone, even on their way
+      this.bead[sd].forEach((o, i) => { const x = own * (i < to ? -4.66 + i * gap : 4.66 - (n - 1 - i) * gap), k = i < Math.max(from, to) && i >= Math.min(from, to) ? (from > to ? from - 1 - i : i - from) : -1;
+        if (!was || k < 0 || this.still) { o.userData.go = null; o.position.x = x; o.position.y = .19; o.scale.setScalar(1); return; }
+        o.userData.go = { a: o.position.x, z: x, at: now + (A ? (A.shot ? A.loose : A.arrive) * A.slow : 0) + k * 230, ms: 520 }; }); } // the page's own rail keeps the same time (BEAD in play/page.html)
   }
-  slide(k) { // moves every bead toward where it belongs; true while any is on its way
-    let on = false; for (const sd of [0, 1]) { const own = sd ? -1 : 1, all = this.bead[sd], n = all.length, gap = Math.min(.2, 4.5 / n); all.forEach((o, i) => { const x = own * (i < this.beadAt[sd] ? -4.7 + i * gap : 4.7 - (n - 1 - i) * gap), d = x - o.position.x; if (Math.abs(d) > .003) { o.position.x += k === 1 || Math.abs(d) < .01 ? d : d * k; on = true; } }); } return on; }
+  // Moves the beads that are on their way: off with a push, against the others with a knock, and a hair back. True while any is.
+  slide(now) {
+    let on = false; for (const all of this.bead) for (const o of all) { const m = o.userData.go; if (!m) continue; on = true; const p = Math.min(1, (now - m.at) / m.ms); if (p <= 0) continue;
+      const k = Math.min(1, p / .72), e = k * k * (3 - 2 * k), kick = p > .72 ? Math.sin(Math.PI * (p - .72) / .28) * .07 : 0, up = Math.sin(Math.PI * k); o.position.x = m.a + (m.z - m.a) * e - Math.sign(m.z - m.a) * kick; o.position.y = .19 + .1 * up; o.scale.setScalar(1 + .5 * up); if (p === 1) { o.userData.go = null; } }
+    return on; }
   setRings(k) { this.rings = k; if (this.pieces.length) this.place(); this.dirty = true; }
   mark(list, lines) { this.marks.clear(); const lift = { last: .012, field: .016, danger: .02, covered: .02, testudo: .018 };
     for (const [q, k] of list) { const [g, m] = this.marksKit[k], o = new THREE.Mesh(g, m); o.position.set(X(col(q)), this.H(q) + (lift[k] || .035), Z(row(q))); o.renderOrder = lift[k] ? 1 : 2; this.marks.add(o); }
@@ -259,7 +267,7 @@ export class Table {
   frame() {
     if (!this.el.clientWidth) return; let mv = false; const tick = performance.now(), pull = 1 - Math.exp(-7 * Math.min(.05, (tick - (this.tick || 0)) / 1000)); this.tick = tick; if (this.anim) { this.place(); this.dirty = true; }
     for (const k in this.c0) { const d = this.c1[k] - this.c0[k]; if (Math.abs(d) > .0004) { this.c0[k] += this.still ? d : d * pull; mv = true; } }
-    if (this.bead && this.beadAt && this.slide(this.still ? 1 : pull)) mv = true;
+    if (this.bead && this.beadAt && this.slide(tick)) mv = true;
     if (!mv && !this.dirty) return; this.dirty = false; const D = this.stand(); for (const o of this.field.children) if (o.userData.smoke) o.visible = this.v !== 'plan';
     if (this.tags) { this.tags.visible = this.v !== 'plan'; const px = 2 * D * Math.tan(this.cam.fov * Math.PI / 360) / this.el.clientHeight; for (const o of this.tags.children) { const n = Math.min(.95, Math.max(.62, 32 * px)); o.scale.set(n, n / this.c0.k, 1); } } this.scene.fog.near = D + 14; this.scene.fog.far = D + 40; this.gl.render(this.scene, this.cam); }
   // One finger or the mouse moves the board. The right button, or Shift, turns it; two fingers move, turn and zoom together.

@@ -137,6 +137,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-28 | Rule set 18, ammunition: 10 beads for every army, one for every shot, bolt or pilum; no refill but 3 at a supply cart. The recommendation had been 18, 12 or 8 by the army; the author chose one number for all | "All the beads are at 10" |
 | 2026-12-28 | Rule set 18, the hill, the same for every army: both sides have one more of each kind of man to come, the attacker moves twice every other turn, 60 turns each. Marked in testing, since the Vikings do far better on it than England | "The hill improvements as you suggest" |
 | 2026-12-29 | Rule set 19: a thrown pilum takes 2 beads, every other shot 1. In Hannibal's campaign Rome is smaller at the Trebia (2 legionaries and 3 allies fewer) and at Zama (1 legionary fewer). Cannae keeps its whole Roman army, against the recommendation to cut it, and is meant to be the hardest of the five | "I agree with all except Cannae, keep that tough" |
+| 2026-12-29 | The beads slide one at a time as each shot is loosed, in the top bar and on the 3D board together, with a click as they land (`docs/STYLE.md`, "The beads") | "Let's make the beads an animated visual on the page" |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 

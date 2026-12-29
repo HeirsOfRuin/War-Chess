@@ -48,6 +48,7 @@ function makeSound(Ctx) {
     wood(t, { v = 1 }) { puff(t, .05, 1500, 4, .4 * v); tone(t, .09, 410, 260, .28 * v, 'triangle'); tone(t, .16, 150, 95, .25 * v); },
     // iron on iron: partials that don't agree with each other, over the weight of the blow
     clash(t, { v = 1 }) { const f = rnd(560, 680); for (const [k, l, p] of [[1, .4, .1], [2.32, .5, .08], [3.67, .34, .07], [5.13, .24, .05], [7.7, .14, .035]]) tone(t, l, f * k, f * k * .995, p * v, 'sine', .001); puff(t, .05, 3400, .8, .3 * v); tone(t, .12, 170, 70, .34 * v); },
+    bead(t, { v = 1 }) { tone(t, .045, 1250, 900, .2 * v, 'triangle', .001); puff(t, .02, 3200, 3, .16 * v); tone(t + .055, .03, 1400, 1100, .07 * v, 'triangle', .001); }, // a bead knocks against its neighbours
     fall(t, { v = 1 }) { tone(t, .2, 98, 44, .42 * v); puff(t, .16, 340, .7, .26 * v); puff(t + .07, .09, 1300, 2, .08 * v); },
     dig(t, { v = 1 }) { for (let i = 0; i < 3; i++) { puff(t + i * .3, .15, 1300, .9, .5 * v, 'bandpass', 600); puff(t + .14 + i * .3, .1, 300, .7, .4 * v); } },
     elephant(t, { v = 1 }) { blown(t, .28, 520, .16 * v, 6, 300); blown(t + .24, .6, 610, .2 * v, 7, 520); },

@@ -60,3 +60,10 @@ The author: "While that runs, add the sounds and big moments".
 - **Moments.** A ribbon and a horn call for reinforcements, a Commander's fall and a rout. The ribbon lies at the far end of the board from what it tells of.
 - **The end.** The last blow is played at two thirds speed with the camera closer; the beaten army runs for its own edge, the winners raise their weapons, and the result
   names who each side lost. On carved boards the beaten pieces tip over, as a chess king does. Men who have run stay off the board; Undo brings them back.
+
+## The beads (2026-12-29)
+The author: "Let's make the beads an animated visual on the page". Each army's ten beads are on a brass rod in the top bar and on another along its edge of the 3D board, and the two move together.
+- **One bead, one slide.** It leaves as the string is let go, swells a little so the eye finds it, knocks against the spent ones and comes to rest. A pilum's two go one after the other.
+  The number falls as each one lands, with a small wooden click. At a supply cart they slide back when the man gets there.
+- **Taking a move back, or loading a battle, shows the beads where they are.** So does a browser set to less motion.
+- `slideBeads` in `play/page.html`, `beads` and `slide` in `art3d/table.js`; both use 520 ms a bead, 230 apart. On a phone the rod runs under the badge, so a bead has further to go.
