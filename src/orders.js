@@ -9,20 +9,20 @@
 //  behind   the same for each square nearer the ground behind the enemy's line.
 //  stand    what a quiet move costs him: he keeps his place in the line.
 //  alone    these stand in place of the army's general plan (src/plans.js); otherwise the two are added together.
-//  pila     added to a throw.  relief: men change places only to bring a fresh one up for a wounded one; anything else costs this.
+//  relief:  men change places only to bring a fresh one up for a wounded one; anything else costs this.
 'use strict';
 const R = require('./war.js');
 const { T, TER, SQ, typeOf, sideOf, rowOf, colOf } = R;
 const HORSE = ['EQ', 'NU'];
 const ORDERS = {
   // Drawn across the river after the Numidians, horse first, then the legions straight on through the ford and through the middle.
-  trebia: { relief: 60, pila: 25, list: [{ men: ['EQ'], to: 30, drive: 40 }, { men: ['EQ'], from: 31, hunt: HORSE, rate: 25 }, { men: ['LG', 'AX', 'GA'], drive: 45, lane: [2, 7] }] },
+  trebia: { relief: 60, list: [{ men: ['EQ'], to: 30, drive: 40 }, { men: ['EQ'], from: 31, hunt: HORSE, rate: 25 }, { men: ['LG', 'AX', 'GA'], drive: 45, lane: [2, 7] }] },
   // On the march along the shore, looking for nobody. When the woods empty, the head of the column cuts its way on and the rest turn and fight.
-  trasimene: { alone: true, relief: 60, pila: 25, list: [{ men: ['LG', 'AX', 'EQ'], when: 'hidden', drive: 45, lane: [2, 7] }, { men: ['LG', 'AX'], when: 'sprung', rows: 5, drive: 45 }, { men: ['EQ'], when: 'sprung', hunt: ['NU', 'GA', 'SL'], rate: 25 }] },
+  trasimene: { alone: true, relief: 60, list: [{ men: ['LG', 'AX', 'EQ'], when: 'hidden', drive: 45, lane: [2, 7] }, { men: ['LG', 'AX'], when: 'sprung', rows: 5, drive: 45 }, { men: ['EQ'], when: 'sprung', hunt: ['NU', 'GA', 'SL'], rate: 25 }] },
   // The great column: everything through the middle. The horse on the wings meet Hannibal's horse.
-  cannae: { alone: true, relief: 60, pila: 25, list: [{ men: ['LG', 'AX'], drive: 45, lane: [2, 7] }, { men: ['EQ'], hunt: HORSE, rate: 25 }] },
+  cannae: { alone: true, relief: 60, list: [{ men: ['LG', 'AX'], drive: 45, lane: [2, 7] }, { men: ['EQ'], hunt: HORSE, rate: 25 }] },
   // Scipio lets the elephants come and go through the lanes while the horse clear the wings. Then the line goes in, and the horse come back behind it.
-  zama: { relief: 60, pila: 25, list: [{ men: ['LG', 'AX'], to: 24, stand: 25 }, { men: ['LG', 'AX'], from: 25, drive: 45 }, { men: ['EQ', 'NU'], to: 60, hunt: HORSE, rate: 40 }, { men: ['EQ', 'NU'], from: 61, behind: 25 }] },
+  zama: { relief: 60, list: [{ men: ['LG', 'AX'], to: 24, stand: 25 }, { men: ['LG', 'AX'], from: 25, drive: 45 }, { men: ['EQ', 'NU'], to: 60, hunt: HORSE, rate: 40 }, { men: ['EQ', 'NU'], from: 61, behind: 25 }] },
 };
 const horse = (ty) => R.CAVALRY.has(ty), apart = (a, b) => Math.max(Math.abs(rowOf(a) - rowOf(b)), Math.abs(colOf(a) - colOf(b)));
 // Steps from every square to the far edge's second row inside the lane, over ground this kind of man can cross.
@@ -49,7 +49,6 @@ function brief(s, side, O, hidden) {
   return (m) => {
     if (m.k === 'x') return s.w[m.f] !== s.w[m.to] ? 0 : -(O.relief || 0);
     if (m.k === 'l') { let v = 0; for (let i = 0; i < m.n; i++) v += step(m.f + i, m.to + i); return v; }
-    if (m.k === 's') return typeOf(s.b[m.f]) === T.LG ? O.pila || 0 : 0;
     return m.k === 'm' && !s.b[m.to] ? step(m.f, m.to) : 0;
   };
 }

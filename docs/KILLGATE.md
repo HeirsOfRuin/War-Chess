@@ -2505,3 +2505,24 @@ The author: "Cannae did not play historically. Each campaign battle should be pl
 - **Battles are shorter:** by a quarter to a third at the Trebia, Cannae and Zama. An enemy that comes on is the best cure for length found so far.
 - Saguntum has no orders: its town already mans the wall and sallies, as Livy has it doing.
 - Nothing outside the campaign has changed: eight ordinary games replay to the byte.
+
+### Round 120 (2026-12-29): the computer throws its pila
+The author: "teach the computer to throw its pila." In playtests 31 and 32 it could have thrown on 29 of its turns and threw once.
+
+**Why.** Its plan scores a move by how it rearranges its own men. A throw moves nobody, so it earned nothing, was sometimes marked down, and lost to shuffling. On five turns at Cannae the search had the throw level or better.
+
+**What didn't work: a bonus for every throw.** 56 games a battle, seed 2190000000; ordinary battles 168, seed 2180000000. Captain both sides.
+
+| Bonus, hundredths of a point | Cannae: Carthage wins | Zama: Carthage wins | Ordinary: Rome wins |
+|---|---|---|---|
+| None | 18% ±10 | 59 ±13 | 54 ±8 |
+| 50 | 30 | 46 | 44 (-10 ±8 on the same games) |
+| 100 | 36 | 54 | 50 (-4 ±8) |
+| 200 | **46** | 68 | not run |
+| 100, only at a wounded man | 25 | 48 | not run |
+| **Up to 100 from turn 30, by the beads left** | **21 ±11** | **62 ±13** | **54 (0 ±5)** |
+
+- **A first throw only wounds**, and the turn is often better spent taking somebody. In ordinary battles it also takes two beads from the scorpions.
+- **What is on the page:** the plan never marks a throw down, and beads kept past turn 30 are worth throwing, unless a scorpion is left to use them. At the Trebia and Trasimene it changes nothing either (43 v 41, 80 v 77; 56 games each).
+- **On the author's own Cannae positions** (23 chances) it throws on 8, against 1 before orders and 4 with them. On Trasimene's six, none: there it had a capture or a better move by its own reckoning.
+- Zama with the legionary back is 53% ±9 over this round's 56 games and round 119's (46 was the low end of luck). Cannae is 26% ±8 over 136 games with orders and before this rule.

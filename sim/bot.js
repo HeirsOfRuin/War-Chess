@@ -216,6 +216,10 @@ function trail(past, q) {
     if (m.k === 'l') { if (at >= m.to && at < m.to + m.n) { at = m.f + at - m.to; out.push(at); } } else if ((m.on >= 0 ? m.on : m.to) === at) { at = m.f; out.push(at); } }
   return out;
 }
+// Pila (KILLGATE round 120). The plan weighs how a move rearranges its own men; a throw moves nobody, so it was outbid by shuffling, and the author's
+// Trasimene and Cannae saw one pilum in 29 chances. The plan no longer marks a throw down, and beads kept past turn 30 are worth throwing, the more so the more are left.
+// A bonus for every throw was tried and is wrong: the first one only wounds, and Rome lost by it. opts.pila false: as it was before.
+const PILA = { at: 60, late: 100 };
 function makeSearch(rules, opts) {
   const past = (opts.past || []).slice(-10), backCost = opts.back === undefined ? BACK : opts.back; // past: this side's own last moves
   const rng = mulberry32(opts.seed || 1);
@@ -287,6 +291,7 @@ function makeSearch(rules, opts) {
   function pick(s, ms, rate) {
     const siege = rules.map === 'siege';
     let bestM = ms[0], best = -Infinity; const go = plan && (MIND.striking(s, s.side, plan.lead, plan.behind) || (plan.keep ? Math.max(s.still || 0, s.quiet) : s.quiet) >= (plan.patience || 999) || s.ply >= (plan.by || 999)), was = plan ? MIND.weigh(MIND.read(s, s.side, rules, go), plan.w) : 0;
+    const engines = s.b.some((p) => p && R.sideOf(p) === s.side && typeOf(p) === R.T.SC); // a pilum costs two beads, and a scorpion makes better use of them
     const orders = opts.orders ? ORDERS.brief(s, s.side, opts.orders, lurking) : null; // a campaign battle's enemy knows what it came to do
     for (const m of ms) {
       const c = child(s, m);
@@ -297,8 +302,10 @@ function makeSearch(rules, opts) {
       // Over the wall: a short search sees the first man up a ladder cut down and never sends him. The later it is, the more it is worth to go in.
       if (rate && siege && rules.climb && m.k === 'm' && rowOf(m.to) <= 3 && rowOf(m.to) < rowOf(m.f)) add += rules.climb * Math.min(1, s.ply / rules.holdPlies);
       if (rate && fire) add -= (rules.hillGather.cost || 60) * Math.min(0, exposes(s, m, fire));
-      if (plan && c.winner < 0) add += MIND.weigh(MIND.read(c, s.side, rules, go), plan.w) - was;
-      if (orders) add += orders(m);
+      const pilum = m.k === 's' && typeOf(s.b[m.f]) === R.T.LG && opts.pila !== false;
+      if (plan && c.winner < 0) { const p = MIND.weigh(MIND.read(c, s.side, rules, go), plan.w) - was; add += pilum ? Math.max(0, p) : p; }
+      if (pilum && !engines && s.sup && s.ply >= PILA.at) add += PILA.late * Math.min(1, s.sup[s.side] / 6);
+      if (orders && !pilum) add += orders(m);
       if (m.k === 'l') add -= lineCost * (m.n - 1);
       if (backCost && m.k === 'm' && !s.b[m.to] && trail(past, m.f).includes(m.to) && !(!rules.stock && R.hasQuiver(typeOf(s.b[m.f]), rules) && s.a[m.f] === 0)) add -= backCost; // an empty archer may go back for arrows
       if (back && m.k !== 'd' && typeOf(s.b[m.f]) !== T.C) add += back * hillGain(m);

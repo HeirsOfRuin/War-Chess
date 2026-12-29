@@ -140,6 +140,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-29 | The beads slide one at a time as each shot is loosed, in the top bar and on the 3D board together, with a click as they land (`docs/STYLE.md`, "The beads") | "Let's make the beads an animated visual on the page" |
 | 2026-12-29 | The enemy in a campaign battle has standing orders taken from what that army did on the day (`src/orders.js`), at every setting of the computer. They lean on its choice and never stop it taking a man or saving its Commander | "Cannae did not play historically. Each campaign battle should be played historically by the bots" |
 | 2026-12-29 | Rule set 20: on the hill, for every army, one supply cart a side (b4, i7) and a ditch of two squares (e4, f4) in place of six; and Rome has its legionary back at Zama | "1 yes and 2 yes" |
+| 2026-12-29 | The computer throws pila it has kept past turn 30, and its plan no longer marks a throw down. A bonus for every throw was measured and made Rome worse (round 120) | "teach the computer to throw its pila" |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 
