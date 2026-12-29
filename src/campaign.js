@@ -13,8 +13,16 @@ const CAMPAIGNS = {
     { id: 'cannae', name: 'Cannae', year: '216 BC', foe: 'CNN', map: 'open', role: 'def', note: 'Rome brings half as many men again as you, packed deep. Don\'t meet them head on; get round them.' },
     { id: 'zama', name: 'Zama', year: '202 BC', foe: 'ZAM', map: 'open', role: 'def', note: 'The Numidians ride for Rome now, and lanes stand open for your elephants. Hannibal lost here.' },
   ] },
+  zizka: { name: 'Žižka', army: 'HUS', battles: [
+    { id: 'sudomer', name: 'Sudoměř', year: '1420', foe: 'SUD', map: 'lake', role: 'def', note: 'March. A few hundred on the march, caught behind a dam between two ponds. Knights are coming across the drained one, through the mud.' },
+    { id: 'vitkov', name: 'Vítkov Hill', year: '1420', foe: 'VTK', map: 'hill', role: 'def', note: 'July. The hill keeps the last road into Prague open. The crusaders can only come up the ridge at its eastern end.' },
+    { id: 'kutna', name: 'Kutná Hora', year: '1421', foe: 'KTN', map: 'open', role: 'def', note: 'December. The king has the town behind you and his army all round you. Break it, and you are out.' },
+    { id: 'brod', name: 'Německý Brod', year: '1422', foe: 'BRD', map: 'siege', role: 'att', note: 'January. The king has run for it over the frozen river. His men still hold the town.' },
+    { id: 'malesov', name: 'Malešov', year: '1424', foe: 'PRG', map: 'hill', role: 'def', note: 'June. Hussites against Hussites: Prague and its Catholic allies, wagons and all, coming up at you out of the valley.' },
+  ] },
 };
 const battleOf = (id) => { for (const c of Object.values(CAMPAIGNS)) for (const b of c.battles) if (b.id === id) return { ...b, army: c.army, campaign: c.name }; return null; };
+const roadOf = (id) => Object.keys(CAMPAIGNS).find((k) => CAMPAIGNS[k].battles.some((b) => b.id === id)) || null; // which campaign a battle belongs to
 // A battle's hidden men, for rules.ambush. They are always the campaign army's.
 const ambushOf = (b) => b && b.hidden ? { side: b.role === 'att' ? 1 : 0, where: b.where || 'the woods', men: b.hidden.map(([q, ty]) => ['abcdefghij'.indexOf(q[0]) + 10 * (q.slice(1) - 1), T[ty]]) } : null;
-module.exports = { ambushOf, CAMPAIGNS, battleOf };
+module.exports = { roadOf, ambushOf, CAMPAIGNS, battleOf };

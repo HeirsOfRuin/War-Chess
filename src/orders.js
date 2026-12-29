@@ -23,6 +23,14 @@ const ORDERS = {
   cannae: { alone: true, relief: 60, list: [{ men: ['LG', 'AX'], drive: 45, lane: [2, 7] }, { men: ['EQ'], hunt: HORSE, rate: 25 }] },
   // Scipio lets the elephants come and go through the lanes while the horse clear the wings. Then the line goes in, and the horse come back behind it.
   zama: { relief: 60, list: [{ men: ['LG', 'AX'], to: 24, stand: 25 }, { men: ['LG', 'AX'], from: 25, drive: 45 }, { men: ['EQ', 'NU'], to: 60, hunt: HORSE, rate: 40 }, { men: ['EQ', 'NU'], from: 61, behind: 25 }] },
+  // Žižka's enemies. Through the mud of the drained pond, knights and all, straight at the dam.
+  sudomer: { alone: true, list: [{ men: ['HK', 'MA', 'BM'], drive: 45 }] },
+  // Only the eastern end of the hill could be climbed: everything on the files from f on.
+  vitkov: { alone: true, list: [{ men: ['HK', 'MA', 'BM'], drive: 25, lane: [5, 9] }] },
+  // The ring: the Hungarians ride round behind, the rest close from the front.
+  kutna: { list: [{ men: ['HA'], to: 60, behind: 30 }, { men: ['HK', 'MA', 'BM'], drive: 35 }] },
+  // Out of the valley road and up the slope at him, the wagons in the middle.
+  malesov: { alone: true, list: [{ men: ['WW', 'FL', 'HK'], drive: 25, lane: [2, 7] }] },
 };
 const horse = (ty) => R.CAVALRY.has(ty), apart = (a, b) => Math.max(Math.abs(rowOf(a) - rowOf(b)), Math.abs(colOf(a) - colOf(b)));
 // Steps from every square to the far edge's second row inside the lane, over ground this kind of man can cross.

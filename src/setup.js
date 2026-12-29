@@ -244,7 +244,7 @@ const TOWN_HOLDS = { ENG: .15, MON: -.1, JPN: -.1, VIK: .05, ROM: .2, CAR: 0, HU
 const siegeBonus = (town, storm) => .4 + TOWN_HOLDS[town] + STORMS_BADLY[storm];
 // From rule set 17 a siege is the same whoever plays it (the author, 2026-12-28: "I like your plan for 1 tower and 1 ram each"): a ram and a tower, 80
 // turns each, and one more of each kind of man for the besieger (KILLGATE round 98). Before that, and in the campaign, it went by the armies:
-const evenSiege = (town, storm, dv) => dv >= 17 && town in TOWN_HOLDS && storm in TOWN_HOLDS;
+const evenSiege = (town, storm, dv) => dv >= 17 && (town in TOWN_HOLDS || (MIXES[town] || {}).even) && storm in TOWN_HOLDS;
 // What each siege is played with, for the page: the garrison, held ladders, Rome's tower or the Hussites' gun when they storm; and its clock in
 // plies, longer for the gun, which needs time to be rolled up and fired, and against the Hussites' wagons, who otherwise sit it out (KILLGATE rounds 55, 61, 64 and 77).
 const siegeRules = (town, storm, dv = 17) => { const e = evenSiege(town, storm, dv); return { garrison: 14, ladderHeld: 1, climb: 300, siegeTower: e || storm === 'ROM' ? 1 : 0, siegeGun: !e && storm === 'HUS' ? 1 : 0 }; };

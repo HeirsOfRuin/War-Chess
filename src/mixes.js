@@ -21,4 +21,21 @@ Object.assign(MIXES, {
   CNN: LEGION('Rome at Cannae', [8, 13, 2], [['The great column', 'Legions packed behind one another, allies to either side.', ['_X__C___XQ', 'QXXLLLLXXX', 'XXXLLLLXXX']], ['A broader front', 'More men in the first line.', ['QX__C__X_Q', 'XXXLLL_XXX', 'XXLLLLLXXX']]]),
   ZAM: LEGION('Rome at Zama', [8, 7, 2], [['Lanes for the elephants', 'Gaps left through the line; Masinissa\'s riders on one wing.', ['N___C___QQ', 'N_LLX_LL_X', 'NXLLXXLLXX']], ['Two lines', 'Legionaries in a double line, horse on both wings.', ['NN__C___QQ', 'N_XLLLLX__', 'XX_LLLLXXX']]], { N: [T.NU, 'CAR', 3, 'Masinissa\'s riders'] }),
 });
+// The kings' men, the crusaders and the Praguers against Žižka (docs/HISTORY-zizka.md). Knights and town foot are England's men repainted, the crossbowmen the Hussites',
+// the Hungarian horse the Mongols'. even: a town besieged by the ordinary rules, a ram and a tower and one more of each man, not by a table.
+const KNIGHTS = (name, livery, base, paint, units, rows, more = {}) => ({ name, plan: 'ENG', livery, base, men: T.BM, paint, rows, units: { C: [T.C, 'ENG', 1, 'Commander'], ...units }, ...more });
+const K = (n, what = 'Knights') => [T.HK, 'ENG', n, what], M = (n, what = 'Men-at-arms') => [T.MA, 'ENG', n, what], B = (n, what = 'Foot') => [T.BM, 'ENG', n, what], X = (n) => [T.XB, 'HUS', n, 'Crossbowmen'];
+Object.assign(MIXES, {
+  SUD: KNIGHTS('The Iron Lords', '#6f95d6', '#2d3f63', { '#b03022': '#2f4f8f', '#2b4f94': '#e8dcc0' }, { K: K(4), M: M(8, 'Knights on foot'), B: B(9) },
+    [['Across the drained pond', 'Knights on foot in front, the rest still mounted behind them.', ['_K_KCK_K__', '__BBMMBBB_', 'BBMMMMMMBB']], ['Horse on the wings', 'The foot in the middle.', ['_BB_C_B___', 'KK_BMMB_KK', 'BBMMMMMMBB']]]),
+  VTK: KNIGHTS('The crusaders', '#c8c0ac', '#3a352c', { '#b03022': '#26231f', '#2b4f94': '#d8b24a' }, { K: K(5, 'Knights of Meissen'), M: M(7), X: X(5), B: B(8) },
+    [['Up the ridge', 'Knights leading, crossbows behind.', ['B_KXCXK___', 'BBKXXXKBMM', 'KBBMMMMMBB']], ['Foot first', 'The knights wait.', ['MK_KCK_K__', 'BBXXXXXKMB', 'BBMMMMMBBB']]]),
+  KTN: KNIGHTS('King Sigismund\'s army', '#c98ab0', '#552741', { '#b03022': '#7d2f5c', '#2b4f94': '#e3c25c', '#2f5fa0': '#8a3a3a' }, { K: K(4), M: M(4), X: X(3), A: [T.HA, 'MON', 3, 'Hungarian horse'], B: B(6) },
+    [['The ring closes', 'Hungarian horse on both wings.', ['A___C___AA', '_KX_XKXKK_', 'BBBMMMMBBB']], ['Horse massed', 'All the horse on one side.', ['____C__AAA', '_XXX__KKKK', 'BBBMMMMBBB']]]),
+  BRD: KNIGHTS('Německý Brod', '#86b58c', '#2f4a38', { '#b03022': '#3f6b4a', '#2b4f94': '#e8dcc0' }, { K: K(1), M: M(2), X: X(1), B: B(9, 'Townsmen') },
+    [['Behind the wall', 'Men-at-arms and townsmen on the wall, a crossbow over their shoulders.', ['____C_K___', '__BBX_B___', 'BBBMMBBB__']], ['A deep centre', 'The best men behind the gate.', ['___KC_____', '__BXBB____', '_BBBMMBBB_']]], { even: true }),
+  PRG: { name: 'The Praguers', plan: 'HUS', livery: '#e07a68', base: '#6b2323', men: T.FL, paint: { '#c9973a': '#c9c4b6', '#b27a2c': '#a03a30', '#7a2a1c': '#e6dcc4', '#b98d4a': '#d9d4c6', '#8a6238': '#86423a', '#765230': '#6e342e' },
+    units: { C: [T.C, 'HUS', 1, 'Captain'], W: [T.WW, 'HUS', 3, 'War wagons'], F: [T.FL, 'HUS', 9, 'Town levy'], X: X(7), K: K(6, 'Catholic knights'), H: [T.HH, 'HUS', 1, 'Horsemen'] },
+    rows: [['Out of the road', 'Wagons in front, knights behind them.', ['_KXKCKXKX_', '_XFXKXFXKH', 'FFFWWWFFFF']], ['The long column', 'Strung out along the valley road.', ['KKF_C_FKKX', 'HXXXXXXKK_', 'FFFWWWFFFF']]] },
+});
 module.exports = { MIXES };

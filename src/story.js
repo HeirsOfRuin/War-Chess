@@ -1,4 +1,4 @@
-// The campaign's pages. Nothing is said here that isn't in the "Safe to say" or "Disagreed" columns of docs/HISTORY-hannibal.md, or plainly the game's own.
+// The campaign's pages. Nothing is said here that isn't in the "Safe to say" or "Disagreed" columns of docs/HISTORY-hannibal.md and docs/HISTORY-zizka.md, or plainly the game's own.
 'use strict';
 const STORY = { hannibal: {
   title: 'Hannibal\'s war', who: 'You lead the army of Carthage, 219 to 202 BC. One army, five battles: whoever falls stays fallen, unless you pay to replace him.',
@@ -14,5 +14,19 @@ const STORY = { hannibal: {
       won: 'It was the worst day Rome had known. The dead are argued over still: 70,000 in Polybius, 48,200 in Livy, about 30,000 to some historians now.', lost: 'The great column goes through. In history the ends of Hannibal\'s line closed round it, and it was the worst day Rome had known.' },
     zama: { before: 'Fourteen years on, and Scipio is the one attacking. Masinissa\'s Numidians ride for Rome now, and Scipio has left lanes through his ranks for your elephants. Hannibal lost here.',
       won: 'Hannibal lost this battle. You have won it. What that would have changed, nobody can say.', lost: 'So it went in 202: the horse came back and struck Hannibal from behind, and Carthage had lost the war.' },
+  } }, zizka: {
+  title: 'Žižka\'s war', who: 'You lead the Hussites, 1420 to 1424, behind Jan Žižka, who had lost one eye young and would lose the other in this war. One army, five battles: whoever falls stays fallen, unless you pay to replace him.',
+  small: 'The armies are a fraction of the size they were, and the enemy\'s soldiers are men from the game\'s other armies, repainted.',
+  pages: {
+    sudomer: { before: '25 March. Your people are on the road and the king\'s men have caught them. You draw your few wagons up behind a dam between two ponds. One of the ponds has been drained, and the knights are coming across it through the mud.',
+      won: 'You are still there when they give up. So it went in 1420: Žižka got his people away. They told it later that the women had spread cloths on the mud to catch the knights\' spurs.', lost: 'The knights get across. In history the mud and the wagons held them, and Žižka got away.' },
+    vitkov: { before: '14 July. The crusade has come to Prague, and this hill keeps the last road into it open. You have a timber fort and very few men. The slopes are too steep everywhere but the east, so that is where they will come.',
+      won: 'The crusaders go back down faster than they came. In history a relief party came out of the city and up through the vineyards, and some 400 or 500 knights were lost. The hill is called Žižkov now.', lost: 'The hill is lost, and the road with it. In history a relief party came up through the vineyards and threw the knights off it.' },
+    kutna: { before: '21 December 1421. King Sigismund has the town, let in by people inside it, and his army is all round you. Žižka is wholly blind by now. Put the wagons together and break the ring.',
+      won: 'You are out. In history the wagon column went through the king\'s line, guns firing. The king kept the town for a few weeks. Then Žižka came back.', lost: 'The ring holds this time. In history the wagon column broke through it, guns firing.' },
+    brod: { before: 'January 1422. You came back, and the king is running for it. He has crossed the frozen Sázava. The chronicles say 548 of his knights went through the ice behind him. The town he left still has men on its wall.',
+      won: 'The town is yours. In history it was sacked and burned, and a thousand or two of its people were killed. It was not a day to be proud of.', lost: 'The town holds. In history it was taken, sacked and burned, and the king was gone from Bohemia.' },
+    malesov: { before: '7 June 1424. The crusaders are gone, and Hussites are fighting Hussites. Prague and its Catholic allies have followed you up a valley, wagons and all. You have stopped on the hill above the road and turned round.',
+      won: 'Prague\'s army breaks in the valley. In history Žižka had wagons loaded with stones and sent them down the hill at it. He died that October, of plague, on campaign. They say he had never lost a battle.', lost: 'Prague takes the hill. Žižka never lost here: he sent wagons full of stones down on them. He died that October, of plague, on campaign.' },
   } } };
 module.exports = { STORY };

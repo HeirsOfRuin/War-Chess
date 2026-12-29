@@ -1,7 +1,7 @@
 // node sim/check-orders.js: the standing orders of a campaign battle's enemy (src/orders.js), order by order
 const R=require('../src/war.js'),S=require('../src/setup.js'),{ORDERS,brief}=require('../src/orders.js'),{MIXES}=require('../src/mixes.js'),{CAMPAIGNS,battleOf,ambushOf}=require('../src/campaign.js');const {T}=R;
 let ok=0,bad=0;const c=(x,m)=>{x?ok++:(bad++,console.log('FAIL',m))};const E=32;
-const rl=(b)=>({...R.DEFAULT_RULES,...R.V04,advance:3,stock:10,pilumCost:2,armies:['CAR',b.foe],map:b.map,mixed:true,ambush:ambushOf(b)});
+const rl=(b)=>({...R.DEFAULT_RULES,...R.V04,advance:3,stock:10,pilumCost:2,armies:[b.army||'CAR',b.foe],map:b.map,mixed:true,ambush:ambushOf(b)});
 const mk=(id,l)=>{const bt=battleOf(id),b=new Int8Array(100);for(const [q,x] of l)b[q]=x;return R.newState(b,S.mapTerrain(rl(bt)),1,rl(bt))};
 for(const [id,O] of Object.entries(ORDERS)){const bt=battleOf(id);c(!!bt,id+' is a battle');const men=new Set(Object.values(MIXES[bt.foe].units).map(u=>u[0]));
  for(const o of O.list)for(const k of o.men)c(men.has(T[k]),id+': '+k+' is in that army');}

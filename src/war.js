@@ -108,6 +108,8 @@ const DEFAULT_RULES = {
   maxPlies: 300,
   ladderHeld: 0, climbFresh: 0, // being measured (round 54): a ladder with an attacker's foot at its base can't be pushed off; a climber arrives unwounded
   siegeGun: 0,          // 1 = the attacker has a great gun on file g instead of a tower (under test, for the Hussites)
+  hillStop: 0,          // being tested: a man going up onto a hill ends his move there, and a horse, chariot or elephant takes a man on it from below only from the next square
+  hillGuard: 0,         // being tested: the first blow from below against a man on a hill only wounds him, and whoever struck it stays where he was
   climb: 0,             // the computer storming a town: how much more a move over the wall is worth to it at the last turn (hundredths of a point), growing from 0 at the first
   gunRange: 4,          // how far it shoots, straight ahead
   gunHits: 3,           // shots on one length of wall that bring it down
@@ -427,6 +429,10 @@ function genMoves(s, rules) {
   const moved = (q) => q >= s.bonus && q < s.bonus + s.bonusN;
   const tumenReady = army === 'MON' && !bonus && s.tumenCd[side] <= 0 && !doubleTurn(s); // never three moves in a turn
   const add = (m, cav) => {
+    if (rules.hillStop && m.k === 'm') { // walk the line he takes: the first square of hill is as far as he goes
+      const end = m.on >= 0 ? m.on : m.to, a = rowOf(end) - rowOf(m.f), e = colOf(end) - colOf(m.f), len = Math.max(Math.abs(a), Math.abs(e));
+      if (len > 1) for (let k = 1, was = s.t[m.f]; k <= len; k++) { const t = s.t[sq(rowOf(m.f) + a / len * k, colOf(m.f) + e / len * k)]; if (t === TER.HILL && was !== TER.HILL && (k < len || b[end])) return; was = t; }
+    }
     if (cav && rules.formedFoot && m.k === 'm' && b[m.to] && formed(s, m.to, rules) && !(rules.chBreaks && typeOf(b[m.f]) === T.CH && !(m.on >= 0)) && !(rules.rideWounded && s.w && s.w[m.to] > 0 && (rules.rideWounded === true ? typeOf(b[m.f]) === T.HL || typeOf(b[m.f]) === T.KS : typeOf(b[m.f]) === T[rules.rideWounded]))) return; // formed foot: cavalry can't take it
     if (cav && rules.elephantFear && m.k === 'm' && typeOf(b[m.to]) === T.EL) return; // horses won't close with an elephant
     if (cav && m.k === 'm' && b[m.to] && chained(s, m.to, rules)) return; // nor break a chain of wagons
@@ -595,10 +601,12 @@ function genMoves(s, rules) {
   return out;
 }
 
+// A blow from below at an unhurt man on a hill.
+const upSlope = (s, m, rules) => !!rules.hillGuard && s.t[m.to] === TER.HILL && s.t[m.f] !== TER.HILL && s.w[m.to] === 0;
 // Returns a new state. Handles Tumen (same side moves again), captures, rout and game end.
 function play(s, m, rules) {
   const n = cloneState(s), side = s.side;
-  let captured = 0;
+  let captured = 0, held = false;
   const spared = (q) => { if (n.w[q] >= 0) return false; n.w[q] = 0; n.saved = q; return true; }; // a veteran's mark goes in his place
   if (m.k === 'x') { // line relief: two pieces change places, each with its own marks
     const f = m.f, q = m.to;
@@ -621,6 +629,7 @@ function play(s, m, rules) {
       if (hits >= rules.gunHits) { n.t[m.to] = TER.NONE; if (n.b[m.to] && !spared(m.to)) n.w[m.to] = 1; }
     } else if (--n.gate <= 0) { n.t[m.to] = TER.NONE; n.b[m.f] = 0; n.w[m.f] = 0; } // the gate falls, and the ram has done its work: off the board, out of the gateway
   }
+  else if ((m.k === 'h' || m.k === 'm') && n.b[m.to] && upSlope(s, m, rules)) { n.w[m.to] = 1; n.wounded = 1; held = true; }
   else if (m.k === 'h') { if (!spared(m.to)) { captured = n.b[m.to]; n.b[m.to] = 0; n.a[m.to] = 0; n.w[m.to] = 0; } }
   else if (m.k === 's') {
     if (spared(m.to)) ;
@@ -638,7 +647,7 @@ function play(s, m, rules) {
     if (side === 1 && rules.map === 'siege') { if (n.t[m.to] === TER.LADDER && outside(m.f) && n.t[m.f] !== TER.BRIDGE) { if (!rules.climbFresh && !spared(m.to)) n.w[m.to] = 1; } else if (n.t[m.to] === TER.GATE) { n.t[m.to] = TER.NONE; n.gate = 0; } } // up a ladder he arrives wounded; in the gateway he throws it open
   }
   if (side === 1 && s.powder > 0 && m.act !== 'fire') for (let q = 40; q < SQ; q++) if (n.a[q] === 3 && typeOf(n.b[q]) === T.RM) n.a[q] = 2;
-  const parried = n.saved >= 0 && m.k !== 's' && n.saved === m.to && n.b[m.f] !== 0;
+  const parried = held || n.saved >= 0 && m.k !== 's' && n.saved === m.to && n.b[m.f] !== 0;
   n.quiet = captured || n.wounded || n.saved >= 0 || m.k === 'w' ? 0 : n.quiet + 1;
   if (captured && typeOf(captured) === T.C) { n.winner = side; n.reason = 'commander'; n.side = 1 - side; return n; }
   // Set bills: the mover is struck down where it ends, if that is beside the counter foot.
