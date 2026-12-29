@@ -2645,8 +2645,8 @@ Five enemies from our own troops, repainted, each with orders from what that arm
 | Německý Brod | The town, 23 | 0% at 42 | 48 ±13 (60) |
 | Malešov | The Praguers, 60 | 92% at 43 | 78 ±10 (60) |
 
-**Whole campaigns, 30 so far (seed 2350000; 80 were asked for, paused for the hill):** won 80, 63, 70, 50 and 77% in order, each ±18. Battles won of five: none 0, one 2, two 6, three 7, four 8, five 7.
-- Three of the five are above the 50 to 70% mark. They stay for now: Vítkov and Malešov are hills, and the hill is being changed (round 127).
+**Whole campaigns, 80 (seed 2350000):** won 84, 70, 61, 51 and 72% in order, each ±8 to 11. Battles won of five: none 0, one 4, two 16, three 24, four 17, five 19.
+- Sudoměř is too easy even for a first battle, Vítkov and Malešov are at the top of the 50 to 70% mark or just over it. They stay for now: Vítkov and Malešov are hills, and the hill is being changed (round 127).
 - The wagons are at their best standing still, so the battles where Žižka is attacked are the ones he wins, as it was.
 
 ### Round 127 (2026-12-29): what is the point of a hill?

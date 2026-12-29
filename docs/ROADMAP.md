@@ -45,7 +45,7 @@ There is no printed test, since the author can't make one. What is awkward by ha
 | # | Item | Stage |
 |---|---|---|
 | 13 | The veteran: one gold ring in the army, on the page since 2026-12-29 (round 125) | C, done |
-| 14 | Žižka's campaign: on the page since 2026-12-29 (round 126). Left: a fuller run of whole campaigns, and Vítkov and Malešov again once the hill is settled | D |
+| 14 | Žižka's campaign: on the page since 2026-12-29 (round 126). Left: Sudoměř made harder, and Vítkov and Malešov again once the hill is settled | D |
 | 14a | Edward III's campaign: on the page since 2026-12-29 (round 128). Left: Halidon and Crécy again once the hill is settled | D |
 | 14b | Five campaigns: Yoshitsune, Subutai, Trajan, Sennacherib, Harald | D |
 | 15 | Rules some of those need: start surrounded (Kutná Hora), hidden riders in a siege (Ichi-no-Tani), a wall-breaker for the Mongols (Kiev), holding a river crossing (Stamford Bridge) | D |
