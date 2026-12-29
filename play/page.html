@@ -287,7 +287,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   const LETA = { ENG: 'E', MON: 'M', JPN: 'J', VIK: 'V', ROM: 'R', CAR: 'C', HUS: 'H', ASY: 'A' }, COL = { ENG: '#8f2a20', MON: '#24497a', JPN: '#2a231d', VIK: '#2b4234', ROM: '#4a2546', CAR: '#1f6f6b', HUS: '#8a5a12', ASY: '#8f7443' };
   const ARMIES = ['ENG', 'MON', 'JPN', 'VIK', 'ROM', 'CAR', 'HUS', 'ASY'];
   // The campaign's mixed armies (src/mixes.js): men of the eight, repainted. They are met in a campaign battle, never in the list above.
-  const FROM = {}; for (const [k, m] of Object.entries(MIXES)) { NAMES[k] = m.plan === 'ROM' ? NAMES.ROM : /^The /.test(m.name) ? [m.name.replace('The', 'the'), m.name, m.name + ' win', 'are'] : [m.name, m.name, m.name + ' wins', 'is']; LETA[k] = k; COL[k] = m.base; FROM[k] = Object.fromEntries(Object.values(m.units).map(([ty, a]) => [KEY[ty], a])); }
+  const FROM = {}; for (const [k, m] of Object.entries(MIXES)) { NAMES[k] = m.plan === 'ROM' ? NAMES.ROM : /^The /.test(m.name) ? [m.name.replace('The', 'the'), m.name, m.name + ' win', 'are'] : [m.name, m.name, m.name + (/ men$/.test(m.name) ? ' win' : ' wins'), / men$/.test(m.name) ? 'are' : 'is']; LETA[k] = k; COL[k] = m.base; FROM[k] = Object.fromEntries(Object.values(m.units).map(([ty, a]) => [KEY[ty], a])); }
   const mixed = (a) => !!MIXES[a], callOf = (a) => mixed(a) ? MIXES[a].plan : a;
   const manName = (ty, sd) => { const m = MIXES[AR()[sd]], u = m && Object.values(m.units).find((x) => x[0] === ty); return u ? u[3] : R.NAME[ty]; };
   // You are side 0 (bottom) unless you attack the hill in the scenario, when you are side 1.
@@ -345,7 +345,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   // ---------- symbols ----------
-  const mixBadge = (k, u) => ART.badge(LETA[FROM[k][u] || MIXES[k].plan], u, MIXES[k].base);
+  const mixBadge = (k, u) => ART.badge(LETA[FROM[k][u] || MIXES[k].plan], u, MIXES[k].base, MIXES[k].arms);
   let sym = '';
   for (const side of ['E', 'M', 'J', 'V', 'R', 'C', 'H', 'A']) for (const [k] of [...ART.UNITS[side], ['RM'], ['TW'], ['GG']]) sym += `<symbol id="b-${side}-${k}" viewBox="0 0 100 100">${ART.badge(side, k)}</symbol>`;
   for (const [k, m] of Object.entries(MIXES)) for (const u of [...Object.keys(FROM[k]), 'RM', 'TW', 'GG']) sym += `<symbol id="b-${k}-${u}" viewBox="0 0 100 100">${mixBadge(k, u)}</symbol>`;

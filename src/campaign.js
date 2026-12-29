@@ -20,6 +20,13 @@ const CAMPAIGNS = {
     { id: 'brod', name: 'Německý Brod', year: '1422', foe: 'BRD', map: 'siege', role: 'att', note: 'January. The king has run for it over the frozen river. His men still hold the town.' },
     { id: 'malesov', name: 'Malešov', year: '1424', foe: 'PRG', map: 'hill', role: 'def', note: 'June. Hussites against Hussites: Prague and its Catholic allies, wagons and all, coming up at you out of the valley.' },
   ] },
+  edward: { name: 'Edward III', army: 'ENG', battles: [
+    { id: 'halidon', name: 'Halidon Hill', year: '1333', foe: 'HAL', map: 'hill', role: 'def', note: 'July. You are besieging Berwick, and the Scots have come to save it. They have to climb to you, on foot, behind their spears.' },
+    { id: 'caen', name: 'Caen', year: '1346', foe: 'CAE', map: 'siege', role: 'att', note: 'July. The chief town of this end of Normandy, with the Constable of France to hold it.' },
+    { id: 'blanchetaque', name: 'Blanchetaque', year: '1346', foe: 'BLQ', map: 'ford', role: 'def', note: 'August. The King of France is behind you and the Somme in front. There is one ford, for as long as the tide is out, and it is held.' },
+    { id: 'crecy', name: 'Crécy', year: '1346', foe: 'CRE', map: 'hill', role: 'def', note: 'Two days later. You have stopped running and picked a hillside. Here come the King of France and his knights, with the Genoese crossbows in front.' },
+    { id: 'calais', name: 'Calais', year: '1350', foe: 'CLS', map: 'siege', role: 'def', note: 'New Year\'s Day. Somebody has been paid to open a gate to the French. You heard of it in time.' },
+  ] },
 };
 const battleOf = (id) => { for (const c of Object.values(CAMPAIGNS)) for (const b of c.battles) if (b.id === id) return { ...b, army: c.army, campaign: c.name }; return null; };
 const roadOf = (id) => Object.keys(CAMPAIGNS).find((k) => CAMPAIGNS[k].battles.some((b) => b.id === id)) || null; // which campaign a battle belongs to

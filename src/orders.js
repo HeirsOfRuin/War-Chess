@@ -31,6 +31,12 @@ const ORDERS = {
   kutna: { list: [{ men: ['HA'], to: 60, behind: 30 }, { men: ['HK', 'MA', 'BM'], drive: 35 }] },
   // Out of the valley road and up the slope at him, the wagons in the middle.
   malesov: { alone: true, list: [{ men: ['WW', 'FL', 'HK'], drive: 25, lane: [2, 7] }] },
+  // Edward's enemies. Three schiltrons, straight up the hill on foot, and in step: driven harder they came up in ones and twos and lost 92 in 100.
+  halidon: { list: [{ men: ['VB', 'MA'], drive: 12, lane: [1, 8] }] },
+  // They hold their own bank and let him come to the ford; only when he is across, or long delayed, do they close.
+  blanchetaque: { list: [{ men: ['XB', 'BM', 'MA'], to: 50, stand: 25 }, { men: ['HK'], to: 50, stand: 15 }, { men: ['BM', 'MA', 'HK'], from: 51, drive: 30 }] },
+  // The Genoese go up first; then the knights, charge after charge, not waiting for anybody.
+  crecy: { list: [{ men: ['XB'], to: 24, drive: 25 }, { men: ['HK'], from: 13, drive: 20, lane: [1, 8] }] },
 };
 const horse = (ty) => R.CAVALRY.has(ty), apart = (a, b) => Math.max(Math.abs(rowOf(a) - rowOf(b)), Math.abs(colOf(a) - colOf(b)));
 // Steps from every square to the far edge's second row inside the lane, over ground this kind of man can cross.

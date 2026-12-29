@@ -41,11 +41,11 @@ The author, 2026-12-28: "I think a campaign for each army would be marvelous, ea
 ### Edward III (England)
 | # | Battle | Map | The enemy's mix | What makes it that battle |
 |---|---|---|---|---|
-| 1 | Halidon Hill, 1333 | Hill, you hold | Scots: spearmen (Carthage's, Viking bondi) | The army that will win Crécy is invented here |
+| 1 | Halidon Hill, 1333 | Hill, you hold | Scots: spearmen (Viking bondi), knights on foot | The army that will win Crécy is invented here |
 | 2 | Caen, July 1346 | Siege, you storm | French town foot, crossbowmen | Taken in a day |
 | 3 | Blanchetaque, August 1346 | River, you cross | French men-at-arms, crossbowmen | A tidal ford, held against you |
 | 4 | Crécy, August 1346 | Hill, you hold | Many knights, crossbowmen in front | Charge after charge |
-| 5 | Calais, 1346 to 1347 | Siege, you hold the lines * | The French relief army | The end of the road, eleven months of it |
+| 5 | Calais, 1 January 1350 | Siege, you hold | Geoffroi de Charny's men | A gate bought, and Edward waiting behind it. (Planned as the siege of 1346 to 1347; its relief army never fought) |
 
 ### Yoshitsune (the samurai)
 | # | Battle | Map | The enemy's mix | What makes it that battle |
@@ -159,6 +159,7 @@ One campaign under way for each army, kept on the device, as a battle is now. Ea
 | 4 | Story pages, pay, replacing the fallen, saving | The author plays it through |
 | 5 | A veteran (built, `road.js` honour, `war.js` markVets) | One ring moves the result by about 4 points in 100 over a campaign and 9 in a single battle, each with an error of 8 to 10 |
 | 6 | Žižka: the knights as a mix, then his five battles (built, round 126; three of the five above 70% until the hill is settled) | As step 3 |
+| 7 | Edward III: his five battles (built, round 128) | 55 to 67% each |
 
 ## Decided (the author, 2026-12-28)
 1. Hannibal first. 2. Mixes of our own troops, repainted, always said on the page. 3. When you lose: fight again, or march on beaten with no pay. 4. No separate army of knights; Egypt stays on hold.
@@ -182,6 +183,6 @@ Checked on 2026-12-28, encyclopedias again:
 - Harald: the guard, Sicily with Maniakes, Bulgaria, Fulford on 20 September and Stamford Bridge on 25 September 1066: [English Heritage](https://www.english-heritage.org.uk/learn/histories/1066-and-the-norman-conquest/northern-battles-1066/), [TheCollector](https://www.thecollector.com/harald-hadrada-last-viking/).
 - Trebia: about 2,000 hidden men under Mago, foot as well as horse: [History of War](https://www.historyofwar.org/articles/battles_trebia.html). Trasimene: light troops hidden in woods on the heights: [Livius](https://www.livius.org/articles/battle/lake-trasimene/).
 
-What the story pages may say is in `docs/HISTORY-hannibal.md` and `docs/HISTORY-zizka.md`.
+What the story pages may say is in `docs/HISTORY-<campaign>.md`, one for each.
 
 From memory and not yet checked: everything marked * above; Malešov, Kish, Halule, Adamclisi, Hatra; how good Hannibal's horse and elephants were at Zama; every army's size.

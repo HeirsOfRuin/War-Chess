@@ -2662,6 +2662,26 @@ Captain both sides, all 56 pairings three times, seed 2370000000. "Spread" is ho
 | **The slope, ditch e4, f4** | 64 ±7 | **7** | 33 | 43 | 48 | 62 | 48 | 52 | 52 | 62 |
 | High ground, no ditch | 37 ±7 | 7 | 21 | 55 | 62 | 52 | 52 | 50 | 52 | 55 |
 | Both, no ditch | 37 ±7 | 8 | 29 | 52 | 64 | 60 | 45 | 45 | 48 | 57 |
+| **The slope, no ditch at all** | 55 ±8 | 10 | 26 | 48 | 62 | 62 | 43 | 43 | 62 | 55 |
+| The slope, ditch along six files (c4 to h4) | 62 ±7 | 15 | 55 | 33 | 50 | 86 | 43 | 26 | 38 | 69 |
 
 - The slope does what was wanted. High ground does not help the holder: he wins less, not more.
-- The slope with no ditch, and with one along the whole front, are being measured.
+- A long ditch pulls the armies apart: Carthage 26, the Vikings 86. It is out.
+- **Recommended: the slope, and no ditch.** The holder wins as often as now (55%), the armies stand no further apart than luck allows, and the ditch goes: one rule about the ground in place of two odd squares. The slope with the two-square ditch reads 7 on spread against 10, which these runs can't tell apart, and tips the battle to the holder. Each army's own figure is on 21 games, ±20.
+- England holds a hill badly under every version but the long ditch. That is a fault of its own and still open.
+- Waiting on the author. If yes: rule set 22, and Vítkov, Malešov, Halidon and Crécy measured again.
+
+### Round 128 (2026-12-29): Edward III's five battles
+Five enemies from our own troops, repainted: the Scots are the Vikings' free farmers with knights on foot, the French are England's own figures in the King of France's blue and gold. Captain both sides, England's usual army.
+
+| Battle | Enemy, points | First try, 24 games | As it is on the page, seed 2430000000, 60 games |
+|---|---|---|---|
+| Halidon Hill | The Scots, 55 | 92% at 44 | 55% ±13 |
+| Caen | The town, 32 | 75% at 24 | 63 ±12 |
+| Blanchetaque | Godemar du Fay's men, 47 | 58% | 62 ±12 |
+| Crécy | The King of France's army, 67 | 92% at 61 | 67 ±12 |
+| Calais | Geoffroi de Charny's men, 47 | 38% at 59 | 63 ±12 |
+
+**Whole campaigns, 36 (seed 2440000):** won 53, 56, 72, 72 and 61% in order, each ±16. Battles won of five: none 1, one 3, two 6, three 9, four 14, five 3.
+- The two hills were easy because the enemy was driven so hard he came up in ones and twos. Asked for less haste (`drive` 12 to 25, not 30 to 45) he comes in a body, and that did more than extra men.
+- The last battle is not the hardest one. Halidon and Caen are.

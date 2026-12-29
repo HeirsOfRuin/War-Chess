@@ -28,5 +28,24 @@ const STORY = { hannibal: {
       won: 'The town is yours. In history it was sacked and burned, and a thousand or two of its people were killed. It was not a day to be proud of.', lost: 'The town holds. In history it was taken, sacked and burned, and the king was gone from Bohemia.' },
     malesov: { before: '7 June 1424. The crusaders are gone, and Hussites are fighting Hussites. Prague and its Catholic allies have followed you up a valley, wagons and all. You have stopped on the hill above the road and turned round.',
       won: 'Prague\'s army breaks in the valley. In history Žižka had wagons loaded with stones and sent them down the hill at it. He died that October, of plague, on campaign. They say he had never lost a battle.', lost: 'Prague takes the hill. Žižka never lost here: he sent wagons full of stones down on them. He died that October, of plague, on campaign.' },
+  } }, edward: {
+  title: 'Edward\'s war', who: 'You lead the English, 1333 to 1350, behind Edward III. One army, five battles: whoever falls stays fallen, unless you pay to replace him.',
+  small: 'The armies are a fraction of the size they were, and the enemy\'s soldiers are men from the game\'s other armies, repainted.',
+  pages: {
+    halidon: { before: '19 July. You have Berwick shut in and the Scots have come to save it. You are on the hill between them and the town. Their knights have got down off their horses to walk with the spearmen, and they are coming up.',
+      won: 'The Scots go down in heaps and the rest run. So it went in 1333: the archers did terrible work on the packed spearmen, and most of the rest was the chase. The Guardian of Scotland was killed, and several of his earls. Remember how it was done.',
+      lost: 'The Scots have the hill. In history the archers did terrible work on the packed spearmen, and the Guardian of Scotland died there.' },
+    caen: { before: '26 July. You have landed in Normandy, and Caen is the chief town of this end of it. The Constable of France is in it, with a thousand or so soldiers and every townsman who owns a weapon.',
+      won: 'The town is yours in a day. So it was in 1346, and the Constable of France was taken prisoner. Then the army looted it for five days. By one account more than 5,000 were killed, soldiers and townspeople together.',
+      lost: 'Caen holds. In history it fell in a day, some of the English crossing the river in the town\'s own boats. Then they looted it for five days.' },
+    blanchetaque: { before: '24 August. The King of France is close behind you and the Somme is in front. There is one ford, about ten miles from the sea, and the tide has gone out. Godemar du Fay is on the far bank with crossbowmen and some thousands more.',
+      won: 'You are over. In history the longbowmen stood in the river and shot until the crossbows stopped, and the French bank broke and ran. That got you two days.',
+      lost: 'They keep you off the far bank. In history the longbowmen stood in the river and shot until the crossbows stopped, and the army got across.' },
+    crecy: { before: '26 August. You have run far enough. You are on a hillside, on foot, the archers ready, and the King of France is coming at you with all he has. The Genoese crossbowmen are in front. Their big shields are still in the wagons.',
+      won: 'The hill is yours. In history the knights rode up the hill time after time, fifteen times by one count, and every charge was thrown back.',
+      lost: 'The knights have the hill. In history they rode at it time after time, fifteen times by one count, and every charge was thrown back.' },
+    calais: { before: '1 January 1350. Calais has been yours for two years, and there is a truce. Geoffroi de Charny has paid one of your officers to open a gate tonight. You have come over from England to be there when he does.',
+      won: 'Charny is your prisoner. In history you went out at them with your household knights. Froissart says you fought unknown, under Sir Walter Manny\'s banner, and gave a circlet of pearls to the French knight who had fought you best.',
+      lost: 'The French have Calais. In history you went out at them with your household knights, and Charny ended the night a prisoner.' },
   } } };
 module.exports = { STORY };

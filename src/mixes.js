@@ -1,6 +1,7 @@
 // Armies for the campaign made of men already in the game, repainted (the author, 2026-12-28: "just use a mix of troops we have already
 // made elsewhere, but repaint them as needed"). A mix is an army like any other to the rules: a three-letter code, a roster and two formations.
 // It has no turn of its own (no pits, no Tumen); each man keeps the rules of the army he comes from.
+// arms: what is on its commander's badge, [quarters, the others, lilies?]; without it he would carry Edward III's.
 // units: letter -> [type, the army he is drawn as, how many, what he is called here]. plan: whose plan the computer borrows.
 // paint: colours changed on his figure and badge, old -> new (art3d/troops.js). Rosters are the game's guess at what fought there, from memory until checked.
 'use strict';
@@ -24,18 +25,35 @@ Object.assign(MIXES, {
 // The kings' men, the crusaders and the Praguers against Žižka (docs/HISTORY-zizka.md). Knights and town foot are England's men repainted, the crossbowmen the Hussites',
 // the Hungarian horse the Mongols'. even: a town besieged by the ordinary rules, a ram and a tower and one more of each man, not by a table.
 const KNIGHTS = (name, livery, base, paint, units, rows, more = {}) => ({ name, plan: 'ENG', livery, base, men: T.BM, paint, rows, units: { C: [T.C, 'ENG', 1, 'Commander'], ...units }, ...more });
+const PLAIN = { '#b27a2c': '#d9d2bd', '#8f1f16': '#d9d2bd' }; // the crossbowman's tall shield without the chalice, which was the Hussites' own sign
 const K = (n, what = 'Knights') => [T.HK, 'ENG', n, what], M = (n, what = 'Men-at-arms') => [T.MA, 'ENG', n, what], B = (n, what = 'Foot') => [T.BM, 'ENG', n, what], X = (n) => [T.XB, 'HUS', n, 'Crossbowmen'];
 Object.assign(MIXES, {
-  SUD: KNIGHTS('The Iron Lords', '#6f95d6', '#2d3f63', { '#b03022': '#2f4f8f', '#2b4f94': '#e8dcc0' }, { K: K(4), M: M(8, 'Knights on foot'), B: B(9) },
-    [['Across the drained pond', 'Knights on foot in front, the rest still mounted behind them.', ['_K_KCK_K__', '__BBMMBBB_', 'BBMMMMMMBB']], ['Horse on the wings', 'The foot in the middle.', ['_BB_C_B___', 'KK_BMMB_KK', 'BBMMMMMMBB']]]),
-  VTK: KNIGHTS('The crusaders', '#c8c0ac', '#3a352c', { '#b03022': '#26231f', '#2b4f94': '#d8b24a' }, { K: K(5, 'Knights of Meissen'), M: M(7), X: X(5), B: B(8) },
-    [['Up the ridge', 'Knights leading, crossbows behind.', ['B_KXCXK___', 'BBKXXXKBMM', 'KBBMMMMMBB']], ['Foot first', 'The knights wait.', ['MK_KCK_K__', 'BBXXXXXKMB', 'BBMMMMMBBB']]]),
-  KTN: KNIGHTS('King Sigismund\'s army', '#c98ab0', '#552741', { '#b03022': '#7d2f5c', '#2b4f94': '#e3c25c', '#2f5fa0': '#8a3a3a' }, { K: K(4), M: M(4), X: X(3), A: [T.HA, 'MON', 3, 'Hungarian horse'], B: B(6) },
-    [['The ring closes', 'Hungarian horse on both wings.', ['A___C___AA', '_KX_XKXKK_', 'BBBMMMMBBB']], ['Horse massed', 'All the horse on one side.', ['____C__AAA', '_XXX__KKKK', 'BBBMMMMBBB']]]),
-  BRD: KNIGHTS('Německý Brod', '#86b58c', '#2f4a38', { '#b03022': '#3f6b4a', '#2b4f94': '#e8dcc0' }, { K: K(1), M: M(2), X: X(1), B: B(9, 'Townsmen') },
-    [['Behind the wall', 'Men-at-arms and townsmen on the wall, a crossbow over their shoulders.', ['____C_K___', '__BBX_B___', 'BBBMMBBB__']], ['A deep centre', 'The best men behind the gate.', ['___KC_____', '__BXBB____', '_BBBMMBBB_']]], { even: true }),
+  SUD: KNIGHTS('The Iron Lords', '#6f95d6', '#2d3f63', { '#8c3a2c': '#3a4f7a', '#b03022': '#2f4f8f', '#2b4f94': '#e8dcc0' }, { K: K(4), M: M(8, 'Knights on foot'), B: B(9) },
+    [['Across the drained pond', 'Knights on foot in front, the rest still mounted behind them.', ['_K_KCK_K__', '__BBMMBBB_', 'BBMMMMMMBB']], ['Horse on the wings', 'The foot in the middle.', ['_BB_C_B___', 'KK_BMMB_KK', 'BBMMMMMMBB']]], { arms: ['#2f4f8f', '#e8dcc0'] }),
+  VTK: KNIGHTS('The crusaders', '#c8c0ac', '#3a352c', { '#8c3a2c': '#3a3630', '#b03022': '#26231f', '#2b4f94': '#d8b24a', ...PLAIN }, { K: K(5, 'Knights of Meissen'), M: M(7), X: X(5), B: B(8) },
+    [['Up the ridge', 'Knights leading, crossbows behind.', ['B_KXCXK___', 'BBKXXXKBMM', 'KBBMMMMMBB']], ['Foot first', 'The knights wait.', ['MK_KCK_K__', 'BBXXXXXKMB', 'BBMMMMMBBB']]], { arms: ['#26231f', '#d8b24a'] }),
+  KTN: KNIGHTS('King Sigismund\'s army', '#c98ab0', '#552741', { '#8c3a2c': '#6a3350', '#b03022': '#7d2f5c', '#2b4f94': '#e3c25c', '#2f5fa0': '#8a3a3a', ...PLAIN }, { K: K(4), M: M(4), X: X(3), A: [T.HA, 'MON', 3, 'Hungarian horse'], B: B(6) },
+    [['The ring closes', 'Hungarian horse on both wings.', ['A___C___AA', '_KX_XKXKK_', 'BBBMMMMBBB']], ['Horse massed', 'All the horse on one side.', ['____C__AAA', '_XXX__KKKK', 'BBBMMMMBBB']]], { arms: ['#7d2f5c', '#e3c25c'] }),
+  BRD: KNIGHTS('Německý Brod', '#86b58c', '#2f4a38', { '#8c3a2c': '#45684c', '#b03022': '#3f6b4a', '#2b4f94': '#e8dcc0', ...PLAIN }, { K: K(1), M: M(2), X: X(1), B: B(9, 'Townsmen') },
+    [['Behind the wall', 'Men-at-arms and townsmen on the wall, a crossbow over their shoulders.', ['____C_K___', '__BBX_B___', 'BBBMMBBB__']], ['A deep centre', 'The best men behind the gate.', ['___KC_____', '__BXBB____', '_BBBMMBBB_']]], { arms: ['#3f6b4a', '#e8dcc0'], even: true }),
   PRG: { name: 'The Praguers', plan: 'HUS', livery: '#e07a68', base: '#6b2323', men: T.FL, paint: { '#c9973a': '#c9c4b6', '#b27a2c': '#a03a30', '#7a2a1c': '#e6dcc4', '#b98d4a': '#d9d4c6', '#8a6238': '#86423a', '#765230': '#6e342e' },
     units: { C: [T.C, 'HUS', 1, 'Captain'], W: [T.WW, 'HUS', 3, 'War wagons'], F: [T.FL, 'HUS', 9, 'Town levy'], X: X(7), K: K(6, 'Catholic knights'), H: [T.HH, 'HUS', 1, 'Horsemen'] },
     rows: [['Out of the road', 'Wagons in front, knights behind them.', ['_KXKCKXKX_', '_XFXKXFXKH', 'FFFWWWFFFF']], ['The long column', 'Strung out along the valley road.', ['KKF_C_FKKX', 'HXXXXXXKK_', 'FFFWWWFFFF']]] },
+});
+// The Scots and the French against Edward III (docs/HISTORY-edward.md). The Scots' spearmen are the Vikings' free farmers: shoulder to shoulder they
+// are a wall that one archer can't shoot into, as a schiltron was, and two can. The French are England's men in the King of France's blue and gold.
+const LILIES = ['#24427e', '#24427e', 1]; // the King of France's arms
+const FRANCE = { '#8c3a2c': '#3a5288', '#7c3328': '#4a4f63', '#b03022': '#2c4a9a', '#2b4f94': '#e3c25c', ...PLAIN };
+Object.assign(MIXES, {
+  HAL: KNIGHTS('The Scots', '#8fb4d9', '#2a4560', { '#b03022': '#3d6f9e', '#2b4f94': '#ece0c4', '#9a7a4a': '#7c8a6a', '#8f3a2a': '#3d6f9e', '#d9a93f': '#e8e0cc', '#3f6a50': '#3d5f80' }, { M: M(10, 'Knights on foot'), S: [T.VB, 'VIK', 16, 'Spearmen'], A: [T.VA, 'VIK', 3, 'Bowmen'] },
+    [['Three schiltrons', 'Spearmen shoulder to shoulder, knights on foot among them.', ['SMAMCMAMSS', 'SSMSAMSMSS', 'SMSSMSSMSS']], ['One wide front', 'Hardly anyone but spears in the first line.', ['SAMMCMMASS', 'SMMSAMSMSS', 'SSSMSMSSSS']]], { arms: ['#d8b24a', '#3d6f9e'], plan: 'VIK' }),
+  CAE: KNIGHTS('Caen', '#7f9be0', '#26386e', FRANCE, { K: K(1), M: M(3), X: X(3), B: B(11, 'Townsmen') },
+    [['Behind the wall', 'Men-at-arms and townsmen on the wall, crossbows over their shoulders.', ['____C_K___', '_BBXXXBB__', 'BBBMMMBBBB']], ['A deep centre', 'The best men behind the gate.', ['___KC_____', '_BBXXXBBB_', 'BBBMMMBBB_']]], { arms: LILIES, even: true }),
+  BLQ: KNIGHTS('Godemar du Fay\'s men', '#7f9be0', '#26386e', FRANCE, { K: K(4), M: M(4), X: X(5), B: B(8) },
+    [['Facing the ford', 'Crossbows at the water, horse behind them.', ['__K_C_K___', 'BKBXXXXBKX', '_BBBMMMMBB']], ['Horse on the wings', 'The foot in the middle.', ['K___C____K', 'KBXXXXXBK_', 'BBBMMMMBBB']]], { arms: LILIES }),
+  CRE: KNIGHTS('The King of France\'s army', '#7f9be0', '#26386e', FRANCE, { K: K(11), M: M(3), X: X(6), B: B(7) },
+    [['Crossbows first', 'The Genoese in front, the knights crowding up behind them.', ['KKK_CKKKK_', 'KBMKMKMBKB', 'BBXXXXXXBB']], ['Horse on both wings', 'The King in the middle.', ['KKK_C_KKKK', 'KKBMMMBKKB', 'BBXXXXXXBB']]], { arms: LILIES }),
+  CLS: KNIGHTS('Geoffroi de Charny\'s men', '#7f9be0', '#26386e', FRANCE, { K: K(4), M: M(5), X: X(4), B: B(8) },
+    [['At the gate', 'The best men in the middle.', ['_K_KCK_K__', '_BXX_XXBB_', 'BBBMMMMMBB']], ['Spread along the wall', 'A ladder party on either side.', ['__KKCKK___', '_BXXBXXB__', 'BBBMMMMMBB']]], { arms: LILIES, even: true }),
 });
 module.exports = { MIXES };

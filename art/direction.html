@@ -281,14 +281,14 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
   const fleur = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -6 C2 -4 2 -1 0 1 C-2 -1 -2 -4 0 -6Z M0 1 C3 -2 6 -1 5 2 C4 0 2 1 0 3 M0 1 C-3 -2 -6 -1 -5 2 C-4 0 -2 1 0 3 M-3 3 H3 M0 3 V6" fill="${HI}" stroke="${HI}" stroke-width=".6"/></g>`;
   const lion = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-7 1 C-6 -2 -2 -2 2 -1 L4 -4 L6 -3 L5 -1 C7 -1 7 1 6 2 L4 2 L4 4 L3 4 L2 2 L-3 2 L-3 4 L-4 4 L-5 2 C-7 3 -9 1 -10 -2 C-8 0 -7 0 -7 1Z" fill="${HI}"/></g>`;
   const E = {
-    C: () => {
+    C: (arms) => { // arms: another king's [first and last quarter, the others, lilies all over?]
       let s = `<path d="M30 33 L30 20 L37 27 L43 15 L50 25 L57 15 L63 27 L70 20 L70 33 Z" fill="${GOLD}" stroke="${DK}" stroke-width="1.5"/>`;
       s += [30, 43, 50, 57, 70].map((x, i) => `<circle cx="${x}" cy="${[20, 15, 25, 15, 20][i]}" r="2.2" fill="${IV}" stroke="${DK}" stroke-width=".8"/>`).join('');
       s += `<rect x="30" y="30" width="40" height="4" fill="${DK}" opacity=".35"/>`;
       s += `<clipPath id="shq"><path d="M33 37 H67 V57 C67 70 59 78 50 83 C41 78 33 70 33 57 Z"/></clipPath>`;
-      s += `<g clip-path="url(#shq)"><rect x="33" y="37" width="17" height="23" fill="#27457e"/><rect x="50" y="37" width="17" height="23" fill="#a8301f"/><rect x="33" y="60" width="17" height="24" fill="#a8301f"/><rect x="50" y="60" width="17" height="24" fill="#27457e"/>`;
-      s += fleur(37, 43, .55) + fleur(45, 43, .55) + fleur(41, 52, .55) + fleur(55, 67, .55) + fleur(62, 67, .55) + fleur(58, 76, .5);
-      s += lion(59, 42, .62) + lion(59, 49, .62) + lion(59, 56, .62) + lion(42, 64, .55) + lion(42, 71, .55) + lion(43, 78, .45) + `</g>`;
+      s += `<g clip-path="url(#shq)"><rect x="33" y="37" width="17" height="23" fill="${arms ? arms[0] : '#27457e'}"/><rect x="50" y="37" width="17" height="23" fill="${arms ? arms[1] : '#a8301f'}"/><rect x="33" y="60" width="17" height="24" fill="${arms ? arms[1] : '#a8301f'}"/><rect x="50" y="60" width="17" height="24" fill="${arms ? arms[0] : '#27457e'}"/>`;
+      if (!arms || arms[2]) s += fleur(37, 43, .55) + fleur(45, 43, .55) + fleur(41, 52, .55) + fleur(55, 67, .55) + fleur(62, 67, .55) + fleur(58, 76, .5);
+      if (arms) s += (arms[2] ? fleur(55, 43, .55) + fleur(62, 43, .55) + fleur(58, 52, .55) + fleur(38, 66, .55) + fleur(45, 66, .55) + fleur(43, 75, .5) : '') + `</g>`; else s += lion(59, 42, .62) + lion(59, 49, .62) + lion(59, 56, .62) + lion(42, 64, .55) + lion(42, 71, .55) + lion(43, 78, .45) + `</g>`;
       s += `<path d="M33 37 H67 V57 C67 70 59 78 50 83 C41 78 33 70 33 57 Z" fill="none" stroke="${GOLD}" stroke-width="2.6"/><path d="M50 37 V83 M33 60 H67" stroke="${GOLD}" stroke-width="1.2"/>`;
       return s;
     },
@@ -625,8 +625,8 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
       for (const [x, y] of nails) s += `<path d="M79 ${y} L${x < 79 ? x - 4 : x + 4} ${y}" stroke="${DK}" stroke-width="5.6"/><path d="M79 ${y} L${x < 79 ? x - 3 : x + 3} ${y}" stroke="${SV2}" stroke-width="3"/>`;
       return s + `<rect x="71" y="24" width="17" height="58" rx="6" fill="#8a5a36" stroke="${DK}" stroke-width="2.2"/><path d="M71 32 H88 M71 74 H88" stroke="${SV2}" stroke-width="4"/>` + [[79, 42], [79, 53], [79, 64]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="${SV2}" stroke="${DK}" stroke-width="1"/>`).join('');
     },
-    XB: () => { // a crossbow over a pavise painted with the chalice
-      let s = `<path d="M26 12 C40 6 60 6 74 12 V90 C60 95 40 95 26 90 Z" fill="${IV}" stroke="${DK}" stroke-width="2.4"/><path d="M45 9 H55 V93 H45 Z" fill="#e0cfa6" stroke="${DK}" stroke-width="1"/>` + chal(50, 66, .86, '#b3271a');
+    XB: (arms) => { // a crossbow over a pavise painted with the chalice; anybody else's is plain
+      let s = `<path d="M26 12 C40 6 60 6 74 12 V90 C60 95 40 95 26 90 Z" fill="${IV}" stroke="${DK}" stroke-width="2.4"/><path d="M45 9 H55 V93 H45 Z" fill="#e0cfa6" stroke="${DK}" stroke-width="1"/>` + (arms ? '' : chal(50, 66, .86, '#b3271a'));
       s += `<path d="M4 44 C14 22 34 16 50 16 C66 16 86 22 96 44" fill="none" stroke="${DK}" stroke-width="8.4" stroke-linecap="round"/><path d="M4 44 C14 22 34 16 50 16 C66 16 86 22 96 44" fill="none" stroke="#aab1b5" stroke-width="5" stroke-linecap="round"/>`;
       s += `<path d="M4 44 L50 38 L96 44" stroke="${DK}" stroke-width="3" fill="none"/><path d="M4 44 L50 38 L96 44" stroke="#fff7df" stroke-width="1.5" fill="none"/><path d="M46.5 10 H53.5 V46 H46.5 Z" fill="#7a5534" stroke="${DK}" stroke-width="1.6"/><path d="M50 40 V2" stroke="${DK}" stroke-width="3.4"/><path d="M50 -8 L45 5 H55 Z" fill="${SV2}" stroke="${DK}" stroke-width="1.2"/>`;
       return s;
@@ -728,9 +728,9 @@ ul.principles { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-wid
     for (const x of [10, 21]) s += `<rect x="${x}" y="41" width="5" height="19" fill="${SV2}" stroke="${DK}" stroke-width="1.4"/>`; for (const x of [33, 47, 61, 75]) s += `<rect x="${x}" y="33.5" width="6" height="34" fill="${SV2}" stroke="${DK}" stroke-width="1.4"/>`;
     s += `<ellipse cx="90" cy="50.5" rx="5" ry="15.5" fill="${SV2}" stroke="${DK}" stroke-width="2"/><ellipse cx="90.6" cy="50.5" rx="3" ry="9.5" fill="#1d1510"/></g>`;
     for (const [x, y] of [[80, 85], [94, 85], [87, 74]]) s += `<circle cx="${x}" cy="${y}" r="7.6" fill="#c9bfa8" stroke="${DK}" stroke-width="2.2"/>`; return s; };
-  function badge(side, key, paint = '') { // paint: a campaign army's own enamel
+  function badge(side, key, paint = '', arms = null) { // paint: a campaign army's own enamel; arms: its commander's
     const field = paint || `url(#enamel${side})`, band = paint ? '#241710' : { E: '#5a1712', M: '#122746', J: '#3a2a1c', V: '#3b2a1a', R: '#2a1428', C: '#0c3a3a', H: '#2a1d10', A: '#173f55' }[side];
-    const em = key === 'RM' ? RAM() : key === 'TW' ? TW() : key === 'GG' ? GG() : { E, M, J, V, R: RO, C: CA, H: HU, A: AS }[side][key]();
+    const em = key === 'RM' ? RAM() : key === 'TW' ? TW() : key === 'GG' ? GG() : { E, M, J, V, R: RO, C: CA, H: HU, A: AS }[side][key](arms);
     return `<circle cx="50" cy="51.5" r="48" fill="#000" opacity=".22"/>
       <circle cx="50" cy="50" r="48" fill="${GOLD}"/><circle cx="50" cy="50" r="46.2" fill="${band}"/>
       ${ornamentRing(side)}

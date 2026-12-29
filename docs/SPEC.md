@@ -147,7 +147,8 @@ Mongols. Digital, played against an engine.
 | 2026-12-29 | Veterans: one mark for everybody, a gold ring that takes the first hit, one man in the army, chosen after each battle from the second (round 125). It takes the place of a different mark for each kind, three to an army | "Go ahead and start building the veterans, great idea!" The one rule is from his "players don't want to have to remember a thousand different set ups"; one ring and not three is by measurement, and his to change |
 | 2026-12-29 | Žižka's campaign is the second, as the accepted order has it, and is on the page: five battles, five repainted enemies, one saved road for each campaign (round 126) | "While I play the campaign, start on the next one", "put Žižka's campaign on the page" |
 | 2026-12-29 | The menu rebuilt as pages of buttons that write themselves from the game's tables (docs/STYLE.md, "The menu") | "reestablish the menu to be a polished and professional style that can be used for the next dozen builds or more. I don't like having to change it every time we add a campaign or battle. So having a menu with a scenario, campaign, battles, settings, and rules buttons that take you to smaller buttons" |
-| 2026-12-29 | Open: a hill that acts like one. Two rules being measured, neither standard (round 127) | "What's the point of a hill with only 2 ditches??" |
+| 2026-12-29 | Edward III's campaign is the third: Halidon Hill, Caen, Blanchetaque, Crécy, Calais (round 128). The last battle is the night of 1 January 1350 at Calais and not the siege of 1346 to 1347: the French relief army looked at the lines and went home without fighting. The change is his to undo | "While that runs, start on Edward III's campaign" |
+| 2026-12-29 | Open: a hill that acts like one. Measured; recommended to him: the slope, and no ditch (round 127) | "What's the point of a hill with only 2 ditches??" |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 
