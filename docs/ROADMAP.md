@@ -5,7 +5,7 @@ Read from every document in `docs/`, the code and the last 28 playtests. This fi
 
 ## Where the game stands
 **Done:** eight armies, five battlefields (the siege and the village still in testing) and a lake for the campaign, three settings of computer, the painted 3D board with moving figures and sounds, your own layouts, a playtest record that can be
-replayed. **Half done:** the siege, the shop, Hannibal's campaign. **Only planned:** the other seven campaigns.
+replayed. **Half done:** the siege, the shop, Hannibal's and Žižka's campaigns. **Only planned:** the other six campaigns.
 
 **The recommendation: finish in this order, and start nothing new until each gate is passed.**
 1. Make the computer worth beating.
@@ -45,7 +45,8 @@ There is no printed test, since the author can't make one. What is awkward by ha
 | # | Item | Stage |
 |---|---|---|
 | 13 | The veteran: one gold ring in the army, on the page since 2026-12-29 (round 125) | C, done |
-| 14 | Seven campaigns: Žižka, Edward III, Yoshitsune, Subutai, Trajan, Sennacherib, Harald | D |
+| 14 | Žižka's campaign: on the page since 2026-12-29 (round 126). Left: a fuller run of whole campaigns, and Vítkov and Malešov again once the hill is settled | D |
+| 14b | Six campaigns: Edward III, Yoshitsune, Subutai, Trajan, Sennacherib, Harald | D |
 | 15 | Rules some of those need: start surrounded (Kutná Hora), hidden riders in a siege (Ichi-no-Tani), a wall-breaker for the Mongols (Kiev), holding a river crossing (Stamford Bridge) | D |
 | 16 | History checks. Everything marked * in the campaign plan; the armies' rosters and dress. Encyclopedias are good enough to choose by, not to write story from | C, D |
 | 17 | Phone speed and battery: never timed on a real phone | E |

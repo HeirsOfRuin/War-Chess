@@ -67,3 +67,20 @@ The author: "Let's make the beads an animated visual on the page". Each army's t
   The number falls as each one lands, with a small wooden click. At a supply cart they slide back when the man gets there.
 - **Taking a move back, or loading a battle, shows the beads where they are.** So does a browser set to less motion.
 - `slideBeads` in `play/page.html`, `beads` and `slide` in `art3d/table.js`; both use 520 ms a bead, 230 apart. On a phone the rod runs under the badge, so a bead has further to go.
+
+## The menu (2026-12-29)
+The author: "reestablish the menu to be a polished and professional style that can be used for the next dozen builds or more. I don't like having to change it every time we add a campaign or battle."
+- **Five doors:** Campaigns, Scenarios, Battles, Rules, Settings. Each opens a page of smaller buttons, and a page never does more than one job. A campaign under way has a brass button above the five.
+- **One part for everything: the plate.** An icon or a badge, a name, one line under it, and an arrow (it opens something) or a gold edge (it is chosen). Brass all over is kept for the one thing to press next.
+- **The menu writes itself.** A page is a path (`scenarios/zizka/brod`) and one line in `PAGES` in `play/page.html`; its lists are read from the game's tables. To add:
+  | What | Where | Menu work |
+  |---|---|---|
+  | A campaign or a battle in one | `src/campaign.js`, `src/story.js` | none |
+  | An army | `ARMIES`, its badge, `RULE_ARMIES` | none |
+  | A field or a map in testing | `MAPS` in `src/setup.js` (`trial: true` gives it the tag) | an icon in `ICON`, or it gets the open field's |
+  | A set piece like the hill or the siege | `MAPS`, and its key in `SCENES` with a line in `SAY` | those two |
+  | A rule topic | a `<details class="topic">` in `#rulesText` | an icon, or it gets the book |
+  | A new kind of page | | one line in `PAGES` |
+- **Back** goes to the page you came from, as does Escape. After a battle you are on the page you chose it from.
+- The rules are one text, shown a topic at a time in the menu and folded in the drawer during a battle.
+- Walked by machine at 390, 360 and 1280 wide: no page scrolls sideways and no button is under 44 pixels.

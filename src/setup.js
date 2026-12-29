@@ -267,8 +267,8 @@ const MAPS = {
   river: { name: 'River, two fords', test: true, note: 'Two fords 2 squares wide; off the page since round 43, it stalls.' },
   ford: { name: 'River', note: 'A river bends across the middle, crossed at one ford in the centre, 3 squares wide on each bank. Each side then places 2 tiles.' },
   river1: { name: 'River, narrow fords', test: true, note: 'The first river, two fords 1 square wide; replaced 2026-12-26.' },
-  hill: { name: 'Hold the hill (in testing)', trial: true, note: 'The bottom army holds a hill for 60 turns each, with a short ditch before the middle of it. Each side has a supply cart. England holds the hill well but storms it badly. No tiles.' },
-  siege: { name: 'Siege (in testing)', trial: true, note: 'One army holds a walled town; the other brings a ram, a siege tower and four ladders. No tiles.' },
+  hill: { name: 'Hold the hill (in testing)', trial: true, note: 'One army holds a hill for 60 turns each. A short ditch covers the middle of its front, and each side has a supply cart.' },
+  siege: { name: 'Siege (in testing)', trial: true, note: 'One army holds a walled town; the other brings a ram, a siege tower and four ladders.' },
   lake: { name: 'Lake', test: true, note: 'A lake along one side and woods along the other. No tiles.' }, // the campaign's (docs/FRAME-campaign.md)
   village: { name: 'Village (in testing)', trial: true, note: 'Not yet balanced: horse armies do badly here. A house stands on each flank and two supply carts in the centre. Each side then places 2 tiles.' },
 };

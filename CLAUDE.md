@@ -21,14 +21,15 @@
   `setup.reserves`; the figure for each pairing is `HILL_EXTRA` and `SIEGE_EXTRA`). Never crowd the board at the start instead.
 - A change is pushed together with every document it makes out of date (SPEC, KILLGATE, the FRAME file's status, this file), and
   the playtest page is updated when what it plays has changed (the author, 2026-12-27: "make sure updates are pushed to keep consistent and accurate").
-- The campaign is `docs/FRAME-campaign.md`. Its battles are `src/campaign.js`; its enemies are `src/mixes.js`, men of the eight armies repainted (`enlist` in `art3d/table.js`). Never draw a new army for it (the author, 2026-12-28). Story and pay are planned, not built; the shop (`src/shop.js`) is built and open from the setup screen. Egypt is on hold at the author's word.
+- The campaign is `docs/FRAME-campaign.md`. Its battles are `src/campaign.js`; its enemies are `src/mixes.js`, men of the eight armies repainted (`enlist` in `art3d/table.js`). Never draw a new army for it (the author, 2026-12-28). the shop (`src/shop.js`) is built and open from the setup screen. Egypt is on hold at the author's word.
+- The menu writes itself from the game's tables (docs/STYLE.md, "The menu"). Never add a campaign, battle, army or map to it by hand; a new kind of page is one line in `PAGES` in `play/page.html`.
 - A part that changes nothing is redesigned or removed, never excused.
 - History is from memory until checked; say so beside the claim.
 - Art direction is `art/direction.html`: each army in its own period's art. The badge and
   terrain drawings sit between `// <pieces>` markers there; `npm run play` builds the
   playtest page (`play/page.html` -> `dist/war-chess.html`) with them and with the real
   `src/` rules and `sim/bot.js`. Never copy rules or art into the page by hand.
-- The campaign's road (army, fallen, pay, order) is `src/road.js`, pure; its words are `src/story.js` and say only what `docs/HISTORY-hannibal.md` allows. `node sim/check-road.js` checks both; `sim/road.js` plays whole campaigns. Measure the whole road after changing any battle on it: a change to one moves the army that reaches the next.
+- The campaign's road (army, fallen, pay, order) is `src/road.js`, pure; its words are `src/story.js` and say only what `docs/HISTORY-hannibal.md` and `docs/HISTORY-zizka.md` allow. `node sim/check-road.js` checks both; `sim/road.js` plays whole campaigns. Measure the whole road after changing any battle on it: a change to one moves the army that reaches the next.
 - A veteran's gold ring is -1 in `s.w`, where a wound is 1. Test `s.w[q] > 0` for wounded, never `s.w[q]` alone. `node sim/check-veterans.js`.
 - The enemy's standing orders in each campaign battle are `src/orders.js`, from what that army did on the day; a new campaign battle needs them (the author, 2026-12-29). `node sim/check-orders.js` checks them.
 - What the computer knows about tactics is `src/mind.js` (what it counts), `src/plans.js` (each army's plan and what each setting knows) and `src/ground.js` (tiles and formations, generated) (`docs/FRAME-tactics.md`). On the hill it uses none of them. A plan goes in only when it beats the plain computer on new games.

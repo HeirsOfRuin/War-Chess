@@ -145,6 +145,9 @@ Mongols. Digital, played against an engine.
 | 2026-12-29 | In ordinary battles in the open the computer's foot keep marching, but England stands (round 122) | "Yes, put the marching computer on the page" |
 | 2026-12-29 | The computer's siege defence taught what measured no worse: nobody walks out past the wall, no idle changing places; the besieger's horse ride for an open gate late on (round 123). Hannibal's campaign joined into one road with story, pay, the fallen and saving (round 124) | "I like both 2 and 3" |
 | 2026-12-29 | Veterans: one mark for everybody, a gold ring that takes the first hit, one man in the army, chosen after each battle from the second (round 125). It takes the place of a different mark for each kind, three to an army | "Go ahead and start building the veterans, great idea!" The one rule is from his "players don't want to have to remember a thousand different set ups"; one ring and not three is by measurement, and his to change |
+| 2026-12-29 | Žižka's campaign is the second, as the accepted order has it, and is on the page: five battles, five repainted enemies, one saved road for each campaign (round 126) | "While I play the campaign, start on the next one", "put Žižka's campaign on the page" |
+| 2026-12-29 | The menu rebuilt as pages of buttons that write themselves from the game's tables (docs/STYLE.md, "The menu") | "reestablish the menu to be a polished and professional style that can be used for the next dozen builds or more. I don't like having to change it every time we add a campaign or battle. So having a menu with a scenario, campaign, battles, settings, and rules buttons that take you to smaller buttons" |
+| 2026-12-29 | Open: a hill that acts like one. Two rules being measured, neither standard (round 127) | "What's the point of a hill with only 2 ditches??" |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 

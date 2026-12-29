@@ -2633,3 +2633,35 @@ Each battle's figure ±10.
 - **One ring is worth something small, and these runs can't say exactly what.** The slinger looks the poorest choice and the African spearman the best, but the errors overlap.
 - Cannae stays as hard as it was, as the author wants it.
 - The build now fails if a 3D file doesn't parse. One didn't during this work, and the page had gone to the flat board without a word.
+
+### Round 126 (2026-12-29): Žižka's five battles
+Five enemies from our own troops, repainted, each with orders from what that army did (`src/orders.js`). Captain both sides, the Hussites' usual army.
+
+| Battle | Enemy, points | First try, 24 games | As it is on the page, seed 2340000000 |
+|---|---|---|---|
+| Sudoměř | The Iron Lords, 45 | 100% at 39 points | 74% ±11 (60 games) |
+| Vítkov Hill | The crusaders, 59 | 96% at 44 | 73 ±11 (60) |
+| Kutná Hora | King Sigismund's army, 49.5 | 50% | 49 ±13 (59) |
+| Německý Brod | The town, 23 | 0% at 42 | 48 ±13 (60) |
+| Malešov | The Praguers, 60 | 92% at 43 | 78 ±10 (60) |
+
+**Whole campaigns, 30 so far (seed 2350000; 80 were asked for, paused for the hill):** won 80, 63, 70, 50 and 77% in order, each ±18. Battles won of five: none 0, one 2, two 6, three 7, four 8, five 7.
+- Three of the five are above the 50 to 70% mark. They stay for now: Vítkov and Malešov are hills, and the hill is being changed (round 127).
+- The wagons are at their best standing still, so the battles where Žižka is attacked are the ones he wins, as it was.
+
+### Round 127 (2026-12-29): what is the point of a hill?
+The author: "What's the point of a hill with only 2 ditches??" He was right: height gave a longer shot and nothing else. Two rules, the same for everybody, off until he says yes:
+- **The slope (`hillStop`):** going up onto a hill ends the move, and horse, chariots and elephants take a man on it from below only from the next square.
+- **High ground (`hillGuard`):** the first blow from below only wounds, and whoever struck stays where he was.
+
+Captain both sides, all 56 pairings three times, seed 2370000000. "Spread" is how far the armies stand from 50 on average; about 9 is luck at this many games.
+
+| 168 games each | Holder wins | Spread | ENG | MON | JPN | VIK | ROM | CAR | HUS | ASY |
+|---|---|---|---|---|---|---|---|---|---|---|
+| As it is (ditch e4, f4) | 55% ±8 | 14 | 31 | 62 | 43 | 67 | 31 | 60 | 40 | 67 |
+| **The slope, ditch e4, f4** | 64 ±7 | **7** | 33 | 43 | 48 | 62 | 48 | 52 | 52 | 62 |
+| High ground, no ditch | 37 ±7 | 7 | 21 | 55 | 62 | 52 | 52 | 50 | 52 | 55 |
+| Both, no ditch | 37 ±7 | 8 | 29 | 52 | 64 | 60 | 45 | 45 | 48 | 57 |
+
+- The slope does what was wanted. High ground does not help the holder: he wins less, not more.
+- The slope with no ditch, and with one along the whole front, are being measured.

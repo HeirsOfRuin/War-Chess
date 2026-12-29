@@ -158,7 +158,7 @@ One campaign under way for each army, kept on the device, as a battle is now. Ea
 | 3 | Hannibal's five battles without story, played by the computer | Captain-level play wins each battle 50 to 70% of the time, Cannae and Zama the hardest (since 2026-12-29 Cannae is left at about 30% on purpose) |
 | 4 | Story pages, pay, replacing the fallen, saving | The author plays it through |
 | 5 | A veteran (built, `road.js` honour, `war.js` markVets) | One ring moves the result by about 4 points in 100 over a campaign and 9 in a single battle, each with an error of 8 to 10 |
-| 6 | Žižka: the knights as a mix, then his five battles | As step 3 |
+| 6 | Žižka: the knights as a mix, then his five battles (built, round 126; three of the five above 70% until the hill is settled) | As step 3 |
 
 ## Decided (the author, 2026-12-28)
 1. Hannibal first. 2. Mixes of our own troops, repainted, always said on the page. 3. When you lose: fight again, or march on beaten with no pay. 4. No separate army of knights; Egypt stays on hold.
@@ -182,6 +182,6 @@ Checked on 2026-12-28, encyclopedias again:
 - Harald: the guard, Sicily with Maniakes, Bulgaria, Fulford on 20 September and Stamford Bridge on 25 September 1066: [English Heritage](https://www.english-heritage.org.uk/learn/histories/1066-and-the-norman-conquest/northern-battles-1066/), [TheCollector](https://www.thecollector.com/harald-hadrada-last-viking/).
 - Trebia: about 2,000 hidden men under Mago, foot as well as horse: [History of War](https://www.historyofwar.org/articles/battles_trebia.html). Trasimene: light troops hidden in woods on the heights: [Livius](https://www.livius.org/articles/battle/lake-trasimene/).
 
-What Hannibal's story pages may say is in `docs/HISTORY-hannibal.md`.
+What the story pages may say is in `docs/HISTORY-hannibal.md` and `docs/HISTORY-zizka.md`.
 
 From memory and not yet checked: everything marked * above; Malešov, Kish, Halule, Adamclisi, Hatra; how good Hannibal's horse and elephants were at Zama; every army's size.
