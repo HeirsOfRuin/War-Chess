@@ -38,7 +38,7 @@ Ways to make that fair without a table, for the author to choose:
 ## The armoury (2026-12-28)
 The author: "I want you to change ammo to a central armor stock, that the board would have a sliding tally of beads to help an army keep track."
 
-- Each edge of the board carries a rod with one bead for every shot the army has. A shot, a bolt or a thrown pilum slides one bead to the far end.
+- Each edge of the board carries a rod of beads, the army's shots. A shot or a bolt slides one bead to the far end, a thrown pilum two (since 2026-12-29: at one bead Rome won 78% of its battles, at two about 49%).
 - No man carries a mark for his arrows, and no legionary one for his pilum. That is up to ten tallies fewer for each army.
 - Nobody refills beside the Commander. Ending a move beside a supply cart brings back 3 beads, never past the start.
 - **10 beads for every army** (the author, 2026-12-28), so one rail fits every box and no card needs a number.

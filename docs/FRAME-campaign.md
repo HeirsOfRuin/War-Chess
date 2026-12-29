@@ -111,7 +111,7 @@ Eltekeh, against Egypt and Kush, is left out while Egypt is on hold.
 | 1 | Saguntum, 219 BC | Siege, you storm | The first lesson in ladders and the ram | Fell after about eight months |
 | 2 | Trebia, December 218 | River, Rome attacks | Rome comes across the ford first; one Numidian and two bands of Gauls start hidden in reeds on Rome's own bank (built 2026-12-28) | The Romans were drawn out onto ground he had chosen |
 | 3 | Trasimene, 217 | The lake (built 2026-12-28): water along one side, woods on the other | Two Numidians and two bands of Gauls start hidden in the woods; one whole turn brings them all out | A Roman army ambushed on the lakeside path |
-| 4 | Cannae, 216 | Open field, river on one edge | Rome has far more men (24 to 17), though not more value; you win by getting round it | The larger army was surrounded and destroyed |
+| 4 | Cannae, 216 | Open field, river on one edge | Rome has far more men (24 to 17), though not more value; you win by getting round it. Kept the hardest of the five at the author's word (2026-12-29: "keep that tough"); the Captain wins it 29% | The larger army was surrounded and destroyed |
 | 5 | Zama, 202 | Open field | Rome has the better horse, for once; your elephants are raw | Hannibal lost. **You may win it**, and the ending says what that would have changed |
 
 New ground needed: one map (the lake) and one rule (men who start hidden). The other three are maps we have.
@@ -142,7 +142,7 @@ One campaign under way for each army, kept on the device, as a battle is now. Ea
 |---|---|---|
 | 1 | The shop on the setup screen, standard limits | Random bought armies: no unit's extra copies win above 55%. Passed on a looser mark set in KILLGATE round 88: no kind clearly past 2.5 points a man, beyond its own error |
 | 2 | Hidden men and the lake map | Rule checks pass; Trasimene can be won by either side |
-| 3 | Hannibal's five battles without story, played by the computer | Captain-level play wins each battle 50 to 70% of the time, Cannae and Zama the hardest |
+| 3 | Hannibal's five battles without story, played by the computer | Captain-level play wins each battle 50 to 70% of the time, Cannae and Zama the hardest (since 2026-12-29 Cannae is left at about 30% on purpose) |
 | 4 | Story pages, pay, replacing the fallen, saving | The author plays it through |
 | 5 | Veterans | Each mark moves the result by 2 to 6 points in 100 |
 | 6 | Žižka: the knights as a mix, then his five battles | As step 3 |

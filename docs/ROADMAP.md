@@ -16,7 +16,7 @@ The biggest risk is the third line. Seven more campaigns are 35 battles and abou
 
 ## The order now (2026-12-28, agreed with the author for the board game to come)
 1. **The same army on every battlefield:** the hill and the siege lose everything that depends on which armies are playing (`docs/FRAME-boardgame.md`). **The siege is there** (KILLGATE round 98: ram and tower for everybody, holder 54% ±7); on the page since rule set 17. **The hill is on the page since rule set 18:** one more of each kind for both sides, the attacker moving twice every other turn, 60 turns (holder 53% ±6, round 111). The Vikings (77) and England (26) are far out, so it is marked in testing. Never fitted pair by pair again.
-2. **The armoury:** one stock of shots for an army, as beads on a rail, in place of a quiver a man. **On the page since rule set 18, at 10 beads for every army** (the author's choice). Being measured with the hill, the siege and Hannibal's battles. The rail is drawn on the 3D board and in the bar at the top. `sim/check-armoury.js` holds its rules.
+2. **The armoury:** one stock of shots for an army, as beads on a rail, in place of a quiver a man. **On the page since rule set 18, at 10 beads for every army** (the author's choice). **A pilum takes 2 since rule set 19** (round 117), which put Rome back to about 49% in ordinary play and Hannibal's battles back in range, Cannae kept hard on purpose. Left: battles are no shorter for it. The rail is drawn on the 3D board and in the bar at the top. `sim/check-armoury.js` holds its rules.
 3. **Shorter battles.** About 105 turns each between computers in the open is too long for a table.
 4. **The computer** (stage B). 5. **Hannibal whole** (stage C). Then a decision on whether the other seven campaigns (stage D) are worth building.
 
@@ -65,7 +65,7 @@ There is no printed test, since the author can't make one. What is awkward by ha
 1. Turn-40 attack confirmed, siege fix chosen and the siege refitted, both on the page.
 2. Rule set 14 measured on the river, the village, the hill and the siege; figures that moved refitted.
 3. Shop prices checked, wrong ones corrected, shop on the page.
-4. All five of Hannibal's battles measured again and re-cut to 50 to 70% for the Captain, Cannae and Zama the hardest.
+4. All five of Hannibal's battles measured again and re-cut to 50 to 70% for the Captain, Cannae and Zama the hardest. (Done for rule set 19, round 117; Cannae is kept near 30% at the author's word.)
 
 **Gate:** every army between 45 and 55% over the open field, river and village together; the town holds 45 to 55%; no unit's extra copies win above 55%. Nothing half built is left off the page.
 

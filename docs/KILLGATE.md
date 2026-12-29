@@ -2447,3 +2447,16 @@ Captain both sides, seeds 2070000000 (48 games a battle, ±14) and 2080000000 (5
 
 - **Proposed:** the Trebia 2 legionaries and 3 allies fewer (37.5 points for 45.5), Cannae 2 and 1 (33 for 39), Zama 1 legionary (39.5 for 42), Trasimene as it is (64% of 28 games).
 - Picked from the same games they are quoted from, so the true figures will be a little less even. Waits for the author, with the pilum at two.
+
+### Round 117 (2026-12-29): rule set 19, on new games
+A pilum takes 2 beads; Rome smaller at the Trebia and Zama; Cannae whole at the author's word ("keep that tough"). Captain both sides, seeds 2090000000 and 2100000000, a new runner
+(the old one was lost with its machine; it plays the page's rules and gives Cannae the 28% that round 114 did). Carthage's wins in the battles, Rome's in ordinary play:
+
+| Trebia | Trasimene | Cannae | Zama | Rome, field, ford and village | Rome, the hill | Rome, the siege |
+|---|---|---|---|---|---|---|
+| **62** (84 games, ±10) | **62** (56, ±13) | **29** (56, ±12) | **43** (84, ±11) | **44** (84, ±11) | 62 (56, ±13) | 59 (56, ±13) |
+
+- **It holds up.** With the games of rounds 114 to 116: the Trebia 57% of 140, Zama 47% of 132, Rome 49% of 168 (±8 or 9).
+- **Cannae is the hardest by a distance, as it is meant to be,** then Zama. The other three are 55 to 62.
+- Saguntum has no pila in it and was not played again (55%, round 113).
+- Battles are no shorter: 76 to 98 turns each off the hill and the siege.

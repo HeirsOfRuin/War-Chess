@@ -136,6 +136,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-28 | The computer keeps its sorties. In playtest 29 the one it made cost the author's assault its pace: 1 shot in 19 moves, against 7 in the 33 before | "A sortie is always bad, it interrupted the momentum of my assault" (read as: bad for the besieger) |
 | 2026-12-28 | Rule set 18, ammunition: 10 beads for every army, one for every shot, bolt or pilum; no refill but 3 at a supply cart. The recommendation had been 18, 12 or 8 by the army; the author chose one number for all | "All the beads are at 10" |
 | 2026-12-28 | Rule set 18, the hill, the same for every army: both sides have one more of each kind of man to come, the attacker moves twice every other turn, 60 turns each. Marked in testing, since the Vikings do far better on it than England | "The hill improvements as you suggest" |
+| 2026-12-29 | Rule set 19: a thrown pilum takes 2 beads, every other shot 1. In Hannibal's campaign Rome is smaller at the Trebia (2 legionaries and 3 allies fewer) and at Zama (1 legionary fewer). Cannae keeps its whole Roman army, against the recommendation to cut it, and is meant to be the hardest of the five | "I agree with all except Cannae, keep that tough" |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 
@@ -298,13 +299,14 @@ century). The broad "Dane axe" on the hirdmen's badge is more 11th century than 
 | Unit | Count | Move | Attack | Value |
 |---|---|---|---|---|
 | Commander | 1 | 1 square any direction | Same | — |
-| Legionaries | 8 | 1 square any direction | Same, or throw a pilum up to 2, once a game | 2.5 |
+| Legionaries | 8 | 1 square any direction | Same, or throw a pilum up to 2, for 2 beads (once a game before set 18) | 2.5 |
 | Auxilia | 6 | 1 square along a row or column, to an empty square | 1 forward, straight or diagonally (diagonally only before set 14) | 1 |
 | Cavalry | 2 | Up to 2 along a row or column (until 2026-12-26: a knight's move) | Same | 3 |
 | Scorpions | 2 | 1 square along a row or column, to an empty square | Shoot up to 5; a hill adds nothing; a shield wall doesn't stop it | 5 |
 
 The pilum may be thrown with an enemy beside the legionary (it was thrown just before contact),
-unlike a bow. A gold mark on the badge shows a legionary still has it.
+unlike a bow. A gold mark on the badge shows a legionary who can throw: since set 19 that takes 2 of the army's 10 beads, so 5 throws
+a battle unless a supply cart is near.
 
 **Doctrine: Line relief.** As its move, a legionary may change places with a legionary or
 auxiliary beside it on a row or column. Under v0.3 a fresh man steps into a wounded man's place.
