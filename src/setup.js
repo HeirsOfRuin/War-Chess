@@ -183,7 +183,7 @@ function ownPick(t, side, rng, army) {
 // River: across the middle, a bend through rows 5 and 6 (board rows 4 and 5), the same seen from either
 // side; two fords. No piece enters the river except at a ford; shots cross it. The bend is drawn so that
 // no square on one bank touches a square on the other, even corner to corner.
-// Hold the hill (a scenario): side 0 holds a hill (rows 2-3, files c-h) behind a ditch (row 4, files c-h; narrowed from b-i after round 17)
+// Hold the hill (a scenario): side 0 holds a hill (rows 2-3, files c-h) behind a ditch (e4 and f4; c-h until rule set 20), a supply cart on either side of the field (b4, i7),
 // and wins if it still stands after rules.holdPlies plies; side 1 must rout it or take its Commander.
 const GATE_FILE = 4;
 // The attacker's ram starts in front of his line, on the gate's file, and his siege tower two files along. They are no part of the army's count or value.
@@ -267,7 +267,7 @@ const MAPS = {
   river: { name: 'River, two fords', test: true, note: 'Two fords 2 squares wide; off the page since round 43, it stalls.' },
   ford: { name: 'River', note: 'A river bends across the middle, crossed at one ford in the centre, 3 squares wide on each bank. Each side then places 2 tiles.' },
   river1: { name: 'River, narrow fords', test: true, note: 'The first river, two fords 1 square wide; replaced 2026-12-26.' },
-  hill: { name: 'Hold the hill (in testing)', trial: true, note: 'Some armies hold or take a hill far better than others: the Vikings best, England worst. The bottom army holds a hill behind a ditch for 60 turns each; the ditch covers only the hill’s front. No tiles.' },
+  hill: { name: 'Hold the hill (in testing)', trial: true, note: 'The bottom army holds a hill for 60 turns each, with a short ditch before the middle of it. Each side has a supply cart. England holds the hill well but storms it badly. No tiles.' },
   siege: { name: 'Siege (in testing)', trial: true, note: 'One army holds a walled town; the other brings a ram, a siege tower and four ladders. No tiles.' },
   lake: { name: 'Lake', test: true, note: 'A lake along one side and woods along the other. No tiles.' }, // the campaign's (docs/FRAME-campaign.md)
   village: { name: 'Village (in testing)', trial: true, note: 'Not yet balanced: horse armies do badly here. A house stands on each flank and two supply carts in the centre. Each side then places 2 tiles.' },
@@ -291,7 +291,7 @@ function mapTerrain(rules) {
     t[sq(3, 2)] = t[sq(3, 7)] = TER.TOWER; t[sq(3, GATE_FILE)] = TER.GATE;
   } else if (map === 'hill') {
     for (let r = 1; r <= 2; r++) for (let c = 2; c <= 7; c++) t[sq(r, c)] = TER.HILL;
-    for (let c = 2; c <= 7; c++) t[sq(3, c)] = TER.DITCH;
+    t[sq(3, 4)] = t[sq(3, 5)] = TER.DITCH; t[sq(3, 1)] = t[sq(6, 8)] = TER.CART; // rule set 20 (KILLGATE round 118). Six squares of ditch stopped horses and nobody else, and made the Vikings
   }
   return t;
 }

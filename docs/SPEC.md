@@ -139,6 +139,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-29 | Rule set 19: a thrown pilum takes 2 beads, every other shot 1. In Hannibal's campaign Rome is smaller at the Trebia (2 legionaries and 3 allies fewer) and at Zama (1 legionary fewer). Cannae keeps its whole Roman army, against the recommendation to cut it, and is meant to be the hardest of the five | "I agree with all except Cannae, keep that tough" |
 | 2026-12-29 | The beads slide one at a time as each shot is loosed, in the top bar and on the 3D board together, with a click as they land (`docs/STYLE.md`, "The beads") | "Let's make the beads an animated visual on the page" |
 | 2026-12-29 | The enemy in a campaign battle has standing orders taken from what that army did on the day (`src/orders.js`), at every setting of the computer. They lean on its choice and never stop it taking a man or saving its Commander | "Cannae did not play historically. Each campaign battle should be played historically by the bots" |
+| 2026-12-29 | Rule set 20: on the hill, for every army, one supply cart a side (b4, i7) and a ditch of two squares (e4, f4) in place of six; and Rome has its legionary back at Zama | "1 yes and 2 yes" |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 
@@ -356,7 +357,7 @@ winter in Italy, so elephants beside the Cannae line is a game choice.
   diagonal step across the bend was the leak). Knights (and lancers, before playtest 9) may still leap it, as a chess
   knight jumps. Then each side places its tiles as usual.
 - **Hold the hill (a scenario).** The bottom army holds a hill (rows 2-3, files c-h) behind a
-  ditch (row 4, files c-h, the hill's own width since round 17; the flanks are open). Cavalry can't enter the ditch. The battle
+  ditch (e4 and f4 since rule set 20, files c-h before; the rest of the front and the flanks are open), with a supply cart at b4 and at i7. Cavalry can't enter the ditch. The battle
   ends after 120 plies (60 turns each; 140, 70 each, with the Hussites in it, `hillClock`), or if 100 plies pass without a capture or wound: whoever has
   more army value standing on the hill then wins, level or empty going to the holder (the Commander
   counts for nothing). Either side can still win sooner by rout or by taking the Commander. No tiles are placed.

@@ -2483,7 +2483,7 @@ Ten changes, each the same for everybody, on the hill of rule set 19, Captain bo
 Seeds 2110000000, 2120000000 and, for the last two, 2130000000 as well (281 and 277 of their games: 54% and 57%). Armies in the last two rows ±10.
 - **Two faults, two mends.** Carts bring back the armies that live by shooting. The ditch stopped horses and nobody else, which is what made the Vikings.
 - **England still holds well (50) and storms badly (12).**
-- Five other arms (carts at mid board; two carts with the ditch cut four ways) were worse. Not on the page: waits for the author.
+- Five other arms (carts at mid board; two carts with the ditch cut four ways) were worse. The one-cart, two-square hill is on the page since rule set 20 (the author: "yes"); built in, it replays the measured games exactly.
 
 ### Playtest 32 (2026-12-28): the author's Carthage loses Cannae at depth 2
 Replayed 139 of 139. Rome won by rout, 16.5 of 39 left against 16 of 42: half a point from going the other way. Rule set 19, the author's own formation.
@@ -2501,7 +2501,7 @@ The author: "Cannae did not play historically. Each campaign battle should be pl
 | Zama | 33 | **60 ±11** (80) | 7.0 to 1.1 | 9.0 to 0.8 | 1.7 to 3.0 | 166 to 122 |
 
 - **The enemy does what it came to do, and Cannae is as hard as it was** (29% in round 117). At Cannae and Trasimene the orders stand in place of the general plan; at the other two they are added to it. Each was the better of the two tried.
-- **Zama has become too easy.** With the legionary taken away in rule set 19 given back, Carthage wins 46% ±13 (56 games, seed 2160000000). An army change, so the author's to accept.
+- **Zama has become too easy.** With the legionary taken away in rule set 19 given back, Carthage wins 46% ±13 (56 games, seed 2160000000). Accepted, and on the page since rule set 20.
 - **Battles are shorter:** by a quarter to a third at the Trebia, Cannae and Zama. An enemy that comes on is the best cure for length found so far.
 - Saguntum has no orders: its town already mans the wall and sallies, as Livy has it doing.
 - Nothing outside the campaign has changed: eight ordinary games replay to the byte.
