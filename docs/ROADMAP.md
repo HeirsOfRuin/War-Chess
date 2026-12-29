@@ -17,7 +17,7 @@ The biggest risk is the third line. Seven more campaigns are 35 battles and abou
 ## The order now (2026-12-28, agreed with the author for the board game to come)
 1. **The same army on every battlefield:** the hill and the siege lose everything that depends on which armies are playing (`docs/FRAME-boardgame.md`). **The siege is there** (KILLGATE round 98: ram and tower for everybody, holder 54% ±7); on the page since rule set 17. **The hill is level since rule set 20:** one more of each kind for both sides, the attacker moving twice every other turn, 60 turns, a supply cart a side and a ditch of two squares (holder 56% ±5, armies 42 to 60 but for England at 31, round 118). It stays in testing for England, which storms it 12%. Never fitted pair by pair again.
 2. **The armoury:** one stock of shots for an army, as beads on a rail, in place of a quiver a man. **On the page since rule set 18, at 10 beads for every army** (the author's choice). **A pilum takes 2 since rule set 19** (round 117), which put Rome back to about 49% in ordinary play and Hannibal's battles back in range, Cannae kept hard on purpose. Left: battles are no shorter for it. The rail is drawn on the 3D board and in the bar at the top. `sim/check-armoury.js` holds its rules.
-3. **Shorter battles.** About 105 turns each between computers in the open is too long for a table.
+3. **Shorter battles.** 90 turns each between computers is too long for a table. A computer that keeps marching brings it to 78 with no rule changed (round 122); waits for the author.
 4. **The computer** (stage B). 5. **Hannibal whole** (stage C). Then a decision on whether the other seven campaigns (stage D) are worth building.
 
 There is no printed test, since the author can't make one. What is awkward by hand has to be found by asking of every rule what a player would have to remember.
@@ -32,9 +32,9 @@ There is no printed test, since the author can't make one. What is awkward by ha
 | 3 | The shop | Prices pass (round 92), open from the setup screen. Left: the computer's three lists per army; joined to the campaign | A, C |
 | 4 | The Trebia's hidden men | Done 2026-12-28 (round 85): 52% | A |
 | 5 | Rule set 14 on every map | Measured 2026-12-28 (round 85). Left: England at the ford (tried, left as it is), the hill for England and Rome | A |
-| 6 | The computer attacks badly | Whoever stands off and shoots still beats the Captain 62 to 65 times in 100 | B |
-| 6b | The computer dithers when it is behind | Playtest 31: three horsemen rode about for 50 plies near its rout, and it never threw a pilum it could have thrown on 6 turns. Neither struck nor held | B |
-| 7 | The siege, "in testing" | Two sieges played, both ended on the clock, which the author calls fine. Single pairings rough (±31). The besiegers' last small cut was never measured | B |
+| 6 | The computer attacks badly | Standing off no longer beats it since the beads: 48 to 50% (round 122). Left: it still trades badly in the middle | B |
+| 6b | The computer dithers when it is behind | Playtest 31: three horsemen rode about for 50 plies near its rout, and it never threw a pilum. The pila are mended (round 120); marching (round 122) waits for the author | B |
+| 7 | The siege, "in testing" | The defender leaves a broken gate empty and doesn't turn to meet climbers (playtest 34). Two sieges played, both ended on the clock, which the author calls fine. Single pairings rough (±31). The besiegers' last small cut was never measured | B |
 | 8 | The village, "in testing" | Mongols won 37% there and Carthage 39% when last measured (round 75; the Mongols have been strengthened since) | B |
 | 9 | Hannibal's campaign | Five battles playable singly. No story, pay, fallen, saving, or order from one to the next | C |
 | 10 | Assyria | Has no ground, formation or plan data of its own (its plan is what most of the others share); no carved pieces; the two rams its frame promised for the siege were never built | B, E |
@@ -116,4 +116,4 @@ author is playing through a gate, but it never goes ahead of A to C.
 - **The author's playing is the slow part.** Five battles of 80 turns or more, seven more times. That is the reason for the gate after C, and for testing shorter battles in B.
 
 ## Waiting on the author
-Nothing now. Answered 2026-12-28: losing Saguntum on the clock "was fine", so the siege keeps its 80 turns; and Yoshitsune and Harald Hardrada stand ("Yup").
+The marching computer (round 122). Answered 2026-12-28: losing Saguntum on the clock "was fine", so the siege keeps its 80 turns; and Yoshitsune and Harald Hardrada stand ("Yup").

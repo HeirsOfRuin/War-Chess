@@ -2543,3 +2543,26 @@ The author: "make Trasimene harder for Carthage." Captain both sides, seeds 2210
 | Two more | 41 | 36% ±13 (56) |
 
 - **One more it is, rule set 21.** Two would crowd Cannae, which is meant to be the hardest. Thinking better did nothing: once the ambush lands it is short of men, not of wits.
+
+### Round 122 (2026-12-29): shorter battles, by a computer that keeps marching
+All eight armies, the open field, the ford and the village, Captain both sides unless said. Marching: every foot soldier's step forward is worth a fifth of a point more to the computer (`20`), or two fifths (`40`). Seeds 2170000000 and 2200000000.
+
+| | Games | Turns each | Draws | Spread between armies | ENG | MON | JPN | VIK | ROM | CAR | HUS | ASY |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| As it is | 448 | 90 | 4% | 9 | 45 | 54 | 48 | 69 | 49 | 44 | 38 | 53 |
+| Both march, 20 | 448 | 77 | 1% | 13 | **27** | 58 | 56 | 71 | 49 | 50 | 36 | 54 |
+| **Both march, 20, but England stands** | 280 | **78** | 1% | 10 | 36 | 55 | 52 | 69 | 52 | 49 | 34 | 52 |
+| Both march, 40 | 168 | 68 | 1% | 18 | 25 | 71 | 51 | 76 | 48 | 60 | 26 | 43 |
+| An army breaks at half its value | 168 | 80 | 2% | 9 | 46 | 43 | 48 | 63 | 57 | 55 | 33 | 55 |
+
+- **It plays as well as it did:** marching against today's computer it wins 50% ±5 (448 games).
+- **Against one that stands off, shoots and never goes in** (167 games each, seed 2230000000): as it is 48% ±8, 20% drawn, 107 turns; marching 50% ±8, 11% drawn, 95 turns.
+- **Standing off no longer beats the Captain.** It won 62 to 65 in 100 on quivers (round 82) and 59 at 12 beads (round 112). Ten beads run out.
+- **Recommended:** march at 20, England standing on its archers. No rule changes. Waits for the author.
+
+### Playtest 34 (2026-12-29): the author's England storms the town, Rome holding (depth 2)
+Replayed 176 of 176, rule set 20. England by rout, 22 of 42 left against 16.5. No notes.
+- **The gate was open from ply 21 and Rome never stood a man in it.**
+- **Three legionaries went out through it after single men** (plies 54, 92 and 112 among four trips over the wall's line) and 24 of Rome's 45 quiet single moves were sideways. Swords took 17 points for Rome, but one at a time and in the open.
+- **The way in was the far corner:** a ladder at a4 at ply 95, and three men up it and down behind the wall while the Consul walked to j1.
+- **For the computer to learn:** fill a broken gate, and turn the line toward the side that is being climbed.
