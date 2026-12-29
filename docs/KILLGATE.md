@@ -2433,3 +2433,17 @@ Captain both sides. Hannibal's battles: 28 games each (±19), seeds 2050000000. 
 - **The bolt was the wrong fix.** None of the campaign's Roman armies has a scorpion. Round 100 left the two level, and the campaign settles it: the pilum.
 - **A pilum at two is not enough for the Trebia, Cannae and Zama.** Those Romans were sized against a Carthage with quivers. They are being played a legionary short, and a legionary and an ally short.
 - Not on the page: what a shot costs waits for the author.
+
+### Rounds 115 and 116 (2026-12-28): Hannibal's Romans sized for 10 beads and a pilum at two
+Captain both sides, seeds 2070000000 (48 games a battle, ±14) and 2080000000 (56, ±13). Carthage's wins:
+
+| Taken from the Roman army | Trebia | Cannae | Zama |
+|---|---|---|---|
+| Nothing (round 114, 28 games) | 17 | 28 | 26 |
+| 1 legionary | 27 | 22 | **54** |
+| 1 legionary, 1 ally | 34 | 27 | 58 |
+| 2 legionaries, 1 ally | 36 | **48** | not played |
+| 2 legionaries, 3 allies | **50** | 60 | not played |
+
+- **Proposed:** the Trebia 2 legionaries and 3 allies fewer (37.5 points for 45.5), Cannae 2 and 1 (33 for 39), Zama 1 legionary (39.5 for 42), Trasimene as it is (64% of 28 games).
+- Picked from the same games they are quoted from, so the true figures will be a little less even. Waits for the author, with the pilum at two.
