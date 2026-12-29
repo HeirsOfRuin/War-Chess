@@ -1,0 +1,56 @@
+// Standing orders for the enemy in a campaign battle: what that army set out to do on the day (docs/FRAME-campaign.md, "How the enemy fights").
+// The author: "Each campaign battle should be played historically by the bots." Before them Rome at Cannae stepped back 14 times and
+// changed places 10 times against 13 steps forward (playtest 32). They lean on the bot's choice at the first move only, as src/plans.js does, and never on
+// what it sees coming: a man worth taking is still taken and the Commander still saved.
+//  men      the letters of src/mixes.js. files: only men standing on these files (0 to 9). from, to: plies. when: 'hidden' until the ambush is sprung, 'sprung' after.
+//  drive    hundredths of a point for each square nearer the far edge (by the way he can walk, fords and all), more for the men behind, so the column stays packed.
+//           It asks as much for a step back. lane: the files he makes for.
+//  hunt     the same for each square nearer the closest enemy of these kinds.
+//  behind   the same for each square nearer the ground behind the enemy's line.
+//  stand    what a quiet move costs him: he keeps his place in the line.
+//  alone    these stand in place of the army's general plan (src/plans.js); otherwise the two are added together.
+//  pila     added to a throw.  relief: men change places only to bring a fresh one up for a wounded one; anything else costs this.
+'use strict';
+const R = require('./war.js');
+const { T, TER, SQ, typeOf, sideOf, rowOf, colOf } = R;
+const HORSE = ['EQ', 'NU'];
+const ORDERS = {
+  // Drawn across the river after the Numidians, horse first, then the legions straight on through the ford and through the middle.
+  trebia: { relief: 60, pila: 25, list: [{ men: ['EQ'], to: 30, drive: 40 }, { men: ['EQ'], from: 31, hunt: HORSE, rate: 25 }, { men: ['LG', 'AX', 'GA'], drive: 45, lane: [2, 7] }] },
+  // On the march along the shore, looking for nobody. When the woods empty, the head of the column cuts its way on and the rest turn and fight.
+  trasimene: { alone: true, relief: 60, pila: 25, list: [{ men: ['LG', 'AX', 'EQ'], when: 'hidden', drive: 45, lane: [2, 7] }, { men: ['LG', 'AX'], when: 'sprung', rows: 5, drive: 45 }, { men: ['EQ'], when: 'sprung', hunt: ['NU', 'GA', 'SL'], rate: 25 }] },
+  // The great column: everything through the middle. The horse on the wings meet Hannibal's horse.
+  cannae: { alone: true, relief: 60, pila: 25, list: [{ men: ['LG', 'AX'], drive: 45, lane: [2, 7] }, { men: ['EQ'], hunt: HORSE, rate: 25 }] },
+  // Scipio lets the elephants come and go through the lanes while the horse clear the wings. Then the line goes in, and the horse come back behind it.
+  zama: { relief: 60, pila: 25, list: [{ men: ['LG', 'AX'], to: 24, stand: 25 }, { men: ['LG', 'AX'], from: 25, drive: 45 }, { men: ['EQ', 'NU'], to: 60, hunt: HORSE, rate: 40 }, { men: ['EQ', 'NU'], from: 61, behind: 25 }] },
+};
+const horse = (ty) => R.CAVALRY.has(ty), apart = (a, b) => Math.max(Math.abs(rowOf(a) - rowOf(b)), Math.abs(colOf(a) - colOf(b)));
+// Steps from every square to the far edge's second row inside the lane, over ground this kind of man can cross.
+function road(s, side, lane, cav) {
+  const d = new Int8Array(SQ).fill(99), goal = side ? 1 : 8, q = []; for (let c = lane[0]; c <= lane[1]; c++) { const x = goal * 10 + c; if (R.passable(s.t[x], cav)) { d[x] = 0; q.push(x); } }
+  for (let i = 0; i < q.length; i++) for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const r = rowOf(q[i]) + dr, c = colOf(q[i]) + dc, x = r * 10 + c; if (r < 0 || r > 9 || c < 0 || c > 9 || d[x] < 99 || !R.passable(s.t[x], cav)) continue; d[x] = d[q[i]] + 1; q.push(x); }
+  return d;
+}
+// Read once a turn; the answer weighs any one move in hundredths of a point.
+function brief(s, side, O, hidden) {
+  const mine = [], foes = []; for (let q = 0; q < SQ; q++) if (s.b[q]) (sideOf(s.b[q]) === side ? mine : foes).push(q);
+  const code = (q) => Object.keys(T).find((k) => T[k] === typeOf(s.b[q])), jobs = new Map(), back = side ? 0 : 9;
+  for (const o of O.list) {
+    if (s.ply < (o.from || 0) || s.ply > (o.to || 9999) || (o.when === 'hidden' && !hidden) || (o.when === 'sprung' && hidden)) continue;
+    const men = mine.filter((q) => o.men.includes(code(q)) && !jobs.has(q) && (!o.files || (colOf(q) >= o.files[0] && colOf(q) <= o.files[1])) && (!o.rows || Math.abs(rowOf(q) - back) <= o.rows)); if (!men.length) continue;
+    let to = null, rate = o.rate || o.drive || o.behind || 0, at = null;
+    if (o.drive) { const by = [road(s, side, o.lane || [0, 9], false), road(s, side, o.lane || [0, 9], true)]; at = (q, m) => by[+horse(typeOf(s.b[m]))][q]; }
+    else if (o.hunt) { const g = foes.filter((q) => o.hunt.includes(code(q))); if (!g.length) continue; at = (q) => Math.min(...g.map((x) => apart(q, x))); }
+    else if (o.behind) at = (q) => Math.abs(rowOf(q) - back);
+    const mean = at ? men.reduce((t, q) => t + at(q, q), 0) / men.length : 0;
+    for (const q of men) jobs.set(q, { stand: o.stand || 0, rate: rate * (o.drive ? Math.min(1.8, Math.max(.4, 1 + .25 * (at(q, q) - mean))) : 1), at });
+  }
+  const step = (f, t) => { const j = jobs.get(f); return !j ? 0 : j.stand ? -j.stand : j.rate * (Math.min(30, j.at(f, f)) - Math.min(30, j.at(t, f))); };
+  return (m) => {
+    if (m.k === 'x') return s.w[m.f] !== s.w[m.to] ? 0 : -(O.relief || 0);
+    if (m.k === 'l') { let v = 0; for (let i = 0; i < m.n; i++) v += step(m.f + i, m.to + i); return v; }
+    if (m.k === 's') return typeOf(s.b[m.f]) === T.LG ? O.pila || 0 : 0;
+    return m.k === 'm' && !s.b[m.to] ? step(m.f, m.to) : 0;
+  };
+}
+module.exports = { ORDERS, brief };

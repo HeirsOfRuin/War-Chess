@@ -422,7 +422,7 @@ onmessage = (ev) => {
   const d = ev.data, rl = d.rules;
   let st = E.war.newState(Int8Array.from(d.b0), Int8Array.from(d.t), d.first, rl);
   const own = [[], []]; for (const m of d.moves) { own[st.side].push(m); st = m === 'pass' ? E.bot.pass(st) : E.war.play(st, m, rl); }
-  const pick = E.bot.makeSearch(rl, { depth: d.depth, plan: d.plan, seed: d.seed, past: own[st.side] }).choose(st);
+  const pick = E.bot.makeSearch(rl, { depth: d.depth, plan: d.plan, orders: d.orders, seed: d.seed, past: own[st.side] }).choose(st);
   postMessage({ token: d.token, move: pick ? pick.move : null });
 };`;
   let worker = null;
@@ -431,13 +431,13 @@ onmessage = (ev) => {
   function botMove() {
     if (thinking || !s || s.winner >= 0 || s.side === g.player || g.phase !== 'play') return;
     thinking = true; const my = ++token, t0 = Date.now();
-    const msg = { token: my, b0: g.b0, t: g.t, first: g.firstSide, moves: g.moves, rules: rules(), depth: g.depth, plan: planOf(s.side), seed: g.seed + g.moves.length * 7 };
+    const msg = { token: my, b0: g.b0, t: g.t, first: g.firstSide, moves: g.moves, rules: rules(), depth: g.depth, plan: planOf(s.side), orders: ordersOf(s.side), seed: g.seed + g.moves.length * 7 };
     const done = (move) => {
       if (my !== token) return;
       setTimeout(() => { if (my !== token) return; thinking = false; apply(move || 'pass'); }, Math.max(0, 450 - (Date.now() - t0), playing() && playing() + 160));
     };
     if (worker) { worker.onmessage = (ev) => done(ev.data.move); worker.postMessage(msg); }
-    else setTimeout(() => { const st = replay(); const p = BOT.makeSearch(msg.rules, { depth: g.depth, plan: msg.plan, seed: msg.seed, past: ownMoves(st.side) }).choose(st); done(p ? p.move : null); }, 30);
+    else setTimeout(() => { const st = replay(); const p = BOT.makeSearch(msg.rules, { depth: g.depth, plan: msg.plan, orders: msg.orders, seed: msg.seed, past: ownMoves(st.side) }).choose(st); done(p ? p.move : null); }, 30);
     render();
   }
 
@@ -500,7 +500,9 @@ onmessage = (ev) => {
   }
   // What the computer knows at this setting: where ground helps it, which formation suits this enemy, how its army fights (src/plans.js).
   const WIT = () => PLANS.WITS[g.depth] || PLANS.WITS[2];
-  const planOf = (sd) => HOLD() ? null /* round 68 */ : PLANS.planFor(AR()[sd], WIT().lead, WIT().press);
+  // A campaign battle's enemy has standing orders of its own (src/orders.js), in place of the general plan where they say so.
+  const ordersOf = (sd) => sd !== g.player && g.battle && ENG.orders.ORDERS[g.battle] || null;
+  const planOf = (sd) => (ordersOf(sd) || {}).alone ? null : HOLD() ? null /* round 68 */ : PLANS.planFor(AR()[sd], WIT().lead, WIT().press);
   // On the hill none of the three helped (round 68), so there it lays tiles the old way: its second tile in the middle is rocks, mud or an old kind, a third of the time each.
   const newKind = (i) => i < 2 || i > 3 ? 0 : [0, TER.ROCK, TER.MUD][Math.floor(rng(300 + i)() * 3)];
   const layTile = (t, st, i, r, level) => g.map === 'hill' ? SETUP.terrainPick(t, st.side, r, st.zone, AR()[st.side], newKind(i)) : SETUP.groundPick(t, st.side, r, st.zone, AR(), level);

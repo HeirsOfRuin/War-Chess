@@ -138,6 +138,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-28 | Rule set 18, the hill, the same for every army: both sides have one more of each kind of man to come, the attacker moves twice every other turn, 60 turns each. Marked in testing, since the Vikings do far better on it than England | "The hill improvements as you suggest" |
 | 2026-12-29 | Rule set 19: a thrown pilum takes 2 beads, every other shot 1. In Hannibal's campaign Rome is smaller at the Trebia (2 legionaries and 3 allies fewer) and at Zama (1 legionary fewer). Cannae keeps its whole Roman army, against the recommendation to cut it, and is meant to be the hardest of the five | "I agree with all except Cannae, keep that tough" |
 | 2026-12-29 | The beads slide one at a time as each shot is loosed, in the top bar and on the 3D board together, with a click as they land (`docs/STYLE.md`, "The beads") | "Let's make the beads an animated visual on the page" |
+| 2026-12-29 | The enemy in a campaign battle has standing orders taken from what that army did on the day (`src/orders.js`), at every setting of the computer. They lean on its choice and never stop it taking a man or saving its Commander | "Cannae did not play historically. Each campaign battle should be played historically by the bots" |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 

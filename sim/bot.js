@@ -2,6 +2,7 @@
 'use strict';
 const R = require('../src/war.js');
 const MIND = require('../src/mind.js');
+const ORDERS = require('../src/orders.js');
 const { T, VALUE, typeOf, sideOf, rowOf, colOf, SQ } = R;
 
 function mulberry32(a) {
@@ -218,7 +219,8 @@ function trail(past, q) {
 function makeSearch(rules, opts) {
   const past = (opts.past || []).slice(-10), backCost = opts.back === undefined ? BACK : opts.back; // past: this side's own last moves
   const rng = mulberry32(opts.seed || 1);
-  let nodes = 0, back = 0, fire = null; // fire: squares under the holder's bows while the attacker gathers
+  let nodes = 0, back = 0, fire = null, lurking = false; // lurking: the ambush isn't sprung. Only standing orders read it, for what they do afterwards
+  // fire: squares under the holder's bows while the attacker gathers
   const noise = opts.noise === undefined ? NOISE : opts.noise;
   // Taken off a line advance for each man past the first. The evaluation pays every man for his step forward,
   // so a line of 3 was paid three times and walked off good ground: England won 21% v the Mongols, 38% with this.
@@ -269,7 +271,7 @@ function makeSearch(rules, opts) {
     }
     return best;
   }
-  function choose(s0) { const s = R.seenBy(s0, s0.side, rules), p = think(s); if (p) past.push(p.move); if (past.length > 10) past.shift(); return p; }
+  function choose(s0) { const s = R.seenBy(s0, s0.side, rules); lurking = !!(s0.hid && s0.hid.length); const p = think(s); if (p) past.push(p.move); if (past.length > 10) past.shift(); return p; }
   function think(s) {
     nodes = 0;
     let ms = moves(s, rules);
@@ -285,6 +287,7 @@ function makeSearch(rules, opts) {
   function pick(s, ms, rate) {
     const siege = rules.map === 'siege';
     let bestM = ms[0], best = -Infinity; const go = plan && (MIND.striking(s, s.side, plan.lead, plan.behind) || (plan.keep ? Math.max(s.still || 0, s.quiet) : s.quiet) >= (plan.patience || 999) || s.ply >= (plan.by || 999)), was = plan ? MIND.weigh(MIND.read(s, s.side, rules, go), plan.w) : 0;
+    const orders = opts.orders ? ORDERS.brief(s, s.side, opts.orders, lurking) : null; // a campaign battle's enemy knows what it came to do
     for (const m of ms) {
       const c = child(s, m);
       // What is added to the searched score. A move whose score can't beat the best even with it is cut off early:
@@ -295,6 +298,7 @@ function makeSearch(rules, opts) {
       if (rate && siege && rules.climb && m.k === 'm' && rowOf(m.to) <= 3 && rowOf(m.to) < rowOf(m.f)) add += rules.climb * Math.min(1, s.ply / rules.holdPlies);
       if (rate && fire) add -= (rules.hillGather.cost || 60) * Math.min(0, exposes(s, m, fire));
       if (plan && c.winner < 0) add += MIND.weigh(MIND.read(c, s.side, rules, go), plan.w) - was;
+      if (orders) add += orders(m);
       if (m.k === 'l') add -= lineCost * (m.n - 1);
       if (backCost && m.k === 'm' && !s.b[m.to] && trail(past, m.f).includes(m.to) && !(!rules.stock && R.hasQuiver(typeOf(s.b[m.f]), rules) && s.a[m.f] === 0)) add -= backCost; // an empty archer may go back for arrows
       if (back && m.k !== 'd' && typeOf(s.b[m.f]) !== T.C) add += back * hillGain(m);

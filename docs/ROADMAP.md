@@ -33,6 +33,7 @@ There is no printed test, since the author can't make one. What is awkward by ha
 | 4 | The Trebia's hidden men | Done 2026-12-28 (round 85): 52% | A |
 | 5 | Rule set 14 on every map | Measured 2026-12-28 (round 85). Left: England at the ford (tried, left as it is), the hill for England and Rome | A |
 | 6 | The computer attacks badly | Whoever stands off and shoots still beats the Captain 62 to 65 times in 100 | B |
+| 6b | The computer dithers when it is behind | Playtest 31: three horsemen rode about for 50 plies near its rout, and it never threw a pilum it could have thrown on 6 turns. Neither struck nor held | B |
 | 7 | The siege, "in testing" | Two sieges played, both ended on the clock, which the author calls fine. Single pairings rough (±31). The besiegers' last small cut was never measured | B |
 | 8 | The village, "in testing" | Mongols won 37% there and Carthage 39% when last measured (round 75; the Mongols have been strengthened since) | B |
 | 9 | Hannibal's campaign | Five battles playable singly. No story, pay, fallen, saving, or order from one to the next | C |
@@ -115,4 +116,4 @@ author is playing through a gate, but it never goes ahead of A to C.
 - **The author's playing is the slow part.** Five battles of 80 turns or more, seven more times. That is the reason for the gate after C, and for testing shorter battles in B.
 
 ## Waiting on the author
-Nothing now. Answered 2026-12-28: losing Saguntum on the clock "was fine", so the siege keeps its 80 turns; and Yoshitsune and Harald Hardrada stand ("Yup").
+Two things (2026-12-29): the new hill (round 118: a cart a side and a shorter ditch), and the legionary given back to Rome at Zama (round 119). Answered 2026-12-28: losing Saguntum on the clock "was fine", so the siege keeps its 80 turns; and Yoshitsune and Harald Hardrada stand ("Yup").

@@ -24,7 +24,7 @@ function playGame(seed, depth, rules) {
   }
   const first = seed % 2; // alternate who moves first
   let s = R.newState(b, t, first, rules);
-  const old = rules.oldBot || [], bots = [0, 1].map((k) => makeSearch(rules, Object.assign({ depth: (rules.depths || [])[k] || depth, seed: seed * 3 + 1 + k }, { plan: (rules.plans || [])[k] || null }, old[k] ? { noise: 30, back: 0 } : {}))), hist = [[], []];
+  const old = rules.oldBot || [], bots = [0, 1].map((k) => makeSearch(rules, Object.assign({ depth: (rules.depths || [])[k] || depth, seed: seed * 3 + 1 + k }, { plan: (rules.plans || [])[k] || null, orders: (rules.orders || [])[k] || null }, old[k] ? { noise: 30, back: 0 } : {}))), hist = [[], []];
   const stats = { shots: [0, 0], digs: 0, tumen: 0, steps: 0, by: {}, lost: {}, struck: 0 };
   while (s.winner < 0) {
     const pick = bots[s.side].choose(s);

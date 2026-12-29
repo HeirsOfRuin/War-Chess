@@ -2460,3 +2460,48 @@ A pilum takes 2 beads; Rome smaller at the Trebia and Zama; Cannae whole at the 
 - **Cannae is the hardest by a distance, as it is meant to be,** then Zama. The other three are 55 to 62.
 - Saguntum has no pila in it and was not played again (55%, round 113).
 - Battles are no shorter: 76 to 98 turns each off the hill and the siege.
+
+### Playtest 31 (2026-12-28): the author's Carthage wins Trasimene at depth 2
+Replayed 122 of 122. Won by rout at ply 122, 21 of 42 left against 14 of 36. Rule set 19. No notes.
+- **What took Rome's 22 points:** slingers 10 by shooting, Gauls 7.5, elephants 4.5. The author shot 9 times and had 1 bead left. Rome took 21, all hand to hand.
+- **The computer never threw a pilum.** It could have on 6 of its turns (plies 27 to 41) and ended with all 10 beads.
+- **From ply 72 to 121 nobody took anything.** Rome's three horsemen rode about for 50 plies, 4 points behind and 3 from its rout, and then walked into reach one at a time. It neither struck nor held. This is the computer's worst habit left, and it makes battles long as well as poor.
+
+### Round 118 (2026-12-29): one hill for every army that the armies are level on
+Ten changes, each the same for everybody, on the hill of rule set 19, Captain both sides. 56 pairings; "spread" is how far the armies stand from 50 on average (about 9 is luck at 168 games, 6 at 398).
+
+| | Games | Holder wins | Spread | ENG | MON | JPN | VIK | ROM | CAR | HUS | ASY |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| The hill as it is | 168 | 50% | 17 | 36 | 45 | 60 | **86** | 62 | 40 | **26** | 45 |
+| Two supply carts a side | 168 | 74% | 15 | 55 | 19 | 45 | 69 | 57 | 36 | 55 | 64 |
+| 20 beads | 168 | 60% | 19 | 48 | 24 | 31 | 74 | 67 | 31 | 52 | 74 |
+| No ditch | 168 | 39% | 18 | 14 | 67 | 45 | 64 | 50 | 64 | 29 | 67 |
+| Ditch at e4 and f4 only | 168 | 39% | 15 | 26 | 69 | 48 | 64 | 48 | 55 | 29 | 62 |
+| **One cart a side (b4, i7), ditch e4 and f4** | **398** | **56% ±5** | **9** | **31** | 53 | 55 | 51 | 42 | 58 | 50 | 60 |
+| One cart a side, ditch d4 to g4 | 393 | 55% ±5 | 10 | 43 | 45 | 51 | 64 | 41 | 43 | 43 | 69 |
+
+Seeds 2110000000, 2120000000 and, for the last two, 2130000000 as well (281 and 277 of their games: 54% and 57%). Armies in the last two rows ±10.
+- **Two faults, two mends.** Carts bring back the armies that live by shooting. The ditch stopped horses and nobody else, which is what made the Vikings.
+- **England still holds well (50) and storms badly (12).**
+- Five other arms (carts at mid board; two carts with the ditch cut four ways) were worse. Not on the page: waits for the author.
+
+### Playtest 32 (2026-12-28): the author's Carthage loses Cannae at depth 2
+Replayed 139 of 139. Rome won by rout, 16.5 of 39 left against 16 of 42: half a point from going the other way. Rule set 19, the author's own formation.
+The author: "Cannae did not play historically. Each campaign battle should be played historically by the bots."
+- **The record agrees, and it can be counted.** Rome's foot took 13 single steps forward and 14 back, and changed places 10 times. The great column went round in circles while Carthage came to it.
+
+### Round 119 (2026-12-29): standing orders for the enemy in Hannibal's battles
+`src/orders.js`. Captain both sides, Carthage without orders. Seeds 2140000000 (24 games) and 2150000000 (56).
+
+| | Carthage wins, without orders (24 games) | With | Steps back, a battle | Places changed | Rows forward at ply 70 | Plies |
+|---|---|---|---|---|---|---|
+| Trebia | 50 | **57 ±11** (80) | 7.4 to 1.9 | 9.4 to 1.2 | 1.7 to 3.3 | 151 to 105 |
+| Trasimene | 50 | **68 ±10** (80) | 8.0 to 4.4 | 9.1 to 0.7 | 1.8 to 2.2 | 135 to 131 |
+| Cannae | 25 | **31 ±10** (80) | 14.3 to 1.1 | 12.3 to 0.2 | 1.2 to 3.4 | 187 to 135 |
+| Zama | 33 | **60 ±11** (80) | 7.0 to 1.1 | 9.0 to 0.8 | 1.7 to 3.0 | 166 to 122 |
+
+- **The enemy does what it came to do, and Cannae is as hard as it was** (29% in round 117). At Cannae and Trasimene the orders stand in place of the general plan; at the other two they are added to it. Each was the better of the two tried.
+- **Zama has become too easy.** With the legionary taken away in rule set 19 given back, Carthage wins 46% ±13 (56 games, seed 2160000000). An army change, so the author's to accept.
+- **Battles are shorter:** by a quarter to a third at the Trebia, Cannae and Zama. An enemy that comes on is the best cure for length found so far.
+- Saguntum has no orders: its town already mans the wall and sallies, as Livy has it doing.
+- Nothing outside the campaign has changed: eight ordinary games replay to the byte.

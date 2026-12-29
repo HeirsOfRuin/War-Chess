@@ -20,6 +20,7 @@ ${mod('setup', 'src/setup.js')}
 ${mod('shop', 'src/shop.js')}
 ${mod('mind', 'src/mind.js')}
 ${mod('plans', 'src/plans.js')}
+${mod('orders', 'src/orders.js')}
 ${mod('bot', 'sim/bot.js')}
   return m;
 }`;

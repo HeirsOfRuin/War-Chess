@@ -116,6 +116,19 @@ Eltekeh, against Egypt and Kush, is left out while Egypt is on hold.
 
 New ground needed: one map (the lake) and one rule (men who start hidden). The other three are maps we have.
 
+## How the enemy fights (built 2026-12-29, `src/orders.js`)
+The author: "Each campaign battle should be played historically by the bots." Every new campaign battle gets its orders before it is measured.
+
+| Battle | What Rome does | From |
+|---|---|---|
+| Trebia | The horse cross first, then all the foot push through the ford and at the middle | Drawn over the cold river by the Numidians ([Wikipedia](https://en.wikipedia.org/wiki/Battle_of_the_Trebia)); the foot breaking through the middle is from memory |
+| Trasimene | Marches along the shore as if nobody were there. When the woods empty, the head of the column cuts its way on and the rest turn and fight | The column in the mist, and the vanguard hacking its way out ([Livius](https://www.livius.org/articles/battle/lake-trasimene/)) |
+| Cannae | The whole of the foot straight through the middle, packed deep; the horse go for Hannibal's horse | Deep centre, horse on the wings ([World History Encyclopedia](https://www.worldhistory.org/Battle_of_Cannae/)) |
+| Zama | The line stands 12 turns while the elephants come and the horse clear the wings; then it goes in, and the horse come back behind you | Lanes, Masinissa and Laelius, and their return ([Wikipedia](https://en.wikipedia.org/wiki/Battle_of_Zama)) |
+| Saguntum | No orders needed: the town mans its wall and sallies | Livy 21, by way of [this extract](https://hannibal-barca-carthage.blogspot.com/2012/02/hannibals-attack-on-saguntum-by-livy.html) |
+
+The pages found are encyclopedias and summaries. Polybius and Livy themselves are still to be read before the story is written.
+
 ## How a campaign plays
 1. **A page of story, then the battle, then a page.** Three or four sentences each: where you are, who stands against you, what winning buys. It says plainly what is known and what the game made up.
 2. **You lead one army through all five.** It starts at the standard 42 points.
