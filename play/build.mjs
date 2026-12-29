@@ -18,6 +18,8 @@ ${mod('mixes', 'src/mixes.js')}
 ${mod('campaign', 'src/campaign.js')}
 ${mod('setup', 'src/setup.js')}
 ${mod('shop', 'src/shop.js')}
+${mod('road', 'src/road.js')}
+${mod('story', 'src/story.js')}
 ${mod('mind', 'src/mind.js')}
 ${mod('plans', 'src/plans.js')}
 ${mod('orders', 'src/orders.js')}

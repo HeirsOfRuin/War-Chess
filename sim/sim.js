@@ -24,7 +24,7 @@ function playGame(seed, depth, rules) {
   }
   const first = seed % 2; // alternate who moves first
   let s = R.newState(b, t, first, rules);
-  const old = rules.oldBot || [], bots = [0, 1].map((k) => makeSearch(rules, Object.assign({ depth: (rules.depths || [])[k] || depth, seed: seed * 3 + 1 + k }, { plan: (rules.plans || [])[k] || null, orders: (rules.orders || [])[k] || null, pila: (rules.pilaBonus || [])[k] }, old[k] ? { noise: 30, back: 0 } : {}))), hist = [[], []];
+  const old = rules.oldBot || [], bots = [0, 1].map((k) => makeSearch(rules, Object.assign({ depth: (rules.depths || [])[k] || depth, seed: seed * 3 + 1 + k }, { plan: (rules.plans || [])[k] || null, orders: (rules.orders || [])[k] || null, pila: (rules.pilaBonus || [])[k], ward: rules.ward }, old[k] ? { noise: 30, back: 0 } : {}))), hist = [[], []];
   const stats = { shots: [0, 0], digs: 0, tumen: 0, steps: 0, by: {}, lost: {}, struck: 0 };
   while (s.winner < 0) {
     const pick = bots[s.side].choose(s);
@@ -62,7 +62,8 @@ function playGame(seed, depth, rules) {
     if (s.struck) stats.struck++;
     if (s.panic) { stats.panics = (stats.panics || 0) + 1; stats.trampled = (stats.trampled || 0) + s.panic.trampled.length; }
   }
-  return { seed, first, winner: s.winner, reason: s.reason, plies: s.ply, left: [0, 1].map((sd) => R.strength(s, sd, rules)), stats };
+  const men = [{}, {}]; for (const [q, ty] of s.hid || []) men[rules.ambush.side][ty] = (men[rules.ambush.side][ty] || 0) + 1; for (const p of s.b) if (p && R.typeOf(p) !== R.T.C) { const m = men[R.sideOf(p)], t = R.typeOf(p); m[t] = (m[t] || 0) + 1; }
+  return { men, seed, first, winner: s.winner, reason: s.reason, plies: s.ply, left: [0, 1].map((sd) => R.strength(s, sd, rules)), stats };
 }
 
 if (require.main === module) {

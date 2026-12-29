@@ -2566,3 +2566,40 @@ Replayed 176 of 176, rule set 20. England by rout, 22 of 42 left against 16.5. N
 - **Three legionaries went out through it after single men** (plies 54, 92 and 112 among four trips over the wall's line) and 24 of Rome's 45 quiet single moves were sideways. Swords took 17 points for Rome, but one at a time and in the open.
 - **The way in was the far corner:** a ladder at a4 at ply 95, and three men up it and down behind the wall while the Consul walked to j1.
 - **For the computer to learn:** fill a broken gate, and turn the line toward the side that is being climbed.
+
+### Playtest 35 (2026-12-29): the author's Hussites hold the town against Assyria, Marshal (depth 3)
+Replayed 186 of 186, rule set 21. Held to the clock, 19 of 42 left against 18. The first record against the Marshal. No notes.
+- **Flailmen won it:** 25 of the 38 points Assyria lost, in blows and stones. The crossbows took 7.
+- **Assyria could have won it at the end and rode in circles.** The gate was open from ply 42. From ply 100 its horse made 31 quiet moves and its foot 4, and nobody went in.
+
+### Round 123 (2026-12-29): manners in a siege
+From playtests 34 and 35. The siege on the page, all pairings, Captain both sides. The town holds:
+
+| | Same 56 games (seed 2250000000) |
+|---|---|
+| As it was | 57% ±13 |
+| A man steps into a broken gate | 52 (-5 ±12) |
+| The line turns to whichever way in is most crowded | 45 (-12 ±16) |
+| The line turns only once somebody is inside | 45 (-12 ±15) |
+| Nobody leaves the wall | 52 (-5 ±12) |
+| Nobody goes out past the wall | 55 (-2 ±13) |
+| No places changed but to relieve a wounded man | 55 (-2 ±6) |
+| The besieger's horse make for an open gate in the last 40% of the clock | 57 (0 ±9) |
+
+- **Filling the gate and turning to the climbers look right and don't help:** a man in the gateway stands where most of them can reach him, and a line that turns leaves the rest of the wall empty.
+- **On the page: the last three together.** 51% ±9 against 51% ±9 on 112 new games (seed 2270000000). They win nothing; they stop three things that looked foolish.
+- The author's own win over an empty gate is still open: the computer defends no better than it did, only more sensibly.
+
+### Round 124 (2026-12-29): Hannibal's campaign as one road
+The Captain leads Carthage through all five battles by the page's rules, buying back the fallen first and marching on when beaten. 80 campaigns a row (`sim/road.js`, seeds 2260000, 2270000 and 2280000).
+
+| Pay for a win | Biggest army | Beaten, made up to | Saguntum | Trebia | Trasimene | Cannae | Zama | Battles won, of five: 0 / 1 / 2 / 3 / 4 / 5 |
+|---|---|---|---|---|---|---|---|---|
+| 10, to 18 for a clean one | 54 | 32 | 56% | 58 | 54 | 40 | 46 | **20** / 14 / 5 / 11 / 4 / **26** |
+| 6, to 10 | 48 | 38 | 65 | 44 | 44 | 21 | 35 | 6 / 16 / 29 / 23 / 6 / 0 |
+| **8, to 12** | **48** | **38** | **64** | **52** | **41** | **34** | **32** | 6 / 13 / 32 / 17 / 9 / 3 |
+
+Each figure ±11.
+- **The first plan snowballed.** With more than 44 points of men Carthage won the Trebia 90 in 100, with under 36 it won 18. The first battle decided the rest.
+- **On the page: the last row.** A win leaves about 23 of 42 points and pays 10, which buys back most of what fell. The army reaches Zama at 39.5 on average.
+- Each battle can be fought again as often as you like, so a person will do better than this.

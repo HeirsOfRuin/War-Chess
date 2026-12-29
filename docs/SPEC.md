@@ -142,6 +142,8 @@ Mongols. Digital, played against an engine.
 | 2026-12-29 | Rule set 20: on the hill, for every army, one supply cart a side (b4, i7) and a ditch of two squares (e4, f4) in place of six; and Rome has its legionary back at Zama | "1 yes and 2 yes" |
 | 2026-12-29 | The computer throws pila it has kept past turn 30, and its plan no longer marks a throw down. A bonus for every throw was measured and made Rome worse (round 120) | "teach the computer to throw its pila" |
 | 2026-12-29 | Rule set 21: Rome has a ninth legionary at Trasimene | "make Trasimene harder for Carthage" |
+| 2026-12-29 | In ordinary battles in the open the computer's foot keep marching, but England stands (round 122) | "Yes, put the marching computer on the page" |
+| 2026-12-29 | The computer's siege defence taught what measured no worse: nobody walks out past the wall, no idle changing places; the besieger's horse ride for an open gate late on (round 123). Hannibal's campaign joined into one road with story, pay, the fallen and saving (round 124) | "I like both 2 and 3" |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 

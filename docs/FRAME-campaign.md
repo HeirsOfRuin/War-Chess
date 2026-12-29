@@ -1,6 +1,6 @@
 # Frame: the campaign, and buying an army (2026-12-27)
 
-Status (2026-12-28): **accepted, step 1 begun.** Hannibal's five battles can be played one by one from the setup screen, marked "in testing". There is no story, pay or shop yet. Carthage wins them 48 to 63 times in 100 with the Captain on both sides (KILLGATE round 79).
+Status (2026-12-29): **accepted, step 4 built and waiting for the author to play it through.** Hannibal's five battles can be led by one army from first to last (`src/road.js`, `src/story.js`), or played one by one, marked "in testing". Carthage wins them 48 to 63 times in 100 with the Captain on both sides (KILLGATE round 79).
 The author, on the four questions this frame ended with: "Yes make the changes as you suggest. The campaign I think we just use a mix of troops we have already made elsewhere, but repaint them as needed."
 So: Hannibal first; a lost battle is fought again or marched on from, beaten; and **no new army is drawn for the campaign**. Every enemy is a mix of men we have, repainted.
 

@@ -151,14 +151,25 @@ function siegeGain(s, m) {
   return g;
 }
 // Storming: take, shoot, work the engines, or come closer. Horsemen and the Commander's own safety are left to the search.
-function storms(s, m, climb) {
+function storms(s, m, climb, ride) {
   if (m.k === 's' || m.k === 'h' || m.k === 'w') return true;
   if (m.k === 'd') return false;
   if (m.k === 'x' && climb) return s.w[m.f] !== s.w[m.to]; // only to bring a fresh man up for a wounded one: playtest 27's Romans changed places nine times and never climbed
   if (m.k === 'm' && s.b[m.to]) return true;
   const ty = typeOf(s.b[m.f]); if (ty === T.C) return false;
+  if (ride && m.k === 'm' && R.CAVALRY.has(ty) && rowOf(m.f) > 3) return siegeGain(s, m) > 0; // late, with a way in: the horse ride for it (playtest 35's chariots went round and round outside an open gate)
   if (R.CAVALRY.has(ty) || ty === T.EL || ty === T.WW || rowOf(m.f) <= 4) return true;
   return siegeGain(s, m) > 0;
+}
+
+// Manners in a siege (KILLGATE round 123). None of them wins more; they stop what looked foolish in playtests 34 and 35.
+//  stay  the town's men don't walk out past the wall.  swap  nor change places, but to bring a fresh man up for a wounded one.
+//  ride  from this share of the clock on, with a way in open, the besieger's horse make for it and don't circle.
+// Filling the broken gate and turning the line to meet climbers were tried too: the town held 41 to 52 in 100 for 57.
+const SIEGE_WAYS = { stay: 80, swap: 60, ride: .6 };
+function wards(s, W) {
+  const out = (f, t) => (rowOf(f) <= 3 && rowOf(t) > 3 ? -W.stay : 0);
+  return (m) => m.k === 'x' ? (s.w[m.f] !== s.w[m.to] ? 0 : -W.swap) : m.k === 'm' ? out(m.f, m.to) : m.k === 'l' ? m.n * out(m.f, m.to) : m.k === 's' && m.st >= 0 ? out(m.f, m.st) : 0;
 }
 
 // Hold the hill, the attacker's side: squares from the hill (rows 1-2 on the board, files c-h).
@@ -229,6 +240,7 @@ function makeSearch(rules, opts) {
   // Taken off a line advance for each man past the first. The evaluation pays every man for his step forward,
   // so a line of 3 was paid three times and walked off good ground: England won 21% v the Mongols, 38% with this.
   const lineCost = rules.lineCost === undefined ? 7 : rules.lineCost;
+  const ways = opts.ward === false ? null : SIEGE_WAYS;
   const plan = opts.plan || null; // { w: how much each of mind.js's notes counts, lead: how far ahead before it strikes, patience: plies without a blow before it goes in anyway, by: the ply after which it goes in whatever the score }; null fights without one
   const cav = rules.hillCav === undefined ? 20 : rules.hillCav; // null: riders must commit too, kept only to compare against
   function score(s) { // from side-to-move view
@@ -285,7 +297,8 @@ function makeSearch(rules, opts) {
     const siege = rules.map === 'siege', attack = (siege || rules.map === 'hill') && s.side === 1 && rate > 0;
     // The holder goes back to the hill as the clock runs, while its lead on it is thin.
     if (rules.map === 'hill' && rules.hillWin === 'value' && s.side === 0) { const hv = R.hillValue(s); back = hv[0] - hv[1] < 4 ? 40 * Math.min(1, s.ply / rules.holdPlies) : 0; } else back = 0;
-    if (attack) { fire = siege ? null : gathering(s, rules); const go = ms.filter((m) => siege ? storms(s, m, rules.climb) : commits(s, m, cav !== null) && !(fire && exposes(s, m, fire) > 0) || (fire && m.k === 'm' && exposes(s, m, fire) < 0)); if (go.length) { const r = pick(s, go, rate); if (r.score > -WIN / 2) return Object.assign(r, { nodes }); } }
+    const riding = attack && siege && ways && s.ply >= ways.ride * rules.holdPlies && [30, 31, 32, 33, 34, 35, 36, 37, 38, 39].some((q) => s.t[q] === R.TER.NONE);
+    if (attack) { fire = siege ? null : gathering(s, rules); const go = ms.filter((m) => siege ? storms(s, m, rules.climb, riding) : commits(s, m, cav !== null) && !(fire && exposes(s, m, fire) > 0) || (fire && m.k === 'm' && exposes(s, m, fire) < 0)); if (go.length) { const r = pick(s, go, rate); if (r.score > -WIN / 2) return Object.assign(r, { nodes }); } }
     return Object.assign(pick(s, ms, 0), { nodes });
   }
   function pick(s, ms, rate) {
@@ -293,6 +306,7 @@ function makeSearch(rules, opts) {
     let bestM = ms[0], best = -Infinity; const go = plan && (MIND.striking(s, s.side, plan.lead, plan.behind) || (plan.keep ? Math.max(s.still || 0, s.quiet) : s.quiet) >= (plan.patience || 999) || s.ply >= (plan.by || 999)), was = plan ? MIND.weigh(MIND.read(s, s.side, rules, go), plan.w) : 0;
     const engines = s.b.some((p) => p && R.sideOf(p) === s.side && typeOf(p) === R.T.SC); // a pilum costs two beads, and a scorpion makes better use of them
     const orders = opts.orders ? ORDERS.brief(s, s.side, opts.orders, lurking) : null; // a campaign battle's enemy knows what it came to do
+    const ward = ways && siege && s.side === 0 ? wards(s, ways) : null;
     for (const m of ms) {
       const c = child(s, m);
       // What is added to the searched score. A move whose score can't beat the best even with it is cut off early:
@@ -306,6 +320,7 @@ function makeSearch(rules, opts) {
       if (plan && c.winner < 0) { const p = MIND.weigh(MIND.read(c, s.side, rules, go), plan.w) - was; add += pilum ? Math.max(0, p) : p; }
       if (pilum && !engines && s.sup && s.ply >= PILA.at) add += PILA.late * Math.min(1, s.sup[s.side] / 6);
       if (orders && !pilum) add += orders(m);
+      if (ward) add += ward(m);
       if (m.k === 'l') add -= lineCost * (m.n - 1);
       if (backCost && m.k === 'm' && !s.b[m.to] && trail(past, m.f).includes(m.to) && !(!rules.stock && R.hasQuiver(typeOf(s.b[m.f]), rules) && s.a[m.f] === 0)) add -= backCost; // an empty archer may go back for arrows
       if (back && m.k !== 'd' && typeOf(s.b[m.f]) !== T.C) add += back * hillGain(m);

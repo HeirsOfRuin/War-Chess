@@ -146,6 +146,8 @@ select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .thinking::after { animation: none; content: '...'; } }
 .group { display: grid; gap: 8px; }
 .group > .label { font: 500 14px/1.2 var(--font-display); color: var(--ink-soft); letter-spacing: .03em; }
+.tale { max-width: 62ch; font-size: 1.05em; line-height: 1.5; margin: 6px 0; } h2.road { margin: 4px 0 8px; }
+ol.road { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 0 0 14px; padding: 0; } ol.road li { border-top: 4px solid rgba(201,162,74,.35); padding-top: 6px; min-width: 0; font-size: 13px; line-height: 1.25; } ol.road b, ol.road span { display: block; overflow-wrap: anywhere; } ol.road li.here { border-top-color: #e0b64f; } ol.road li.won { border-top-color: #7fa35a; } ol.road li.lost { border-top-color: #c2482b; }
 .stall { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 6px 22px; margin-top: 10px; }
 .stall > div { display: grid; grid-template-columns: 40px 1fr 44px 28px 44px; gap: 8px; align-items: center; } .stall svg { width: 40px; height: 40px; } .stall small { display: block; opacity: .75; } .stall b { text-align: center; font-size: 19px; } .stall button { min-height: 44px; padding: 0; font-size: 22px; }
 .choices { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -240,7 +242,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
 /*ART*/
 /*SOUND*/
 {
-  const ENG = ENGINE(), R = ENG.war, SETUP = ENG.setup, BOT = ENG.bot, PLANS = ENG.plans, SHOP = ENG.shop, MIXES = ENG.mixes.MIXES, { CAMPAIGNS, battleOf, ambushOf } = ENG.campaign;
+  const ENG = ENGINE(), R = ENG.war, SETUP = ENG.setup, BOT = ENG.bot, PLANS = ENG.plans, SHOP = ENG.shop, ROAD = ENG.road, STORY = ENG.story.STORY, MIXES = ENG.mixes.MIXES, { CAMPAIGNS, battleOf, ambushOf } = ENG.campaign;
   const { T, TER, sq, rowOf, colOf, typeOf, sideOf } = R;
   const KEY = ['', 'C', 'LB', 'MA', 'HK', 'BM', 'KS', 'HA', 'HL', 'LI', 'JM', 'RT', 'FA', 'GN', 'VH', 'VC', 'VA', 'VB', 'LG', 'AX', 'EQ', 'SC', 'EL', 'NU', 'AF', 'SL', 'GA', 'WW', 'FL', 'XB', 'HH', 'RM']; Object.assign(KEY, { [T.SB]: 'SB', [T.AB]: 'AB', [T.CH]: 'CH', [T.HO]: 'HO', [T.AL]: 'AL' });
   const NAMES = { ENG: ['England', 'England', 'England wins', 'is'], MON: ['the Mongols', 'The Mongols', 'The Mongols win', 'are'], JPN: ['the samurai', 'The samurai', 'The samurai win', 'are'], VIK: ['the Vikings', 'The Vikings', 'The Vikings win', 'are'], ROM: ['Rome', 'Rome', 'Rome wins', 'is'], CAR: ['Carthage', 'Carthage', 'Carthage wins', 'is'], HUS: ['the Hussites', 'The Hussites', 'The Hussites win', 'are'], ASY: ['Assyria', 'Assyria', 'Assyria wins', 'is'] };
@@ -332,7 +334,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   const fresh = () => ({
     phase: 'muster', player: 0, depth: 2, first: 'toss', lb: 4, quiver: 3, over: true, counter: 'BM', bm: 'line', ha: 2, own: 0, adv: 3, qall: true, qsc: 'once', hw: 'value', lan: 'ride', bolt: true, tempo: 3, more: 'std', dv: 2, mine: 'ENG', foe: 'MON', ver: 'v03', map: 'open', role: 'def', battle: '',
     seed: (Math.random() * 1e9) | 0, t: Array(100).fill(0), tstep: 0, kind: TER.WOODS,
-    purse: 0, buys: {}, form: 0, mirror: false, eform: 0, emirror: false, firstSide: 0, b0: null, moves: [], notes: '',
+    purse: 0, buys: {}, men: null, form: 0, mirror: false, eform: 0, emirror: false, firstSide: 0, b0: null, moves: [], notes: '',
   });
   let g = fresh(), s = null, ui = { sel: -1, mode: '', shotTo: -1, tumen: false }, thinking = false, token = 0;
   // A save made before rule sets existed was played under v0.2: say so, or it would replay under v0.3.
@@ -352,7 +354,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   const moreOf = () => waves() ? 0 : g.more === 'std' ? (AR()[1] === 'MON' ? 0.55 : 0.4) : g.more || 0; // the Mongols need more to take a hill (round 29)
   const STOCK = 10, stock = () => V3() && g.dv >= 18 && g.quiver > 0 ? STOCK : 0; // the armoury, from set 18 on: the shots of a whole army, the same for every one (the author, 2026-12-28)
   const pilum = () => stock() && g.dv >= 19 ? 2 : 1; // beads a thrown pilum takes: two from set 19 (the author, 2026-12-29)
-  const rules = () => Object.assign({}, R.DEFAULT_RULES, { stock: stock(), pilumCost: pilum(), lbRange: g.lb, quiver: g.quiver, quiverFor: g.qall ? (g.qsc ? 'all' : 'bows') : 'HA', scRefill: g.qsc !== 'once', refillBy: g.qall ? 'cmd' : 'rows', hillWin: g.hw, fireOverFriends: g.over, counter: V3() ? '' : g.counter, bmMove: g.bm, haRange: g.ha, ownTiles: g.own, advance: V3() ? g.adv || 0 : 0, armies: AR(), map: g.map || 'open', ...(V3() && g.dv >= 3 ? { jmRange: R.V04.jmRange, slRange: R.V04.slRange, elCharge: R.V04.elCharge } : {}), ...(V3() && g.dv >= 4 ? { volley: true, vaRange: R.V04.vaRange } : {}), ...(V3() && g.dv >= 7 ? { hkLine: R.V04.hkLine, eqLine: R.V04.eqLine, cavCross: R.V04.cavCross } : {}), ...(NEW12() ? { lancerNear: true, flLine: true, gaLine: true, nuRide: R.V04.nuRide, elephantPanic: R.V04.elephantPanic } : {}), mixed: AR().some(mixed), ambush: ambushOf(battleOf(g.battle)), ...(V3() && g.dv >= 13 ? { rideWounded: R.V04.rideWounded } : {}), levyFront: V3() && g.dv >= 14, ksRide: V3() && g.dv >= 8 ? R.V04.ksRide : 4, testudo: V3() && g.dv >= 6, xbRange: R.V04.xbRange, wagonBoards: true, volleyXb: true,
+  const rules = () => Object.assign({}, R.DEFAULT_RULES, { stock: stock(), pilumCost: pilum(), lbRange: g.lb, quiver: g.quiver, quiverFor: g.qall ? (g.qsc ? 'all' : 'bows') : 'HA', scRefill: g.qsc !== 'once', refillBy: g.qall ? 'cmd' : 'rows', hillWin: g.hw, fireOverFriends: g.over, counter: V3() ? '' : g.counter, bmMove: g.bm, haRange: g.ha, ownTiles: g.own, advance: V3() ? g.adv || 0 : 0, armies: AR(), map: g.map || 'open', ...(V3() && g.dv >= 3 ? { jmRange: R.V04.jmRange, slRange: R.V04.slRange, elCharge: R.V04.elCharge } : {}), ...(V3() && g.dv >= 4 ? { volley: true, vaRange: R.V04.vaRange } : {}), ...(V3() && g.dv >= 7 ? { hkLine: R.V04.hkLine, eqLine: R.V04.eqLine, cavCross: R.V04.cavCross } : {}), ...(NEW12() ? { lancerNear: true, flLine: true, gaLine: true, nuRide: R.V04.nuRide, elephantPanic: R.V04.elephantPanic } : {}), mixed: AR().some(mixed), ambush: g.men ? ROAD.hiding(g, ambushOf(battleOf(g.battle))) : ambushOf(battleOf(g.battle)), ...(V3() && g.dv >= 13 ? { rideWounded: R.V04.rideWounded } : {}), levyFront: V3() && g.dv >= 14, ksRide: V3() && g.dv >= 8 ? R.V04.ksRide : 4, testudo: V3() && g.dv >= 6, xbRange: R.V04.xbRange, wagonBoards: true, volleyXb: true,
     wounds: V3(), shootCommander: !V3(), formedFoot: V3(), lancer: NEWLAN() ? 'ride' : 'leap', lancerCharge: NEWLAN() ? 3 : 4, boltsPierce: V3() && !!g.bolt, hillTempo: V3() ? (g.tempo && g.map === 'hill' ? SETUP.hillTempo(g.dv) : g.tempo || 0) : 0, attackBonus: g.map === 'hill' && V3() ? moreOf() : 0,
     ...(g.map === 'siege' ? SETUP.siegeRules(...AR(), g.dv) : {}), holdPlies: g.map === 'siege' ? SETUP.siegeClock(...AR(), g.dv) : V3() && g.dv >= 10 && g.map === 'hill' ? SETUP.hillClock(...AR(), g.dv) : R.DEFAULT_RULES.holdPlies, // 10: 70 turns each on the hill with the Hussites
     reserves: waves() ? SETUP.reserves(...AR(), g.map === 'siege' ? SETUP.siegeExtra(...AR(), g.dv) : V3() && g.dv < 11 && AR().includes('ASY') ? .4 : SETUP.hillExtra(...AR(), g.dv), g.dv) : null });
@@ -501,7 +503,7 @@ onmessage = (ev) => {
   // What the computer knows at this setting: where ground helps it, which formation suits this enemy, how its army fights (src/plans.js).
   const WIT = () => PLANS.WITS[g.depth] || PLANS.WITS[2];
   // A campaign battle's enemy has standing orders of its own (src/orders.js), in place of the general plan where they say so.
-  const ordersOf = (sd) => sd !== g.player && g.battle && ENG.orders.ORDERS[g.battle] || null;
+  const ordersOf = (sd) => g.battle ? sd !== g.player && ENG.orders.ORDERS[g.battle] || null : HOLD() ? null : ENG.orders.marchOf(AR()[sd]); // an ordinary battle: keep marching (round 122)
   const planOf = (sd) => (ordersOf(sd) || {}).alone ? null : HOLD() ? null /* round 68 */ : PLANS.planFor(AR()[sd], WIT().lead, WIT().press);
   // On the hill none of the three helped (round 68), so there it lays tiles the old way: its second tile in the middle is rocks, mud or an old kind, a third of the time each.
   const newKind = (i) => i < 2 || i > 3 ? 0 : [0, TER.ROCK, TER.MUD][Math.floor(rng(300 + i)() * 3)];
@@ -525,9 +527,9 @@ onmessage = (ev) => {
   // An army bought by value (src/shop.js): both sides get the same purse, on the maps where neither side has more men than the other.
   const buying = () => !!g.purse && !HOLD() && !g.battle;
   const bought = (sd) => { const a = AR()[sd]; return sd === g.player && (g.buys[g.purse] || {})[a] || SHOP.scaled(a, g.purse); };
-  const setForm = (sd, i) => buying() ? SHOP.muster(AR()[sd], bought(sd), i, g.dv) : SETUP.formsOf(AR()[sd], g.dv)[i];
+  const setForm = (sd, i) => g.men && sd === g.player ? SHOP.muster(AR()[sd], g.men, i, g.dv) : buying() ? SHOP.muster(AR()[sd], bought(sd), i, g.dv) : SETUP.formsOf(AR()[sd], g.dv)[i];
   const purseFault = () => buying() ? SHOP.fault(g.mine, bought(g.player), g.purse) : '';
-  const ownKey = (a) => a + (buying() ? '$' : '');
+  const ownKey = (a) => a + (g.men ? '!' : buying() ? '$' : '');
   const formOf = (sd) => { const a = AR()[sd]; if (sd !== g.player) return setForm(sd, g.eform); return g.form === OWN ? (SETUP.layoutOk(g.own2, a, setForm(sd, 0)) ? g.own2 : SETUP.copyLayout(setForm(sd, 0))) : setForm(sd, g.form) || setForm(sd, 0); };
   const mirrorOf = (sd) => sd === g.player ? g.form !== OWN && g.mirror : g.emirror;
   const keepOwn = (f) => { g.own2 = f; g.form = OWN; g.mirror = false; layouts[ownKey(f.army)] = f; try { localStorage.setItem(LAYOUTS, JSON.stringify(layouts)); } catch (e) {} };
@@ -544,7 +546,7 @@ onmessage = (ev) => {
     const b = new Int8Array(100);
     SETUP.deploy(b, g.player, formOf(g.player), mirrorOf(g.player));
     SETUP.deploy(b, 1 - g.player, formOf(1 - g.player), g.emirror);
-    if (!buying()) { SETUP.checkArmy(b, 0, AR()[0]); SETUP.checkArmy(b, 1, AR()[1]); }
+    if (!buying()) for (const sd of [0, 1]) if (!g.men || sd !== g.player) SETUP.checkArmy(b, sd, AR()[sd]);
     if (rules().attackBonus) SETUP.reinforce(b, 1, AR()[1], rules().attackBonus);
     outfit(b, 0); outfit(b, 1);
     g.b0 = Array.from(b);
@@ -786,9 +788,36 @@ onmessage = (ev) => {
     return `<div class="stall">${SHOP.kinds(a).map((ty) => `<div>${badgeSvg(ty + R.SIDE * g.player)}<span>${R.NAME[ty]}<small>${num(SHOP.price(ty))} each</small></span><button data-buy="${ty}" data-n="-1" aria-label="One fewer ${R.NAME[ty]}" ${men[ty] > 0 ? '' : 'disabled'}>−</button><b>${men[ty] || 0}</b><button data-buy="${ty}" data-n="1" aria-label="One more ${R.NAME[ty]}" ${(men[ty] || 0) < SHOP.most(a, ty, g.purse) ? '' : 'disabled'}>+</button></div>`).join('')}</div>
       <p class="sub" role="status"><b>${num(SHOP.cost(men))} of ${g.purse} points, ${SHOP.heads(men)} men.</b> ${f ? `${f}.` : left >= 1 ? `${num(left)} left to spend.` : ''} The enemy has the same purse.</p><button id="usual">Back to the usual mix</button>`;
   }
+  // ---------- the campaign (src/road.js, src/story.js): one army through five battles, kept apart from the battle being played ----------
+  const ROADS = 'campus-martius-roads'; let roads = {}, roadOpen = false; try { roads = JSON.parse(localStorage.getItem(ROADS) || '{}') || {}; } catch (e) {}
+  roadOpen = g.phase === 'muster' && !!g.men;
+  const camp = () => roads.hannibal, keepRoad = (c) => { roads.hannibal = c; try { localStorage.setItem(ROADS, JSON.stringify(roads)); } catch (e) {} };
+  const pts = (x) => String(x).replace('.5', '½').replace(/^0½/, '½');
+  function takeRoad() { const c = camp() || ROAD.start('hannibal'); keepRoad(c); roadOpen = true; if (c.phase === 'before') armRoad(); }
+  // The battle the road has come to, set up on the page as any other: your men are the army you have left.
+  function armRoad() { const c = camp(), bt = battleOf(ROAD.battleAt(c).id); g = Object.assign(fresh(), { depth: g.depth, dv: g.dv }); newDefaults(g); Object.assign(g, { battle: bt.id, mine: bt.army, foe: bt.foe, map: bt.map, role: bt.role, player: bt.role === 'att' ? 1 : 0, men: { ...c.men } }); s = null; save(); }
+  function leaveRoad() { roadOpen = false; g.men = null; save(); }
+  // The battle is over and you have looked at it: what is left goes back on the road.
+  function comeBack() { const c = camp(); if (!c || c.phase !== 'before' || ROAD.battleAt(c).id !== g.battle) { g.phase = 'muster'; roadOpen = !!c; if (!c) g.men = null; s = null; save(); return; } const left = {}, add = (t) => { left[t] = (left[t] || 0) + 1; }; for (const p of s.b) if (p && sideOf(p) === g.player && typeOf(p) !== T.C) add(typeOf(p)); const am = rules().ambush; if (s.hid && am && am.side === g.player) for (const [, ty] of s.hid) add(ty);
+    keepRoad(ROAD.settle(camp(), s.winner === g.player, left, Math.ceil(s.ply / 2))); g.phase = 'muster'; roadOpen = true; s = null; save(); }
+  const ranks = (men, stall) => `<div class="stall">${SHOP.kinds('CAR').map((ty) => { const c = camp(), gone = c.fallen[ty] || 0, no = stall ? ROAD.why(c, ty) : '', mine = (c.taken || []).some((x) => x[0] === ty); return `<div>${badgeSvg(ty + R.SIDE * g.player)}<span>${R.NAME[ty]}<small>${stall ? `${pts(ROAD.price(c, ty))} for one more${gone ? `, ${gone} fallen` : ''}` : ''}</small></span>${stall ? `<button data-hire="${ty}" data-n="-1" aria-label="Send back ${R.NAME[ty]}" ${mine ? '' : 'disabled'}>−</button>` : ''}<b>${men[ty] || 0}</b>${stall ? `<button data-hire="${ty}" data-n="1" aria-label="Take on ${R.NAME[ty]}" title="${no}" ${no ? 'disabled' : ''}>+</button>` : ''}</div>`; }).join('')}</div>`;
+  function roadHtml() {
+    const c = camp(), S0 = STORY[c.id], list = CAMPAIGNS[c.id].battles, b = list[c.at], page = S0.pages[b.id], last = c.log[c.log.length - 1], sum = (o) => Object.values(o || {}).reduce((a, n) => a + n, 0);
+    const track = `<ol class="road">${list.map((x, i) => { const l = c.log[i]; return `<li class="${l ? (l.won ? 'won' : 'lost') : i === c.at ? 'here' : ''}"><b>${x.name}</b><span>${l ? (l.won ? 'Won' : 'Lost') : i === c.at ? 'You are here' : x.year}</span></li>`; }).join('')}</ol>`;
+    const head = `<h2 class="road">${S0.title}</h2>${track}`, foot = `<div class="row"><button id="roadLeave">Back to single battles</button><button id="roadOver">Start the campaign over</button></div><p class="sub">${S0.small}</p>`;
+    if (c.phase === 'before') return `${head}<div class="group"><div class="label">${b.name}, ${b.year}</div><p class="tale">${c.at ? '' : S0.who + ' '}${page.before}</p>${sum(c.joined) ? `<p class="sub">${sum(c.joined) === 1 ? 'One new man has' : `${sum(c.joined)} new men have`} joined the beaten army.</p>` : ''}</div>
+      <div class="group"><div class="label">Your army: ${pts(ROAD.worth(c.men))} points</div>${ranks(c.men)}</div>
+      <div class="group"><div class="label">Enemy commander</div><div class="choices">${STRENGTH.map(([d, n]) => radio('depth', d, g.depth, n)).join('')}</div></div>
+      <div class="go"><button id="go">${HOLD() ? 'Choose formation' : 'Choose the ground'}</button><button class="primary" id="quick">Quick battle</button></div>${foot}`;
+    const wins = c.log.filter((l) => l.won).length, tale = `<div class="group"><div class="label">${b.name}: ${last.won ? 'won' : 'lost'} after ${word(last.turns, 'turn')}</div><p class="tale">${last.won ? page.won : page.lost}</p></div>`;
+    if (c.phase === 'end') return `${head}${tale}<p class="tale"><b>${wins === 5 ? 'All five battles won.' : wins ? `${word(wins, 'battle')} won of five.` : 'No battle won of five.'}</b></p>${last.won ? '' : '<div class="go"><button id="roadAgain">Fight it again</button></div>'}${foot}`;
+    return `${head}${tale}<div class="group"><div class="label">${pts(c.purse)} ${c.purse === 1 ? 'point' : 'points'} to spend</div><p class="sub">${last.won ? `The win paid ${pts(last.pay)}.` : 'A lost battle pays nothing.'} A fallen man costs half to replace. The army may grow to ${ROAD.TUNE.cap} points; it stands at ${pts(SHOP.cost(c.men))} by the shop's prices. What you don't spend, you keep.</p>${ranks(c.men, true)}</div>
+      ${last.won ? '' : `<p class="sub">Fight it again as it was, or march on beaten. If you march with fewer than ${ROAD.TUNE.floor} points of men, others join you.</p>`}<div class="go">${last.won ? '' : '<button id="roadAgain">Fight it again</button>'}<button class="primary" id="roadOn">March to ${list[c.at + 1].name.replace('Trebia', 'the Trebia')}</button></div>${foot}`;
+  }
   const changed = () => OPTIONS.filter((o) => (!o[3] || o[3]()) && String(g[o[0]]) !== String(STD[o[0]]));
   let moreOpen = false;
   function renderMuster() {
+    if (roadOpen && camp()) { put($('setup'), roadHtml()); return; }
     const ch = changed();
     put($('setup'), `${restoreNote ? `<p class="status">${restoreNote}</p>` : ''}
       <div class="group"><div class="label">Your army</div><div class="flags">${ARMIES.map((a) => radio('mine', a, g.mine, NAMES[a][1].replace('The ', '').replace('samurai', 'Samurai'), armyBadge(a))).join('')}</div></div>
@@ -797,7 +826,8 @@ onmessage = (ev) => {
       <div class="group"><div class="label">Enemy commander</div><div class="choices">${STRENGTH.map(([d, n]) => radio('depth', d, g.depth, n)).join('')}</div><p class="sub">${HOLD() ? 'Here the three differ only in how far they look ahead: one, two or three moves' : STRENGTH.find((x) => x[0] === g.depth)[2]}.</p></div>
       <div class="group"><div class="label">Battlefield</div><div class="choices">${Object.entries(SETUP.MAPS).filter(([, m]) => !m.test).map(([k, m]) => radio('map', k, g.map, m.name)).join('')}</div>
         ${HOLD() ? `<div class="choices">${radio('role', 'def', g.role, g.map === 'siege' ? 'You hold the town' : 'You hold the hill')}${radio('role', 'att', g.role, 'You attack it')}</div>` : ''}</div>
-      <div class="group"><div class="label">Or one of Hannibal's battles (in testing)</div><div class="choices">${CAMPAIGNS.hannibal.battles.map((b) => radio('battle', b.id, g.battle, `${b.name}, ${b.year}`)).join('')}</div>
+      <div class="group"><div class="label">Hannibal's campaign (in testing)</div><div class="choices"><button id="roadGo">${camp() && camp().phase !== 'end' ? `Go on: ${ROAD.battleAt(camp()).name}` : camp() ? 'See how it ended' : 'Lead one army through all five'}</button></div></div>
+      <div class="group"><div class="label">Or one of his battles by itself</div><div class="choices">${CAMPAIGNS.hannibal.battles.map((b) => radio('battle', b.id, g.battle, `${b.name}, ${b.year}`)).join('')}</div>
         ${battleOf(g.battle) ? `<p class="sub">You are Carthage. ${battleOf(g.battle).note} The enemy is men from the other armies, repainted.</p>` : ''}</div>
       ${SETUP.MAPS[g.map] && SETUP.MAPS[g.map].trial ? `<p class="sub">${SETUP.MAPS[g.map].note}</p>` : ''}
       ${HOLD() ? `<p class="sub">${rules().holdPlies / 2} turns each. ${waves() ? comers() : ''}</p>` : ''}
@@ -947,7 +977,7 @@ onmessage = (ev) => {
     menu: () => `<div class="row"><button data-open="rules">Rules</button>${COPY}<button id="new">New battle</button></div><div class="group"><label class="label" for="notes">Playtest notes, copied with the record</label><textarea id="notes" placeholder="What felt wrong, too strong, too weak or dull?">${esc(g.notes)}</textarea></div>${COPIED}`,
     unit: () => { const p = s.b[ui.sel]; return `<p>Moves: ${moveText(p)}.</p><p>Attacks: ${attackText(p)}.</p>${arrows(p) ? `<p>${arrows(p)}.</p>` : ''}${extra(p) ? `<p>${extra(p)}</p>` : ''}`; },
     over: () => { const w = s.winner, l = 1 - w, why = w === 2 ? (s.reason === 'quiet' ? '50 turns each without a capture' : s.reason === 'stalemate' ? 'No legal move' : 'The turn limit') : { commander: `${nm(l, 1)} lost their Commander`, rout: `${nm(l, 1)} broke`, held: g.map === 'siege' ? 'The town held out' : 'The hill was held', taken: g.map === 'siege' ? 'The town was taken' : 'The hill was taken' }[s.reason] || '';
-      return `<div class="plaque">${w === 2 ? '' : armyBadge(AR()[w])}<b>${w === 2 ? 'Neither army gives way' : esc(nm(w, 2))}</b><span>${esc(why)}, after ${word(Math.ceil(s.ply / 2), 'turn')} each.</span></div><div class="fallen">${[g.player, 1 - g.player].map((sd) => { const f = fallen(sd), n = f.reduce((t, x) => t + x[1], 0); return `<div><h3>${esc(nm(sd, 1))}</h3>${n ? `${n} lost<div class="lost">${f.map(([ty, k]) => `<span title="${R.NAME[ty]}">${badgeSvg(ty + R.SIDE * sd)}${k}</span>`).join('')}</div>` : 'Nobody lost'}</div>`; }).join('')}</div><div class="row">${COPY}<button class="primary" id="new">New battle</button></div>${COPIED}<details ${g.notes ? 'open' : ''}><summary>Playtest notes</summary><textarea id="notes" aria-label="Playtest notes, copied with the record" placeholder="What felt wrong, too strong, too weak or dull?">${esc(g.notes)}</textarea></details>`; },
+      return `<div class="plaque">${w === 2 ? '' : armyBadge(AR()[w])}<b>${w === 2 ? 'Neither army gives way' : esc(nm(w, 2))}</b><span>${esc(why)}, after ${word(Math.ceil(s.ply / 2), 'turn')} each.</span></div><div class="fallen">${[g.player, 1 - g.player].map((sd) => { const f = fallen(sd), n = f.reduce((t, x) => t + x[1], 0); return `<div><h3>${esc(nm(sd, 1))}</h3>${n ? `${n} lost<div class="lost">${f.map(([ty, k]) => `<span title="${R.NAME[ty]}">${badgeSvg(ty + R.SIDE * sd)}${k}</span>`).join('')}</div>` : 'Nobody lost'}</div>`; }).join('')}</div><div class="row">${COPY}${g.men ? '<button class="primary" id="roadBack">Go on with the campaign</button>' : '<button class="primary" id="new">New battle</button>'}</div>${COPIED}<details ${g.notes ? 'open' : ''}><summary>Playtest notes</summary><textarea id="notes" aria-label="Playtest notes, copied with the record" placeholder="What felt wrong, too strong, too weak or dull?">${esc(g.notes)}</textarea></details>`; },
     rules: () => '',
   };
   // Who a side has lost, dearest first: [kind, how many].
@@ -997,6 +1027,13 @@ onmessage = (ev) => {
     const b = ev.target.closest('button'); if (!b) return;
     if (b.dataset.buy) { const men = { ...bought(g.player) }, ty = +b.dataset.buy; men[ty] = Math.max(0, (men[ty] || 0) + +b.dataset.n); (g.buys[g.purse] = g.buys[g.purse] || {})[g.mine] = men; g.form = 0; save(); render(); }
     else if (b.id === 'usual') { delete (g.buys[g.purse] || {})[g.mine]; save(); render(); }
+    else if (b.id === 'roadGo') { takeRoad(); render(); scrollTo(0, 0); }
+    else if (b.id === 'roadLeave') { leaveRoad(); render(); }
+    else if (b.id === 'roadOver') { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Lose this campaign and start over?'; } else { delete roads.hannibal; takeRoad(); render(); scrollTo(0, 0); } }
+    else if (b.id === 'roadBack') { shut(); token++; comeBack(); render(); scrollTo(0, 0); }
+    else if (b.id === 'roadAgain') { keepRoad(ROAD.again(camp())); armRoad(); render(); scrollTo(0, 0); }
+    else if (b.id === 'roadOn') { keepRoad(ROAD.march(camp())); armRoad(); render(); scrollTo(0, 0); }
+    else if (b.dataset.hire) { keepRoad((+b.dataset.n > 0 ? ROAD.hire : ROAD.dismiss)(camp(), +b.dataset.hire)); render(); }
     else if (b.id === 'go') startGround();
     else if (b.id === 'quick') { startGround(); layRest(); g.form = Math.floor(Math.random() * SETUP.FORMATIONS[AR()[g.player]].length); g.mirror = Math.random() < .5; begin(); }
     else if (b.id === 'rest') layRest();
@@ -1019,7 +1056,7 @@ onmessage = (ev) => {
     else if (b.id === 'undo') undo();
     else if (b.id === 'copy') copyRecord();
     else if (b.id === 'new' && g.phase === 'play' && g.moves.length && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Give up this battle?'; }
-    else if (b.id === 'new') { shut(); SFX.stop(); clearTimeout(momentT); $('moment').hidden = true; token++; thinking = false; const keep = { map: g.map, role: g.role, player: g.player, ver: g.ver, mine: g.mine, foe: g.foe, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm, ha: g.ha, own: g.own, adv: g.adv, hw: g.hw, qall: g.qall, lan: g.lan, bolt: g.bolt, tempo: g.tempo, more: g.more, qsc: g.qsc, dv: g.dv, battle: g.battle, purse: g.purse, buys: g.buys }; newDefaults(keep); g = Object.assign(fresh(), keep); s = null; lastMove = null; ui = { sel: -1, mode: '', shotTo: -1, tumen: false }; save(); render(); }
+    else if (b.id === 'new') { shut(); SFX.stop(); clearTimeout(momentT); $('moment').hidden = true; token++; thinking = false; if (g.men && camp() && camp().phase === 'before') { roadOpen = true; armRoad(); lastMove = null; render(); return; } const keep = { map: g.map, role: g.role, player: g.player, ver: g.ver, mine: g.mine, foe: g.foe, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm, ha: g.ha, own: g.own, adv: g.adv, hw: g.hw, qall: g.qall, lan: g.lan, bolt: g.bolt, tempo: g.tempo, more: g.more, qsc: g.qsc, dv: g.dv, battle: g.battle, purse: g.purse, buys: g.buys }; newDefaults(keep); g = Object.assign(fresh(), keep); s = null; lastMove = null; ui = { sel: -1, mode: '', shotTo: -1, tumen: false }; save(); render(); }
   });
 
   // Take back to the last time it was your move at the start of a turn.
@@ -1040,6 +1077,7 @@ onmessage = (ev) => {
     out.push('Campus Martius playtest record', `Date: ${date}`,
       `You: ${nm(g.player, 1)}. Enemy: ${nm(1 - g.player, 1)}, ${STRENGTH.find((x) => x[0] === g.depth)[1]} (depth ${g.depth}). First move: ${nm(g.firstSide, 1)}.`,
       ...(battleOf(g.battle) ? [`Campaign battle: ${battleOf(g.battle).name}, ${battleOf(g.battle).year}.`] : []),
+      ...(g.men && camp() ? [`On the road: battle ${CAMPAIGNS.hannibal.battles.findIndex((b) => b.id === g.battle) + 1} of 5, with ${Object.entries(g.men).filter((x) => x[1]).map(([t, n]) => `${n} ${R.NAME[t]}`).join(', ')}. Before it: ${camp().log.filter((l) => l.battle !== g.battle).map((l) => `${battleOf(l.battle).name} ${l.won ? 'won' : 'lost'}`).join(', ') || 'nothing yet'}.`] : []),
       `Battlefield: ${SETUP.MAPS[g.map || 'open'].name}${HOLD() ? ` (${nm(0, 1)} hold${nm(0, 3) === 'is' ? 's' : ''} ${g.map === 'siege' ? 'the town' : 'it'})` : ''}.`,
       `Rules: ${V3() ? `v0.3, set ${g.dv} (shots wound, Commander can't be shot, formed foot); ` : 'v0.2; '}longbow range ${g.lb}; ${stock() ? `an armoury of ${stock()} shots an army, no refill but at a supply cart${pilum() === 2 && AR().some((a) => callOf(a) === 'ROM') ? ', a pilum takes two' : ''}` : g.quiver ? 'quiver of ' + g.quiver + (g.qall ? ' for every archer' + (g.qsc === true ? ' and scorpion' : g.qsc ? '' : ', not scorpions') + ', refilled beside the Commander' + (g.qsc === 'once' ? '; scorpions have 3 bolts and no refill' : '') : ' for horse archers') : 'no quivers'}; archers ${g.over ? 'shoot over' : 'blocked by'} own troops; ${V3() ? 'formed foot instead of set bills' : g.counter ? 'set bills (' + (g.counter === 'BMMA' ? 'billmen and men-at-arms' : 'billmen') + ')' : 'no set bills'}; billmen move ${g.bm === 'line' ? '1 along a row or column' : '1 forward'}; horse bow range ${g.ha}; ${AR().includes('MON') ? `Keshig ride ${rules().ksRide}; ` : ''}${AR().includes('JPN') ? `mounted warriors shoot ${rules().jmRange}; ` : ''}${AR().includes('CAR') ? `slings ${rules().slRange}, elephants charge ${rules().elCharge}; ` : ''}${AR().includes('HUS') ? 'crossbows 4, wagons proof against arrows, ' + (AR().includes('VIK') && rules().volley ? 'two crossbowmen shoot into a shield wall, ' : '') + 'flailmen strike beside wagons; ' : ''}${AR().includes('VIK') ? `Viking bows ${rules().vaRange}${rules().volley && AR().includes('ENG') ? ', two longbowmen shoot into a shield wall' : ''}; ` : ''}${AR().includes('ROM') && rules().testudo ? 'four legionaries in a square are a testudo; ' : ''}${AR().some((a) => a === 'ENG' || a === 'ROM') ? `${[AR().includes('ENG') && 'household knights', AR().includes('ROM') && 'Roman cavalry'].filter(Boolean).join(' and ')} ${rules().hkLine ? 'ride 2 along rows and columns' : 'move as a chess knight'}; ` : ''}${g.own ? '2 own-half tiles each' : 'middle tiles only'}${rules().advance ? '; foot may advance in lines of up to ' + g.adv : ''}${V3() ? '; lancers ' + (NEWLAN() ? 'ride 2, charge ' + (NEW12() ? 'up to 3' : '2 or 3') : 'move as a knight, charge up to 4') + '; scorpion bolts ' + (g.bolt ? 'go into' : 'are stopped by') + ' a shield wall' : ''}${g.map === 'siege' ? `; the town goes to whoever has more army value inside the walls after ${rules().holdPlies / 2} turns each; the ram${rules().siegeTower ? ', a siege tower' : rules().siegeGun ? ', a great gun' : ''} and 4 ladders; the attacker moves ${rules().hillTempo ? `twice every ${rules().hillTempo === 2 ? 'other' : 'third'} turn` : 'once a turn'}` : ''}${g.map === 'hill' ? '; the hill ' + (g.hw === 'value' ? 'goes to whoever has more army value on it after ' + rules().holdPlies / 2 + ' turns each, level to the holder' : 'is held by surviving') + (rules().hillTempo ? `; the attacker moves twice every ${rules().hillTempo === 2 ? 'other' : 'third'} turn` : '') + (rules().attackBonus ? `; the attacker has ${Math.round(rules().attackBonus * 100)}% more troops` : '') : ''}.`,
       ...(rules().reserves ? [0, 1].filter((sd) => rules().reserves[sd].length).map((sd) => `Reinforcements for ${nm(sd, 1)}, each time ${rules().waveAt} points are lost: ${count(rules().reserves[sd], sd)}.`) : []),

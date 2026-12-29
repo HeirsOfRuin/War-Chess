@@ -52,4 +52,8 @@ function brief(s, side, O, hidden) {
     return m.k === 'm' && !s.b[m.to] ? step(m.f, m.to) : 0;
   };
 }
-module.exports = { ORDERS, brief };
+// An ordinary battle in the open, at the ford or in the village (KILLGATE round 122): the foot keep marching. 78 turns each in place of 90, and no weaker for it.
+// England stands on its archers: marching took it from 45% to 27.
+const FOOT = ['BM', 'MA', 'LI', 'GN', 'RT', 'VH', 'VB', 'LG', 'AX', 'AF', 'GA', 'FL', 'SB', 'AL'];
+const marchOf = (army) => army === 'ENG' ? null : { relief: 0, list: [{ men: FOOT, drive: 20 }] };
+module.exports = { ORDERS, brief, marchOf };

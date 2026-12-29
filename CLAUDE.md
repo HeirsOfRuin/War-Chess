@@ -28,6 +28,7 @@
   terrain drawings sit between `// <pieces>` markers there; `npm run play` builds the
   playtest page (`play/page.html` -> `dist/war-chess.html`) with them and with the real
   `src/` rules and `sim/bot.js`. Never copy rules or art into the page by hand.
+- The campaign's road (army, fallen, pay, order) is `src/road.js`, pure; its words are `src/story.js` and say only what `docs/HISTORY-hannibal.md` allows. `node sim/check-road.js` checks both; `sim/road.js` plays whole campaigns. Measure the whole road after changing any battle on it: a change to one moves the army that reaches the next.
 - The enemy's standing orders in each campaign battle are `src/orders.js`, from what that army did on the day; a new campaign battle needs them (the author, 2026-12-29). `node sim/check-orders.js` checks them.
 - What the computer knows about tactics is `src/mind.js` (what it counts), `src/plans.js` (each army's plan and what each setting knows) and `src/ground.js` (tiles and formations, generated) (`docs/FRAME-tactics.md`). On the hill it uses none of them. A plan goes in only when it beats the plain computer on new games.
 - Sounds are `play/sound.js`, made from numbers; `hear()` in `play/page.html` says which move makes which (`docs/STYLE.md`). No sound may warn of a move to come.
