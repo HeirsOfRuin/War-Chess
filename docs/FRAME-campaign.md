@@ -158,7 +158,7 @@ One campaign under way for each army, kept on the device, as a battle is now. Ea
 | 3 | Hannibal's five battles without story, played by the computer | Captain-level play wins each battle 50 to 70% of the time, Cannae and Zama the hardest (since 2026-12-29 Cannae is left at about 30% on purpose) |
 | 4 | Story pages, pay, replacing the fallen, saving | The author plays it through |
 | 5 | A veteran (built, `road.js` honour, `war.js` markVets) | One ring moves the result by about 4 points in 100 over a campaign and 9 in a single battle, each with an error of 8 to 10 |
-| 6 | Žižka: the knights as a mix, then his five battles (built, round 126; three of the five above 70% until the hill is settled) | As step 3 |
+| 6 | Žižka: the knights as a mix, then his five battles (built, round 126; three of the five above 70%, round 129) | As step 3 |
 | 7 | Edward III: his five battles (built, round 128) | 55 to 67% each |
 
 ## Decided (the author, 2026-12-28)

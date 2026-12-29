@@ -19,7 +19,7 @@ rings that fight the army colours; seven buttons of equal weight; a victory scre
 - **Colour.** An army's colour marks that army and nothing else. Brass: you can act on it. Red: danger (a shot, a capture, a threatened Commander).
 - **Lettering.** Cinzel for the name, screen titles and whose turn it is. Alegreya for all reading, never under 15px in the game.
 - **Figures.** Known by outline first. One to a base, three-quarters to the player. Gear checked against its period before the art is final.
-- **Ground.** Carved and painted into the board. Only rocks, walls, woods and hills stand tall. A mark on the ground always means a rule.
+- **Ground.** Carved and painted into the board. Only rocks, walls, woods and hills stand tall. A hill is ochre where the field is green, with a stony lip: its edge is a rule, and from above the slope can't be seen. A mark on the ground always means a rule.
 - **Words and motion.** Say what happened, plainly. Pieces slide, strike and stop. The screen moves for one thing only: when the
   player is zoomed in, the camera slides just far enough to show the next move, before it is played. It can be switched off (View).
 

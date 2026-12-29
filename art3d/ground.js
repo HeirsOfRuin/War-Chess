@@ -39,7 +39,7 @@ export function makeGround(t) {
     pos.push(u - 5, h - (groove ? .01 : 0), 5 - v);
     const nn = noise(u * 7, v * 7), patch = noise(u * 1.4 + 5, v * 1.4);
     C.copy((r + c) % 2 ? A : B).lerp(D.set('#b99f5c'), patch * .32).offsetHSL(0, 0, (nn - .5) * .07);
-    if (k === TER.HILL) { C.lerp(D.set((r + c) % 2 ? '#c4ad60' : '#9c9449'), .65); const e = inside(u, v, [TER.HILL]); if (e < .16) C.lerp(D.set('#8a7450'), .75 - e); }
+    if (k === TER.HILL) { C.lerp(D.set((r + c) % 2 ? '#d3a95c' : '#a87f3e'), .82); const e = inside(u, v, [TER.HILL]); if (e < .16) C.lerp(D.set('#8a7450'), .75 - e); }
     if (water || k === TER.FORD) C.lerp(D.set(k === TER.FORD ? '#d8c48c' : '#7c7352'), smooth(0, .16, inside(u, v, [TER.RIVER, TER.FORD])));
     if (k === TER.DITCH) C.lerp(D.set('#5b432b'), smooth(0, .07, inside(u, v, [TER.DITCH])) * .9);
     if (k === TER.MARSH) C.lerp(D.set('#4a5433'), .9 * smooth(0, .15, inside(u, v, [TER.MARSH])));
@@ -69,7 +69,9 @@ export function makeGround(t) {
   for (let r = 0; r < W; r++) for (let c = 0; c < W; c++) {
     const k = at(r, c), x = X(c), z = Z(r), H = (dx, dz) => height(c + .5 + dx, r + .5 - dz), put = (i, R) => { const a = i * 2.4 + rnd(r, c, 1) * 6; return [Math.cos(a) * R, Math.sin(a) * R]; };
     if (k === TER.WOODS) for (let i = 0; i < 5; i++) { const [a, b] = i < 4 ? [[-.28, -.27], [.28, -.24], [-.27, .27], [.29, .28]][i] : [0, -.03]; const dx = a + (rnd(r, c, i) - .5) * .1, dz = b + (rnd(r, c, i + 9) - .5) * .1; tree(x + dx, H(dx, dz) - .01, z + dz, .78 + rnd(r, c, i + 3) * .35, rnd(r, c, i + 5)); }
-    if (k === TER.HILL) { for (let i = 0; i < 3; i++) { const [a, b] = [[-.44, .36], [.43, -.4], [.4, .43]][i]; stone(x + a, H(a, b), z + b, .035 + rnd(r, c, i) * .035, rnd(r, c, i + 2)); } }
+    if (k === TER.HILL) { for (let i = 0; i < 3; i++) { const [a, b] = [[-.44, .36], [.43, -.4], [.4, .43]][i]; stone(x + a, H(a, b), z + b, .035 + rnd(r, c, i) * .035, rnd(r, c, i + 2)); }
+      // a stony lip wherever the hill ends: the slope is a rule (whoever comes up stops there), so its edge is to be seen from above as well as from below
+      for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (at(r + dr, c + dc) !== TER.HILL && at(r + dr, c + dc) !== -1) for (let i = 0; i < 7; i++) { const e = -.43 + i * .143 + (rnd(r + dr, c + dc, i) - .5) * .05, o = .4 + (rnd(c, r, i) - .5) * .035, a = dc ? dc * o : e, b = dr ? -dr * o : e; stone(x + a, H(a, b) + .012, z + b, .042 + rnd(r + dc, c + dr, i + 5) * .045, rnd(r, c, i + dr * 3 + dc * 5 + 11)); } }
     if (k === TER.MARSH) { water.push([x, z, .44, -.035, 1]); for (let i = 0; i < 9; i++) { const [a, b] = put(i, .2 + rnd(r, c, i) * .23); for (let j = 0; j < 5; j++) { const s = .14 + rnd(r, c, i + j) * .17, l = (rnd(r, c, i * 5 + j) - .5) * .1; m.rod([x + a + l * .3, -.09, z + b], [x + a + l + j * .008, s, z + b + l], .009, j % 2 ? '#6f8240' : '#93984e', .003, false, 4); if (j === 2 && i % 2) m.cyl([x + a + l, s, z + b + l], .015, .015, .07, '#6b4326', [0, 0, 0], false, 6); } }
       for (let i = 0; i < 4; i++) { const [a, b] = put(i + 11, .14 + i * .06); m.cyl([x + a, -.024, z + b], .045, .045, .008, '#5f8a4a', [0, 0, 0], false, 8); } }
     if (k === TER.MUD) { for (const [a, b, s] of [[-.2, -.17, .13], [.22, .12, .15], [-.17, .27, .09]]) water.push([x + a, z + b, s, H(a, b) + .012, 1]);

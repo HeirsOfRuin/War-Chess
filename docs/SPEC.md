@@ -148,7 +148,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-29 | Žižka's campaign is the second, as the accepted order has it, and is on the page: five battles, five repainted enemies, one saved road for each campaign (round 126) | "While I play the campaign, start on the next one", "put Žižka's campaign on the page" |
 | 2026-12-29 | The menu rebuilt as pages of buttons that write themselves from the game's tables (docs/STYLE.md, "The menu") | "reestablish the menu to be a polished and professional style that can be used for the next dozen builds or more. I don't like having to change it every time we add a campaign or battle. So having a menu with a scenario, campaign, battles, settings, and rules buttons that take you to smaller buttons" |
 | 2026-12-29 | Edward III's campaign is the third: Halidon Hill, Caen, Blanchetaque, Crécy, Calais (round 128). The last battle is the night of 1 January 1350 at Calais and not the siege of 1346 to 1347: the French relief army looked at the lines and went home without fighting. The change is his to undo | "While that runs, start on Edward III's campaign" |
-| 2026-12-29 | Open: a hill that acts like one. Measured; recommended to him: the slope, and no ditch (round 127) | "What's the point of a hill with only 2 ditches??" |
+| 2026-12-29 | Open: a hill that acts like one. Settled the same day: the slope, and no ditch, is standard since rule set 22 (rounds 127, 129) | "What's the point of a hill with only 2 ditches??", then "Yes, make the slope rule standard and re-measure the hills". That it holds on every hill, the open field's tiles too, is by recommendation and his to change |
 
 ## Rules v0.3 (2026-12-23, under measurement)
 
@@ -365,8 +365,9 @@ winter in Italy, so elephants beside the Cannae line is a game choice.
   it. The bend is drawn so no square on one bank touches the other, even corner to corner (a
   diagonal step across the bend was the leak). Knights (and lancers, before playtest 9) may still leap it, as a chess
   knight jumps. Then each side places its tiles as usual.
-- **Hold the hill (a scenario).** The bottom army holds a hill (rows 2-3, files c-h) behind a
-  ditch (e4 and f4 since rule set 20, files c-h before; the rest of the front and the flanks are open), with a supply cart at b4 and at i7. Cavalry can't enter the ditch. The battle
+- **Hold the hill (a scenario).** The bottom army holds a hill (rows 2-3, files c-h), with a
+  supply cart at b4 and at i7. Whoever goes up onto a hill from lower ground ends his move there, so a man on it is taken from below only from the next square
+  (`hillStop`, since rule set 22, on every hill on every battlefield; before it there was a ditch in front, e4 and f4 in sets 20 and 21, files c-h earlier). The battle
   ends after 120 plies (60 turns each; 140, 70 each, with the Hussites in it, `hillClock`), or if 100 plies pass without a capture or wound: whoever has
   more army value standing on the hill then wins, level or empty going to the holder (the Commander
   counts for nothing). Either side can still win sooner by rout or by taking the Commander. No tiles are placed.

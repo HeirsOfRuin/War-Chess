@@ -29,7 +29,7 @@ const typeOf = (p) => p & 95, sideOf = (p) => (p >> 5) & 1;
 const V02 = { counter: 'BM', fireOverFriends: true, lbRange: 4 };
 const V03 = { fireOverFriends: true, lbRange: 4, wounds: true, shootCommander: false, formedFoot: true, advance: 3, lancer: 'ride', lancerCharge: 3, boltsPierce: true, hillTempo: 3 }; // formed foot replaces set bills
 // The standard since 2026-12-24: quivers for all, scorpions' bolts for good, and the round 34 numbers for the samurai and Carthage.
-const V04 = { ...V03, quiver: 3, quiverFor: 'all', refillBy: 'cmd', scRefill: false, jmRange: 2, slRange: 4, elCharge: 4, volley: true, vaRange: 3, xbRange: 4, wagonBoards: true, volleyXb: true, bmMove: 'line', testudo: true, hkLine: 2, eqLine: 2, cavCross: true, ksRide: 3, lancerNear: true, flLine: true, gaLine: true, nuRide: 4, elephantPanic: 1, rideWounded: 'HL', levyFront: true }; // volley and the Vikings' longer bow: round 37; the next three are the Hussites': round 38; billmen in line: round 40; knights and Rome's cavalry ride along rows and columns: round 46; two Keshig that ride 3: round 47
+const V04 = { ...V03, quiver: 3, quiverFor: 'all', refillBy: 'cmd', scRefill: false, jmRange: 2, slRange: 4, elCharge: 4, volley: true, vaRange: 3, xbRange: 4, wagonBoards: true, volleyXb: true, bmMove: 'line', testudo: true, hkLine: 2, eqLine: 2, cavCross: true, ksRide: 3, lancerNear: true, flLine: true, gaLine: true, nuRide: 4, elephantPanic: 1, rideWounded: 'HL', levyFront: true, hillStop: 1 }; // volley and the Vikings' longer bow: round 37; the next three are the Hussites': round 38; billmen in line: round 40; knights and Rome's cavalry ride along rows and columns: round 46; two Keshig that ride 3: round 47
 const DEFAULT_RULES = {
   lbRange: 3, haRange: 2, hillBonus: 1,
   haStepAfterShot: true,
@@ -108,8 +108,7 @@ const DEFAULT_RULES = {
   maxPlies: 300,
   ladderHeld: 0, climbFresh: 0, // being measured (round 54): a ladder with an attacker's foot at its base can't be pushed off; a climber arrives unwounded
   siegeGun: 0,          // 1 = the attacker has a great gun on file g instead of a tower (under test, for the Hussites)
-  hillStop: 0,          // being tested: a man going up onto a hill ends his move there, and a horse, chariot or elephant takes a man on it from below only from the next square
-  hillGuard: 0,         // being tested: the first blow from below against a man on a hill only wounds him, and whoever struck it stays where he was
+  hillStop: 0,          // 1 = the slope (standard since rule set 22): whoever goes up onto a hill ends his move there, and a man on it is taken from below only from the next square
   climb: 0,             // the computer storming a town: how much more a move over the wall is worth to it at the last turn (hundredths of a point), growing from 0 at the first
   gunRange: 4,          // how far it shoots, straight ahead
   gunHits: 3,           // shots on one length of wall that bring it down
@@ -602,7 +601,6 @@ function genMoves(s, rules) {
 }
 
 // A blow from below at an unhurt man on a hill.
-const upSlope = (s, m, rules) => !!rules.hillGuard && s.t[m.to] === TER.HILL && s.t[m.f] !== TER.HILL && s.w[m.to] === 0;
 // Returns a new state. Handles Tumen (same side moves again), captures, rout and game end.
 function play(s, m, rules) {
   const n = cloneState(s), side = s.side;
@@ -629,7 +627,6 @@ function play(s, m, rules) {
       if (hits >= rules.gunHits) { n.t[m.to] = TER.NONE; if (n.b[m.to] && !spared(m.to)) n.w[m.to] = 1; }
     } else if (--n.gate <= 0) { n.t[m.to] = TER.NONE; n.b[m.f] = 0; n.w[m.f] = 0; } // the gate falls, and the ram has done its work: off the board, out of the gateway
   }
-  else if ((m.k === 'h' || m.k === 'm') && n.b[m.to] && upSlope(s, m, rules)) { n.w[m.to] = 1; n.wounded = 1; held = true; }
   else if (m.k === 'h') { if (!spared(m.to)) { captured = n.b[m.to]; n.b[m.to] = 0; n.a[m.to] = 0; n.w[m.to] = 0; } }
   else if (m.k === 's') {
     if (spared(m.to)) ;

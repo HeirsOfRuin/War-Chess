@@ -15,7 +15,7 @@ replayed. **Half done:** the siege, the shop, Hannibal's, Žižka's and Edward's
 The biggest risk is the third line. Seven more campaigns are 35 battles and about 30 enemy mixes. If the first is not fun from battle to battle, they are 35 copies of the same fault.
 
 ## The order now (2026-12-28, agreed with the author for the board game to come)
-1. **The same army on every battlefield:** the hill and the siege lose everything that depends on which armies are playing (`docs/FRAME-boardgame.md`). **The siege is there** (KILLGATE round 98: ram and tower for everybody, holder 54% ±7); on the page since rule set 17. **The hill is level since rule set 20:** one more of each kind for both sides, the attacker moving twice every other turn, 60 turns, a supply cart a side and a ditch of two squares (holder 56% ±5, armies 42 to 60 but for England at 31, round 118). It stays in testing for England, which storms it 12%. Never fitted pair by pair again.
+1. **The same army on every battlefield:** the hill and the siege lose everything that depends on which armies are playing (`docs/FRAME-boardgame.md`). **The siege is there** (KILLGATE round 98: ram and tower for everybody, holder 54% ±7); on the page since rule set 17. **The hill is level since rule set 20, and has a slope in place of its ditch since 22:** one more of each kind for both sides, the attacker moving twice every other turn, 60 turns, a supply cart a side, then with a ditch of two squares (holder 56% ±5, armies 42 to 60 but for England at 31, round 118). It stays in testing for England, which storms it 12%. Never fitted pair by pair again.
 2. **The armoury:** one stock of shots for an army, as beads on a rail, in place of a quiver a man. **On the page since rule set 18, at 10 beads for every army** (the author's choice). **A pilum takes 2 since rule set 19** (round 117), which put Rome back to about 49% in ordinary play and Hannibal's battles back in range, Cannae kept hard on purpose. Left: battles are no shorter for it. The rail is drawn on the 3D board and in the bar at the top. `sim/check-armoury.js` holds its rules.
 3. **Shorter battles.** 90 turns each between computers is too long for a table. A computer that keeps marching brings it to 78 with no rule changed, on the page since 2026-12-29 (round 122).
 4. **The computer** (stage B). 5. **Hannibal whole** (stage C). Then a decision on whether the other seven campaigns (stage D) are worth building.
@@ -45,8 +45,8 @@ There is no printed test, since the author can't make one. What is awkward by ha
 | # | Item | Stage |
 |---|---|---|
 | 13 | The veteran: one gold ring in the army, on the page since 2026-12-29 (round 125) | C, done |
-| 14 | Žižka's campaign: on the page since 2026-12-29 (round 126). Left: Sudoměř made harder, and Vítkov and Malešov again once the hill is settled | D |
-| 14a | Edward III's campaign: on the page since 2026-12-29 (round 128). Left: Halidon and Crécy again once the hill is settled | D |
+| 14 | Žižka's campaign: on the page since 2026-12-29 (round 126). Left: Sudoměř, Vítkov and Malešov made harder, measured and waiting on the author (round 129) | D |
+| 14a | Edward III's campaign: on the page since 2026-12-29 (round 128). Halidon and Crécy measured again on the new hill (round 129): done | D |
 | 14b | Five campaigns: Yoshitsune, Subutai, Trajan, Sennacherib, Harald | D |
 | 15 | Rules some of those need: start surrounded (Kutná Hora), hidden riders in a siege (Ichi-no-Tani), a wall-breaker for the Mongols (Kiev), holding a river crossing (Stamford Bridge) | D |
 | 16 | History checks. Everything marked * in the campaign plan; the armies' rosters and dress. Encyclopedias are good enough to choose by, not to write story from | C, D |

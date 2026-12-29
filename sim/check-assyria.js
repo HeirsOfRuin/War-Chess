@@ -33,7 +33,7 @@ ok('before set 14 he was stopped by a man in front', !goes(pos({ h2: T.AL }, { h
 ok('horse: 2 along rows and columns', goes(s, 'b2', 'b4') && !goes(s, 'b2', 'b5') && !goes(s, 'b2', 'c3'));
 ok('chariot: 4 along rows and columns', goes(s, 'c5', 'c9') && !goes(s, 'c5', 'c10') && !goes(s, 'c5', 'd6'));
 for (const k of ['WOODS', 'MARSH', 'ROCK', 'MUD', 'DITCH', 'PIT', 'VILLAGE', 'WALL', 'RIVER']) ok('no chariot on ' + k, !goes(pos({ c5: T.CH }, {}, 0, { c6: TER[k] }), 'c5', 'c6') && !goes(pos({ c5: T.CH }, {}, 0, { c6: TER[k] }), 'c5', 'c7'));
-ok('but on a hill and a ford', goes(pos({ c5: T.CH }, {}, 0, { c6: TER.HILL }), 'c5', 'c7') && goes(pos({ c5: T.CH }, {}, 0, { c6: TER.FORD }), 'c5', 'c7'));
+ok('but on a hill, where it stops (rule set 22), and over a ford', goes(pos({ c5: T.CH }, {}, 0, { c6: TER.HILL }), 'c5', 'c6') && !goes(pos({ c5: T.CH }, {}, 0, { c6: TER.HILL }), 'c5', 'c7') && goes(pos({ c5: T.CH }, {}, 0, { c6: TER.FORD }), 'c5', 'c7'));
 // Riding on
 s = pos({ c5: T.CH }, { c7: T.BM }); ok('it may take and stop', goes(s, 'c5', 'c7')); let m = rides(s, 'c5', 'c7'); ok('or take and ride on', m && m.on === at('c8'));
 s.w[at('c5')] = 1; let z = R.play(s, m, rules()); ok('it ends past him, wound and all', !z.b[at('c5')] && !z.b[at('c7')] && z.b[at('c8')] === T.CH && z.w[at('c8')] === 1 && !z.w[at('c7')] && z.side === 1);

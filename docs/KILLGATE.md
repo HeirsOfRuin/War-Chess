@@ -2669,7 +2669,7 @@ Captain both sides, all 56 pairings three times, seed 2370000000. "Spread" is ho
 - A long ditch pulls the armies apart: Carthage 26, the Vikings 86. It is out.
 - **Recommended: the slope, and no ditch.** The holder wins as often as now (55%), the armies stand no further apart than luck allows, and the ditch goes: one rule about the ground in place of two odd squares. The slope with the two-square ditch reads 7 on spread against 10, which these runs can't tell apart, and tips the battle to the holder. Each army's own figure is on 21 games, ±20.
 - England holds a hill badly under every version but the long ditch. That is a fault of its own and still open.
-- Waiting on the author. If yes: rule set 22, and Vítkov, Malešov, Halidon and Crécy measured again.
+- The author: "Yes, make the slope rule standard and re-measure the hills". It is rule set 22 (round 129). High ground (`hillGuard`) is taken out of the code.
 
 ### Round 128 (2026-12-29): Edward III's five battles
 Five enemies from our own troops, repainted: the Scots are the Vikings' free farmers with knights on foot, the French are England's own figures in the King of France's blue and gold. Captain both sides, England's usual army.
@@ -2685,3 +2685,35 @@ Five enemies from our own troops, repainted: the Scots are the Vikings' free far
 **Whole campaigns, 36 (seed 2440000):** won 53, 56, 72, 72 and 61% in order, each ±16. Battles won of five: none 1, one 3, two 6, three 9, four 14, five 3.
 - The two hills were easy because the enemy was driven so hard he came up in ones and twos. Asked for less haste (`drive` 12 to 25, not 30 to 45) he comes in a body, and that did more than extra men.
 - The last battle is not the hardest one. Halidon and Caen are.
+
+### Round 129 (2026-12-29): the slope is standard, and the campaign's hills again
+Rule set 22: `hillStop` in `V04`, no ditch. It holds on every hill, the tiles of the open field too. A battle saved under set 21 keeps its ditch. `sim/check-hill.js` holds the rule.
+
+**The campaign's four hills**, Captain both sides, the usual army, 60 games each, seed 2450000000:
+
+| | Before (rounds 126, 128) | On the slope |
+|---|---|---|
+| Halidon Hill | 55% ±13 | 57% ±13 |
+| Crécy | 67 ±12 | 63 ±12 |
+| Vítkov | 73 ±11 | 75 ±11 |
+| Malešov | 78 ±10 | 82 ±10 |
+
+None has moved by more than luck. Edward's two are inside the 50 to 70% mark, Žižka's two are not.
+
+**The open field**, the same games with the slope and without (seed 2460000000, every pairing in turn, stopped at 70 pairs of the 224 asked for because it was plain): 67 of 70 had the same winner and 66 ran the same length. A hill of one square is seldom ridden over.
+
+**Making Žižka's easy ones harder** (tried, not on the page):
+
+| | Men added | Hussites win |
+|---|---|---|
+| Sudoměř, asked for less haste (`drive` 12, with the general plan) | none | 83% ±15 (24 games) |
+| Sudoměř, the same | 2 knights on foot | **57 ±13** (60) |
+| Vítkov, the same | 1 knight, 2 on foot, 1 foot | 57 ±18 (28), then 76 ±14 (38) on new games |
+| Vítkov, the board full at 30 | 3 knights, 2 on foot, 1 crossbow fewer | 70 ±12 (56) |
+| Malešov, the same | 1 knight, 2 levy, 1 crossbow | 57 ±18 (28), then 71 ±14 (41) |
+| Malešov | 3 knights | 75 ±12 (55) |
+
+- Two men on foot put Sudoměř right. Recommended.
+- Vítkov and Malešov hardly answer to more men, and there is no room for more. Recommended: leave them. Both were one-sided in history too.
+- The first 28 games said both were mended and new games said not. Nothing is settled on 28 games.
+- The hill is ochre now, with a stony lip: from the holder's side its front edge could not be seen, and that edge has become a rule.
