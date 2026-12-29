@@ -2526,3 +2526,20 @@ The author: "teach the computer to throw its pila." In playtests 31 and 32 it co
 - **What is on the page:** the plan never marks a throw down, and beads kept past turn 30 are worth throwing, unless a scorpion is left to use them. At the Trebia and Trasimene it changes nothing either (43 v 41, 80 v 77; 56 games each).
 - **On the author's own Cannae positions** (23 chances) it throws on 8, against 1 before orders and 4 with them. On Trasimene's six, none: there it had a capture or a better move by its own reckoning.
 - Zama with the legionary back is 53% ±9 over this round's 56 games and round 119's (46 was the low end of luck). Cannae is 26% ±8 over 136 games with orders and before this rule.
+
+### Playtest 33 (2026-12-28): the author's Carthage wins Zama at depth 2
+Replayed 96 of 96. Rule set 20. Carthage by rout, 20 of 42 left against 14.5 of 42; 21 each at ply 80. No notes.
+- **Rome fought to its orders:** 15 single steps forward, 1 back, no places changed, and every bead thrown.
+- **The slings did the damage:** 10.5 points, a third of what Rome lost, mostly at men standing or walking up in the middle. Standing off and shooting is still what beats the Captain.
+
+### Round 121 (2026-12-29): Trasimene harder for Carthage
+The author: "make Trasimene harder for Carthage." Captain both sides, seeds 2210000000 (56 games) and 2220000000 (100).
+
+| Rome | Points | Carthage wins |
+|---|---|---|
+| As it was | 36 | 71% ±12 (56) |
+| As it was, given its general plan back once the woods empty | 36 | 73% ±12 (56) |
+| **One more legionary** | **38.5** | **56% ±8 (156)** |
+| Two more | 41 | 36% ±13 (56) |
+
+- **One more it is, rule set 21.** Two would crowd Cannae, which is meant to be the hardest. Thinking better did nothing: once the ambush lands it is short of men, not of wits.

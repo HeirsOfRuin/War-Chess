@@ -12,12 +12,12 @@ const MIXES = {
     rows: [['Behind the wall', 'Spearmen and townsmen on the wall, slingers over their shoulders.', ['__Q_C__Q__', 'GXXSSSXXXG', 'XGGFFFFFGG']], ['A deep centre', 'The best men behind the gate.', ['__QSCSQ___', '_XXFFFXXG_', 'XGGGFFSGGX']]] },
 };
 // The Republic against Hannibal: the same men, in the mix each battle is remembered for.
-// Rule set 19 (KILLGATE rounds 115 and 116): the Trebia is 2 legionaries and 3 allies smaller than it was. Cannae is meant to be the hardest. Zama lost a legionary then and got him back in set 20 (round 119).
+// Rule set 19 (KILLGATE rounds 115 and 116): the Trebia is 2 legionaries and 3 allies smaller than it was. Cannae is meant to be the hardest. Zama lost a legionary then and got him back in set 20 (round 119); Trasimene gained one in set 21 (round 121).
 const LEGION = (name, n, rows, more = {}) => ({ name, plan: 'ROM', livery: '#c05a50', base: '#5c2c22', men: T.AX, paint: ROME, rows,
   units: { C: [T.C, 'ROM', 1, 'Consul'], L: [T.LG, 'ROM', n[0], 'Legionaries'], X: [T.AX, 'ROM', n[1], 'Italian allies'], Q: [T.EQ, 'ROM', n[2], 'Horsemen'], ...more } });
 Object.assign(MIXES, {
   TRB: LEGION('Rome at the Trebia', [7, 4, 4], [['Two lines', 'Legionaries in a double line, allies on the wings, horse outside them.', ['Q___C___QQ', 'QG_LLLLXGX', 'XGXLLL__G_']], ['Horse in reserve', 'All four horsemen behind the line.', ['__QQCQQ___', '_XGLLLLX_X', 'XG_LLL__GG']]], { G: [T.GA, 'CAR', 4, 'Gauls'] }),
-  TRS: LEGION('Rome at Trasimene', [8, 7, 3], [['On the march', 'Strung out along the shore, foot in the middle.', ['Q___C___QQ', 'X__LLLL__X', 'XXLL_LLXXX']], ['Closed up', 'The legions two deep.', ['_Q_QCQ____', 'X_LLL____X', 'XXLLLLLXXX']]]),
+  TRS: LEGION('Rome at Trasimene', [9, 7, 3], [['On the march', 'Strung out along the shore, foot in the middle.', ['Q___C___QQ', 'X__LLLL__X', 'XXLLLLLXXX']], ['Closed up', 'The legions two deep.', ['_Q_QCQ____', 'X_LLLL___X', 'XXLLLLLXXX']]]),
   CNN: LEGION('Rome at Cannae', [8, 13, 2], [['The great column', 'Legions packed behind one another, allies to either side.', ['_X__C___XQ', 'QXXLLLLXXX', 'XXXLLLLXXX']], ['A broader front', 'More men in the first line.', ['QX__C__X_Q', 'XXXLLL_XXX', 'XXLLLLLXXX']]]),
   ZAM: LEGION('Rome at Zama', [8, 7, 2], [['Lanes for the elephants', 'Gaps left through the line; Masinissa\'s riders on one wing.', ['N___C___QQ', 'N_LLX_LL_X', 'NXLLXXLLXX']], ['Two lines', 'Legionaries in a double line, horse on both wings.', ['NN__C___QQ', 'N_XLLLLX__', 'XX_LLLLXXX']]], { N: [T.NU, 'CAR', 3, 'Masinissa\'s riders'] }),
 });
