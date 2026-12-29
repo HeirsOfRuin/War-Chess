@@ -47,7 +47,7 @@ function evaluate(s, rules) {
   e += (v0 - v1) + 300 * (left0 - left1);
   e += 15 * (s.digs[0] - s.digs[1]); // pits or walls still to use
   // Wounds: a wounded piece dies to the next shot, so it is worth less (40% off its value).
-  if (rules.wounds && s.w) for (let q = 0; q < SQ; q++) if (s.w[q] && s.b[q]) e -= (sideOf(s.b[q]) === 0 ? 1 : -1) * VALUE[typeOf(s.b[q])] * 40;
+  if (rules.wounds && s.w) for (let q = 0; q < SQ; q++) if (s.w[q] && s.b[q]) e -= (sideOf(s.b[q]) === 0 ? 1 : -1) * VALUE[typeOf(s.b[q])] * (s.w[q] > 0 ? 40 : -40); // and a veteran's mark is a wound the other way
   // Shield wall: a Viking hirdman or bondi that can't be shot is worth keeping in line.
   if ((rules.armies || []).includes('VIK') && rules.shieldWall) for (let q = 0; q < SQ; q++) if (R.shielded(s, q, rules)) e += (sideOf(s.b[q]) === 0 ? 1 : -1) * (rules.wallBot === undefined ? 40 : rules.wallBot);
   if (rules.pair && (rules.armies || []).includes('ASY')) for (let q = 0; q < SQ; q++) if (typeOf(s.b[q]) === T.AB && R.shielded(s, q, rules)) e += (sideOf(s.b[q]) === 0 ? 1 : -1) * 40; // and so is a pair

@@ -2603,3 +2603,33 @@ Each figure ±11.
 - **The first plan snowballed.** With more than 44 points of men Carthage won the Trebia 90 in 100, with under 36 it won 18. The first battle decided the rest.
 - **On the page: the last row.** A win leaves about 23 of 42 points and pays 10, which buys back most of what fell. The army reaches Zama at 39.5 on average.
 - Each battle can be fought again as often as you like, so a person will do better than this.
+
+### Round 125 (2026-12-29): the veteran
+A gold ring on a man who has come through the last two battles. The first shot or blow takes the ring and nothing else, and whoever struck the blow stays where he was. Captain both sides, Carthage's usual army.
+
+**In single battles** (Trasimene, Cannae and Zama together, seed 2300000000; Carthage without a ring wins 47%, 53 games). This run was stopped early, once three rings were plainly too many:
+
+| | Carthage wins | Against no ring, same games |
+|---|---|---|
+| African spearman | 66% (53 games) | +19 ±14 |
+| Elephant | 64 (53) | +15 ±17 |
+| Gaul | 58 (53) | +11 ±16 |
+| Numidian | 57 (53) | +9 ±12 |
+| Slinger | 48 (52) | 0 ±14 |
+| Any one of them, averaged over the five | | +9 ±10 (57 battles) |
+| Three rings: elephant, Numidian, African | **83** (52) | **+35 ±16** |
+| Three rings that stop only a shot | 49 (146) | -4 ±15 |
+| Three rings that don't save him, but whoever cuts him down is wounded | 51 (159) | -9 ±16 |
+
+**Over whole campaigns** (100 each way, seed 2290000, the ring on the dearest kind that may have it):
+
+| | Trasimene | Cannae | Zama | The three together | Battles won, of five: 0 / 1 / 2 / 3 / 4 / 5 |
+|---|---|---|---|---|---|
+| No ring | 52% | 35 | 41 | 43 ±6 | 4 / 20 / 30 / 30 / 8 / 8 |
+| One ring | 62 | 33 | 47 | 47 ±6 | 4 / 17 / 33 / 19 / 19 / 8 |
+
+Each battle's figure ±10.
+- **On the page: one ring in the army.** Three won too much, and the two softer rings did nothing that could be measured.
+- **One ring is worth something small, and these runs can't say exactly what.** The slinger looks the poorest choice and the African spearman the best, but the errors overlap.
+- Cannae stays as hard as it was, as the author wants it.
+- The build now fails if a 3D file doesn't parse. One didn't during this work, and the page had gone to the flat board without a word.

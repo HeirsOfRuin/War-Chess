@@ -2,6 +2,7 @@
 // usage: node play/build.mjs   ->  dist/war-chess.html
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -42,6 +43,8 @@ for (const [k, v] of [['/*ENGINE*/', engine], ['/*SOUND*/', read('play/sound.js'
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist/war-chess.html'), page);
 // The 3D board's modules sit beside the page and load only when it is used.
+// The page falls back to the flat board without a word if a 3D file doesn't parse, so it has to be caught here.
+for (const f of ['table.js', 'kit.js', 'troops.js', 'troops2.js', 'troops3.js', 'parts.js', 'carve.js', 'ground.js', 'works.js', 'rig.js', 'scene.js']) execFileSync(process.execPath, ['--input-type=module', '--check'], { input: readFileSync(join(root, 'art3d', f)), stdio: ['pipe', 'inherit', 'inherit'] });
 mkdirSync(join(root, 'dist/art3d/vendor'), { recursive: true });
 for (const f of ['table.js', 'kit.js', 'troops.js', 'troops2.js', 'troops3.js', 'parts.js', 'carve.js', 'ground.js', 'works.js', 'rig.js', 'scene.js', 'vendor/three.module.min.js', 'vendor/three-LICENSE']) copyFileSync(join(root, 'art3d', f), join(root, 'dist/art3d', f));
 console.log('dist/war-chess.html', (page.length / 1024).toFixed(0) + ' KB');

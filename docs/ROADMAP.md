@@ -36,7 +36,7 @@ There is no printed test, since the author can't make one. What is awkward by ha
 | 6b | The computer dithers when it is behind | Playtest 31: three horsemen rode about for 50 plies near its rout, and it never threw a pilum. The pila are mended (round 120); marching (round 122) is on the page | B |
 | 7 | The siege, "in testing" | The defender leaves a broken gate empty (playtest 34); filling it made it weaker (round 123), so it is left. Two sieges played, both ended on the clock, which the author calls fine. Single pairings rough (±31). The besiegers' last small cut was never measured | B |
 | 8 | The village, "in testing" | Mongols won 37% there and Carthage 39% when last measured (round 75; the Mongols have been strengthened since) | B |
-| 9 | Hannibal's campaign | All five in order, with story, pay, the fallen and saving, on the page since 2026-12-29 (round 124). Left: Polybius and Livy to be read, veterans | C |
+| 9 | Hannibal's campaign | All five in order, with story, pay, the fallen and saving, on the page since 2026-12-29 (round 124). Left: Polybius and Livy to be read. The veteran is in (round 125) | C |
 | 10 | Assyria | Has no ground, formation or plan data of its own (its plan is what most of the others share); no carved pieces; the two rams its frame promised for the siege were never built | B, E |
 | 11 | Carved wood and marble | Missing for the Hussites and Assyria: they show as painted among carved men | E |
 | 12 | Rome in Hannibal's battles | Wears armour three hundred years too late; only the colours change | E |
@@ -44,7 +44,7 @@ There is no printed test, since the author can't make one. What is awkward by ha
 ### Not started
 | # | Item | Stage |
 |---|---|---|
-| 13 | Veterans (one small mark a unit, at most three) | C, last |
+| 13 | The veteran: one gold ring in the army, on the page since 2026-12-29 (round 125) | C, done |
 | 14 | Seven campaigns: Žižka, Edward III, Yoshitsune, Subutai, Trajan, Sennacherib, Harald | D |
 | 15 | Rules some of those need: start surrounded (Kutná Hora), hidden riders in a siege (Ichi-no-Tani), a wall-breaker for the Mongols (Kiev), holding a river crossing (Stamford Bridge) | D |
 | 16 | History checks. Everything marked * in the campaign plan; the armies' rosters and dress. Encyclopedias are good enough to choose by, not to write story from | C, D |
@@ -85,7 +85,7 @@ There is no printed test, since the author can't make one. What is awkward by ha
 3. One army through all five: pay, the shop between battles, half price for the fallen, fight again or march on beaten.
 4. Saving, and a record of the whole campaign to copy.
 5. The computer plays 200 whole campaigns, to see that a bad first battle does not doom the rest and a good one does not decide it.
-6. Veterans last, and only if the campaign holds up without them.
+6. The veteran (done, round 125).
 
 **Gate: the author plays all five in a row.** Did you want the next battle? Did the shop matter? Did losing hurt without ending it? If not, C is mended before anything in D is begun.
 

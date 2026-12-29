@@ -1,6 +1,6 @@
 # Frame: the campaign, and buying an army (2026-12-27)
 
-Status (2026-12-29): **accepted, step 4 built and waiting for the author to play it through.** Hannibal's five battles can be led by one army from first to last (`src/road.js`, `src/story.js`), or played one by one, marked "in testing". Carthage wins them 48 to 63 times in 100 with the Captain on both sides (KILLGATE round 79).
+Status (2026-12-29): **accepted, steps 4 and 5 built and waiting for the author to play them through.** Hannibal's five battles can be led by one army from first to last (`src/road.js`, `src/story.js`), or played one by one, marked "in testing". Carthage wins them 48 to 63 times in 100 with the Captain on both sides (KILLGATE round 79).
 The author, on the four questions this frame ended with: "Yes make the changes as you suggest. The campaign I think we just use a mix of troops we have already made elsewhere, but repaint them as needed."
 So: Hannibal first; a lost battle is fought again or marched on from, beaten; and **no new army is drawn for the campaign**. Every enemy is a mix of men we have, repainted.
 
@@ -134,7 +134,7 @@ The pages found are encyclopedias and summaries. Polybius and Livy themselves ar
 2. **You lead one army through all five.** It starts at the standard 42 points.
 3. **After each battle you are paid in points of army value**, more for a clean win. You spend them in the shop.
 4. **The fallen cost half to replace.** A victory with your army intact is worth more than a bloody one, and a poor battle hurts the next without ending the story.
-5. **Veterans.** Men who come through two battles may be given one small mark, one for each kind of unit (say, a slinger with a fourth shot). At most three marks in an army. Each is measured like any other rule.
+5. **A veteran.** From the second battle on, one man in the army may wear a gold ring, of any kind with men who came through the last two battles. The first shot or blow against him only takes the ring away, and whoever struck the blow stays where he was. You choose him afresh after every battle. The first plan was a different mark for each kind of man, three to an army. That was five more rules to remember, and three rings of this one kind won Carthage 83 battles in 100 for 47 (KILLGATE round 125).
 6. **Losing:** fight it again as it was, or march on beaten: no pay, and the fallen still to replace. At Zama it is the end either way.
 7. **The enemy grows on a fixed line written into each battle**, not by what you bought. If it kept pace with you, buying would mean nothing.
 
@@ -157,7 +157,7 @@ One campaign under way for each army, kept on the device, as a battle is now. Ea
 | 2 | Hidden men and the lake map | Rule checks pass; Trasimene can be won by either side |
 | 3 | Hannibal's five battles without story, played by the computer | Captain-level play wins each battle 50 to 70% of the time, Cannae and Zama the hardest (since 2026-12-29 Cannae is left at about 30% on purpose) |
 | 4 | Story pages, pay, replacing the fallen, saving | The author plays it through |
-| 5 | Veterans | Each mark moves the result by 2 to 6 points in 100 |
+| 5 | A veteran (built, `road.js` honour, `war.js` markVets) | One ring moves the result by about 4 points in 100 over a campaign and 9 in a single battle, each with an error of 8 to 10 |
 | 6 | Žižka: the knights as a mix, then his five battles | As step 3 |
 
 ## Decided (the author, 2026-12-28)
