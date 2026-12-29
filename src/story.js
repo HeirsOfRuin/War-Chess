@@ -47,5 +47,24 @@ const STORY = { hannibal: {
     calais: { before: '1 January 1350. Calais has been yours for two years, and there is a truce. Geoffroi de Charny has paid one of your officers to open a gate tonight. You have come over from England to be there when he does.',
       won: 'Charny is your prisoner. In history you went out at them with your household knights. Froissart says you fought unknown, under Sir Walter Manny\'s banner, and gave a circlet of pearls to the French knight who had fought you best.',
       lost: 'The French have Calais. In history you went out at them with your household knights, and Charny ended the night a prisoner.' },
+  } }, yoshitsune: {
+  title: 'Yoshitsune\'s war', who: 'You lead the samurai, 1184 to 1189, behind Minamoto no Yoshitsune. One army, five battles: whoever falls stays fallen, unless you pay to replace him.',
+  small: 'The armies are a fraction of the size they were, and the enemy are the game\'s own samurai, repainted. Much of the story comes from The Tale of the Heike, which is a tale.',
+  pages: {
+    uji: { before: 'Early 1184. Yoshinaka has the capital and your brother Yoritomo wants him out of it. Your other brother, Noriyori, is coming at him by one road and you by another. Your road crosses the Uji, and Yoshinaka\'s men have pulled up the bridge.',
+      won: 'You are across, and the capital is open. The Tale of the Heike says two of your men raced each other over. One told the other his saddle was loose, and was first up the bank while he looked.',
+      lost: 'They keep you in the river. In history you got over it, bridge or no bridge, and Yoshinaka had to run.' },
+    awazu: { before: 'February 1184. Yoshinaka has got out of the city with a handful of men. His foster brother Imai Kanehira is one, and Tomoe Gozen is another. They have turned round.',
+      won: 'Yoshinaka is dead. In history his horse stuck in a muddy field and he was killed there. When Imai saw it he put his sword in his mouth and leapt off his horse. The Tale says Tomoe was one of the last five, and that he told her to go.',
+      lost: 'Yoshinaka gets clear. In history his horse stuck in a muddy field and he was killed there, and Imai died the same day.' },
+    ichinotani: { before: 'March 1184. Now the Taira. They have a fort with the sea in front and the mountain at its back, and Noriyori is attacking to the east of it. You have taken a few riders round by the mountain.',
+      won: 'The Taira are beaten. In history you had a hundred riders or fewer, and came down on them from behind. One tale says deer went down first, and showed that a horse could.',
+      lost: 'The fort holds. In history a hundred riders or fewer came down the mountain behind it, and the Taira were beaten.' },
+    yashima: { before: 'Early 1185. The Taira are at Yashima, with their ships, watching the water. You crossed the strait in a storm with about 150 men, landed well down the coast and marched. Something is burning behind you, and it looks like the camp of a great army.',
+      won: 'They have taken to their ships. So it went in 1185: they saw the fires, and only counted you afterwards. By then the fort was burning. Later that year the Taira were destroyed at sea, at Dan-no-ura.',
+      lost: 'They stand and hold the shore this time. In history they saw the fires, thought you had an army and took to their ships. Later that year they were destroyed at sea, at Dan-no-ura.' },
+    koromogawa: { before: '1189. You won your brother his war and he has hunted you ever since. Old Hidehira of the north took you in, but Hidehira is dead, and his son Yasuhira has given way to Yoritomo. There are a great many men coming up to the house.',
+      won: 'They go back down, and you are alive. It did not happen. You had a few dozen men, and you died by your own hand in that house. They say Benkei was found dead on his feet. Before the year was out Yoritomo had destroyed Yasuhira too.',
+      lost: 'So it ended. You had a few dozen men, and you died by your own hand in that house. They say Benkei was found dead on his feet. Before the year was out Yoritomo had destroyed Yasuhira too. In the north some still say that you got away.' },
   } } };
 module.exports = { STORY };

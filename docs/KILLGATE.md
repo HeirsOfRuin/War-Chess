@@ -2717,3 +2717,22 @@ None has moved by more than luck. Edward's two are inside the 50 to 70% mark, Ž
 - Vítkov and Malešov hardly answer to more men, and there is no room for more. Recommended: leave them. Both were one-sided in history too.
 - The first 28 games said both were mended and new games said not. Nothing is settled on 28 games.
 - The hill is ochre now, with a stony lip: from the holder's side its front edge could not be seen, and that edge has become a rule.
+
+### Round 130 (2026-12-29): Yoshitsune's five battles, and Sudoměř
+The author: "Yes and go ahead". Sudoměř has two more knights on foot and comes in a body. Two sets of 60 games read 57 and 43%, so **50% ±9** (120); it was 84.
+
+Yoshitsune's enemies are our own samurai with other lacing. Captain both sides, the samurai's usual army.
+
+| Battle | Enemy, points | Alone, with a whole army | On the campaign, 48 of them, seed 2580000, ±14 |
+|---|---|---|---|
+| Uji | Yoshinaka's men, 44.5 | 57% ±14 (48 games) | 50% |
+| Awazu | Yoshinaka's last men, 35 | 82 ±10 (60) | 54 |
+| Ichi-no-Tani | The Taira, 45 | 55 ±13 (60) | 62 |
+| Yashima | The Taira, 40.5 | 72 ±11 (60) | 42, with one archer more than now |
+| Koromogawa | Yasuhira's men, 45.5 | 72 ±11 (60) | 56 |
+
+Battles won of five: none 2, one 14, two 3, three 13, four 12, five 4.
+- **Fitted to the campaign and not to the single battle.** The first fit had every battle at 55 to 60% alone, and 36 campaigns then won 53, 33, 53, 33 and 33%. The samurai are few and dear: they come out of a win with about 20 points and reach the next battle at 39 of 41.5. Three battles lost a few men for it, so from the scenario list they are easy.
+- Yashima lost its archer after the campaigns were run, and has not been run on the road since.
+- **Hidden men in a siege** needed no new rule. Two riders behind the wall were worth a great deal: 95% (20 games) against 34.5 points, about even against 45.
+- **A fault found on the way:** men in hiding were counted as lost, so the besieger's reinforcements came 8 points early. Mended (`reinforceTurn`), and held by `sim/check-ambush.js`. No earlier battle had both.

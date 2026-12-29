@@ -27,6 +27,13 @@ const CAMPAIGNS = {
     { id: 'crecy', name: 'Crécy', year: '1346', foe: 'CRE', map: 'hill', role: 'def', note: 'Two days later. You have stopped running and picked a hillside. Here come the King of France and his knights, with the Genoese crossbows in front.' },
     { id: 'calais', name: 'Calais', year: '1350', foe: 'CLS', map: 'siege', role: 'def', note: 'New Year\'s Day. Somebody has been paid to open a gate to the French. You heard of it in time.' },
   ] },
+  yoshitsune: { name: 'Yoshitsune', army: 'JPN', battles: [
+    { id: 'uji', name: 'Uji', year: '1184', foe: 'UJI', map: 'ford', role: 'def', note: 'Early in the year. Yoshinaka holds the capital, and his men have torn up the bridge. You will have to ride through the river.' },
+    { id: 'awazu', name: 'Awazu', year: '1184', foe: 'AWZ', map: 'open', role: 'def', note: 'The next day or so. Yoshinaka is running, with the few who will not leave him. They are the best he had.' },
+    { id: 'ichinotani', name: 'Ichi-no-Tani', year: '1184', foe: 'ICH', map: 'siege', role: 'att', where: 'the rocks above the fort', hidden: [['i1', 'JM'], ['j1', 'JM']], note: 'March. The Taira have a fort between the mountain and the sea. Two of your riders are in the rocks behind it, above the back row.' },
+    { id: 'yashima', name: 'Yashima', year: '1185', foe: 'YSH', map: 'lake', role: 'def', note: 'The Taira have an island for a base and are watching the sea. You have come by land.' },
+    { id: 'koromogawa', name: 'Koromogawa', year: '1189', foe: 'KRM', map: 'hill', role: 'def', note: 'Your brother wants you dead, and the last friend you had has a son who will oblige him.' },
+  ] },
 };
 const battleOf = (id) => { for (const c of Object.values(CAMPAIGNS)) for (const b of c.battles) if (b.id === id) return { ...b, army: c.army, campaign: c.name }; return null; };
 const roadOf = (id) => Object.keys(CAMPAIGNS).find((k) => CAMPAIGNS[k].battles.some((b) => b.id === id)) || null; // which campaign a battle belongs to

@@ -50,11 +50,11 @@ The author, 2026-12-28: "I think a campaign for each army would be marvelous, ea
 ### Yoshitsune (the samurai)
 | # | Battle | Map | The enemy's mix | What makes it that battle |
 |---|---|---|---|---|
-| 1 | Uji, 1184 | River, you cross | Samurai against samurai: Yoshinaka's men | Riders into the water at the broken bridge |
-| 2 | Awazu, 1184 | Open, snow or mud * | The same, few and desperate | Yoshinaka's last stand |
+| 1 | Uji, 1184 | River, you cross | Samurai against samurai: Yoshinaka's men, in green | Riders into the water at the broken bridge |
+| 2 | Awazu, 1184 | Open | The same, few and desperate | Yoshinaka's last stand |
 | 3 | Ichi-no-Tani, 1184 | Siege, you storm, with hidden riders | The Taira | Down the cliff behind the fort |
-| 4 | Yashima, 1185 | Lake map, the sea on one side | The Taira on the beach | A small force lands behind them and lights fires to look large |
-| 5 | Koromogawa, 1189 | Hill, you hold | His brother's allies, far more of them * | He is betrayed. Holding out is the win; the ending is his |
+| 4 | Yashima, 1185 | Lake map, the sea on one side | The Taira on the beach | A small force comes by land, and fires make it look large |
+| 5 | Koromogawa, 1189 | Hill, you hold | Yasuhira's men (500 against a few dozen, in history) | He is betrayed. Holding out is the win; the ending is his |
 
 Dan-no-ura was fought in ships, so it is told on a story page, not played.
 
@@ -160,6 +160,7 @@ One campaign under way for each army, kept on the device, as a battle is now. Ea
 | 5 | A veteran (built, `road.js` honour, `war.js` markVets) | One ring moves the result by about 4 points in 100 over a campaign and 9 in a single battle, each with an error of 8 to 10 |
 | 6 | Žižka: the knights as a mix, then his five battles (built, round 126; three of the five above 70%, round 129) | As step 3 |
 | 7 | Edward III: his five battles (built, round 128) | 55 to 67% each |
+| 8 | Yoshitsune: his five battles (built, round 130) | 42 to 62% each on the road |
 
 ## Decided (the author, 2026-12-28)
 1. Hannibal first. 2. Mixes of our own troops, repainted, always said on the page. 3. When you lose: fight again, or march on beaten with no pay. 4. No separate army of knights; Egypt stays on hold.

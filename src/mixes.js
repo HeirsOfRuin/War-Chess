@@ -28,8 +28,8 @@ const KNIGHTS = (name, livery, base, paint, units, rows, more = {}) => ({ name, 
 const PLAIN = { '#b27a2c': '#d9d2bd', '#8f1f16': '#d9d2bd' }; // the crossbowman's tall shield without the chalice, which was the Hussites' own sign
 const K = (n, what = 'Knights') => [T.HK, 'ENG', n, what], M = (n, what = 'Men-at-arms') => [T.MA, 'ENG', n, what], B = (n, what = 'Foot') => [T.BM, 'ENG', n, what], X = (n) => [T.XB, 'HUS', n, 'Crossbowmen'];
 Object.assign(MIXES, {
-  SUD: KNIGHTS('The Iron Lords', '#6f95d6', '#2d3f63', { '#8c3a2c': '#3a4f7a', '#b03022': '#2f4f8f', '#2b4f94': '#e8dcc0' }, { K: K(4), M: M(8, 'Knights on foot'), B: B(9) },
-    [['Across the drained pond', 'Knights on foot in front, the rest still mounted behind them.', ['_K_KCK_K__', '__BBMMBBB_', 'BBMMMMMMBB']], ['Horse on the wings', 'The foot in the middle.', ['_BB_C_B___', 'KK_BMMB_KK', 'BBMMMMMMBB']]], { arms: ['#2f4f8f', '#e8dcc0'] }),
+  SUD: KNIGHTS('The Iron Lords', '#6f95d6', '#2d3f63', { '#8c3a2c': '#3a4f7a', '#b03022': '#2f4f8f', '#2b4f94': '#e8dcc0' }, { K: K(4), M: M(10, 'Knights on foot'), B: B(9) },
+    [['Across the drained pond', 'Knights on foot in front, the rest still mounted behind them.', ['_K_KCK_K__', '_BBMMMMBBB', 'BBMMMMMMBB']], ['Horse on the wings', 'The foot in the middle.', ['_BB_C_B___', 'KKBMMMMBKK', 'BBMMMMMMBB']]], { arms: ['#2f4f8f', '#e8dcc0'] }),
   VTK: KNIGHTS('The crusaders', '#c8c0ac', '#3a352c', { '#8c3a2c': '#3a3630', '#b03022': '#26231f', '#2b4f94': '#d8b24a', ...PLAIN }, { K: K(5, 'Knights of Meissen'), M: M(7), X: X(5), B: B(8) },
     [['Up the ridge', 'Knights leading, crossbows behind.', ['B_KXCXK___', 'BBKXXXKBMM', 'KBBMMMMMBB']], ['Foot first', 'The knights wait.', ['MK_KCK_K__', 'BBXXXXXKMB', 'BBMMMMMBBB']]], { arms: ['#26231f', '#d8b24a'] }),
   KTN: KNIGHTS('King Sigismund\'s army', '#c98ab0', '#552741', { '#8c3a2c': '#6a3350', '#b03022': '#7d2f5c', '#2b4f94': '#e3c25c', '#2f5fa0': '#8a3a3a', ...PLAIN }, { K: K(4), M: M(4), X: X(3), A: [T.HA, 'MON', 3, 'Hungarian horse'], B: B(6) },
@@ -55,5 +55,20 @@ Object.assign(MIXES, {
     [['Crossbows first', 'The Genoese in front, the knights crowding up behind them.', ['KKK_CKKKK_', 'KBMKMKMBKB', 'BBXXXXXXBB']], ['Horse on both wings', 'The King in the middle.', ['KKK_C_KKKK', 'KKBMMMBKKB', 'BBXXXXXXBB']]], { arms: LILIES }),
   CLS: KNIGHTS('Geoffroi de Charny\'s men', '#7f9be0', '#26386e', FRANCE, { K: K(4), M: M(5), X: X(4), B: B(8) },
     [['At the gate', 'The best men in the middle.', ['_K_KCK_K__', '_BXX_XXBB_', 'BBBMMMMMBB']], ['Spread along the wall', 'A ladder party on either side.', ['__KKCKK___', '_BXXBXXB__', 'BBBMMMMMBB']]], { arms: LILIES, even: true }),
+});
+// Samurai against samurai (docs/HISTORY-yoshitsune.md): our own men with other lacing. Yoshinaka's are green, the Taira red as their banners were, the north blue.
+const SAMURAI = (name, livery, base, paint, n, men, rows, more = {}) => ({ name, plan: 'JPN', livery, base, men: T.GN, paint, rows, units: { C: [T.C, 'JPN', 1, 'Commander'], J: [T.JM, 'JPN', n[0], 'Mounted warriors'], R: [T.RT, 'JPN', n[1], 'Retainers'], A: [T.FA, 'JPN', n[2], 'Archers'], G: [T.GN, 'JPN', n[3], men] }, ...more });
+const KISO = { '#37455f': '#33503d', '#2f3f5e': '#33503d', '#c5402a': '#4f8f63', '#a7663f': '#6f7f55', '#8d4a34': '#4d5f45' }, TAIRA = { '#37455f': '#5c2430', '#2f3f5e': '#5c2430', '#29231f': '#97281f', '#c5402a': '#e6cf86', '#a7663f': '#8a5a86', '#8d4a34': '#6d4a6b' }, NORTH = { '#c5402a': '#3f74b5', '#a7663f': '#63768c', '#8d4a34': '#41566e' };
+Object.assign(MIXES, {
+  UJI: SAMURAI('Yoshinaka\'s men', '#8fc49a', '#2c5a3f', KISO, [3, 5, 4, 8], 'Followers',
+    [['On the far bank', 'Archers behind the shields, riders behind the archers.', ['_J__C_J_J_', '_ARARRARA_', '_GGGGGGGGR']], ['Watching both ends', 'Riders on the wings.', ['J___C___JJ', '_ARRARRA_A', '_GGGGGGGGR']]]),
+  AWZ: SAMURAI('Yoshinaka\'s last men', '#8fc49a', '#2c5a3f', KISO, [5, 4, 1, 2], 'Followers',
+    [['Those who are left', 'Riders round their lord.', ['__JJCJJ___', '_RJRA_R___', '___GRG____']], ['One last ride', 'Riders on both wings.', ['_J_JCJ_J__', '__R_ARRJ__', '___GRG____']]]),
+  ICH: SAMURAI('The Taira', '#f0a08a', '#8c2420', TAIRA, [2, 6, 4, 10], 'Followers',
+    [['Behind the wall', 'Shields and retainers on the wall, archers over their shoulders.', ['__GJCJG___', '_GARARARA_', 'GGGGRRRGGG']], ['A deep centre', 'The best men behind the gate.', ['__GJCJ____', '_GARRAARAG', 'GGGRRRGGGG']]], { even: true }),
+  YSH: SAMURAI('The Taira at Yashima', '#f0a08a', '#8c2420', TAIRA, [2, 5, 4, 8], 'Followers',
+    [['Between the woods and the water', 'Archers in the second line.', ['__J_C_J___', '_RARARA_RA', 'RGGGGGGGG_']], ['A wall of shields', 'Every shield in front.', ['__J_C_J___', 'R_ARARARAR', '_GGGGGGGG_']]]),
+  KRM: SAMURAI('Yasuhira\'s men', '#8fb4e6', '#23406e', NORTH, [4, 5, 3, 8], 'Followers',
+    [['Up to the house', 'Foot in front, riders on both wings.', ['_J_JCJ_J__', '_RARARA___', 'GGGGRRGGGG']], ['Riders first', 'The horse in the middle.', ['__JJCJJ___', '_RAR_ARA__', 'GGGGRRGGGG']]]),
 });
 module.exports = { MIXES };

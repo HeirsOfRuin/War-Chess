@@ -24,7 +24,7 @@ const ORDERS = {
   // Scipio lets the elephants come and go through the lanes while the horse clear the wings. Then the line goes in, and the horse come back behind it.
   zama: { relief: 60, list: [{ men: ['LG', 'AX'], to: 24, stand: 25 }, { men: ['LG', 'AX'], from: 25, drive: 45 }, { men: ['EQ', 'NU'], to: 60, hunt: HORSE, rate: 40 }, { men: ['EQ', 'NU'], from: 61, behind: 25 }] },
   // Žižka's enemies. Through the mud of the drained pond, knights and all, straight at the dam.
-  sudomer: { alone: true, list: [{ men: ['HK', 'MA', 'BM'], drive: 45 }] },
+  sudomer: { list: [{ men: ['HK', 'MA', 'BM'], drive: 12 }] }, // in a body: at 45 they came up in ones and twos and lost 84 in 100
   // Only the eastern end of the hill could be climbed: everything on the files from f on.
   vitkov: { alone: true, list: [{ men: ['HK', 'MA', 'BM'], drive: 25, lane: [5, 9] }] },
   // The ring: the Hungarians ride round behind, the rest close from the front.
@@ -37,6 +37,13 @@ const ORDERS = {
   blanchetaque: { list: [{ men: ['XB', 'BM', 'MA'], to: 50, stand: 25 }, { men: ['HK'], to: 50, stand: 15 }, { men: ['BM', 'MA', 'HK'], from: 51, drive: 30 }] },
   // The Genoese go up first; then the knights, charge after charge, not waiting for anybody.
   crecy: { list: [{ men: ['XB'], to: 24, drive: 25 }, { men: ['HK'], from: 13, drive: 20, lane: [1, 8] }] },
+  // Yoshitsune's enemies. The bridge is up and the far bank is held: they wait for him in the water, and then close. Waiting longer only drew battles out.
+  uji: { list: [{ men: ['FA', 'GN', 'RT'], to: 30, stand: 25 }, { men: ['JM'], to: 30, stand: 15 }, { men: ['GN', 'RT', 'JM'], from: 31, drive: 30 }] },
+  // Men who know how it ends, riding at whoever is nearest.
+  awazu: { list: [{ men: ['JM', 'RT'], drive: 20 }] },
+  // They were looking out to sea: nobody stirs at first, then they come to push him off the beach.
+  yashima: { list: [{ men: ['FA', 'GN', 'RT', 'JM'], to: 16, stand: 25 }, { men: ['GN', 'RT', 'JM'], from: 17, drive: 20 }] },
+  koromogawa: { list: [{ men: ['JM', 'RT', 'GN'], drive: 12, lane: [1, 8] }] },
 };
 const horse = (ty) => R.CAVALRY.has(ty), apart = (a, b) => Math.max(Math.abs(rowOf(a) - rowOf(b)), Math.abs(colOf(a) - colOf(b)));
 // Steps from every square to the far edge's second row inside the lane, over ground this kind of man can cross.

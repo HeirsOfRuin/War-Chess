@@ -179,7 +179,7 @@ function cloneState(s) {
 // room the rest wait. Changes n; n.came is the squares they came in on.
 function reinforceTurn(n, rules) {
   const sd = n.side, wait = n.res && n.res[sd]; if (!wait || !wait.length || n.winner >= 0) return n;
-  let v = armyValue(n.b, sd); if (v > n.start[sd] - rules.waveAt) return n;
+  let v = strength(n, sd, rules); /* men in hiding are not lost */ if (v > n.start[sd] - rules.waveAt) return n;
   const rows = sd === 0 ? [0, 1] : [9, 8], cols = [4, 5, 3, 6, 2, 7, 1, 8, 0, 9], came = []; let k = 0;
   for (const r of rows) for (const c of cols) { const q = sq(r, c), ty = wait[k];
     if (k >= wait.length || v + VALUE[ty] > n.start[sd]) break;

@@ -17,4 +17,10 @@ check(!spring(Object.assign({}, n, { side: 0 })), 'once only');
 const G = +process.argv[2] || 12; let plies = 0, sprung = 0; const ends = {};
 for (let g = 0; g < G; g++) { let [x] = start(g & 1, g >> 1 & 1); const bot = makeSearch(rl, { depth: 1, seed: g + 3, noise: 200 });
   while (x.winner < 0 && x.ply < 300) { const p = bot.choose(x), m = p && p.move; if (!m) { x = pass(x); continue; } if (m.act === 'spring') { sprung++; if (x.side) check(false, 'Rome sprang it'); } x = R.play(x, m, rl); plies++; if ([...x.t].some((k, q) => k === TER.RIVER && x.b[q])) { check(false, 'a man in the lake'); break; } } ends[x.reason || 'stopped'] = (ends[x.reason || 'stopped'] || 0) + 1; }
+{ // Ichi-no-Tani: hidden riders of the besieger's, behind the wall, in a battle where reinforcements come too
+  const bi = battleOf('ichinotani'), am = ambushOf(bi), A = [bi.foe, 'JPN'], r = { ...R.DEFAULT_RULES, ...R.V04, ...S.siegeRules(...A, 22), armies: A, mixed: true, map: 'siege', ambush: am, reserves: S.reserves(...A, 'each') };
+  const b = new Int8Array(100); S.deploy(b, 0, S.formsOf(bi.foe)[0], false); S.deploy(b, 1, S.FORMATIONS.JPN[0], false); S.hide(b, am); let q = R.newState(b, S.mapTerrain(r), 1, r);
+  check(am.side === 1 && am.men.every(([x]) => R.rowOf(x) === 0), 'they wait behind the fort'); const lose = (n) => { const x = R.newState(b.slice(), S.mapTerrain(r), 1, r); for (let i = 0, k = 0; i < 100 && k < n; i++) if (x.b[i] === T.GN + R.SIDE) { x.b[i] = 0; k++; } return R.reinforceTurn(x, r).came; };
+  check(!lose(0) && !lose(3), 'men in hiding are not counted as lost'); const m = R.genMoves(q, r).find((x) => x.act === 'spring'); check(!!m, 'the besieger can call them'); q = R.play(q, m, r); check(!q.hid && q.came.length === 2 && q.came.every((x) => R.rowOf(x) <= 1 && R.typeOf(q.b[x]) === T.JM), 'and they come out inside the wall');
+}
 console.log(bad ? `${bad} FAILED` : `${ok} checks passed`, `| ${G} games ${JSON.stringify(ends)} ${plies} plies, sprung ${sprung}`); process.exit(bad ? 1 : 0);
