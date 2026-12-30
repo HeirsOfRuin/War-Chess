@@ -19,7 +19,7 @@ function moves(s, rules) {
   return ms;
 }
 
-const WIN = 100000;
+const WIN = 100000, UPHILL = 60;
 // Evaluation from England's side, in hundredths of a point of army value.
 function evaluate(s, rules) {
   let e = 0;
@@ -51,8 +51,8 @@ function evaluate(s, rules) {
   // Shield wall: a Viking hirdman or bondi that can't be shot is worth keeping in line.
   if ((rules.armies || []).includes('VIK') && rules.shieldWall) for (let q = 0; q < SQ; q++) if (R.shielded(s, q, rules)) e += (sideOf(s.b[q]) === 0 ? 1 : -1) * (rules.wallBot === undefined ? 40 : rules.wallBot);
   if (rules.pair && (rules.armies || []).includes('ASY')) for (let q = 0; q < SQ; q++) if (typeOf(s.b[q]) === T.AB && R.shielded(s, q, rules)) e += (sideOf(s.b[q]) === 0 ? 1 : -1) * 40; // and so is a pair
-  // The testudo: four legionaries in a square, worth keeping while the enemy has archers.
-  if (rules.testudo && ((rules.armies || []).includes('ROM') || rules.mixed)) for (let q = 0; q < SQ; q++) if (R.testudo(s, q, rules)) e += (sideOf(s.b[q]) === 0 ? 1 : -1) * (rules.testudoBot === undefined ? 20 : rules.testudoBot);
+  // The testudo: four legionaries in a square, worth keeping while the enemy has archers, and three times as much going up a hill (round 136).
+  if (rules.testudo && ((rules.armies || []).includes('ROM') || rules.mixed)) for (let q = 0; q < SQ; q++) if (R.testudo(s, q, rules)) e += (sideOf(s.b[q]) === 0 ? 1 : -1) * (rules.testudoBot !== undefined ? rules.testudoBot : rules.map === 'hill' && sideOf(s.b[q]) === 1 ? UPHILL : 20);
   // The wagon fort: wagons are worth keeping chained, and flailmen beside them.
   if ((rules.armies || []).includes('HUS')) for (let q = 0; q < SQ; q++) {
     const p = s.b[q]; if (!p) continue; const ty = typeOf(p), sg = sideOf(p) === 0 ? 1 : -1;
@@ -186,14 +186,16 @@ function hillGain(m) {
 // piece made a man near the hill dearer to lose than his value, and the attack hung back.
 // But a bowman on foot has done his part once the hill is in reach (KILLGATE round 135). Sent on with the rest he climbed into the bills: England, half of
 // whose army is longbows, took the hill 41 times in 100, and 66 when they stopped to shoot. rules.standOff 0 sends them on, to compare against.
-const BOWSHOT = 3, BOWS = new Set([T.LB, T.FA, T.VA, T.SL, T.XB, T.AB]);
+// Scorpions stop too, at five squares: hauled up the slope Rome's were lost for nothing (round 136).
+const BOWSHOT = 3, ENGINE = 5, BOWS = new Set([T.LB, T.FA, T.VA, T.SL, T.XB, T.AB]);
 const reach = (rules) => (rules.map !== 'hill' ? 0 : rules.standOff === undefined ? BOWSHOT : rules.standOff);
+const stops = (ty, off) => (!off ? 0 : ty === T.SC ? ENGINE : BOWS.has(ty) ? off : 0);
 function climbGain(s, m, off) {
-  if (!off || m.k === 'l' || m.k === 'd' || !BOWS.has(typeOf(s.b[m.f]))) return hillGain(m);
+  if (m.k === 'l' || m.k === 'd' || !(off = stops(typeOf(s.b[m.f]), off))) return hillGain(m);
   const to = m.k === 'm' ? m.to : m.st >= 0 ? m.st : m.f; return Math.max(0, hillDist(m.f) - off) - Math.max(0, hillDist(to) - off);
 }
 function commits(s, m, cavFree, off) {
-  if (off && m.k === 'm' && BOWS.has(typeOf(s.b[m.f])) && hillDist(m.f) <= off) return !!s.b[m.to] || hillDist(m.to) <= off;
+  off = stops(typeOf(s.b[m.f]), off); if (off && m.k === 'm' && hillDist(m.f) <= off) return !!s.b[m.to] || hillDist(m.to) <= off;
   if (m.k === 's' || m.k === 'h') return true;
   if (m.k === 'm' && s.b[m.to]) return true;
   if (m.k === 'd') return false;

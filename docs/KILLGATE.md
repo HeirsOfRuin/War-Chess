@@ -2804,13 +2804,13 @@ Battles won of five: none 6, one 3, two 11, three 11, four 8, five 9.
 ### Playtest 36 (2026-12-30): the author's Carthage wins the Trebia on the road, depth 2
 Replayed 94 of 94, rule set 22. Won by rout, 28 of 48 left against 15 of 37.5. Battle 2 of the campaign, after winning Saguntum. No notes.
 - **It set out with 48 points, the most a campaign army may have.** Rome had 37.5. Winning feeds itself, as it did for the Mongols (round 131).
-- **Rome's horse did nothing.** Its four horsemen took 14 of its 47 turns and never struck a blow; they are told to hunt horse, and trotted about their own back rank. Open.
+- **Rome's horse did nothing.** Its four horsemen took 14 of its 47 turns and never struck a blow; they are told to hunt horse, and trotted about their own back rank. Mended in round 136.
 - Both sides ran out of beads. The ambush was sprung at move 80 and the battle was over at 94.
 
 ### Playtest 37 (2026-12-30): the author's Carthage loses Cannae on the road, depth 2
 Replayed 114 of 114, rule set 22. Lost by rout, 16 of 41 left against 21 of 39, after winning the first three battles. No notes.
 - **Close to the last:** 27 to 26 at move 80. Carthage's one elephant rode round behind the column after the Consul and died taking two legionaries, and that was the rout.
-- **The column was not one.** No legionary moved before move 72. The Italian allies went down both wings in twos and threes and did all the fighting until then, and Rome's allies took 11 of its 25 points. The order pays every man the same for a step forward, so the nearest go first. With playtest 36's idle horse this is the next thing to mend in the enemy's orders. Open.
+- **The column was not one.** No legionary moved before move 72. The Italian allies went down both wings in twos and threes and did all the fighting until then, and Rome's allies took 11 of its 25 points. The order pays every man the same for a step forward, so the nearest go first. With playtest 36's idle horse this is the next thing to mend in the enemy's orders. Mended in round 136.
 
 ### Round 135 (2026-12-30): England and the hill
 The author: "fix England holding the hill". Captain both sides, the page's hill, rule set 22.
@@ -2841,6 +2841,45 @@ The author: "fix England holding the hill". Captain both sides, the page's hill,
 | Before | 64% ±7 | 40 | 43 | 43 | 52 | 40 | 71 | 48 | 62 |
 | Now | **48 ±8** | **52** | 36 | 45 | 52 | 33 | 67 | 45 | 69 |
 
-- Each army's own figure is on 42 games, ±15. Rome storms worst of all now, 14% of 21: it has no bowmen for this to help. Open.
+- Each army's own figure is on 42 games, ±15. Rome storms worst of all now, 14% of 21: it has no bowmen for this to help. Round 136.
 - **The campaign's six hills,** 44 games each, ±15: Halidon 57, Crécy 48, Vítkov 64 (75 before), Malešov 73 (82), Koromogawa 61, Bulgaria 66.
 - No rule, army or formation has changed. `sim/check-climb.js` holds it; `standOff: 0` plays as before.
+
+### Round 136 (2026-12-30): Rome does as it is told, and goes up a hill better
+The author: "Yes, fix Rome's orders, then Rome storming hills". Captain both sides, usual armies, rule set 22.
+
+**Cannae.** The orders paid a legionary and an ally the same for a step, and small habits gave every tie to the allies. 108 games as it was and with the new orders (seeds 3100000 to 3120000; the last two rows 24 to 52):
+
+| | You win | First legionary moves | Rows forward at ply 40 |
+|---|---|---|---|
+| As it was | 32% ±9 | ply 17 | 2.0 |
+| **Legions paid twice the allies (80 and 40), horse keep their place** (84 games) | **30 ±10** | **ply 9** | **3.4** |
+| Paid 80 and 20 | 61 (28 games) | 2 | 4.2 |
+| Paid 60 and 45 | 18 (28) | 15 | 2.2 |
+
+- Pushed harder than that, the legions outrun the allies and are cut up. On the author's own positions (playtest 37) the legions move 5 times before ply 71; they had not moved at all.
+
+**The Trebia.** The horse ride out for twelve plies, as they did, and then keep their place until there is a man to take.
+
+| | You win | Turns the horse spend riding about |
+|---|---|---|
+| As it was (108 games) | 61% ±9 | 13 |
+| **As it is now** (84) | **48 ±11** | **5** |
+| Hunting in straight lines, or after the slingers (24 to 28 each) | 62 to 71 | 15 to 17 |
+
+- On the author's positions (playtest 36) the horse ride twice, not 14 times.
+
+**Hannibal's whole campaign,** 44 of them, seed 3240000, ±15: 48, 55, 59, 32 and 36% in order. On record (round 124): 64, 52, 41, 34, 32. Cannae is as hard as it was.
+
+**Rome storming a hill.** Against all seven, the same games in each column:
+
+| | 98 games, seed 3220000 |
+|---|---|
+| Two lines, as it was | 14% ±7 |
+| Allies in front | 20 ±8 |
+| **Allies in front, scorpions stop at five squares, the testudo kept together on the way up** | **35 ±9** |
+
+- **40% ±6 over all 231 games** of the last row. It took either formation as it came before, so about 17.
+- Hurrying less added nothing on top (32). Nor did sending the allies ahead of the legions, the legions ahead of the allies, or valuing the testudo more still (34 to 47 for 43, 77 games each).
+- Still under the 52% that storming armies win on the whole. What is left looks like its army more than its play: a third of its losses to the clock, on foot, with little to shoot. Changing that needs the author's word.
+- Nothing else plays differently: games with Rome holding, and without Rome, replay the same.

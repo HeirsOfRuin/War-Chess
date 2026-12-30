@@ -15,12 +15,14 @@ const R = require('./war.js');
 const { T, TER, SQ, typeOf, sideOf, rowOf, colOf } = R;
 const HORSE = ['EQ', 'NU'];
 const ORDERS = {
-  // Drawn across the river after the Numidians, horse first, then the legions straight on through the ford and through the middle.
-  trebia: { relief: 60, list: [{ men: ['EQ'], to: 30, drive: 40 }, { men: ['EQ'], from: 31, hunt: HORSE, rate: 25 }, { men: ['LG', 'AX', 'GA'], drive: 45, lane: [2, 7] }] },
+  // Drawn across the river after the Numidians, horse first, then the legions straight on through the ford and through the middle. Once out, the horse keep their
+  // place until there is a man to take: sent to hunt horse they trotted about their own back rank for 14 of Rome's 47 turns (playtest 36, KILLGATE round 136).
+  trebia: { relief: 60, list: [{ men: ['EQ'], to: 12, drive: 40 }, { men: ['EQ'], from: 13, stand: 25 }, { men: ['LG', 'AX', 'GA'], drive: 45, lane: [2, 7] }] },
   // On the march along the shore, looking for nobody. When the woods empty, the head of the column cuts its way on and the rest turn and fight.
   trasimene: { alone: true, relief: 60, list: [{ men: ['LG', 'AX', 'EQ'], when: 'hidden', drive: 45, lane: [2, 7] }, { men: ['LG', 'AX'], when: 'sprung', rows: 5, drive: 45 }, { men: ['EQ'], when: 'sprung', hunt: ['NU', 'GA', 'SL'], rate: 25 }] },
-  // The great column: everything through the middle. The horse on the wings meet Hannibal's horse.
-  cannae: { alone: true, relief: 60, list: [{ men: ['LG', 'AX'], drive: 45, lane: [2, 7] }, { men: ['EQ'], hunt: HORSE, rate: 25 }] },
+  // The great column: everything through the middle, the legions paid twice what the allies are. Paid alike, the allies went and the legions stood for 71 moves (playtest 37);
+  // paid more than twice, the legions outran them and were cut up (round 136). The horse wait on the wings.
+  cannae: { alone: true, relief: 60, list: [{ men: ['LG'], drive: 80, lane: [2, 7] }, { men: ['AX'], drive: 40, lane: [2, 7] }, { men: ['EQ'], stand: 25 }] },
   // Scipio lets the elephants come and go through the lanes while the horse clear the wings. Then the line goes in, and the horse come back behind it.
   zama: { relief: 60, list: [{ men: ['LG', 'AX'], to: 24, stand: 25 }, { men: ['LG', 'AX'], from: 25, drive: 45 }, { men: ['EQ', 'NU'], to: 60, hunt: HORSE, rate: 40 }, { men: ['EQ', 'NU'], from: 61, behind: 25 }] },
   // Žižka's enemies. Through the mud of the drained pond, knights and all, straight at the dam.

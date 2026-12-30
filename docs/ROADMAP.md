@@ -51,7 +51,7 @@ There is no printed test, since the author can't make one. What is awkward by ha
 | 14d | Subutai's campaign: on the page since 2026-12-30 (round 131). A wall-breaker for Kiev was not needed | D, done |
 | 14e | Trajan's campaign: on the page since 2026-12-30 (round 132) | D, done |
 | 14b | Sennacherib's and Harald's campaigns: on the page since 2026-12-30 (rounds 133 and 134) | D, done |
-| 14f | The enemy's orders at the Trebia and Cannae: Rome's horse trots about and its legions stand (playtests 36 and 37). Rome storms a hill badly (14% of 21, round 135) | D |
+| 14f | Rome's orders at the Trebia and Cannae, and Rome storming a hill: on the page since 2026-12-30 (round 136) | D, done |
 | 15 | Rules some of those were to need: start surrounded (Kutná Hora), holding a river crossing (Stamford Bridge). Both campaigns were built without them; take up only if the author misses them | D |
 | 16 | History checks. Everything marked * in the campaign plan; the armies' rosters and dress. Encyclopedias are good enough to choose by, not to write story from | C, D |
 | 17 | Phone speed and battery: never timed on a real phone | E |

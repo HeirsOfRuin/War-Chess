@@ -331,9 +331,9 @@ function formPick(army, foe, rng, level) {
   const row = SECOND[army] || {}, v = level >= 2 ? row[foe] || 0 : Object.values(row).reduce((a, x) => a + x, 0) / 6; return Math.abs(v) < 3 ? Math.floor(rng() * 2) : v > 0 ? 1 : 0;
 }
 
-// On the hill and in a siege the computer takes either formation as it comes, but for England going up the hill: with the archers in the second line they stand in the way of
-// their own men, and it won 24 of 100 for 66 (KILLGATE round 135).
-const holdForm = (army, map, storms, rng) => { const r = Math.floor(rng() * 2); return army === 'ENG' && map === 'hill' && storms ? 0 : r; };
+// On the hill and in a siege the computer takes either formation as it comes, but for two going up the hill. England's archers in the second line stand in the way of
+// their own men: 24 of 100 for 66 (KILLGATE round 135). Rome does better with the allies in front: 20 for 14 (round 136).
+const holdForm = (army, map, storms, rng) => { const r = Math.floor(rng() * 2); return map !== 'hill' || !storms ? r : army === 'ENG' ? 0 : army === 'ROM' ? 1 : r; };
 
 // Hidden men (rules.ambush): `men` is a list of [square, type]. They are the side's own, so they leave the ranks: the rearmost of each kind first.
 function hide(board, ambush) { if (!ambush) return; const { side, men } = ambush;
