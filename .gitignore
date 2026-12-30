@@ -4,3 +4,5 @@ out/
 release/
 tools/_*
 *.tmp.*
+app/www/
+app/keys/

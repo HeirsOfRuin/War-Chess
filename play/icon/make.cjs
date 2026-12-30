@@ -8,5 +8,7 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
   const draw = async (name, size, html, clear, flat) => { await page.setViewportSize({ width: size, height: size }); await page.setContent(`<style>@font-face{font-family:C;src:url(data:font/woff2;base64,${font})}body{margin:0;height:100vh;display:grid;place-content:center;justify-items:center;${clear ? '' : flat ? 'background:#24150c' : 'background:radial-gradient(circle,#432710,#24150c 60%)'}}h1{font:700 130px C;color:#f0d68e;margin:70px 0 0}</style>${html}`); await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())])); await page.screenshot({ path: at(name), omitBackground: !!clear }); };
   const coin = (n) => `<img src="${svg}" width="${n}" height="${n}">`;
   await draw('icon-512.png', 512, coin(512), true); await draw('icon-192.png', 192, coin(192), true); await draw('app-1024.png', 1024, coin(700)); await draw('opening-2732.png', 2732, coin(760) + '<h1>Campus Martius</h1>', false, true);
+  // the app's icon: the coin small in the middle, since each phone cuts the edges to its own shape; the walnut behind it is a colour in app/android
+  const layer = '../../app/android/app/src/main/res/mipmap-xxxhdpi'; fs.mkdirSync(at(layer), { recursive: true }); await draw(layer + '/ic_launcher_foreground.png', 432, coin(270), true);
   await b.close();
 })();

@@ -2883,3 +2883,9 @@ The author: "Yes, fix Rome's orders, then Rome storming hills". Captain both sid
 - Hurrying less added nothing on top (32). Nor did sending the allies ahead of the legions, the legions ahead of the allies, or valuing the testudo more still (34 to 47 for 43, 77 games each).
 - Still under the 52% that storming armies win on the whole. What is left looks like its army more than its play: a third of its losses to the clock, on foot, with little to shoot. Changing that needs the author's word.
 - Nothing else plays differently: games with Rome holding, and without Rome, replay the same.
+
+### Playtest 38 (2026-12-30): the author's England holds Halidon Hill, depth 2
+Replayed 111 of 111, rule set 22. England by rout, 25 of 42 left against 21 of 55 at the start, level at move 64 (32 to 31). No notes.
+- **No Scot was standing on the hill when it counted:** England had 9 points or more there at every count, the Scots 3 once.
+- **They came one schiltron at a time.** The right went up and was broken by move 30 while the left had taken two steps. The bows took 16 points, the billmen 10, and the Commander himself 6.
+- **Their bowmen helped:** 6 points shot from below. Scottish knights on foot took 13, more than any other kind on the field.

@@ -1,0 +1,7 @@
+{
+  "appId": "com.campusmartius.game",
+  "appName": "Campus Martius",
+  "webDir": "www",
+  "backgroundColor": "#24150c",
+  "android": { "backgroundColor": "#24150c" }
+}
