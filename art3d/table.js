@@ -1,7 +1,7 @@
 // The table: the 3D board both the game and the look sample use. It knows no rules. It is told what stands where and
 // what to mark, draws it, and says which square was tapped.
 import { makeRig, pose, stand } from './rig.js';
-import { THREE, dyer } from './kit.js';
+import { THREE, dyer, weld } from './kit.js';
 import { buildTroop, TROOPS, RAM_CLOTH } from './troops.js';
 import { makeGround, makeFrame, X, Z } from './ground.js';
 import { landMaterial, waterMap, tableTop, smoke, LIGHT, LIVERY, EDGE } from './scene.js';
@@ -14,6 +14,8 @@ export function enlist(code, mix, from) { if (TROOPS[code]) return; TROOPS[code]
   for (const [key, army] of Object.entries(from)) for (const k of key === 'LG' ? ['LG', 'LGx'] : [key]) { LENT[code + k] = army; TROOPS[code][k] = (m) => { const was = m.dye; m.dye = dyer(mix.paint); TROOPS[army][k](m); m.dye = was; }; } }
 const ENAMEL = { ENG: '#962a1f', MON: '#24508c', JPN: '#2a231e', VIK: '#2f4d3c', ROM: '#5a2a55', CAR: '#1b6763', HUS: '#a06a18', ASY: '#c2aa7c' }, BG = '#24150c', BASE = .1, MAX = 72, ease = (t) => t * t * (3 - 2 * t);
 const MOUNTED = /^(EQ|NU|HK|KS|HA|HL|JM|HH|EL|HO|CH)/;
+// Drawing sharpness, from the best down: [canvas pixels to a screen pixel at most, shadow map's side]. A phone that can't keep up steps down (pace).
+const SHARP = [[2, 2048], [1.5, 1536], [1.15, 1024]], SLOW = 30, NEAR = [95, 110]; // SLOW: ms a frame. NEAR: pixels to a square, under which the men are built with fewer faces, and over which with all
 const row = (q) => Math.floor(q / 10), col = (q) => q % 10;
 const VIEWS = { table: { x: 0, z: .3, y: 0, a: 0, t: .82, d: .92, k: 1 }, low: { x: 0, z: .4, y: .2, a: .5, t: 1.27, d: .62 }, plan: { x: 0, z: 0, y: 0, a: 0, t: .001, d: 1 }, hero: { x: -.4, z: 1.7, y: .4, a: .5, t: 1.14, d: .36 }, foe: { x: 0, z: -2.6, y: .4, a: -.45, t: 1.1, d: .4 }, field: { x: 0, z: .1, y: 0, a: .42, t: .8, d: .74 } }; // hero, foe and field are the setup screen's: your army, the enemy's, the ground
 
@@ -29,7 +31,7 @@ export class Table {
   constructor(canvas, o) {
     this.el = canvas; this.o = o; this.still = matchMedia('(prefers-reduced-motion: reduce)').matches; this.onTap = null; this.onView = null;
     const r = this.gl = new THREE.WebGLRenderer({ canvas, antialias: true });
-    r.setPixelRatio(Math.min(2, devicePixelRatio)); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = .98;
+    r.setPixelRatio(Math.min(2, devicePixelRatio)); r.shadowMap.enabled = true; r.shadowMap.autoUpdate = false; /* only when a man or the ground has changed (shade), not when the camera moves */ this.level = 0; this.fine = false; this.shade = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = .98;
     const sc = this.scene = new THREE.Scene(); sc.background = new THREE.Color(BG); sc.fog = new THREE.Fog(BG, 60, 140); this.cam = new THREE.PerspectiveCamera(32, 1, .1, 160);
     // Light: a low warm sun from the left, sky and table bounce, and a small painted room for the metal to reflect.
     sc.add(this.sky = new THREE.HemisphereLight('#fff3dc', '#8a7350', .95)); const sun = this.sun = new THREE.DirectionalLight('#ffe2b0', 3.1); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
@@ -56,7 +58,7 @@ export class Table {
     Promise.race([document.fonts.load('700 46px "Alegreya SC"'), new Promise((f) => setTimeout(f, 1500))]).catch(() => {}).then(() => { for (let i = 0; i < 10; i++) for (const k of [1, -1]) { this.label('abcdefghij'[i], X(i), 5.29 * k, k); this.label(String(i + 1), -5.29 * k, Z(i), k); } this.rails.forEach((g, i) => { g.visible = this.flip === !!i; }); this.dirty = true; });
     this.input(); new ResizeObserver(() => this.fit()).observe(canvas); this.fit(); this.view('table', true); this.up = true; const loop = () => { this.frame(); requestAnimationFrame(loop); }; loop();
   }
-  parts(model) { return ['paint', 'metal'].map((k) => [k, model.geometry(k)]).filter((x) => x[1]).map(([k, g]) => [k, carveAttribute(g)]); }
+  parts(model) { return ['paint', 'metal'].map((k) => [k, model.geometry(k)]).filter((x) => x[1]).map(([k, g]) => [k, carveAttribute(weld(g))]); }
   // ---------- the finish: painted, or carved from maple or marble ----------
   // look(kind, side) is the one place a surface is chosen. Kinds: paint and metal (figures, props, rails), land, gold,
   // hurt, full, empty (rims and pips), base (the enamel, given its army).
@@ -100,7 +102,7 @@ export class Table {
   // s: t (terrain), pieces [{ q, side, army, key, w (wounded), ammo, max }], flip (seen from side 1), marks [[q, kind]], lines [[from, to, kind]],
   // veil (the far three rows hidden), move { id, slides [[from, to]], shot [from, to], late [[from, to]] } played once
   update(s) {
-    this.ground(s.t); if (!!s.flip !== this.flip) { this.flip = !!s.flip; this.rails.forEach((g, i) => { g.visible = this.flip === !!i; }); this.view(this.v, true); } this.light(s.map);
+    this.shade = true; this.ground(s.t); if (!!s.flip !== this.flip) { this.flip = !!s.flip; this.rails.forEach((g, i) => { g.visible = this.flip === !!i; }); this.view(this.v, true); } this.light(s.map);
     const before = this.pieces; this.pieces = s.pieces; this.veil.visible = !!s.veil; this.veil.position.set(0, .3, this.flip ? 3.5 : -3.5);
     if (s.move && s.move.id !== this.moveId) { const was = this.moveId, n = (id) => +String(id).split(':')[1], next = was === -1 || (was !== null && n(s.move.id) === n(was) + 1); this.moveId = s.move.id; this.anim = null; this.settle(); if (next) this.start(s.move, before); } else if (!s.move) { this.moveId = -1; this.anim = null; } // only the next move is played: taking one back or reloading shows the board as it stands
     this.beads(s.stock || null);
@@ -141,20 +143,23 @@ export class Table {
   // fill a square already, and a carved block has its base in it, so they grow less.
   grow(key, block) { return !this.big || this.v === 'plan' ? 1 : key === 'CH' ? 1.2 : /^(EL|WW|RM|TW|GG)/.test(key) ? 1.1 : block ? 1.18 : /^(EQ|NU|HK|KS|HA|HL|JM|HH|HO)/.test(key) ? 1.42 : 1.55; }
   put(key, geo, mat, list, turn, dy, group, cast = true, size = 1) {
-    let o = this.inst[key]; if (!o) { o = this.inst[key] = new THREE.InstancedMesh(geo, mat, MAX); o.castShadow = cast; o.receiveShadow = true; o.frustumCulled = false; group.add(o); } o.material = mat;
+    let o = this.inst[key]; if (!o) { o = this.inst[key] = new THREE.InstancedMesh(geo, mat, MAX); o.castShadow = cast; o.receiveShadow = true; o.frustumCulled = false; group.add(o); } o.material = mat; o.geometry = geo;
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(), ax = new THREE.Vector3(), lean = new THREE.Quaternion(), n = Math.min(MAX, list.length);
     for (let i = 0; i < n; i++) { const p = list[i]; q.setFromAxisAngle(up, turn ? turn(p) : 0); const an = group === this.figures ? Math.hypot(p.tx || 0, p.tz || 0) : 0; if (an > .0005) q.premultiply(lean.setFromAxisAngle(ax.set(p.tz / an, 0, -p.tx / an), an)); one.setScalar(Math.max(.001, size * (p.sc === undefined ? 1 : p.sc))); o.setMatrixAt(i, m.compose(new THREE.Vector3(p.x + (p.ox || 0), p.y + dy, p.z + (p.oz || 0)), q, one)); o.setColorAt(i, p.dim ? DIM : LIT); } if (o.instanceColor) o.instanceColor.needsUpdate = true; o.count = n; o.visible = n > 0; o.instanceMatrix.needsUpdate = true; }
   // Draw the men who are moving their limbs, each from a jointed copy of his model (rig.js).
   actors(list, face) {
     const pool = this.acting ||= {}; for (const k in pool) for (const g of pool[k]) g.visible = false;
     const n = {}, up = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion(), l = new THREE.Quaternion(), ax = new THREE.Vector3();
-    for (const p of list) { const k = p.army + p.key, rig = (this.rigs ||= {})[k] ||= this.rigOf(k), i = n[k] = (n[k] || 0) + 1; let g = (pool[k] ||= [])[i - 1];
-      if (!g) { g = new THREE.Group(); for (const x of rig.meshes) { const o = new THREE.Mesh(x.geometry); o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; o.userData = { bone: x.bone, kind: x.kind }; g.add(o); } this.figures.add(g); pool[k].push(g); }
+    for (const p of list) { const k = p.army + p.key, id = k + (this.fine ? '' : '~'), rig = (this.rigs ||= {})[id] ||= this.rigOf(k), i = n[k] = (n[k] || 0) + 1; let g = (pool[id] ||= [])[i - 1];
+      if (!g) { g = new THREE.Group(); for (const x of rig.meshes) { const o = new THREE.Mesh(x.geometry); o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; o.userData = { bone: x.bone, kind: x.kind }; g.add(o); } this.figures.add(g); pool[id].push(g); }
       g.visible = true; for (const o of g.children) o.material = this.surface(o.userData.kind, p.side);
       q.setFromAxisAngle(up, face(p)); const an = Math.hypot(p.tx || 0, p.tz || 0); if (an > .0005) q.premultiply(l.setFromAxisAngle(ax.set(p.tz / an, 0, -p.tx / an), an));
       stand(g, rig, new THREE.Matrix4().compose(new THREE.Vector3(p.x, p.y + BASE, p.z), q, new THREE.Vector3().setScalar(this.grow(p.key) * (p.sc === undefined ? 1 : p.sc))), pose(rig, p.pose)); }
   }
-  rigOf(k) { const r = makeRig(buildTroop(k.slice(0, 3), k.slice(3)), k.slice(3).replace(/x$/, '')); for (const x of r.meshes) x.geometry = carveAttribute(x.geometry); return r; }
+  lot(k, fine) { return this.parts(buildTroop(k.slice(0, 3), k.slice(3), false, !fine)); }
+  // Coming close, the men with all their faces are built one kind a frame, so the zoom doesn't catch; the plainer ones stand in until the last is done.
+  finer() { const all = (this.lots ||= {}).true ||= {}, p = this.pieces.find((p) => !all[p.army + p.key]); if (p) { all[p.army + p.key] = this.lot(p.army + p.key, true); return; } this.fine = this.dirty = true; if (this.pieces.length) this.place(); }
+  rigOf(k) { const r = makeRig(buildTroop(k.slice(0, 3), k.slice(3), false, !this.fine), k.slice(3).replace(/x$/, '')); for (const x of r.meshes) x.geometry = carveAttribute(weld(x.geometry)); return r; }
   // ---------- a move, played out ----------
   // The camera goes first if it has to; then the man walks up, strikes, the loser goes down and the winner steps in. All times in ms.
   start(m, before) {
@@ -189,7 +194,7 @@ export class Table {
   // after a move the camera stood back for, return to the height the player chose, unless they have moved it since
   settle() { if (this.back && this.c1.d === this.back[0]) { this.c1.d = this.back[1]; if (this.back.length > 2 && this.c1.x === this.near[0] && this.c1.z === this.near[1]) Object.assign(this.c1, { x: this.back[2], z: this.back[3] }); this.dirty = true; } this.back = null; }
   // Stand every piece where it is now, part way along its move while one is being played.
-  place() {
+  place() { this.shade = true;
     const a = this.anim, t = a ? (performance.now() - a.at) / a.slow : 0, part = (from, to) => Math.min(1, Math.max(0, (t - from) / (to - from || 1))), hump = (from, to) => Math.sin(Math.PI * part(from, to)), carved = !!BLOCKS[this.style];
     const spot = (q) => [X(col(q)), this.H(q), Z(row(q))], dir = (q0, q1) => { const x = X(col(q1)) - X(col(q0)), z = Z(row(q1)) - Z(row(q0)), l = Math.hypot(x, z) || 1; return [x / l, z / l, l]; };
     const lean = (o, x, z, an) => { o.tx = (o.tx || 0) + x * an; o.tz = (o.tz || 0) + z * an; }, turnTo = (o, x, z, w) => { o.yaw = Math.atan2(x, z); o.turned = w; };
@@ -229,7 +234,8 @@ export class Table {
     const face = (p) => { if (ENGINE.test(p.key)) return 0; /* the ram points at the gate */ const y0 = stance(p); if (!p.turned || p.key === 'WW') return y0; let d = (p.yaw - y0) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return y0 + d * ease(p.turned); };
     const stance = (p) => { if (p.key === 'WW') return ((this.flip ? p.side === 1 : p.side === 0) ? Math.PI : 0) + (this.flip ? Math.PI : 0) + ((p.q * 37) % 10 - 5) * .006; /* broadside on, so two side by side make a wall */ const own = this.flip ? p.side === 1 : p.side === 0, ride = /^(EQ|NU|HK|KS|HA|HL|JM|HH|HO)/.test(p.key); return (own ? Math.PI - .85 - (ride ? .5 : 0) : .28 + (ride ? .75 : 0)) + (this.flip ? Math.PI : 0) + ((p.q * 37) % 10 - 5) * .012; };
     const kinds = {}; for (const p of L) (kinds[p.army + p.key] ||= []).push(p);
-    for (const k of new Set([...Object.keys(kinds), ...Object.keys(this.built ||= {})])) { this.built[k] ||= this.parts(buildTroop(k.slice(0, 3), k.slice(3))); const list = kinds[k] || [], one = list.length && BLOCKS[this.style] ? this.block(k.slice(0, 3), k.slice(3)) : false; for (const p of list) p.whole = one !== false; if (one) this.put(k + 'block', one, this.surface('block', list[0].side), list, face, 0, this.figures, true, this.grow(k.slice(3), true)); else if (this.inst[k + 'block']) this.inst[k + 'block'].visible = false;
+    const built = (this.lots ||= {})[this.fine] ||= {}; this.built ||= {};
+    for (const k of new Set([...Object.keys(kinds), ...Object.keys(this.built)])) { this.built[k] = kinds[k] || !this.built[k] ? built[k] ||= this.lot(k, this.fine) : this.built[k]; const list = kinds[k] || [], one = list.length && BLOCKS[this.style] ? this.block(k.slice(0, 3), k.slice(3)) : false; for (const p of list) p.whole = one !== false; if (one) this.put(k + 'block', one, this.surface('block', list[0].side), list, face, 0, this.figures, true, this.grow(k.slice(3), true)); else if (this.inst[k + 'block']) this.inst[k + 'block'].visible = false;
       const all = one === false ? list : [], plain = this.v === 'plan' ? all : all.filter((p) => !p.pose); for (const [m, g] of this.built[k]) this.put(k + m, g, this.surface(m, list[0]?.side), plain, face, BASE, this.figures, true, this.grow(k.slice(3))); this.put(k + 'badge', this.geo.top, this.badgeMat(k.replace(/x$/, ''), list[0]?.side), this.v === 'plan' ? list : all, this.flip ? () => Math.PI : null, BASE * .905, this.tokens, false); }
     this.actors(this.v === 'plan' || carved ? [] : L.filter((p) => p.pose && p.whole === false), face);
     const disc = (p) => !p.whole || this.v === 'plan'; // a block has its own base; seen from straight above, every piece shows its badge
@@ -248,7 +254,7 @@ export class Table {
     this.figures.visible = this.v !== 'plan';
   }
   // ---------- the camera: a point on the table, an angle, a tilt and a distance ----------
-  view(v, jump) { this.v = v; this.moved = false; Object.assign(this.c1, { k: 1 }, VIEWS[v]); if (v === 'table' && this.o.embed) Object.assign(this.c1, this.fitTable()); else if (v === 'table' && this.cam.aspect < .8) Object.assign(this.c1, { t: .5, z: .5 }); else if (v === 'table' && this.cam.aspect < 1.2) Object.assign(this.c1, { t: .7, z: .25, d: .97 }); if (this.flip) { this.c1.a += Math.PI; this.c1.z *= -1; } if (jump) Object.assign(this.c0, this.c1); this.figures.visible = v !== 'plan'; if (this.pieces.length) this.place(); this.dirty = true; if (this.onView) this.onView(v); }
+  view(v, jump) { this.v = v; this.moved = false; Object.assign(this.c1, { k: 1 }, VIEWS[v]); if (v === 'table' && this.o.embed) Object.assign(this.c1, this.fitTable()); else if (v === 'table' && this.cam.aspect < .8) Object.assign(this.c1, { t: .5, z: .5 }); else if (v === 'table' && this.cam.aspect < 1.2) Object.assign(this.c1, { t: .7, z: .25, d: .97 }); if (this.flip) { this.c1.a += Math.PI; this.c1.z *= -1; } if (jump) Object.assign(this.c0, this.c1); this.figures.visible = v !== 'plan'; this.shade = true; if (this.pieces.length) this.place(); this.dirty = true; if (this.onView) this.onView(v); }
   // The page's board: the nearest the camera can stand with the whole table, and the men at the back, in the picture. On an upright phone the
   // width is what runs out, so the picture is drawn taller than it is (k), as an old campaign print is: the ranks stand further apart and the men taller.
   fitTable() { const A = this.cam.aspect, t = this.big ? .58 : A < 1.2 && this.el.clientWidth < 520 ? .62 : .74, k = this.big ? Math.min(1.25, Math.max(1, .92 / A)) : 1, K = Math.tan(this.cam.fov * Math.PI / 360), s = Math.sin(t), c = Math.cos(t), e = this.big ? 5.4 : 5.6, full = this.big ? .985 : .94, pts = [[e, -.4, 5.6], [e, 0, -5.6], [4.6, this.big ? 1.45 : .95, -4.5]]; // a phone gives the frame's edge to the squares
@@ -267,11 +273,16 @@ export class Table {
   stand() { const c = this.c0, D = this.unit() * c.d, s = Math.sin(c.t); this.cam.position.set(c.x + D * s * Math.sin(c.a), c.y + D * Math.cos(c.t), c.z + D * s * Math.cos(c.a)); this.cam.lookAt(c.x, c.y, c.z); if (c.k !== this.tall) { this.tall = c.k; this.cam.updateProjectionMatrix(); this.cam.projectionMatrix.elements[5] *= c.k; this.cam.projectionMatrixInverse.copy(this.cam.projectionMatrix).invert(); } return D; }
   fit() { const w = this.el.clientWidth, h = this.el.clientHeight; if (!w || !h) return; this.gl.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); this.tall = 0; this.dirty = true; const big = !!this.o.full && this.cam.aspect < .85; if (big !== !!this.big) { this.big = big; this.cam.fov = big ? 15 : 32; this.cam.updateProjectionMatrix(); /* seen from further off, the far ranks are nearly as large as the near ones */ if (this.pieces.length) this.place(); } if (this.o.embed && this.v === 'table' && !this.moved) this.view('table', true); this.grip(); if (this.up) this.frame(); /* resizing empties the canvas: draw now, or it blinks */ }
   frame() {
-    if (!this.el.clientWidth) return; let mv = false; const tick = performance.now(), pull = 1 - Math.exp(-7 * Math.min(.05, (tick - (this.tick || 0)) / 1000)); this.tick = tick; if (this.anim) { this.place(); this.dirty = true; }
+    if (!this.el.clientWidth) return; let mv = false; if (this.close && !this.fine) this.finer(); const tick = performance.now(), pull = 1 - Math.exp(-7 * Math.min(.05, (tick - (this.tick || 0)) / 1000)); this.tick = tick; if (this.anim) { this.place(); this.dirty = true; }
     for (const k in this.c0) { const d = this.c1[k] - this.c0[k]; if (Math.abs(d) > .0004) { this.c0[k] += this.still ? d : d * pull; mv = true; } }
-    if (this.bead && this.beadAt && this.slide(tick)) mv = true;
-    if (!mv && !this.dirty) return; this.dirty = false; const D = this.stand(); for (const o of this.field.children) if (o.userData.smoke) o.visible = this.v !== 'plan';
+    if (this.bead && this.beadAt && this.slide(tick)) mv = this.shade = true;
+    if (!mv && !this.dirty) { this.drawn = 0; return; } this.dirty = false; const D = this.stand(); this.pace(tick);
+    { const px = this.el.clientHeight * this.gl.getPixelRatio() / (2 * D * Math.tan(this.cam.fov * Math.PI / 360)), near = px > NEAR[this.fine ? 0 : 1]; this.close = near; if (!near && this.fine) { this.fine = false; if (this.pieces.length) this.place(); } } if (this.shade) { this.gl.shadowMap.needsUpdate = true; this.shade = false; } for (const o of this.field.children) if (o.userData.smoke) o.visible = this.v !== 'plan';
     if (this.tags) { this.tags.visible = this.v !== 'plan'; const px = 2 * D * Math.tan(this.cam.fov * Math.PI / 360) / this.el.clientHeight; for (const o of this.tags.children) { const n = Math.min(.95, Math.max(.62, 32 * px)); o.scale.set(n, n / this.c0.k, 1); } } this.scene.fog.near = D + 14; this.scene.fog.far = D + 40; this.gl.render(this.scene, this.cam); }
+  // How fast the board is keeping up while it moves: over 24 frames running, if they come slower than SLOW, draw it less sharply from here on.
+  pace(now) { const d = now - this.drawn; if (this.drawn && d < 500) { this.took = (this.took || 0) + d; this.ran = (this.ran || 0) + 1; } this.drawn = now; if (!(this.ran >= 24)) return;
+    const ms = this.took / this.ran; this.took = this.ran = 0; this.fps = Math.round(1000 / ms); if (ms > SLOW && this.level < SHARP.length - 1) this.sharp(this.level + 1); }
+  sharp(n) { this.level = n; const [most, side] = SHARP[n], sh = this.sun.shadow; this.gl.setPixelRatio(Math.min(most, devicePixelRatio)); sh.mapSize.set(side, side); if (sh.map) { sh.map.dispose(); sh.map = null; } this.shade = this.dirty = true; }
   // One finger or the mouse moves the board. The right button, or Shift, turns it; two fingers move, turn and zoom together.
   input() { const el = this.el, ptr = new Map(); let moved = 0, turning = false;
     const hover = (e) => { if (this.onHover) this.onHover(...(e ? this.hit(e.clientX, e.clientY) : [-1, -1, false])); };

@@ -119,5 +119,5 @@ export const TROOPS = {
   },
   ...MORE, ASY: ASSYRIA,
 };
-export function buildTroop(army, key, carving = false) { const m = new Model(); m.carving = carving; if (key === 'TW') { towerModel(m, RAM_CLOTH[army]); return m; } if (key === 'GG') { gunModel(m, RAM_CLOTH[army]); return m; } if (key === 'RM') { ramModel(m, RAM_CLOTH[army]); return m; } // every army's ram is the same machine under its own pennon
+export function buildTroop(army, key, carving = false, light = false) { const m = new Model(); m.carving = carving; m.light = light; if (key === 'TW') { towerModel(m, RAM_CLOTH[army]); return m; } if (key === 'GG') { gunModel(m, RAM_CLOTH[army]); return m; } if (key === 'RM') { ramModel(m, RAM_CLOTH[army]); return m; } // every army's ram is the same machine under its own pennon
   m.at([0, 0, 0], [0, 0, 0], key === 'EL' ? 1.12 : key === 'CH' ? 1.2 : .97, () => TROOPS[army][key](m)); return m; }

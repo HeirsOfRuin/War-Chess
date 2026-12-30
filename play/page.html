@@ -635,7 +635,7 @@ onmessage = (ev) => {
     if (t3state === 'failed') return '<p>The 3D board couldn\'t start here, so this is the flat one.</p>';
     return '<div class="views">' + set('Board', b('b3', '3D', on3()) + b('b2', 'Flat', !on3())) + (on3() ? (g.phase === 'muster' ? '' : set('Zoom and turn', b('v-in', '+', null, 'Zoom in') + b('v-out', '&minus;', null, 'Zoom out') + b('v-left', '&#8634;', null, 'Turn the board left') + b('v-right', '&#8635;', null, 'Turn the board right'))
       + set('Camera', b('v-table', 'Table', v3 === 'table') + b('v-low', 'Low', v3 === 'low') + b('v-plan', 'From above', v3 === 'plan'))) + set('Pieces', Object.entries(FINISH).map(([k, n]) => b('f-' + k, n, finish === k)).join('')) + set('Rings, yours and theirs', b('r-army', 'Army colours', rings === 'army') + b('r-blue', 'Blue and red', rings === 'blue') + b('r-brass', 'Brass and black', rings === 'brass')) + set('Camera when zoomed in', b('c-on', 'Follows moves', chase === 'on') + b('c-off', 'Stays put', chase === 'off'))
-      + '</div><p class="sub">Drag to move the board, pinch or scroll to zoom. Two fingers, or the right mouse button, turn it.' + (g.phase === 'muster' ? '' : ' "Table" puts it back.') + '</p>' : '</div>');
+      + '</div><p class="sub">Drag to move the board, pinch or scroll to zoom. Two fingers, or the right mouse button, turn it.' + (g.phase === 'muster' ? '' : ' "Table" puts it back.') + '</p>' + (T3 && T3.fps ? `<p class="sub">Speed when last measured: ${T3.fps} pictures a second${T3.level ? ', drawn less sharply to keep up' : ''}.</p>` : '') : '</div>');
   }
   function viewClick(b) {
     if (b.id === 'b3' || b.id === 'b2') { look = b.id === 'b3' ? 'solid' : 'flat'; try { localStorage.setItem('war-chess-board', look); } catch (e) {} renderBoard(); }
@@ -948,7 +948,7 @@ onmessage = (ev) => {
   const back = () => turnTo(trail.length ? trail.pop() : up(), true);
   function turnTo(to, back) {
     if (!back) trail.push(page); if (to === 'home') trail.length = 0;
-    const [a, x, y] = to.split('/'); page = to; restoreNote = '';
+    const [a, x, y] = to.split('/'); page = to; restoreNote = window.CM_NOTE || '';
     if (a === 'campaigns' && x) takeRoad(x); else if (g.men) leaveRoad();
     const plain = () => { if (g.battle) choose('foe', mixed(g.foe) ? (g.mine === 'ROM' ? 'CAR' : 'ROM') : g.foe); };
     if (a === 'battles') { plain(); if (HOLD() || !FIELDS.some(([k]) => k === g.map)) { choose('role', 'def'); choose('map', 'open'); } }
@@ -1238,7 +1238,7 @@ onmessage = (ev) => {
   // ---------- start ----------
   // Restore a saved game only if every move is still legal under its rules and the ending still holds;
   // otherwise set it aside and open a new muster with the same settings (it froze the page once).
-  let restoreNote = '';
+  let restoreNote = window.CM_NOTE || ''; // CM_NOTE: the offline game's word that this browser keeps nothing (play/offline.mjs)
   if ((g.phase === 'play' || g.phase === 'over') && g.b0) {
     let ok = true;
     try {

@@ -6,7 +6,7 @@ let ok = 0, bad = 0; const is = (x, what) => { if (x) ok++; else { bad++; consol
 (async () => {
   const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), p = await c.newPage(), errs = []; p.setDefaultTimeout(20000);
   p.on('pageerror', (e) => errs.push(String(e))); await p.addInitScript(() => { try { localStorage.setItem('war-chess-board', 'flat'); } catch (e) {} });
-  await p.goto('about:blank'); await p.goto(FILE, { waitUntil: 'load' }); const wait = (n = 250) => p.waitForTimeout(n);
+  await p.goto('about:blank'); await p.goto(FILE, { waitUntil: 'load' }); await p.waitForFunction(() => window.__wc); const wait = (n = 250) => p.waitForTimeout(n);
   const head = () => p.evaluate(() => document.querySelector('.pagehead h2')?.textContent || 'HOME'), here = () => p.evaluate(() => typeof __wc === 'object'), held = () => p.evaluate(() => history.state && history.state.cm || 0);
   const back = async () => { await p.evaluate(() => history.back()).catch(() => {}); await wait(); }, tap = async (s) => { await p.locator(s).first().tap(); await wait(); };
   is(await p.evaluate(() => !document.getElementById('opening') && !!document.querySelector('link[rel=icon]').href), 'the opening picture has gone and there is an icon');

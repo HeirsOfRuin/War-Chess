@@ -1,0 +1,18 @@
+// The 3D board's weight, and how it saves work: node sim/check-board3d.js (after node play/build.mjs). Needs Playwright.
+// It counts what is drawn. How fast a phone draws it only the phone can say: the page shows it under View once the board has moved.
+const { chromium } = require('playwright'), path = require('path');
+const FILE = 'file://' + path.join(__dirname, '../dist/campus-martius-offline.html');
+let ok = 0, bad = 0; const is = (x, what) => { if (x) ok++; else { bad++; console.log('FAILED', what); } };
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await (await b.newContext({ viewport: { width: 390, height: 700 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true })).newPage(), errs = []; p.on('pageerror', (e) => errs.push(String(e))); p.setDefaultTimeout(60000);
+  await p.goto(FILE); await p.waitForFunction(() => __wc.T3); await p.locator('[data-go="battles"]').tap(); await p.locator('#quick').tap(); await p.waitForFunction(() => __wc.s && __wc.s.side === __wc.g.player && __wc.g.phase === 'play'); await p.waitForFunction(() => !__wc.T3.anim); await p.waitForTimeout(2500);
+  // Steps the board by hand, with its own clock stopped: what each kind of change makes it draw.
+  const r = await p.evaluate(() => { const T = __wc.T3, G = T.gl, own = T.frame.bind(T), real = G.render.bind(G); G.info.autoReset = false; let n = 0; T.frame = () => {}; G.render = (...a) => { n++; G.info.reset(); real(...a); }; const step = () => { n = 0; own(); return [n, G.info.render.triangles]; };
+    for (let i = 0; i < 80; i++) step(); const o = {}; o.still = step()[0]; T.turn(.05); o.pan = step()[1]; o.fineFar = T.fine; for (let i = 0; i < 80; i++) step(); T.place(); T.dirty = true; o.walk = step()[1];
+    T.zoom(.3); let k = 0; while (!T.fine && k++ < 200) { Object.assign(T.c0, T.c1); T.dirty = true; step(); } o.steps = k; o.fineNear = T.fine; T.zoom(9); Object.assign(T.c0, T.c1); T.dirty = true; step(); o.fineBack = T.fine;
+    T.drawn = 0; T.took = T.ran = 0; for (let i = 0; i < 25; i++) T.pace(1000 + i * 16); o.quick = [T.level, T.fps]; T.took = T.ran = T.drawn = 0; for (let i = 0; i < 25; i++) T.pace(9000 + i * 60); o.slow = [T.level, T.fps, T.sun.shadow.mapSize.x, G.getPixelRatio()]; for (let i = 0; i < 200; i++) T.pace(20000 + i * 60); o.last = T.level; T.dirty = true; o.after = step()[1]; T.frame = own; G.render = real; return o; });
+  console.log(JSON.stringify(r)); is(r.still === 0, 'a board at rest draws nothing'); is(r.pan < 450000, 'moving the camera draws under 450,000 faces'); is(r.walk < 850000 && r.walk > r.pan * 1.3, 'and the shadows are drawn again only when a man moves');
+  is(!r.fineFar && r.fineNear && !r.fineBack, 'close to, the men have all their faces; from afar, fewer'); is(r.steps > 4, 'built a kind at a time'); is(r.quick[0] === 0 && r.quick[1] > 55, 'a board that keeps up stays sharp'); is(r.slow[0] === 1 && r.slow[2] === 1536 && r.slow[3] === 1.5, 'a slow one steps down'); is(r.last === 2 && r.after > 0, 'no further than twice, and still draws');
+  const all = await p.evaluate(() => { const T = __wc.T3, r = {}, out = []; for (const k of ['ASYCH', 'HUSWW', 'CAREL', 'ROMLG', 'JPNJM']) { const n = (f) => T.lot(k, f).reduce((t, [, g]) => t + g.index.count / 3, 0); out.push([k, n(true), n(false)]); } return out; }); for (const [k, f, l] of all) is(l < f * .55, `${k} is lighter from afar: ${l} of ${f}`);
+  is(!errs.length, 'no errors: ' + errs[0]); await b.close(); console.log('board3d', ok, 'passed', bad, 'failed'); process.exit(bad ? 1 : 0);
+})().catch((e) => { console.log('board check broke:', e.message.split('\n').slice(0, 6).join(' | ')); process.exit(1); });

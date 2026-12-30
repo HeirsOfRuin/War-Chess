@@ -5,7 +5,7 @@ import { along, seat, saddle, bow, arrows, lamellar, tassel } from './troops2.js
 const PI = Math.PI, CLAY = '#b5532e', NILE = '#2e8f86', CREAM = '#efe2c0', NIGHT = '#20304f', SKIN = '#b97f56', BEARD = '#1d1512', WICKER = '#c39a56', BAY = '#6a4027', MANE = '#1c130e';
 // Small things there are many of (threads, curls, reeds) are cut from few faces: a figure must stay near the 10,000 to 26,000 triangles of the other armies.
 const thread = (m, a, b, r1, c, r2 = r1) => m.rod(a, b, r1, c, r2, false, 4);
-const BEAD = new THREE.IcosahedronGeometry(1, 1), bead = (m, p, r, c) => m.add(BEAD, c, p, [0, 0, 0], Array.isArray(r) ? r : [r, r, r]);
+const BEAD = new THREE.IcosahedronGeometry(1, 1), SPECK = new THREE.IcosahedronGeometry(1, 0), bead = (m, p, r, c) => m.add(m.light ? SPECK : BEAD, c, p, [0, 0, 0], Array.isArray(r) ? r : [r, r, r]);
 const cord = (m, p, c, h, r) => { for (let i = 0; i < 5; i++) { const a = i / 5 * PI * 2; thread(m, p, [p[0] + Math.sin(a) * r, p[1] - h, p[2] + Math.cos(a) * r], .007, c, .008); } };
 // An angular bow: two straight limbs that meet in a point, as the carvings draw it.
 const ANGLE = [[0, 0], [-.02, .13], [-.075, .27], [-.105, .35]];

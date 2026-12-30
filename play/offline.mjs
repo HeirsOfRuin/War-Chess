@@ -20,6 +20,18 @@ const LOADER = `window.CM_FILE = (function () { const made = {}; return function
   const src = JSON.parse(el.textContent).replace(/(from\\s*)'\\.\\/([^']+)'/g, (m, from, x) => from + "'" + file(x) + "'"); el.remove();
   return made[name] = URL.createObjectURL(new Blob([src], { type: 'text/javascript' })); }; })();`;
 
+// Where the offline game keeps things. Not localStorage: for a page opened from a file Chrome's reads empty on about 1 load in 9 (22 of 150 and worse), and the next move then
+// wrote over the battle. IndexedDB was right 450 times in 450 (2026-12-30). It answers late, so the game waits for it, and works from a copy in memory. What an older copy of
+// the game left in localStorage is taken over. If the browser keeps nothing at all, the front page says so.
+const KEEP = `window.CM_STORE = (function () { const mem = new Map(); let db = null, last = Promise.resolve(), old = null; try { old = window.localStorage; } catch (e) {}
+  const put = (k, v) => { if (db) last = new Promise((done) => { try { const t = db.transaction('kept', 'readwrite'); t.objectStore('kept').put(v, k); t.oncomplete = t.onabort = t.onerror = done; if (t.commit) t.commit(); } catch (e) { done(); } }); else try { v === null ? old.removeItem(k) : old.setItem(k, v); } catch (e) {} };
+  const open = () => new Promise((yes, no) => { const r = indexedDB.open('campus-martius', 1); r.onupgradeneeded = () => r.result.createObjectStore('kept'); r.onerror = no; r.onsuccess = () => { const s = r.result.transaction('kept').objectStore('kept'), k = s.getAllKeys(), v = s.getAll(); s.transaction.oncomplete = () => { db = r.result; k.result.forEach((x, i) => mem.set(x, v.result[i])); yes(); }; s.transaction.onerror = no; }; setTimeout(no, 4000); });
+  const S = { getItem: (k) => { const v = mem.get(k); return v === undefined ? null : v; }, setItem: (k, v) => { mem.set(k, String(v)); put(k, String(v)); }, removeItem: (k) => { mem.set(k, null); put(k, null); }, settled: () => last };
+  S.ready = Promise.resolve().then(open).catch(() => {}).then(() => { let holds = !!db; try { for (let i = 0; i < old.length; i++) { const k = old.key(i); if (/^(war-chess|campus-martius)/.test(k) && !mem.has(k)) { const v = old.getItem(k); mem.set(k, v); if (db) put(k, v); } } if (!db) { old.setItem('cm-try', '1'); holds = old.getItem('cm-try') === '1'; old.removeItem('cm-try'); } } catch (e) {}
+    if (!holds) window.CM_NOTE = 'This browser keeps nothing for a game opened from a file: a battle or a campaign will be gone when you close it. Use Move your saves, in Settings, to copy them out first.'; });
+  return S; })();`;
+const START = `CM_STORE.ready.then(() => { const s = document.createElement('script'), g = document.getElementById('game'); s.textContent = g.textContent; g.remove(); document.body.append(s); document.getElementById('opening').remove(); });`;
+
 export function writeOffline(root) {
   const read = (p, how = 'utf8') => readFileSync(join(root, p), how), one = (s, a, b) => { if (s.split(a).length !== 2) throw new Error('offline: expected once: ' + a); return s.replace(a, () => b); };
   const faces = FONTS.flatMap(([fam, style, w, a, b]) => [[a, LATIN], [b, MORE]].map(([f, range]) => `@font-face{font-family:"${fam}";font-style:${style};font-weight:${w};src:url(data:font/woff2;base64,${read(`play/fonts/${f}.woff2`, 'base64')}) format("woff2");unicode-range:${range}}`)).join('\n');
@@ -27,13 +39,14 @@ export function writeOffline(root) {
   page = page.replace(/<link [^>]*(googleapis|gstatic)[^>]*>\n/g, '').replace(/<meta name="claude:[^>]*>\n/g, '');
   page = one(page, "import('./art3d/table.js')", "import(CM_FILE('table.js'))");
   page = one(page, '<title>Campus Martius playtest</title>', '<title>Campus Martius</title>');
+  page = page.replace(/\blocalStorage\b/g, 'CM_STORE'); page = one(page, 'else location.reload()', 'else CM_STORE.settled().then(() => location.reload())'); page = one(page, '\n<script>\n', '\n<script type="text/plain" id="game">\n'); // held until the saves are read
   const dir = 'dist/art3d/', files = [...readdirSync(join(root, dir)).filter((f) => f.endsWith('.js')), 'vendor/three.module.min.js', ...readdirSync(join(root, dir, 'blocks')).filter((f) => f.endsWith('.js')).map((f) => 'blocks/' + f)];
   const held = files.map((f) => { let s = read(dir + f); if (f === 'table.js') s = one(s, 'import(`./blocks/${army}.js`)', 'import(CM_FILE(`blocks/${army}.js`))');
     return `<script type="application/json" id="f:${f}">${JSON.stringify(s).replace(/</g, '\\u003c')}</script>`; }).join('\n');
   const icon = `data:image/png;base64,${read('play/icon/icon-192.png', 'base64')}`;
   // The opening picture: on the screen while the phone reads the rest of the file, gone when the game is up.
   const opening = `<div id="opening" style="position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:22px;background:#24150c;color:#f0d68e;font:700 30px Cinzel,Georgia,serif"><img src="${icon}" width="160" height="160" alt="">Campus Martius</div>`;
-  const out = `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="theme-color" content="#24150c">\n<link rel="icon" type="image/png" href="${icon}">\n<link rel="apple-touch-icon" href="${icon}">\n<meta name="mobile-web-app-capable" content="yes">\n<!-- Fonts: Alegreya, Alegreya SC (The Alegreya Project Authors) and Cinzel (The Cinzel Project Authors), SIL Open Font License 1.1, https://openfontlicense.org. 3D drawing: three.js, MIT licence. -->\n<style>\n${faces}\n</style>\n</head>\n<body>\n${opening}\n${held}\n<script>${LOADER}</script>\n${page.replace(/^<meta charset[^>]*>\n/, '')}\n<script>document.getElementById('opening').remove();</script>\n</body>\n</html>\n`;
+  const out = `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="theme-color" content="#24150c">\n<link rel="icon" type="image/png" href="${icon}">\n<link rel="apple-touch-icon" href="${icon}">\n<meta name="mobile-web-app-capable" content="yes">\n<!-- Fonts: Alegreya, Alegreya SC (The Alegreya Project Authors) and Cinzel (The Cinzel Project Authors), SIL Open Font License 1.1, https://openfontlicense.org. 3D drawing: three.js, MIT licence. -->\n<style>\n${faces}\n</style>\n</head>\n<body>\n${opening}\n${held}\n<script>${LOADER}\n${KEEP}</script>\n${page.replace(/^<meta charset[^>]*>\n/, '')}\n<script>${START}</script>\n</body>\n</html>\n`;
   const net = page.match(/(?:src|href)="https?:[^"]*"|url\(https?:[^)]*\)|import\('\.[^']*'\)/g); if (net) throw new Error('offline: still reaches out: ' + net[0]);
   writeFileSync(join(root, 'dist/campus-martius-offline.html'), out);
   console.log('dist/campus-martius-offline.html', (out.length / 1048576).toFixed(1) + ' MB');
