@@ -86,4 +86,21 @@ Object.assign(MIXES, {
   MOH: KNIGHTS('The King of Hungary\'s army', '#8fcf9a', '#2a5a3a', { '#8c3a2c': '#4b7352', '#b03022': '#2f7a4a', '#2b4f94': '#ece0c4', '#7c3328': '#4a5f4c', '#2f5fa0': '#4b7352', '#a8452f': '#ece0c4', ...PLAIN }, { K: K(5), X: X(6), A: [T.HA, 'MON', 3, 'Light horse'], B: B(7) },
     [['At the bridge', 'Crossbows at the water, knights behind them.', ['__KKCKK___', 'XAXXKXXXA_', 'ABBBBBBB__']], ['Out of the camp', 'Knights in the middle, light horse on the wings.', ['_A_KCK_X__', 'AXXXKKKXXA', '_BBBBBBB__']]], { arms: ['#2f7a4a', '#ece0c4'] }),
 });
+// Hatra is spearmen more than slingers on purpose: Rome's roof of shields stops every shot, and a town with six slingers fell 79 times in 100 (round 132).
+// Trajan's enemies (docs/HISTORY-trajan.md): the Dacians are Viking champions and bowmen and Carthage's Gauls, in olive, with Sarmatian lancers at Adamclisi;
+// the men on the Tigris are the Mongols' riders in turquoise; Hatra is Carthage's slingers and spearmen and Assyria's levy, in sand. The colours are ours.
+const DACIA = { '#3f6a50': '#7d8a3a', '#8f3a2a': '#6f7a34', '#6f8f6a': '#8f9550', '#8a4a30': '#5d5a2c', '#5b7a4a': '#8a8a45', '#2f4a2b': '#4d5122', '#2f5fa0': '#6f7a34', '#6a3a28': '#5f6630', '#7a2a1c': '#c9b45a', '#c48f62': '#d8a67e' };
+const PARTHIA = { '#2f5fa0': '#1f8a8f', '#6f86a8': '#6fb0ab', '#6a3a28': '#1f6a70', '#7a2a1c': '#e6d08a', '#a8452f': '#1f6a70', '#b03022': '#e0b95a' };
+const HATRA = { '#1f7a75': '#b8772a', '#c4702f': '#8f4f22', '#5e2350': '#7a3a22', '#2f5fa0': '#a8652a', '#a8452f': '#8f4f22', '#b03022': '#c98a35' };
+const DACIANS = (name, n, rows, more = {}) => { const [F, L, B, G] = n, units = { C: [T.C, 'VIK', 1, 'Chief'], F: [T.VC, 'VIK', F, 'Nobles'] }; if (L) units.L = [T.HL, 'MON', L, 'Sarmatian lancers']; units.B = [T.VA, 'VIK', B, 'Bowmen']; units.G = [T.GA, 'CAR', G, 'Warriors'];
+  return { name, plan: 'VIK', livery: '#c3cf82', base: '#454d1f', men: T.GA, paint: DACIA, units, rows, ...more }; };
+Object.assign(MIXES, {
+  TPE: DACIANS('The Dacians', [5, 0, 4, 8], [['Out of the trees', 'Nobles and bowmen among the warriors.', ['___BCB____', '__FBFBF___', 'GGGFGGFGGG']], ['The best men forward', 'Nobles in the first line, bowmen behind.', ['____C_____', '_GBBFBBG__', 'GGFFGGFFGG']]]),
+  ADM: DACIANS('The Dacians and the Roxolani', [3, 4, 2, 8], [['Riders on both wings', 'The Dacians in the middle.', ['_L__C__L__', '_LBFFFBL__', '_GGGGGGGG_']], ['Riders on one wing', 'All the lancers together.', ['____C_LLLL', '_GBFFFBG__', '__GGGGGG__']]]),
+  SRM: DACIANS('Sarmizegetusa', [6, 0, 5, 10], [['Behind the wall', 'Nobles and warriors on the wall, bowmen over their shoulders.', ['__GGCG____', '_GBBBBBGG_', 'GGFFFFFFGG']], ['A deep centre', 'The best men behind the gate.', ['__GGCG____', '_GBBFFBBB_', 'GGGFFFFGGG']]], { even: true }),
+  TGR: { name: 'The men on the far bank', plan: 'MON', livery: '#7fd3d6', base: '#17545a', men: T.LI, paint: PARTHIA, units: { C: [T.C, 'MON', 1, 'Commander'], A: [T.HA, 'MON', 5, 'Horse archers'], L: [T.HL, 'MON', 4, 'Armoured riders'], S: [T.LI, 'MON', 9, 'Spearmen'] },
+    rows: [['Along the bank', 'Spearmen and horse archers at the water, armoured riders behind.', ['___LCL____', 'AL_S__S_LA', 'SASSSASSAS']], ['Riders on one wing', 'The heavy horse kept together.', ['____C___LL', 'A_SSSSS_LL', 'A_SSSSAAA_']]] },
+  HTR: { name: 'Hatra', plan: 'CAR', livery: '#f0bd6c', base: '#7a4a18', men: T.AL, paint: HATRA, even: true, units: { C: [T.C, 'CAR', 1, 'Lord'], S: [T.SL, 'CAR', 3, 'Slingers'], A: [T.HA, 'MON', 4, 'Horse archers'], F: [T.AF, 'CAR', 6, 'Spearmen'], T: [T.AL, 'ASY', 10, 'Townsmen'] },
+    rows: [['Behind the wall', 'Spearmen in the middle of the wall, riders waiting inside.', ['_ATACATA__', '_TFSSSFTT_', 'TTFFFFTTT_']], ['One step along', 'The same, with the spearmen shifted to one side.', ['_ATACATA__', '_TFSSSFTT_', 'TTTFFFFTT_']]] },
+});
 module.exports = { MIXES };

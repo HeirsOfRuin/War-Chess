@@ -81,16 +81,18 @@ Built (round 131). History: `docs/HISTORY-subutai.md`.
 Eltekeh, against Egypt and Kush, is left out while Egypt is on hold.
 
 ### Trajan (Rome)
+Built (round 132). History: `docs/HISTORY-trajan.md`. Ctesiphon gave way to the crossing of the Tigris: Dio has no fighting at the first and plenty at the second.
+
 | # | Battle | Map | The enemy's mix | What makes it that battle |
 |---|---|---|---|---|
-| 1 | Tapae, 101 | Open, woods | Dacians: Viking champions, Gauls | Fought in a pass, in a storm * |
-| 2 | Adamclisi, 102 * | Village | Dacians and Sarmatian lancers | They strike far behind the front |
+| 1 | Tapae, 101 | Open | Dacians: Viking champions and bowmen, Gauls | The pass to the capital |
+| 2 | Adamclisi, 102 | Village | Dacians and Sarmatian lancers | They strike far behind the front |
 | 3 | Sarmizegetusa, 106 | Siege, you storm | Dacians on the wall | The mountain capital |
-| 4 | Ctesiphon, 116 * | River, you cross | Parthia: horse archers, lancers | The furthest east Rome ever took |
-| 5 | Hatra, 117 | Siege, you storm | Slingers, bowmen, horse | **He failed.** You may take it |
+| 4 | The Tigris, 116 | River, you cross | Horse archers, armoured riders, spearmen | Boats carried there on wagons |
+| 5 | Hatra, 117 | Siege, you storm | Spearmen, riders, a few slingers | **He failed.** You may take it |
 
 ### Harald Hardrada (the Vikings)
-**Harald or Ragnar?** Looked at again on 2026-12-30, at the author's word. Harald, recommended.
+**Harald or Ragnar?** Looked at again on 2026-12-30, at the author's word, and settled: "lock in Harald".
 - **Harald** has five battles of different kinds in four countries, most of them placed and dated, and a death everyone agrees on. 1066 is in the Anglo-Saxon Chronicle; his service in Sicily and Bulgaria is in Greek writing. The sagas came over a century later and flatter kings, so the birds set alight stay a tale.
 - **Ragnar** has one dated event behind him, the raid on Paris in 845, led by a Reginherus who is known from nothing else and may not be him. The snake pit and the rest are saga. Four battles of five would be made up, and Paris was paid off, not fought out.
 - **Ragnar's sons** are the good campaign hiding in his name: the Great Army of 865 to 878. It could be an expansion. Not checked yet.
@@ -169,6 +171,7 @@ One campaign under way for each army, kept on the device, as a battle is now. Ea
 | 7 | Edward III: his five battles (built, round 128) | 55 to 67% each |
 | 8 | Yoshitsune: his five battles (built, round 130) | 42 to 62% each on the road |
 | 9 | Subutai: his five battles (built, round 131) | 50 to 67% each on the road |
+| 10 | Trajan: his five battles (built, round 132) | 46 to 58% each on the road |
 
 ## Decided (the author, 2026-12-28)
 1. Hannibal first. 2. Mixes of our own troops, repainted, always said on the page. 3. When you lose: fight again, or march on beaten with no pay. 4. No separate army of knights; Egypt stays on hold.

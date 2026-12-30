@@ -2752,3 +2752,18 @@ Battles won of five: none 3, one 8, two 7, three 11, four 10, five 9.
 - **The runs jump about.** Kalka read 72 and then 82% on two runs of 40 with nothing changed, Mohi 60 and 88. Kalka and Mohi were each given one man more after that, and Sanfeng was changed twice. Kiev was never touched after its first whole run: 55, 70, 60, so 62% ±8 over 128.
 - **Winning feeds itself more than for the samurai.** The Mongols come out of a win with 23 to 28 points and can reach the last battles stronger than they set out: with over 44 points Mohi was won 16 times in 18.
 - Not measured one at a time with a whole army, so from the scenario list they may be easier or harder than this.
+
+### Round 132 (2026-12-30): Trajan's five battles
+The author: "start on Trajan's campaign". Captain both sides, Rome's usual army, 48 whole campaigns, seed 2750000, ±14.
+
+| Battle | Enemy, points | Won |
+|---|---|---|
+| Tapae | The Dacians, 40 | 48% |
+| Adamclisi | The Dacians and the Roxolani, 44 | 46 (48% ±8 over all 152 games, never changed) |
+| Sarmizegetusa | Dacians on the wall, 49 | 56 (51 ±9 over 128 since it was last changed) |
+| The Tigris | Riders and spearmen, 44.5 | 52 (55 ±9 over the same 128) |
+| Hatra | Spearmen, riders, slingers, townsmen, 51 | 58 |
+
+Battles won of five: none 1, one 6, two 14, three 18, four 8, five 1. **The hardest campaign to win outright so far:** Subutai's gave nine clean sweeps in 48, this one gave one.
+- **Shooters can't hold a wall against Rome.** Hatra with six slingers and five spearmen fell 88% (32 games) and 79% (48) of the time at 50 points. Whose plan the computer borrowed made no difference (16 games, the same results). With three slingers, seven spearmen and four riders it fell 35% ±21 (20 games). It has six spearmen now. The roof of shields stops every shot, as it should.
+- Not measured one at a time from the scenario list.

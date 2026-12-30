@@ -41,6 +41,13 @@ const CAMPAIGNS = {
     { id: 'kiev', name: 'Kiev', year: '1240', foe: 'KIE', map: 'siege', role: 'att', note: 'The turn of the winter. A great city, a stubborn commander, and no prince in it.' },
     { id: 'mohi', name: 'Mohi', year: '1241', foe: 'MOH', map: 'ford', role: 'def', where: 'the reeds behind the camp', hidden: [['a10', 'HA'], ['b10', 'HA']], note: 'April. The King of Hungary holds the bridge. Two of your riders have crossed lower down and are behind him.' },
   ] },
+  trajan: { name: 'Trajan', army: 'ROM', battles: [
+    { id: 'tapae', name: 'Tapae', year: '101', foe: 'TPE', map: 'open', role: 'def', note: 'You have crossed the Danube. King Decebalus is waiting in the pass that leads to his capital.' },
+    { id: 'adamclisi', name: 'Adamclisi', year: '102', foe: 'ADM', map: 'village', role: 'def', note: 'Winter. The Dacians are over the river and behind you, and they have brought Sarmatian lancers.' },
+    { id: 'sarmizegetusa', name: 'Sarmize\u00adgetusa', year: '106', foe: 'SRM', map: 'siege', role: 'att', note: 'The second war. Decebalus has nothing left but his capital, up in the mountains.' },
+    { id: 'tigris', name: 'The Tigris', year: '116', foe: 'TGR', map: 'ford', role: 'def', note: 'The far end of the empire. The other bank is full of riders, and they were not expecting boats.' },
+    { id: 'hatra', name: 'Hatra', year: '117', foe: 'HTR', map: 'siege', role: 'att', note: 'A small city in a desert. There is hardly any water outside the walls, and there are a great many flies.' },
+  ] },
 };
 const battleOf = (id) => { for (const c of Object.values(CAMPAIGNS)) for (const b of c.battles) if (b.id === id) return { ...b, army: c.army, campaign: c.name }; return null; };
 const roadOf = (id) => Object.keys(CAMPAIGNS).find((k) => CAMPAIGNS[k].battles.some((b) => b.id === id)) || null; // which campaign a battle belongs to

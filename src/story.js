@@ -85,5 +85,24 @@ const STORY = { hannibal: {
     mohi: { before: 'April 1241. King Béla of Hungary is across the Sajó, camped inside a ring of wagons, and his crossbowmen have the bridge. Batu will go at it from the front. You have found another way over, lower down.',
       won: 'The camp is taken, and the King of Hungary is riding for his life. So it went in 1241: stone-throwers cleared the bridge at dawn, and you came in from behind. Béla got away. You died in 1248, an old man.',
       lost: 'The Hungarians hold the river. In history stone-throwers cleared the bridge at dawn, you came in from behind, and the camp was taken. Béla got away.' },
+  } }, trajan: {
+  title: 'Trajan\'s war', who: 'You lead Rome, 101 to 117, behind the Emperor Trajan. One army, five battles: whoever falls stays fallen, unless you pay to replace him.',
+  small: 'The armies are a fraction of the size they were, and the enemy are men from this game, repainted. Much of the story is from Cassius Dio, who wrote a hundred years later. He describes no siege at Sarmizegetusa.',
+  pages: {
+    tapae: { before: '101. You are over the Danube, and Decebalus, the king of the Dacians, is waiting for you. On the road to Tapae somebody brought you a large mushroom with a message written on it, in Latin, advising you to go home.',
+      won: 'The pass is yours. In history it cost so many wounded that the bandages gave out, and they say you cut up your own clothes to make more. You had an altar put up to the dead, with rites every year.',
+      lost: 'The Dacians hold the pass. In history you broke through, with so many wounded that the bandages gave out. They say you cut up your own clothes to make more.' },
+    adamclisi: { before: 'The first winter of the war. Decebalus could not stop you in the mountains, so he has gone round. His men and the Roxolani are across the Danube, on the Roman side, among the farms.',
+      won: 'They are beaten, and it was not cheap. In history both sides lost heavily here. The monument you put up is still there.',
+      lost: 'They have the run of the province. In history you caught them here and won, and both sides lost heavily.' },
+    sarmizegetusa: { before: '106. There was a peace, and Decebalus broke it. This is the second war and there will not be a third. His capital is in front of you.',
+      won: 'The capital is taken and Dacia is a province. In history Decebalus killed himself as your horsemen were closing on him, and his head was sent to Rome.',
+      lost: 'The walls hold. In history the capital was taken. Decebalus killed himself as your horsemen were closing on him, and his head was sent to Rome.' },
+    tigris: { before: '116. There is no timber on the Tigris, so you had the boats built in the woods round Nisibis and brought them here in pieces, on wagons. The other bank is held.',
+      won: 'You are over. In history they saw all those boats come out of a country without a tree in it, and gave way. That same year you walked into Ctesiphon, the Parthian capital.',
+      lost: 'They keep you off the bank. In history they saw all those boats come out of a country without a tree in it, and gave way.' },
+    hatra: { before: '117. The east is rising behind you and Hatra has shut its gates. It is not a big place. There is hardly any water, it storms whenever you attack, and there are flies in everything you eat.',
+      won: 'Hatra is yours. It never was. In history the horsemen were thrown back from the wall. You had taken off your purple so as not to be known, but they knew the grey head, and shot the man riding next to you. You gave it up, and died that year on the way home.',
+      lost: 'So it went. In history the horsemen were thrown back from the wall. You had taken off your purple so as not to be known, but they knew the grey head, and shot the man riding next to you. You gave it up, and died that year on the way home.' },
   } } };
 module.exports = { STORY };
