@@ -1,15 +1,20 @@
 # Campus Martius on Android: where to begin (2026-12-30)
 
-The author: "What begin with on the android app". Read as: what do we start with? Step 2 is built (2026-12-30); the rest is not.
+The author: "What begin with on the android app". Read as: what do we start with? Steps 2 and 3 are built (2026-12-30); the rest is not.
 
 **Recommendation: wrap the page we have.** The game is already one page that runs in a phone's browser. Putting that page inside an Android app keeps one set of rules, one computer player and one look. Rewriting it for Android would mean two games to keep in step.
 
 ## In this order
 1. **Time it on the author's own phone.** It has never been done (ROADMAP 17). Frames a second with the 3D board, how long the computer thinks at each rank, heat and battery over one battle. If the 3D board is too slow, that changes everything after it.
-2. **Make it run with no network. Done.** `node play/build.mjs` also makes `dist/campus-martius-offline.html`: the whole game in one file of 6.3 MB, with the fonts and the 3D figures inside. `node sim/check-offline.js` opens it from disk with the network off, fights, closes it, opens it again and carries its saves to a second device.
+2. **Make it run with no network. Done.** `node play/build.mjs` also makes `dist/campus-martius-offline.html`: the whole game in one file of 6.5 MB, with the fonts and the 3D figures inside. `node sim/check-offline.js` opens it from disk with the network off, fights, closes it, opens it again and carries its saves to a second device.
    - It keeps its own saves. Settings, "Move your saves" copies them as text from one copy of the game and takes them in at the other.
    - **Not known until it is tried on a phone:** whether the phone's browser keeps saves for a page opened from its files. Some do not. The app (step 4) would not have that trouble.
-3. **Phone manners.** The Back button should step back through the menu and never throw away a battle; the game should save when it is put away; sound should stop when it is; there is no icon or opening picture yet.
+3. **Phone manners. Done, but for the author's phone.** `node sim/check-phone.js` holds all of it.
+   - **Back** closes a panel or climbs one page of the menu. From laying the ground it returns to the menu. In a battle with nothing open it says "Press Back again to leave. Your battle is kept."
+   - **Saving:** every move already saved the battle, so putting the game away loses nothing and nothing was added.
+   - **Sound** stops when the phone is put away and does not catch up on coming back.
+   - **Icon and opening picture:** a centurion's helmet on a walnut coin. `play/icon/icon.svg` is the drawing; `play/icon/make.cjs` makes the picture files, those for the app included. The offline game carries the icon and shows the opening picture while it loads.
+   - **Not known until it is tried on a phone:** that a real press of Back does what the check's does, in Chrome with the offline file and on claude.ai, where the page sits inside another.
 4. **Wrap it** with Capacitor, a free tool that puts a web page in an app, and make a test file (an APK) to install by hand.
 5. **The store, only if wanted.** It needs a Google developer account, a privacy page and a round of testers. The terms and the fee are to be checked on the day.
 

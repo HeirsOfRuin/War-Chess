@@ -99,6 +99,7 @@ svg.line { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: 
 .cap3 { position: absolute; left: 8px; top: 8px; max-width: calc(100% - 16px); padding: 4px 10px; border-radius: 6px; background: rgba(34, 24, 14, .86); color: #f6ecd2; font-size: 16px; line-height: 1.35; pointer-events: none; }
 .cap3 { right: auto; } .boardbox .cap3 { max-width: calc(100% - 72px); }
 #sound { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; min-height: 0; padding: 9px; opacity: .85; } #sound svg { width: 100%; height: 100%; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#leave { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 6; width: max-content; max-width: calc(100% - 32px); box-sizing: border-box; padding: 12px 18px; border-radius: 10px; background: var(--ground-2); color: var(--ink); border: 1px solid var(--brass); font-size: 17px; text-align: center; pointer-events: none; } #leave[hidden] { display: none; }
 #moment { position: absolute; left: 0; right: 0; top: 10px; padding: 8px 60px 10px; display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 12px; pointer-events: none; color: #f4e9d0;
   background: linear-gradient(90deg, transparent, rgba(40, 20, 9, .93) 16% 84%, transparent); border-block: 2px solid; border-image: linear-gradient(90deg, transparent, #dba93c 20% 80%, transparent) 1; animation: moment 2.6s ease both; }
 #moment.low { top: auto; bottom: 10px; padding-inline: 12px; } @media (max-width: 480px) { #moment b { font-size: 18px; } #moment span { font-size: 16px; } } #moment[hidden] { display: none; } #moment svg { grid-row: 1 / 3; } #moment b { align-self: end; } #moment span { align-self: start; } #moment svg { width: 46px; height: 46px; } #moment b { font: 700 21px/1.15 var(--font-title); color: var(--gold); } #moment span { font-size: 17px; line-height: 1.3; }
@@ -269,7 +270,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
 </div>
 <div id="stage" hidden>
   <div id="top"></div>
-  <div class="boardbox"><canvas id="board3" hidden aria-label="The battlefield in 3D"></canvas><div class="cap3" id="cap3" aria-live="polite" hidden></div><svg id="board" viewBox="0 0 1000 1000" role="img" aria-label="The battlefield"></svg><div id="moment" role="status" hidden></div><button id="sound"></button></div>
+  <div class="boardbox"><canvas id="board3" hidden aria-label="The battlefield in 3D"></canvas><div class="cap3" id="cap3" aria-live="polite" hidden></div><svg id="board" viewBox="0 0 1000 1000" role="img" aria-label="The battlefield"></svg><div id="moment" role="status" hidden></div><div id="leave" role="status" hidden>Press Back again to leave. Your battle is kept.</div><button id="sound"></button></div>
   <div class="dock" id="dock"><div id="unit"></div><div class="acts" id="acts"></div><div class="tools" id="tools"></div></div>
   <section id="drawer" role="dialog" aria-labelledby="drawerTitle" hidden><header><h2 id="drawerTitle"></h2><button id="close">Close</button></header><div id="drawerBody"></div></section>
 </div>
@@ -504,6 +505,7 @@ onmessage = (ev) => {
   // ---------- sound, and the moments worth stopping for ----------
   const SFX = makeSound(window.AudioContext || window.webkitAudioContext); let quiet = false, momentT = 0; try { quiet = localStorage.getItem('war-chess-sound') === 'off'; } catch (e) {} SFX.on(!quiet);
   for (const e of ['pointerup', 'keydown', 'click']) addEventListener(e, () => SFX.wake(), true); // no browser lets a page make a sound before it is touched
+  document.addEventListener('visibilitychange', () => document.hidden ? SFX.sleep() : SFX.rouse()); // the phone put away, or another app opened. The battle needs no saving here: every move saves it
   const FLEES = () => s.reason === 'rout' || s.reason === 'commander';
   function soundIcon() { const b = $('sound'); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>${quiet ? '<path d="M16 9.5l5 5M21 9.5l-5 5"/>' : '<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a7.8 7.8 0 0 1 0 11"/>'}</svg>`; b.setAttribute('aria-label', quiet ? 'Sound is off. Turn it on' : 'Sound is on. Turn it off'); }
   // A ribbon across the board: who has come, who has fallen, who has broken.
@@ -945,7 +947,7 @@ onmessage = (ev) => {
   const trail = []; // the pages come through, so Back leads where you were: a battle's page can open the rules of an army
   const back = () => turnTo(trail.length ? trail.pop() : up(), true);
   function turnTo(to, back) {
-    if (!back) trail.push(page);
+    if (!back) trail.push(page); if (to === 'home') trail.length = 0;
     const [a, x, y] = to.split('/'); page = to; restoreNote = '';
     if (a === 'campaigns' && x) takeRoad(x); else if (g.men) leaveRoad();
     const plain = () => { if (g.battle) choose('foe', mixed(g.foe) ? (g.mine === 'ROM' ? 'CAR' : 'ROM') : g.foe); };
@@ -1253,6 +1255,22 @@ onmessage = (ev) => {
     else { const keep = { map: g.map, role: g.role, player: g.player, ver: g.ver, mine: g.mine, foe: g.foe, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm, ha: g.ha, own: g.own, adv: g.adv, hw: g.hw, qall: g.qall, lan: g.lan, bolt: g.bolt, tempo: g.tempo, more: g.more, qsc: g.qsc, dv: g.dv, battle: g.battle, purse: g.purse, buys: g.buys }; newDefaults(keep);
       g = Object.assign(fresh(), keep); s = null; restoreNote = 'Your saved game could not be restored under the current rules, so a new battle is ready.'; save(); }
   } else if (g.phase === 'play' || g.phase === 'over') g = fresh();
+  // ---------- the phone's Back button ----------
+  // The browser is given one entry in its history (window.history: this page has a history() of its own) for each screen below the front page, so Back closes a panel or climbs one page, and never throws a battle away.
+  // In a battle with nothing open it says so once and leaves on the next press; the battle is kept. Entries are only added after a tap: Chrome skips any others.
+  const past = window.history; let held = past.state && past.state.cm || 0, going = 0, leaving = false, leaveT = 0;
+  const segs = (p) => p === 'home' ? 0 : p.split('/').length;
+  const depth = () => g.phase === 'muster' ? trail.length + segs(trail[0] || page) : g.phase === 'ground' || g.phase === 'array' ? segs(pageOf()) + 1 + (drawer ? 1 : 0) : leaving ? 0 : drawer ? 2 : 1;
+  const stay = () => { leaving = false; clearTimeout(leaveT); $('leave').hidden = true; };
+  const keepStep = () => { if (going) return; const d = depth(); try { while (held < d) past.pushState({ cm: held + 1 }, ''), held++; if (held > d) { going = setTimeout(() => { going = 0; }, 600); past.go(d - held); } } catch (e) {} };
+  function stepBack() {
+    if (g.phase === 'muster') { if (page !== 'home') back(); }
+    else if (drawer) shut();
+    else if (g.phase === 'ground' || g.phase === 'array') $('back').click();
+    else { if (ui.sel >= 0 || ui.mode) { ui = { sel: -1, mode: '', shotTo: -1, tumen: ui.tumen }; render(); } leaving = true; $('leave').hidden = false; clearTimeout(leaveT); leaveT = setTimeout(() => { $('leave').hidden = true; }, 4000); }
+  }
+  addEventListener('popstate', (e) => { held = e.state && e.state.cm || 0; const own = going; clearTimeout(going); going = 0; if (!own) for (let i = 0; depth() > held && i < 20; i++) stepBack(); keepStep(); });
+  addEventListener('click', () => { if (leaving) stay(); setTimeout(keepStep, 0); }, true); // not on pointerup: that comes before the tap has done anything
   render();
   if (g.phase === 'ground') groundBots();
   if (g.phase === 'play') botMove();

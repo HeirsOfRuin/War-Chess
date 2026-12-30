@@ -1,0 +1,38 @@
+// Phone manners: the Back button, sound when the phone is put away, the icon. node sim/check-phone.js (after node play/build.mjs). Needs Playwright.
+// Plays the offline game from its file. Playwright's "back" is not a thumb on a real phone: Chrome also skips history entries made without a tap, which only a phone shows.
+const { chromium } = require('playwright'), path = require('path');
+const FILE = 'file://' + path.join(__dirname, '../dist/campus-martius-offline.html');
+let ok = 0, bad = 0; const is = (x, what) => { if (x) ok++; else { bad++; console.log('FAILED', what); } };
+(async () => {
+  const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), p = await c.newPage(), errs = []; p.setDefaultTimeout(20000);
+  p.on('pageerror', (e) => errs.push(String(e))); await p.addInitScript(() => { try { localStorage.setItem('war-chess-board', 'flat'); } catch (e) {} });
+  await p.goto('about:blank'); await p.goto(FILE, { waitUntil: 'load' }); const wait = (n = 250) => p.waitForTimeout(n);
+  const head = () => p.evaluate(() => document.querySelector('.pagehead h2')?.textContent || 'HOME'), here = () => p.evaluate(() => typeof __wc === 'object'), held = () => p.evaluate(() => history.state && history.state.cm || 0);
+  const back = async () => { await p.evaluate(() => history.back()).catch(() => {}); await wait(); }, tap = async (s) => { await p.locator(s).first().tap(); await wait(); };
+  is(await p.evaluate(() => !document.getElementById('opening') && !!document.querySelector('link[rel=icon]').href), 'the opening picture has gone and there is an icon');
+
+  // the menu
+  await tap('[data-go="campaigns"]'); await tap('[data-go="campaigns/harald"]'); const deep = await head(); is(await held() === 2, 'two pages deep, two steps back');
+  await back(); is(await head() !== deep && await head() !== 'HOME', 'Back climbs one page'); await back(); is(await head() === 'HOME' && await here(), 'and again to the front page');
+  await tap('[data-go="scenarios"]'); await tap('[data-go="scenarios/hannibal"]'); await tap('[data-go="scenarios/hannibal/cannae"]'); await tap('#up'); await wait(300); is(await held() === 2, 'the page\'s own Back takes its step away too: ' + await held());
+  await back(); await back(); is(await head() === 'HOME', 'so none is left over');
+
+  // laying the ground, then a battle
+  const S = () => p.evaluate(() => ({ phase: __wc.g.phase, n: __wc.g.moves ? __wc.g.moves.length : 0, drawer: !document.getElementById('drawer').hidden, leave: !document.getElementById('leave').hidden }));
+  await tap('[data-go="battles"]'); await tap('#go'); let s = await S(); const first = s.phase;
+  { is(first === 'ground', 'the ground is being laid'); await back(); s = await S(); is(s.phase === 'muster' && await head() === 'Battles', 'Back from laying the ground is the page you came from'); }
+  await tap('#quick'); await p.waitForFunction(() => __wc.s && __wc.s.side === __wc.g.player && __wc.g.phase === 'play');
+  await p.evaluate(() => __wc.apply(__wc.legal()[0])); await p.waitForFunction(() => __wc.s.side === __wc.g.player && __wc.g.moves.length >= 2); const rec = await p.evaluate(() => __wc.record());
+  await tap('[data-open="menu"]'); is((await S()).drawer, 'the battle\'s menu is open'); await back(); s = await S(); is(!s.drawer && s.phase === 'play' && !s.leave, 'Back closes it and stays in the battle');
+  await back(); s = await S(); is(s.phase === 'play' && s.leave && s.n >= 2, 'Back again says how to leave, and leaves nothing'); if (process.argv[2]) await p.screenshot({ path: process.argv[2] });
+  await p.locator('#top').tap({ position: { x: 5, y: 5 } }); await wait(); is(!(await S()).leave && await held() === 1, 'a tap means you stayed'); await back(); is((await S()).leave, 'and it asks again next time');
+  await back(); is(!(await here()), 'pressed twice, it leaves'); await p.goto(FILE); await wait(500); is(await p.evaluate(() => __wc.record()) === rec, 'and the battle is there on coming back');
+  await tap('[data-open="menu"]'); await p.reload(); await wait(500); is(await p.evaluate(() => __wc.record()) === rec, 'or on loading the page again'); await tap('[data-open="menu"]'); await tap('#close'); await wait(300); is(await held() === 1, 'with its steps back in order: ' + await held());
+
+  // put away and taken out
+  const sound = (h) => p.evaluate(async (h) => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => h }); document.dispatchEvent(new Event('visibilitychange')); await new Promise((r) => setTimeout(r, 400)); return window.ctxs.map((x) => x.state).join(); }, h);
+  await p.addInitScript(() => { window.ctxs = []; const A = window.AudioContext; window.AudioContext = class extends A { constructor(...a) { super(...a); window.ctxs.push(this); } }; }); await p.reload(); await wait(500);
+  is(await sound(true) === 'suspended', 'put away before anything is touched, it is silent'); await sound(false); await tap('[data-open="menu"]'); is(await sound(false) === 'running', 'sound is on'); is(await sound(true) === 'suspended', 'put away, it stops'); is(await sound(false) === 'running', 'taken out, it is back');
+  await tap('#close'); const q = p.locator('#sound'); await q.tap(); await sound(true); is(await p.evaluate(() => { let n = 0; const o = window.ctxs[0].resume; window.ctxs[0].resume = function () { n++; return o.call(this); }; Object.defineProperty(document, 'hidden', { configurable: true, get: () => false }); document.dispatchEvent(new Event('visibilitychange')); return n; }) === 0, 'turned off, it stays off');
+  is(!errs.length, 'no errors: ' + errs[0]); await b.close(); console.log('phone', ok, 'passed', bad, 'failed'); process.exit(bad ? 1 : 0);
+})().catch((e) => { console.log('phone check broke:', e.message.split('\n').slice(0, 6).join(' | ')); process.exit(1); });

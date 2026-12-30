@@ -62,6 +62,8 @@ function makeSound(Ctx) {
     kinds: Object.keys(K), armies: Object.keys(CALLS),
     // Browsers allow no sound before the first touch, so the page calls this from one.
     wake() { if (!on) return; try { if (!c && Ctx) begin(new Ctx()); if (c && c.state === 'suspended') c.resume(); } catch (e) { c = null; } },
+    // Put away: silence at once, and nothing left over to play on coming back. rouse() makes no sound machine of its own, so it needs no touch.
+    sleep() { if (!c) return; this.stop(); c.suspend().catch(() => {}); }, rouse() { if (c) this.wake(); },
     on(v) { on = v; if (!v) this.stop(); else this.wake(); },
     play(list) { if (!on || !c || c.state !== 'running') return; const t0 = c.currentTime + .03; for (const [k, ms, o] of list) K[k](Math.max(t0, t0 + ms / 1000), o || {}); },
     stop() { if (!c) return; const g = out; g.gain.setTargetAtTime(0, c.currentTime, .03); setTimeout(() => g.disconnect(), 300); fresh(); },
