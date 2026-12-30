@@ -2889,3 +2889,18 @@ Replayed 111 of 111, rule set 22. England by rout, 25 of 42 left against 21 of 5
 - **No Scot was standing on the hill when it counted:** England had 9 points or more there at every count, the Scots 3 once.
 - **They came one schiltron at a time.** The right went up and was broken by move 30 while the left had taken two steps. The bows took 16 points, the billmen 10, and the Commander himself 6.
 - **Their bowmen helped:** 6 points shot from below. Scottish knights on foot took 13, more than any other kind on the field.
+
+### Playtest 39 (2026-12-30): the author's England storms Caen and is held, depth 2
+Replayed 186 of 186, rule set 22. Lost on the clock after 80 turns each: 15 points of Caen's inside the walls, none of England's. 18 of 42 left against 15 of 32. No notes.
+- **The breach was made early and not used.** The gate fell on move 11. England went in seven times, one man at a time, and each was cut down before a second stood beside him.
+- **The siege tower's bridge was down on g4 from move 25 and nobody crossed it.**
+- **Caen's crossbows did the most, 13 points,** from e2 straight up the gateway; its men-at-arms took 9 and its townsmen 8. England's bows killed 2 points in 8 shots, and two of its ten beads were left at the end.
+- 73 of England's 106 moves were single steps. The second wave took from move 63 to move 119 to reach the gate.
+
+
+### Playtest 40 (2026-12-30): the author's England fails to force Blanchetaque, depth 2
+Replayed 131 of 131, rule set 22. Lost by rout, 14 of 42 left against 19 of 47. No notes.
+- **England spent its ten beads by move 32 and was ahead for it,** 42 to 38; the French still had eight and used them from f8, out of reach, on men waiting at the ford. Their crossbows took 11 points and England's bows 12.
+- **The crossing was made one man at a time:** 38 of England's 65 moves were single steps of its billmen, men-at-arms and archers, and only two were lines.
+- **It was 17 to 19 one turn before the end.** The last three knights on each side decided it on d6.
+- **The French spent 21 of their 66 turns riding their knights about** without meeting anyone, the same waste mended at the Trebia (round 136). Their order costs a step 15; Rome's horse needed 25. Open.

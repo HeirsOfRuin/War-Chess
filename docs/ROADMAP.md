@@ -56,7 +56,7 @@ There is no printed test, since the author can't make one. What is awkward by ha
 | 16 | History checks. Everything marked * in the campaign plan; the armies' rosters and dress. Encyclopedias are good enough to choose by, not to write story from | C, D |
 | 17 | Phone speed and battery: never timed on a real phone. The 3D board made lighter on 2026-12-30 (`docs/ANDROID.md`); View now shows its speed | E |
 | 18 | Playing without a connection | E |
-| 18b | An Android app: the page wrapped, in five steps (`docs/ANDROID.md`). Steps 2 and 3, playing offline and phone manners, are built (2026-12-30). It starts with item 17 | E |
+| 18b | An Android app: the page wrapped, in five steps (`docs/ANDROID.md`). Steps 2 to 4, playing offline, phone manners and a test app to install by hand, are built (2026-12-30). It starts with item 17 | E |
 | 19 | Moving your saves to another device | E, if wanted |
 | 20 | Rules and records on ivory cards everywhere (`docs/STYLE.md`); faint signs of the fight on the ground (offered, not approved) | E |
 | 21 | Old rule choices under More options (v0.2, unlimited arrows, the leap): remove, or keep for old games only | E |

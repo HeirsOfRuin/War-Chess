@@ -1,6 +1,6 @@
 # Campus Martius on Android: where to begin (2026-12-30)
 
-The author: "What begin with on the android app". Read as: what do we start with? Steps 2 and 3 are built (2026-12-30); the rest is not.
+The author: "What begin with on the android app". Read as: what do we start with? Steps 2, 3 and 4 are built (2026-12-30).
 
 **Recommendation: wrap the page we have.** The game is already one page that runs in a phone's browser. Putting that page inside an Android app keeps one set of rules, one computer player and one look. Rewriting it for Android would mean two games to keep in step.
 
@@ -25,7 +25,13 @@ The author: "What begin with on the android app". Read as: what do we start with
      | Memory for the figures | 29 MB | 4 MB |
 
      Shadows are drawn again only when something other than the camera has moved. Seen small, the men have fewer faces; close to, they have them all, built one kind at a time so the zoom doesn't catch. A board slower than about 33 pictures a second draws less sharply, in two steps, and says so under View with its speed. At rest it draws nothing, as before. The carved maple and marble pieces keep all their faces: 410,000 for a move of the camera, half what it was.
-4. **Wrap it** with Capacitor, a free tool that puts a web page in an app, and make a test file (an APK) to install by hand.
+4. **Wrap it. Done: a test app to install by hand.** `ANDROID_HOME=... node app/build.mjs` makes `dist/campus-martius.apk`, 8.7 MB. `app/` is Capacitor 9.2.1, a free tool that puts a web page in an app, round the same offline game: a check on the built file found the two identical.
+   - **To install:** open the APK on the phone. Android asks once to allow installs from that source. It needs Android 8 or later.
+   - **Back** goes to the game first. With nowhere left to go it puts the app away and does not close it.
+   - **Saves** are the app's own. "Move your saves" in the settings brings them from the browser or claude.ai. Removing the app removes them.
+   - **The signing key is not in git, because this repository is public.** It is `app/keys/campus-martius-test.jks`, and the author keeps the copy. A phone takes an update only if it is signed with the same key; with a new key the old app, and its saves, must be removed first. It is for testing only: a store release gets its own.
+   - **Not known until it is tried on a phone: that the game runs in it.** On a simulated Android 15 phone the app installed, started and asked for the game's page; then the simulator's web view crashed. It crashed the same way on a page of one word in another app, so the fault is the simulator's (this machine has no hardware help for one). No screen of the app has been seen.
+   - **Building needs** Java 21, the Android SDK (platform 37, build tools 36 and 37), `npm ci` in `app/`, and a network that reaches dl.google.com.
 5. **The store, only if wanted.** It needs a Google developer account, a privacy page and a round of testers. The terms and the fee are to be checked on the day.
 
 ## Risks
