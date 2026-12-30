@@ -103,4 +103,34 @@ Object.assign(MIXES, {
   HTR: { name: 'Hatra', plan: 'CAR', livery: '#f0bd6c', base: '#7a4a18', men: T.AL, paint: HATRA, even: true, units: { C: [T.C, 'CAR', 1, 'Lord'], S: [T.SL, 'CAR', 3, 'Slingers'], A: [T.HA, 'MON', 4, 'Horse archers'], F: [T.AF, 'CAR', 6, 'Spearmen'], T: [T.AL, 'ASY', 10, 'Townsmen'] },
     rows: [['Behind the wall', 'Spearmen in the middle of the wall, riders waiting inside.', ['_ATACATA__', '_TFSSSFTT_', 'TTFFFFTTT_']], ['One step along', 'The same, with the spearmen shifted to one side.', ['_ATACATA__', '_TFSSSFTT_', 'TTTFFFFTT_']]] },
 });
+// Sennacherib's enemies (docs/HISTORY-sennacherib.md) are Assyria's own men with other cloth: Babylon blue, Elam plum. Judah has Carthage's slingers and spearmen, in green.
+const BABYLON = { '#b5532e': '#2f5f9e', '#2e8f86': '#d8b24a', '#20304f': '#1d3a66', '#efe2c0': '#dfe3e6' }, ELAM = { '#b5532e': '#8a3a68', '#2e8f86': '#d99a3a', '#20304f': '#4a1f3a', '#efe2c0': '#ecd9c4' };
+const JUDAH = { '#b5532e': '#3f7a55', '#2e8f86': '#b98a3a', '#20304f': '#2a4a38', '#1f7a75': '#3f7a55', '#c4702f': '#7a5a2c', '#5e2350': '#2f5a42' };
+const EASTERN = (name, look, n, rows, more = {}) => { const [S, A, V, H, L] = n, units = { C: [T.C, 'ASY', 1, 'Commander'] }; if (S) units.S = [T.SB, 'ASY', S, 'Shield-bearers']; units.A = [T.AB, 'ASY', A, 'Bowmen']; if (V) units.V = [T.CH, 'ASY', V, 'Chariots']; if (H) units.H = [T.HO, 'ASY', H, 'Horsemen']; units.L = [T.AL, 'ASY', L, more.even ? 'Townsmen' : 'Levy'];
+  return { name, plan: 'ASY', livery: look[0], base: look[1], men: T.AL, paint: look[2], units, rows, ...more }; };
+const BLUE = ['#8fb8ea', '#1f3f70', BABYLON], PLUM = ['#dd9cc0', '#5c2444', ELAM];
+Object.assign(MIXES, {
+  KSH: EASTERN('Babylon and Elam', BLUE, [3, 6, 0, 4, 9], [['Bowmen in the middle', 'Elam\'s bowmen in one long line behind the levy.', ['_H_HC_H_H_', '_LAAAAAAL_', 'LLSLLSLLSL']], ['Horse on one wing', 'The bowmen in pairs.', ['____CHHHH_', '_AALAALAA_', 'LLSLSLSLLL']]]),
+  LCH: { name: 'Lachish', plan: 'CAR', livery: '#93cda6', base: '#26503a', men: T.AL, paint: JUDAH, even: true, units: { C: [T.C, 'ASY', 1, 'Captain'], S: [T.SL, 'CAR', 4, 'Slingers'], A: [T.AB, 'ASY', 3, 'Bowmen'], F: [T.AF, 'CAR', 4, 'Spearmen'], T: [T.AL, 'ASY', 10, 'Townsmen'] },
+    rows: [['Behind the wall', 'Spearmen and townsmen on the wall, slingers and bowmen over their shoulders.', ['__TSCT____', '_TSASASAT_', 'TTTFFFFTTT']], ['A deep centre', 'The best men behind the gate.', ['__TSCT____', '_TSAFASAST', 'TTTFFFTTT_']]] },
+  DYL: EASTERN('Elam', PLUM, [3, 5, 2, 2, 8], [['At the water', 'Bowmen behind the shields, the chariots in the middle.', ['_H_LCL_H__', '_LAAVAAL__', 'LSLSV_LSLA']], ['One long line', 'Every bowman together.', ['_H_VCV_H__', '_LAAAAAL__', 'LLSLSL_LSL']]]),
+  HLL: EASTERN('Babylon and all its friends', BLUE, [2, 5, 3, 2, 9], [['Chariots on the wings', 'Bowmen in the middle.', ['_HL_C_LH__', '_LAAVAAAL_', 'VS_LLLLSLV']], ['Chariots by their king', 'Two held back.', ['LH_VCV_H__', '_LAAAAAL__', '_LSLVLLLSL']]]),
+  BBL: EASTERN('Babylon', BLUE, [3, 5, 0, 2, 13], [['Behind the wall', 'Shield-bearers over the gate, bowmen behind them.', ['_L_HCHLL__', '_LAAAAALL_', 'LLLLSSSLLL']], ['A deep centre', 'The best men behind the gate.', ['_L_HCHLL__', '_LAASAALL_', 'LLLSLASLLL']]], { even: true }),
+});
+// Harald's enemies (docs/HISTORY-harald.md): Norwegian farmers in brown, Bulgars in wine, the English in gold, all Vikings repainted; a town in Sicily in slate blue.
+const WOOL = { '#3f6a50': '#6d5a3a', '#8f3a2a': '#8a6a44', '#6f8f6a': '#9a8a66', '#8a4a30': '#5f4a30', '#9a7a4a': '#8c7450' };
+const WINE = { '#3f6a50': '#7a2c50', '#8f3a2a': '#6f2c48', '#6f8f6a': '#8f6a78', '#8a4a30': '#5a2438', '#9a7a4a': '#8a5a6a', '#2f5fa0': '#7a2c50', '#6a3a28': '#5a2438', '#7a2a1c': '#d8b24a', '#c48f62': '#d8a67e' };
+const WESSEX = { '#3f6a50': '#c0922c', '#8f3a2a': '#a87a24', '#6f8f6a': '#b59a58', '#8a4a30': '#7a5a24', '#9a7a4a': '#a8863c' };
+const SICILY = { '#1f7a75': '#3a5f86', '#c4702f': '#2f4a6a', '#5e2350': '#263c58', '#2f6b3a': '#3a5f86', '#2f6f86': '#8fa6bd', '#b5532e': '#3a5f86', '#2e8f86': '#c9b27a', '#20304f': '#22354e' };
+const NORSE = (name, look, n, rows, names = {}) => { const [H, L, B, S] = n, units = { C: [T.C, 'VIK', 1, 'Leader'], H: [T.VH, 'VIK', H, names.H || 'Household men'] }; if (L) units.L = [T.HL, 'MON', L, 'Horsemen']; units.B = [T.VA, 'VIK', B, 'Bowmen']; units.S = [T.VB, 'VIK', S, names.S || 'Spearmen'];
+  return { name, plan: 'VIK', livery: look[0], base: look[1], men: T.VB, paint: look[2], units, rows }; };
+const GOLDEN = ['#f0cd78', '#7a5a18', WESSEX];
+Object.assign(MIXES, {
+  STK: NORSE('The farmers\' army', ['#d8c49a', '#4f3f28', WOOL], [8, 0, 4, 14], [['Shoulder to shoulder', 'Farmers in front, the landed men among them.', ['SBHCHBS___', 'SHBSHSBHSS', 'SSSHHHSSSS']], ['Weight on both wings', 'Farmers three deep at the ends.', ['SS_BCB_SS_', 'HHSBHBSHHS', 'SSSHHHSSSS']]], { H: 'Landed men', S: 'Farmers' }),
+  SIC: { name: 'The town in Sicily', plan: 'CAR', livery: '#9dbbe0', base: '#26405c', men: T.AL, paint: SICILY, even: true, units: { C: [T.C, 'CAR', 1, 'Governor'], S: [T.SL, 'CAR', 5, 'Slingers'], N: [T.NU, 'CAR', 2, 'Light horse'], F: [T.AF, 'CAR', 5, 'Spearmen'], T: [T.AL, 'ASY', 10, 'Townsmen'] },
+    rows: [['Behind the wall', 'Spearmen and townsmen on the wall, slingers over their shoulders.', ['__NTCTN___', '_TFSSSFTT_', 'TTFFFSSTTT']], ['A deep centre', 'The best men behind the gate.', ['__NTCTN___', '_TSSFSSTT_', 'TTFFFFSTTT']]] },
+  BLG: NORSE('The Bulgars', ['#e29ab4', '#571f38', WINE], [3, 2, 3, 11], [['On the hill', 'Spearmen in front, horsemen behind either wing.', ['_L__C__L__', '_SBHBHBS__', 'SSSHSSSSSS']], ['A tight ring', 'Household men two deep in the middle.', ['_SL_CL____', '_BSHHSB___', 'SSSBHSSSSS']]]),
+  FUL: NORSE('Edwin and Morcar\'s men', GOLDEN, [7, 0, 3, 16], [['Between river and marsh', 'Housecarls in the middle.', ['SSSHCHSSS_', '_HBSBSBHS_', 'SSSHHHSSSS']], ['Two lines', 'Bowmen behind a wall of shields.', ['SSSHCHSSS_', '_SBSHSBSB_', 'SSSHHHHSSS']]], { H: 'Housecarls', S: 'Shire men' }),
+  STB: NORSE('Harold of England\'s army', GOLDEN, [7, 0, 3, 14], [['Off the march', 'Housecarls behind the shire men.', ['_SHHCHHS__', '_SBHBHBSS_', 'SSSSHSSSSS']], ['A wedge at the bridge', 'Housecarls together in the middle.', ['_SHHCHHS__', '_BSBHHBSS_', 'SSSSHSSSSS']]], { H: 'Housecarls', S: 'Shire men' }),
+});
 module.exports = { MIXES };

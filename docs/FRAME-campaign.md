@@ -1,6 +1,6 @@
 # Frame: the campaign, and buying an army (2026-12-27)
 
-Status (2026-12-29): **accepted, steps 4 and 5 built and waiting for the author to play them through.** Hannibal's five battles can be led by one army from first to last (`src/road.js`, `src/story.js`), or played one by one, marked "in testing". Carthage wins them 48 to 63 times in 100 with the Captain on both sides (KILLGATE round 79).
+Status (2026-12-30): **accepted, all eight campaigns built and waiting for the author to play them through.** Hannibal's five battles can be led by one army from first to last (`src/road.js`, `src/story.js`), or played one by one, marked "in testing". Carthage wins them 48 to 63 times in 100 with the Captain on both sides (KILLGATE round 79).
 The author, on the four questions this frame ended with: "Yes make the changes as you suggest. The campaign I think we just use a mix of troops we have already made elsewhere, but repaint them as needed."
 So: Hannibal first; a lost battle is fought again or marched on from, beaten; and **no new army is drawn for the campaign**. Every enemy is a mix of men we have, repainted.
 
@@ -16,7 +16,7 @@ army as you go. I have been waiting to look at adding a setting to purchase your
 
 ## A campaign for each army
 The author, 2026-12-28: "I think a campaign for each army would be marvelous, each following a famous general or ruler." So all eight, each following one person, five battles each.
-"Mix" is whose men the enemy is made of. Only Hannibal's are built. A battle marked * is known from memory only and must be checked before it is built.
+"Mix" is whose men the enemy is made of. All eight are built (2026-12-30). A battle marked * is known from memory only and must be checked before it is built.
 
 | Army | Who you follow | Why this one |
 |---|---|---|
@@ -70,11 +70,13 @@ Built (round 131). History: `docs/HISTORY-subutai.md`.
 | 5 | Mohi, 1241 | River, you cross | Hungary: knights, crossbowmen, light horse | Two of your riders are already behind them |
 
 ### Sennacherib (Assyria)
+Built (round 133). History: `docs/HISTORY-sennacherib.md`.
+
 | # | Battle | Map | The enemy's mix | What makes it that battle |
 |---|---|---|---|---|
-| 1 | Kish, 703 BC | Open | Babylon and Elam: Assyria's own foot, more bowmen | The rebel prince runs |
+| 1 | Kish, 703 BC | Open | Babylon and Elam: Assyria's own men, more bowmen | The man on Babylon's throne runs |
 | 2 | Lachish, 701 BC | Siege, you storm | Judah: slingers, bowmen, town foot | The siege his palace walls show |
-| 3 | The Elamite war, 694 to 693 BC * | River | Elam: bowmen, light chariots | His son is taken |
+| 3 | The Diyala, 693 BC | River | Elam: bowmen, shield-bearers, two chariots | His son has been taken |
 | 4 | Halule, 691 BC | Open | All of them together, many chariots | He claimed a great win. It may not have been one |
 | 5 | Babylon, 689 BC | Siege, you storm | Babylon | The city destroyed. The ending says what that cost him |
 
@@ -92,6 +94,8 @@ Built (round 132). History: `docs/HISTORY-trajan.md`. Ctesiphon gave way to the 
 | 5 | Hatra, 117 | Siege, you storm | Spearmen, riders, a few slingers | **He failed.** You may take it |
 
 ### Harald Hardrada (the Vikings)
+Built (round 134). History: `docs/HISTORY-harald.md`.
+
 **Harald or Ragnar?** Looked at again on 2026-12-30, at the author's word, and settled: "lock in Harald".
 - **Harald** has five battles of different kinds in four countries, most of them placed and dated, and a death everyone agrees on. 1066 is in the Anglo-Saxon Chronicle; his service in Sicily and Bulgaria is in Greek writing. The sagas came over a century later and flatter kings, so the birds set alight stay a tale.
 - **Ragnar** has one dated event behind him, the raid on Paris in 845, led by a Reginherus who is known from nothing else and may not be him. The snake pit and the rest are saga. Four battles of five would be made up, and Paris was paid off, not fought out.
@@ -99,11 +103,11 @@ Built (round 132). History: `docs/HISTORY-trajan.md`. Ctesiphon gave way to the 
 
 | # | Battle | Map | The enemy's mix | What makes it that battle |
 |---|---|---|---|---|
-| 1 | Stiklestad, 1030 * | Open | Norwegian farmers: Vikings against Vikings | He is fifteen, and on the losing side |
+| 1 | Stiklestad, 1030 | Open | Norwegian farmers: Vikings against Vikings | He is fifteen, and on the losing side |
 | 2 | Sicily, about 1038 | Siege, you storm | Slingers, light horse, town foot | The emperor's guard; the tale of the birds set alight |
-| 3 | Bulgaria, about 1040 | Hill, you attack | Slavic foot, horse | The revolt put down |
-| 4 | Fulford, 20 September 1066 | Lake map, marsh | English earls: axemen and farmers | His last win |
-| 5 | Stamford Bridge, 25 September 1066 | River, you hold the crossing | Harold's army: household axemen, many | Caught without armour. He died there. You may not |
+| 3 | Bulgaria, 1041 | Hill, you attack | Slavic foot, horse | The revolt put down |
+| 4 | Fulford, 20 September 1066 | Lake map | English earls: axemen and farmers | His last win |
+| 5 | Stamford Bridge, 25 September 1066 | River, you hold the crossing | Harold's army: housecarls, shire men | Caught by surprise. He died there. You may not |
 
 ### What they share
 - **New ground, two pieces for all eight:** the lake map (Trasimene, Sudoměř, Yashima, Fulford) and hidden men (Trebia, Trasimene, Ichi-no-Tani). Both are built for Hannibal.
@@ -172,6 +176,8 @@ One campaign under way for each army, kept on the device, as a battle is now. Ea
 | 8 | Yoshitsune: his five battles (built, round 130) | 42 to 62% each on the road |
 | 9 | Subutai: his five battles (built, round 131) | 50 to 67% each on the road |
 | 10 | Trajan: his five battles (built, round 132) | 46 to 58% each on the road |
+| 11 | Sennacherib: his five battles (built, round 133) | 40 to 65% each on the road |
+| 12 | Harald: his five battles (built, round 134) | 42 to 71% each on the road |
 
 ## Decided (the author, 2026-12-28)
 1. Hannibal first. 2. Mixes of our own troops, repainted, always said on the page. 3. When you lose: fight again, or march on beaten with no pay. 4. No separate army of knights; Egypt stays on hold.
@@ -197,4 +203,4 @@ Checked on 2026-12-28, encyclopedias again:
 
 What the story pages may say is in `docs/HISTORY-<campaign>.md`, one for each.
 
-From memory and not yet checked: everything marked * above; Malešov, Kish, Halule, Adamclisi, Hatra; how good Hannibal's horse and elephants were at Zama; every army's size.
+From memory and not yet checked: everything marked * above; Malešov; how good Hannibal's horse and elephants were at Zama; every army's size.

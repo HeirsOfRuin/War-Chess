@@ -56,6 +56,17 @@ const ORDERS = {
   adamclisi: { list: [{ men: ['HL'], drive: 22 }, { men: ['VC', 'GA'], drive: 15 }] },
   // They took their stand on the bank and tried to stop him landing.
   tigris: { list: [{ men: ['HA', 'LI'], to: 24, stand: 25 }, { men: ['HL'], to: 24, stand: 15 }, { men: ['HL', 'LI'], from: 25, drive: 18 }] },
+  // Sennacherib's enemies. Elam's bowmen shoot first and the levy follows.
+  kish: { list: [{ men: ['HO'], drive: 20 }, { men: ['AL', 'SB'], drive: 15 }] },
+  diyala: { list: [{ men: ['AB', 'AL'], to: 20, stand: 20 }, { men: ['HO', 'CH', 'AL'], from: 21, drive: 18 }] },
+  // 'Like locusts in the spring': all of them, all at once.
+  halule: { list: [{ men: ['CH', 'HO', 'AL', 'SB'], drive: 15 }] },
+  // Harald's enemies. The farmers came on in one mass; so did Harold's men, off the march.
+  stiklestad: { list: [{ men: ['VB', 'VH'], drive: 15 }] },
+  bulgaria: { list: [{ men: ['VB', 'VH', 'VA'], stand: 15 }] },
+  // The English struck first, before he had everybody up.
+  fulford: { list: [{ men: ['VB', 'VH'], to: 30, drive: 28 }, { men: ['VB', 'VH'], from: 31, drive: 12 }] },
+  stamford: { list: [{ men: ['VH', 'VB'], drive: 15 }] },
 };
 const horse = (ty) => R.CAVALRY.has(ty), apart = (a, b) => Math.max(Math.abs(rowOf(a) - rowOf(b)), Math.abs(colOf(a) - colOf(b)));
 // Steps from every square to the far edge's second row inside the lane, over ground this kind of man can cross.

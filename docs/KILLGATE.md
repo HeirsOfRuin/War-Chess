@@ -2767,3 +2767,36 @@ The author: "start on Trajan's campaign". Captain both sides, Rome's usual army,
 Battles won of five: none 1, one 6, two 14, three 18, four 8, five 1. **The hardest campaign to win outright so far:** Subutai's gave nine clean sweeps in 48, this one gave one.
 - **Shooters can't hold a wall against Rome.** Hatra with six slingers and five spearmen fell 88% (32 games) and 79% (48) of the time at 50 points. Whose plan the computer borrowed made no difference (16 games, the same results). With three slingers, seven spearmen and four riders it fell 35% ±21 (20 games). It has six spearmen now. The roof of shields stops every shot, as it should.
 - Not measured one at a time from the scenario list.
+
+### Round 133 (2026-12-30): Sennacherib's five battles
+The author: "Finish the campaigns." Captain both sides, Assyria's usual army, 48 whole campaigns, seed 2830000, ±14.
+
+| Battle | Enemy, points | Won |
+|---|---|---|
+| Kish | Babylon and Elam, 45 | 62% (58 ±9 over 128 games since it was last changed) |
+| Lachish | Judah on the wall, 43 | 54 (58 ±10 over 96) |
+| The Diyala | Elam, 45 | 65 (62 ±10 over 96) |
+| Halule | Babylon and all its friends, 49 | 40 |
+| Babylon | Babylon on the wall, 40 | 54 |
+
+Battles won of five: none 1, one 9, two 12, three 10, four 11, five 5. Four rounds of games: 24, 32, 48 and 48 campaigns.
+- **Halule is left hard.** Both sides claimed it, and the Babylonians wrote that the Assyrians went home. It swings on very little: 48 points of enemy read 75% (24 games), 50 read 44 (48), 52 read 19 (32).
+- **The Diyala was a walkover without shield-bearers:** 24 wins in 24 against six bowmen, ten levy and one chariot.
+- Not measured one at a time from the scenario list.
+
+### Round 134 (2026-12-30): Harald's five battles
+As round 133, with the Vikings' usual army and the same seeds.
+
+| Battle | Enemy, points | Won |
+|---|---|---|
+| Stiklestad | Farmers and landed men, 50 | 65% (60 ±10 over 96) |
+| Sicily | The town, 46; never changed | 52 (62 ±8 over all 152) |
+| Bulgaria | The Bulgars on a hill, 38 | 52 (57 ±10 over 96) |
+| Fulford | Edwin and Morcar, 46 | 71 |
+| Stamford Bridge | Harold of England, 44 | 42 |
+
+Battles won of five: none 6, one 3, two 11, three 11, four 8, five 9.
+- **Stamford Bridge is left hard,** because he died there. With over 44 points it was won 7 times in 8; with less, 32%. What a player saves for it matters more than how he fights it.
+- **Farmers do not stop Vikings.** Seventeen farmers and three landed men lost 88% (24 games), with five landed men 91 (32). Eight landed men and fourteen farmers made a battle of it.
+- **Bulgaria is the only campaign battle where the player goes up a hill.** Nothing new was built for it.
+- Not measured one at a time from the scenario list.

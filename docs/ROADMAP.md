@@ -5,7 +5,7 @@ Read from every document in `docs/`, the code and the last 28 playtests. This fi
 
 ## Where the game stands
 **Done:** eight armies, five battlefields (the siege and the village still in testing) and a lake for the campaign, three settings of computer, the painted 3D board with moving figures and sounds, your own layouts, a playtest record that can be
-replayed. **Half done:** the siege, the shop, Hannibal's, Žižka's, Edward's, Yoshitsune's, Subutai's and Trajan's campaigns. **Only planned:** the other two campaigns.
+replayed. **Half done:** the siege, the shop, Hannibal's, Žižka's, Edward's, Yoshitsune's, Subutai's, Trajan's, Sennacherib's and Harald's campaigns: all eight can be played, and wait for the author to play them through. **Only planned:** the Android app.
 
 **The recommendation: finish in this order, and start nothing new until each gate is passed.**
 1. Make the computer worth beating.
@@ -50,8 +50,8 @@ There is no printed test, since the author can't make one. What is awkward by ha
 | 14c | Yoshitsune's campaign: on the page since 2026-12-29 (round 130) | D, done |
 | 14d | Subutai's campaign: on the page since 2026-12-30 (round 131). A wall-breaker for Kiev was not needed | D, done |
 | 14e | Trajan's campaign: on the page since 2026-12-30 (round 132) | D, done |
-| 14b | Two campaigns: Sennacherib, Harald | D |
-| 15 | Rules some of those need: start surrounded (Kutná Hora), holding a river crossing (Stamford Bridge) | D |
+| 14b | Sennacherib's and Harald's campaigns: on the page since 2026-12-30 (rounds 133 and 134) | D, done |
+| 15 | Rules some of those were to need: start surrounded (Kutná Hora), holding a river crossing (Stamford Bridge). Both campaigns were built without them; take up only if the author misses them | D |
 | 16 | History checks. Everything marked * in the campaign plan; the armies' rosters and dress. Encyclopedias are good enough to choose by, not to write story from | C, D |
 | 17 | Phone speed and battery: never timed on a real phone | E |
 | 18 | Playing without a connection | E |

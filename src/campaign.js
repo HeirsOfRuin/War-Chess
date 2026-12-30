@@ -48,6 +48,20 @@ const CAMPAIGNS = {
     { id: 'tigris', name: 'The Tigris', year: '116', foe: 'TGR', map: 'ford', role: 'def', note: 'The far end of the empire. The other bank is full of riders, and they were not expecting boats.' },
     { id: 'hatra', name: 'Hatra', year: '117', foe: 'HTR', map: 'siege', role: 'att', note: 'A small city in a desert. There is hardly any water outside the walls, and there are a great many flies.' },
   ] },
+  sennacherib: { name: 'Sennacherib', army: 'ASY', battles: [
+    { id: 'kish', name: 'Kish', year: '703 BC', foe: 'KSH', map: 'open', role: 'def', note: 'You have been king two years. Somebody else is sitting on the throne of Babylon, and Elam has lent him its bowmen.' },
+    { id: 'lachish', name: 'Lachish', year: '701 BC', foe: 'LCH', map: 'siege', role: 'att', note: 'The King of Judah has stopped paying. This is his second city.' },
+    { id: 'diyala', name: 'The Diyala', year: '693 BC', foe: 'DYL', map: 'ford', role: 'def', note: 'You raided Elam from the sea. Elam came in behind you and took your son.' },
+    { id: 'halule', name: 'Halule', year: '691 BC', foe: 'HLL', map: 'open', role: 'def', note: 'Babylon has bought itself every friend it could find, and they have all come at once.' },
+    { id: 'babylon', name: 'Babylon', year: '689 BC', foe: 'BBL', map: 'siege', role: 'att', note: 'Elam cannot help it this time. There is only the city.' },
+  ] },
+  harald: { name: 'Harald', army: 'VIK', battles: [
+    { id: 'stiklestad', name: 'Stiklestad', year: '1030', foe: 'STK', map: 'open', role: 'def', note: 'July. Your brother Olaf wants his kingdom back, and the farmers of Norway do not want him. You are fifteen.' },
+    { id: 'sicily', name: 'Sicily', year: '1038', foe: 'SIC', map: 'siege', role: 'att', note: 'You work for the Emperor of the Greeks now, and he wants the island back a town at a time.' },
+    { id: 'bulgaria', name: 'Bulgaria', year: '1041', foe: 'BLG', map: 'hill', role: 'att', note: 'The Bulgars have risen and crowned a man of their own. The Emperor has come himself, and brought you.' },
+    { id: 'fulford', name: 'Fulford', year: '1066', foe: 'FUL', map: 'lake', role: 'def', note: '20 September. You are King of Norway and mean to be King of England. Two earls are in the road, in front of York.' },
+    { id: 'stamford', name: 'Stamford Bridge', year: '1066', foe: 'STB', map: 'ford', role: 'def', note: '25 September. York has given in and you are not expecting anybody. There is a good deal of dust on the road.' },
+  ] },
 };
 const battleOf = (id) => { for (const c of Object.values(CAMPAIGNS)) for (const b of c.battles) if (b.id === id) return { ...b, army: c.army, campaign: c.name }; return null; };
 const roadOf = (id) => Object.keys(CAMPAIGNS).find((k) => CAMPAIGNS[k].battles.some((b) => b.id === id)) || null; // which campaign a battle belongs to
