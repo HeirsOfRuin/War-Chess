@@ -2668,7 +2668,7 @@ Captain both sides, all 56 pairings three times, seed 2370000000. "Spread" is ho
 - The slope does what was wanted. High ground does not help the holder: he wins less, not more.
 - A long ditch pulls the armies apart: Carthage 26, the Vikings 86. It is out.
 - **Recommended: the slope, and no ditch.** The holder wins as often as now (55%), the armies stand no further apart than luck allows, and the ditch goes: one rule about the ground in place of two odd squares. The slope with the two-square ditch reads 7 on spread against 10, which these runs can't tell apart, and tips the battle to the holder. Each army's own figure is on 21 games, ±20.
-- England holds a hill badly under every version but the long ditch. That is a fault of its own and still open.
+- England holds a hill badly under every version but the long ditch. That is a fault of its own and still open. (Round 135: it was storming that was bad, not holding. Mended.)
 - The author: "Yes, make the slope rule standard and re-measure the hills". It is rule set 22 (round 129). High ground (`hillGuard`) is taken out of the code.
 
 ### Round 128 (2026-12-29): Edward III's five battles
@@ -2800,3 +2800,47 @@ Battles won of five: none 6, one 3, two 11, three 11, four 8, five 9.
 - **Farmers do not stop Vikings.** Seventeen farmers and three landed men lost 88% (24 games), with five landed men 91 (32). Eight landed men and fourteen farmers made a battle of it.
 - **Bulgaria is the only campaign battle where the player goes up a hill.** Nothing new was built for it.
 - Not measured one at a time from the scenario list.
+
+### Playtest 36 (2026-12-30): the author's Carthage wins the Trebia on the road, depth 2
+Replayed 94 of 94, rule set 22. Won by rout, 28 of 48 left against 15 of 37.5. Battle 2 of the campaign, after winning Saguntum. No notes.
+- **It set out with 48 points, the most a campaign army may have.** Rome had 37.5. Winning feeds itself, as it did for the Mongols (round 131).
+- **Rome's horse did nothing.** Its four horsemen took 14 of its 47 turns and never struck a blow; they are told to hunt horse, and trotted about their own back rank. Open.
+- Both sides ran out of beads. The ambush was sprung at move 80 and the battle was over at 94.
+
+### Playtest 37 (2026-12-30): the author's Carthage loses Cannae on the road, depth 2
+Replayed 114 of 114, rule set 22. Lost by rout, 16 of 41 left against 21 of 39, after winning the first three battles. No notes.
+- **Close to the last:** 27 to 26 at move 80. Carthage's one elephant rode round behind the column after the Consul and died taking two legionaries, and that was the rout.
+- **The column was not one.** No legionary moved before move 72. The Italian allies went down both wings in twos and threes and did all the fighting until then, and Rome's allies took 11 of its 25 points. The order pays every man the same for a step forward, so the nearest go first. With playtest 36's idle horse this is the next thing to mend in the enemy's orders. Open.
+
+### Round 135 (2026-12-30): England and the hill
+The author: "fix England holding the hill". Captain both sides, the page's hill, rule set 22.
+
+**Holding was not what was wrong.** Rounds 118 and 127 gave England one figure for holding and storming together. Taken apart, on the slope:
+
+| England | Won | Games |
+|---|---|---|
+| Holds the hill | 46% ±7 | 224 |
+| (the other seven hold it) | 56 ±8 | 147 |
+| **Storms it** | **17 ±7** | 112 |
+
+- **Three mends for holding looked good and were luck.** Bowmen paid to stay on the crest, a Commander kept from harm, and both: 61 and 55% for 41 on 56 games, then 51 and 52 for 52 on 112 new ones. Left out.
+- **Storming, the computer marched its bowmen into the bills with everybody else.** It now lets a bowman on foot stop once he is three squares from the hill, and shoot. On the same games:
+
+| England storms | Bowmen go on | Bowmen stop at three |
+|---|---|---|
+| Archers on the flanks, 56 games | 34% | 54% |
+| The same, 98 new games | 41 ±10 | **66 ±9** |
+| Archers in the second line, 98 | 7 ±5 | 24 ±9 |
+
+- Stopping at two squares did nothing (32%). Hurrying everybody more is ruin (12%).
+- **England's computer always storms in its first formation now.** In the second the archers stand in their own men's way.
+- **It is how every army's computer plays, and it evens the hill.** All 56 pairings three times, the same 168 games each way:
+
+| | Holder wins | ENG | MON | JPN | VIK | ROM | CAR | HUS | ASY |
+|---|---|---|---|---|---|---|---|---|---|
+| Before | 64% ±7 | 40 | 43 | 43 | 52 | 40 | 71 | 48 | 62 |
+| Now | **48 ±8** | **52** | 36 | 45 | 52 | 33 | 67 | 45 | 69 |
+
+- Each army's own figure is on 42 games, ±15. Rome storms worst of all now, 14% of 21: it has no bowmen for this to help. Open.
+- **The campaign's six hills,** 44 games each, ±15: Halidon 57, Crécy 48, Vítkov 64 (75 before), Malešov 73 (82), Koromogawa 61, Bulgaria 66.
+- No rule, army or formation has changed. `sim/check-climb.js` holds it; `standOff: 0` plays as before.

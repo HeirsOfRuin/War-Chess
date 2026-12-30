@@ -184,7 +184,16 @@ function hillGain(m) {
 // The attacker commits: it shoots, takes or closes. It doesn't step back or sideways unless it is already
 // at the hill's edge. The gain is scored on the move, not on the piece, because scoring it on the
 // piece made a man near the hill dearer to lose than his value, and the attack hung back.
-function commits(s, m, cavFree) {
+// But a bowman on foot has done his part once the hill is in reach (KILLGATE round 135). Sent on with the rest he climbed into the bills: England, half of
+// whose army is longbows, took the hill 41 times in 100, and 66 when they stopped to shoot. rules.standOff 0 sends them on, to compare against.
+const BOWSHOT = 3, BOWS = new Set([T.LB, T.FA, T.VA, T.SL, T.XB, T.AB]);
+const reach = (rules) => (rules.map !== 'hill' ? 0 : rules.standOff === undefined ? BOWSHOT : rules.standOff);
+function climbGain(s, m, off) {
+  if (!off || m.k === 'l' || m.k === 'd' || !BOWS.has(typeOf(s.b[m.f]))) return hillGain(m);
+  const to = m.k === 'm' ? m.to : m.st >= 0 ? m.st : m.f; return Math.max(0, hillDist(m.f) - off) - Math.max(0, hillDist(to) - off);
+}
+function commits(s, m, cavFree, off) {
+  if (off && m.k === 'm' && BOWS.has(typeOf(s.b[m.f])) && hillDist(m.f) <= off) return !!s.b[m.to] || hillDist(m.to) <= off;
   if (m.k === 's' || m.k === 'h') return true;
   if (m.k === 'm' && s.b[m.to]) return true;
   if (m.k === 'd') return false;
@@ -298,7 +307,7 @@ function makeSearch(rules, opts) {
     // The holder goes back to the hill as the clock runs, while its lead on it is thin.
     if (rules.map === 'hill' && rules.hillWin === 'value' && s.side === 0) { const hv = R.hillValue(s); back = hv[0] - hv[1] < 4 ? 40 * Math.min(1, s.ply / rules.holdPlies) : 0; } else back = 0;
     const riding = attack && siege && ways && s.ply >= ways.ride * rules.holdPlies && [30, 31, 32, 33, 34, 35, 36, 37, 38, 39].some((q) => s.t[q] === R.TER.NONE);
-    if (attack) { fire = siege ? null : gathering(s, rules); const go = ms.filter((m) => siege ? storms(s, m, rules.climb, riding) : commits(s, m, cav !== null) && !(fire && exposes(s, m, fire) > 0) || (fire && m.k === 'm' && exposes(s, m, fire) < 0)); if (go.length) { const r = pick(s, go, rate); if (r.score > -WIN / 2) return Object.assign(r, { nodes }); } }
+    if (attack) { fire = siege ? null : gathering(s, rules); const go = ms.filter((m) => siege ? storms(s, m, rules.climb, riding) : commits(s, m, cav !== null, reach(rules)) && !(fire && exposes(s, m, fire) > 0) || (fire && m.k === 'm' && exposes(s, m, fire) < 0)); if (go.length) { const r = pick(s, go, rate); if (r.score > -WIN / 2) return Object.assign(r, { nodes }); } }
     return Object.assign(pick(s, ms, 0), { nodes });
   }
   function pick(s, ms, rate) {
@@ -312,7 +321,7 @@ function makeSearch(rules, opts) {
       // What is added to the searched score. A move whose score can't beat the best even with it is cut off early:
       // the same moves are chosen, in less time.
       let add = (rng() - 0.5) * noise;
-      if (rate) add += (cav !== null && m.k !== 'l' && m.k !== 'd' && R.CAVALRY.has(typeOf(s.b[m.f])) ? cav : rate) * (rules.map === 'siege' ? siegeGain(s, m) : hillGain(m));
+      if (rate) add += (cav !== null && m.k !== 'l' && m.k !== 'd' && R.CAVALRY.has(typeOf(s.b[m.f])) ? cav : rate) * (rules.map === 'siege' ? siegeGain(s, m) : climbGain(s, m, reach(rules)));
       // Over the wall: a short search sees the first man up a ladder cut down and never sends him. The later it is, the more it is worth to go in.
       if (rate && siege && rules.climb && m.k === 'm' && rowOf(m.to) <= 3 && rowOf(m.to) < rowOf(m.f)) add += rules.climb * Math.min(1, s.ply / rules.holdPlies);
       if (rate && fire) add -= (rules.hillGather.cost || 60) * Math.min(0, exposes(s, m, fire));

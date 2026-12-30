@@ -552,7 +552,7 @@ onmessage = (ev) => {
     while (g.tstep < steps.length && steps[g.tstep].side !== g.player) {
       const t = Int8Array.from(g.t); layTile(t, steps[g.tstep], g.tstep, rng(100 + g.tstep), WIT().ground); g.t = Array.from(t); g.tstep++;
     }
-    if (g.tstep >= steps.length) { g.phase = 'array'; const r = rng(200); g.eform = HOLD() ? Math.floor(r() * 2) : SETUP.formPick(AR()[1 - g.player], AR()[g.player], r, WIT().forms); g.emirror = r() < 0.5; }
+    if (g.tstep >= steps.length) { g.phase = 'array'; const r = rng(200); g.eform = HOLD() ? SETUP.holdForm(AR()[1 - g.player], g.map, g.player === 0, r) : SETUP.formPick(AR()[1 - g.player], AR()[g.player], r, WIT().forms); g.emirror = r() < 0.5; }
     save(); render();
   }
   // The computer lays whatever tiles of yours are left.
@@ -867,7 +867,7 @@ onmessage = (ev) => {
   const LINE = (d) => `<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, ICON = {
     campaigns: LINE('M5 21V3M5 4c4-2 7 2 14 0v9c-7 2-10-2-14 0'), scenarios: LINE('M5 21V9l-1-1V4h3v2h3V4h4v2h3V4h3v4l-1 1v12zM10 21v-5a2 2 0 0 1 4 0v5'),
     battles: LINE('M4 4l12 12M4 4v3l10 10M4 4h3l10 10M20 4L8 16M20 4v3L10 17M20 4h-3L7 14M5 15l4 4M4 20l2.5-2.5M19 15l-4 4M20 20l-2.5-2.5'), rules: LINE('M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14'),
-    settings: LINE('M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4'), hill: LINE('M2 20h20M3 20c4 0 5-11 9-11s5 11 9 11M12 9V3l5 1.5-5 2'), siege: LINE('M3 21V8h3v2h3V8h6v2h3V8h3v13zM10 21v-5a2 2 0 0 1 4 0v5M12 8V3l4 1.5-4 1.5'),
+    saves: LINE('M12 3v11M8 10l4 4 4-4M4 15v5h16v-5'), settings: LINE('M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4'), hill: LINE('M2 20h20M3 20c4 0 5-11 9-11s5 11 9 11M12 9V3l5 1.5-5 2'), siege: LINE('M3 21V8h3v2h3V8h6v2h3V8h3v13zM10 21v-5a2 2 0 0 1 4 0v5M12 8V3l4 1.5-4 1.5'),
     open: LINE('M2 18c5-3 8 1 12-1s6-2 8-1M5 14V8M8 14V9M17 12V6M20 13V8'), ford: LINE('M3 7c3-2 5 2 9 0s6 2 9 0M3 12c3-2 5 2 9 0s6 2 9 0M3 17c3-2 5 2 9 0s6 2 9 0'), village: LINE('M3 21v-9l6-5 6 5v9zM8 21v-5h2v5M15 21h6v-7l-4-3'),
     depth: LINE('M12 3a6 6 0 0 0-6 6v7l3 3h6l3-3V9a6 6 0 0 0-6-6zM6 12h5M18 12h-5M12 12v7M12 3V1'), purse: LINE('M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-4 2.5-6 6-6s6 2 6 6M16 5.5a3 3 0 0 1 0 5.500M17.5 14.5c2.200.8 3.500 2.700 3.500 5.500'),
     board: LINE('M3 9l9-5 9 5-9 5zM3 9v4l9 5 9-5V9'), sound: LINE('M4 10v4h4l5 4V6L8 10zM16 9c1.5 2 1.5 4 0 6M18.5 6.5c3 3.5 3 7.5 0 11'), basics: LINE('M8 3h8v6a4 4 0 0 1-8 0zM8 5H4c0 4 2 5 4 5M16 5h4c0 4-2 5-4 5M12 13v5M8 21h8M9 21c0-2 1-3 3-3s3 1 3 3'),
@@ -905,6 +905,20 @@ onmessage = (ev) => {
   const history = () => { const b = battleOf(g.battle); return `<p class="blurb">You are ${NAMES[b.army][0]}. ${b.note}</p>${menu(goTo('rules/' + b.army, armyBadge(b.army), armyName(b.army), 'See what they can do', { row: 'Your army' }) + rows.depth())}<p class="sub">Against you: ${NAMES[b.foe][0]}. They are men from this game, repainted.${HOLD() ? ` ${rules().holdPlies / 2} turns each. ${waves() ? comers() : ''}` : ''}</p>${goBar()}`; };
   const TOPICS = [...document.querySelectorAll('#rulesText [data-topic]')].map((d) => [d.dataset.topic, d.querySelector('summary').textContent]);
   const optHtml = () => `<p class="blurb">For testing older rules against the standard ones. Leave these alone for an ordinary battle.</p><div class="opts">${OPTIONS.filter((o) => !o[3] || o[3]()).map(([k, label, vals]) => `<label class="${String(g[k]) !== String(STD[k]) ? 'changed' : ''}">${label}<select name="${k}">${vals.map(([v, t]) => `<option value="${v}" ${String(v) === String(g[k]) ? 'selected' : ''}>${esc(typeof t === 'function' ? t() : t)}</option>`).join('')}</select></label>`).join('')}</div>${changed().length ? '<div class="row"><button id="reset">Back to standard</button></div>' : '<p class="sub">Everything is standard.</p>'}`;
+  // Campaigns, layouts and the battle in hand, as one piece of text: the offline game keeps its own saves and cannot see the web page's.
+  const SAVED = [STORE, LAYOUTS, ROADS], MARK = 'campus-martius-saves ';
+  const savesOut = () => { save(); return MARK + JSON.stringify(Object.fromEntries(SAVED.map((k) => { try { return [k, JSON.parse(localStorage.getItem(k) || 'null')]; } catch (e) { return [k, null]; } }).filter((x) => x[1]))); };
+  // Returns what is wrong with it, or '' once it is taken in. Nothing is written until all of it has been looked at.
+  function savesIn(txt) {
+    const at = txt.indexOf(MARK); if (at < 0) return 'That is not a copy of your saves. Copy it again from the other game, all of it.';
+    let d; try { d = JSON.parse(txt.slice(at + MARK.length).trim()); } catch (e) { return 'Part of it is missing. Copy it again from the other game, all of it.'; }
+    const obj = (x) => !!x && typeof x === 'object' && !Array.isArray(x), r = d[ROADS], keys = SAVED.filter((k) => d[k]);
+    if (!keys.length) return 'There are no saves in it.';
+    if (keys.some((k) => !obj(d[k])) || (d[STORE] && !d[STORE].phase) || (r && Object.entries(r).some(([k, c]) => k === 'now' ? !CAMPAIGNS[c] : !CAMPAIGNS[k] || !obj(c) || c.id !== k || !obj(c.men) || !Array.isArray(c.log) || !(c.at >= 0 && c.at <= CAMPAIGNS[k].battles.length)))) return 'These saves are damaged, or from a newer game than this one. Nothing was changed.';
+    try { for (const k of keys) localStorage.setItem(k, JSON.stringify(d[k])); } catch (e) { return 'This browser would not keep them.'; }
+    return '';
+  }
+  const savesHtml = () => `<p class="blurb">Your campaigns, your own formations and the battle in hand are kept on this device, by this copy of the game. This is how you carry them to another.</p><div class="group"><div class="label">1. In the game that has them</div><div class="row"><button id="savesCopy">Copy my saves</button></div><div class="sub" id="savesSaid" aria-live="polite"></div></div><div class="group"><label class="label" for="savesText">2. In the other game, paste them here</label><textarea id="savesText" spellcheck="false" autocomplete="off"></textarea><div class="row"><button id="savesLoad">Use these saves</button></div><p class="sub" id="savesTold" aria-live="polite">They take the place of what is kept here.</p></div>`;
   // [path, title, what it shows]. {x} stands for one step of the path and is handed to both.
   const PAGES = [
     ['home', '', home],
@@ -918,7 +932,8 @@ onmessage = (ev) => {
     ['battles/{x}', (x) => PICKERS[x][0], (x) => PICKERS[x][1]()],
     ['rules', 'Rules', () => menu(TOPICS.filter(([k]) => !NAMES[k]).map(([k, t]) => goTo('rules/' + k, ICON[k] || ICON.rules, t)).join('')) + menu(ARMIES.map((a) => goTo('rules/' + a, armyBadge(a), armyName(a))).join(''), 'The armies', 'two')],
     ['rules/{x}', (x) => TOPICS.find(([k]) => k === x)[1], () => '<div id="rulesHere"></div>'],
-    ['settings', 'Settings', () => menu(goTo('settings/board', ICON.board, 'Board and pieces', t3state === 'failed' ? 'Flat board' : on3() ? `3D, ${FINISH[finish].toLowerCase()}` : 'Flat board') + plate('id="soundSet"', ICON.sound, 'Sound', quiet ? 'Off' : 'On', { on: !quiet }) + goTo('settings/rules', ICON.rules, 'Rules for testing', changed().length ? `${changed().length} changed` : 'Standard'))],
+    ['settings', 'Settings', () => menu(goTo('settings/board', ICON.board, 'Board and pieces', t3state === 'failed' ? 'Flat board' : on3() ? `3D, ${FINISH[finish].toLowerCase()}` : 'Flat board') + plate('id="soundSet"', ICON.sound, 'Sound', quiet ? 'Off' : 'On', { on: !quiet }) + goTo('settings/saves', ICON.saves, 'Move your saves', 'To the offline game, or another phone') + goTo('settings/rules', ICON.rules, 'Rules for testing', changed().length ? `${changed().length} changed` : 'Standard'))],
+    ['settings/saves', 'Move your saves', savesHtml],
     ['settings/board', 'Board and pieces', () => viewHtml()],
     ['settings/rules', 'Rules for testing', optHtml],
   ];
@@ -1170,6 +1185,8 @@ onmessage = (ev) => {
     else if (b.id === 'sound' || b.id === 'soundSet') { quiet = !quiet; try { localStorage.setItem('war-chess-sound', quiet ? 'off' : 'on'); } catch (e) {} SFX.on(!quiet); soundIcon(); if (g.phase === 'muster') renderMuster(); if (!quiet) SFX.play([['call', 0, { army: AR()[g.player], v: .8 }]]); }
     else if (b.id === 'undo') undo();
     else if (b.id === 'copy') copyRecord();
+    else if (b.id === 'savesCopy') copyOut(savesOut(), document.getElementById('savesSaid'), 'Copied. Open the other game, go to this page, and paste.');
+    else if (b.id === 'savesLoad') { const bad = savesIn(document.getElementById('savesText').value); if (bad) document.getElementById('savesTold').textContent = bad; else location.reload(); }
     else if (b.id === 'new' && g.phase === 'play' && g.moves.length && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Give up this battle?'; }
     else if (b.id === 'new') { shut(); SFX.stop(); clearTimeout(momentT); $('moment').hidden = true; token++; thinking = false; if (g.men && camp() && camp().phase === 'before') { armRoad(); page = pageOf(), trail.length = 0; lastMove = null; render(); return; } const keep = { map: g.map, role: g.role, player: g.player, ver: g.ver, mine: g.mine, foe: g.foe, depth: g.depth, first: g.first, lb: g.lb, quiver: g.quiver, over: g.over, counter: g.counter, bm: g.bm, ha: g.ha, own: g.own, adv: g.adv, hw: g.hw, qall: g.qall, lan: g.lan, bolt: g.bolt, tempo: g.tempo, more: g.more, qsc: g.qsc, dv: g.dv, battle: g.battle, purse: g.purse, buys: g.buys }; newDefaults(keep); g = Object.assign(fresh(), keep); s = null; lastMove = null; ui = { sel: -1, mode: '', shotTo: -1, tumen: false }; page = pageOf(), trail.length = 0; save(); render(); }
   });
@@ -1207,11 +1224,11 @@ onmessage = (ev) => {
     out.push('', 'Notes:', g.notes || '(none)');
     return out.join('\n');
   }
-  async function copyRecord() {
-    const txt = record(), msg = document.getElementById('copied');
-    try { await navigator.clipboard.writeText(txt); msg.textContent = 'Copied. Paste it into our chat.'; }
+  const copyRecord = () => copyOut(record(), document.getElementById('copied'), 'Copied. Paste it into our chat.');
+  async function copyOut(txt, msg, done) {
+    try { await navigator.clipboard.writeText(txt); msg.textContent = done; }
     catch (e) {
-      msg.innerHTML = 'Copying was blocked here. Select the record below and copy it.<textarea readonly style="margin-top:8px;min-height:180px"></textarea>';
+      msg.innerHTML = 'Copying was blocked here. Select all of this and copy it.<textarea readonly style="margin-top:8px;min-height:180px"></textarea>';
       const ta = msg.querySelector('textarea'); ta.value = txt; ta.focus(); ta.select();
     }
   }

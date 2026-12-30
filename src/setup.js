@@ -331,8 +331,12 @@ function formPick(army, foe, rng, level) {
   const row = SECOND[army] || {}, v = level >= 2 ? row[foe] || 0 : Object.values(row).reduce((a, x) => a + x, 0) / 6; return Math.abs(v) < 3 ? Math.floor(rng() * 2) : v > 0 ? 1 : 0;
 }
 
+// On the hill and in a siege the computer takes either formation as it comes, but for England going up the hill: with the archers in the second line they stand in the way of
+// their own men, and it won 24 of 100 for 66 (KILLGATE round 135).
+const holdForm = (army, map, storms, rng) => { const r = Math.floor(rng() * 2); return army === 'ENG' && map === 'hill' && storms ? 0 : r; };
+
 // Hidden men (rules.ambush): `men` is a list of [square, type]. They are the side's own, so they leave the ranks: the rearmost of each kind first.
 function hide(board, ambush) { if (!ambush) return; const { side, men } = ambush;
   for (const [, ty] of men) { let q = -1; for (let i = 0; i < 100 && q < 0; i++) { const x = side === 0 ? i : 99 - i; if (board[x] === ty + R.SIDE * side) q = x; } if (q < 0) throw new Error('nobody to hide: ' + R.NAME[ty]); board[q] = 0; } }
 
-module.exports = { oneOfEach, formsOf, renew, LETTERS, hide, ARMY, groundWorth, groundPick, formPick, siegeBonus, siegeRules, siegeClock, siegeExtra, hillExtra, hillClock, hillTempo, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };
+module.exports = { holdForm, oneOfEach, formsOf, renew, LETTERS, hide, ARMY, groundWorth, groundPick, formPick, siegeBonus, siegeRules, siegeClock, siegeExtra, hillExtra, hillClock, hillTempo, reserves, garrison, placeRam, copyLayout, swapLayout, layoutOk, reinforce, MAPS, mapTerrain, FORMATIONS, deploy, checkArmy, terrainRow, terrainOk, terrainPick, TERRAIN_ORDER, terrainSteps, placeTerrain };

@@ -13,8 +13,9 @@
   of 160; the search was scoring every win as a loss.
 - After any change to the rules or their numbers, re-run the gate and put the numbers,
   with their run counts and ± error, in the commit message and in `docs/KILLGATE.md`.
+- `node play/build.mjs` also makes the offline game, one file (`play/offline.mjs`). After touching the page, the build or anything in `art3d/`, run `node sim/check-offline.js`: it plays it from disk with the network off. A new thing kept in `localStorage` that a player would miss goes in `SAVED` in the page.
 - `node sim/check-armoury.js` checks the shared stock of shots; run it after touching shooting, the pilum or supply carts.
-- `node sim/check-siege.js` and `node sim/check-waves.js` check the siege and the reinforcements rule by rule; run both after touching either. `node sim/check-hill.js` does it for the slope (`hillStop`). `node sim/check-ambush.js` does it for hidden men and the lake. `node sim/check-shop.js` does it for bought armies. `node sim/check-assyria.js` does the same for Assyria.
+- `node sim/check-siege.js` and `node sim/check-waves.js` check the siege and the reinforcements rule by rule; run both after touching either. `node sim/check-hill.js` does it for the slope (`hillStop`). `node sim/check-climb.js` does it for the computer's bowmen when it storms a hill. `node sim/check-ambush.js` does it for hidden men and the lake. `node sim/check-shop.js` does it for bought armies. `node sim/check-assyria.js` does the same for Assyria.
 - `SEED=<n>` gives `sim/run.js` new games, and each result prints its seed. A confirming run uses seeds never used before: rounds 53 and 54
   were once reported as new games and were the same ones.
 - On the hill and in the siege both sides start with the standard army, and extra men come as reinforcements (`rules.reserves`, `waveAt`,

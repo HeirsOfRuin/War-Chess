@@ -51,11 +51,12 @@ There is no printed test, since the author can't make one. What is awkward by ha
 | 14d | Subutai's campaign: on the page since 2026-12-30 (round 131). A wall-breaker for Kiev was not needed | D, done |
 | 14e | Trajan's campaign: on the page since 2026-12-30 (round 132) | D, done |
 | 14b | Sennacherib's and Harald's campaigns: on the page since 2026-12-30 (rounds 133 and 134) | D, done |
+| 14f | The enemy's orders at the Trebia and Cannae: Rome's horse trots about and its legions stand (playtests 36 and 37). Rome storms a hill badly (14% of 21, round 135) | D |
 | 15 | Rules some of those were to need: start surrounded (Kutná Hora), holding a river crossing (Stamford Bridge). Both campaigns were built without them; take up only if the author misses them | D |
 | 16 | History checks. Everything marked * in the campaign plan; the armies' rosters and dress. Encyclopedias are good enough to choose by, not to write story from | C, D |
 | 17 | Phone speed and battery: never timed on a real phone | E |
 | 18 | Playing without a connection | E |
-| 18b | An Android app: the page wrapped, in five steps (`docs/ANDROID.md`). It starts with item 17 | E |
+| 18b | An Android app: the page wrapped, in five steps (`docs/ANDROID.md`). Step 2, playing offline, is built (2026-12-30). It starts with item 17 | E |
 | 19 | Moving your saves to another device | E, if wanted |
 | 20 | Rules and records on ivory cards everywhere (`docs/STYLE.md`); faint signs of the fight on the ground (offered, not approved) | E |
 | 21 | Old rule choices under More options (v0.2, unlimited arrows, the leap): remove, or keep for old games only | E |
@@ -108,7 +109,7 @@ Two at a time, each pair sharing work, and a look at the end of each pair at whe
 **For each:** history checked, mixes repainted, battles measured to 50 to 70%, story, one play through by the author.
 
 ### E. Finish
-Carved pieces for the two armies; the Republic's armour; phone speed; playing offline; the ivory cards; old options cleared out; every document read against the game. This can fill gaps while the
+Carved pieces for the two armies; the Republic's armour; phone speed; ~~playing offline~~ (made 2026-12-30, `docs/ANDROID.md`); the ivory cards; old options cleared out; every document read against the game. This can fill gaps while the
 author is playing through a gate, but it never goes ahead of A to C.
 
 ### Parked, and what would bring each back
