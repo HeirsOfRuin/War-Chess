@@ -2903,4 +2903,13 @@ Replayed 131 of 131, rule set 22. Lost by rout, 14 of 42 left against 19 of 47. 
 - **England spent its ten beads by move 32 and was ahead for it,** 42 to 38; the French still had eight and used them from f8, out of reach, on men waiting at the ford. Their crossbows took 11 points and England's bows 12.
 - **The crossing was made one man at a time:** 38 of England's 65 moves were single steps of its billmen, men-at-arms and archers, and only two were lines.
 - **It was 17 to 19 one turn before the end.** The last three knights on each side decided it on d6.
-- **The French spent 21 of their 66 turns riding their knights about** without meeting anyone, the same waste mended at the Trebia (round 136). Their order costs a step 15; Rome's horse needed 25. Open.
+- **The French knights were coming up, not wandering.** This entry first called their 21 quiet moves out of 66 a waste. The author, who faced them: "from my end it seemed like positioning and moving them forward". Counted move by move he is right: 12 forward, 7 in towards the middle, 1 back, 1 away, and 16 of the 21 after turn 50, when their order is to close.
+- **Their order stays as it is.** Bots at depth 2 on both sides, France's quiet knight moves in a battle:
+
+  | Knights' order | Battles | French win | Forward or to the middle | Back or away | To a square they had left |
+  |---|---|---|---|---|---|
+  | As it is (a step costs 15 until turn 50) | 72 | 33% ±11 | 20.3 | 8.1 | 2.6 |
+  | Hold harder (25) | 68 | 32% ±11 | 20.4 | 6.9 | 1.6 |
+  | Close from turn 37 | 72 | 28% ±10 | 21.0 | 8.8 | 2.8 |
+
+  Neither change made them win more, so neither was made.
