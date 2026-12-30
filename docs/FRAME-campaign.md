@@ -59,13 +59,15 @@ The author, 2026-12-28: "I think a campaign for each army would be marvelous, ea
 Dan-no-ura was fought in ships, so it is told on a story page, not played.
 
 ### Subutai (the Mongols)
+Built (round 131). History: `docs/HISTORY-subutai.md`.
+
 | # | Battle | Map | The enemy's mix | What makes it that battle |
 |---|---|---|---|---|
-| 1 | Kalka River, 1223 | River | The Rus': Viking foot, light horse | They chase you to the river; turn on them there |
-| 2 | Sanfeng, 1232 * | Open, mud for snow | The Jin: Assyrian shield-pairs, heavy lancers | A starved army caught in the snow |
-| 3 | Vladimir, 1238 | Siege, you storm | The Rus' behind timber walls | Burned in February |
-| 4 | Kiev, 1240 | Siege, you storm, with the gun's rules for a stone-thrower | Town foot, bowmen | The wall battered down |
-| 5 | Mohi, 1241 | River, you cross | Hungary: knights, crossbowmen, wagons | Held at the bridge at night, and gone round |
+| 1 | Kalka, 1223 | River | The Rus and the Cumans: Viking foot, armoured riders, horse archers | They chase you to the river, horse first; turn on them there |
+| 2 | Sanfeng, 1232 | Open | The Jin: heavy lancers, crossbows, spearmen | An army caught hungry in the snow |
+| 3 | Vladimir, 1238 | Siege, you storm | The Rus behind their wall | Their prince is away |
+| 4 | Kiev, 1240 | Siege, you storm | The same, more guardsmen | Dmytro holds it alone |
+| 5 | Mohi, 1241 | River, you cross | Hungary: knights, crossbowmen, light horse | Two of your riders are already behind them |
 
 ### Sennacherib (Assyria)
 | # | Battle | Map | The enemy's mix | What makes it that battle |
@@ -88,6 +90,11 @@ Eltekeh, against Egypt and Kush, is left out while Egypt is on hold.
 | 5 | Hatra, 117 | Siege, you storm | Slingers, bowmen, horse | **He failed.** You may take it |
 
 ### Harald Hardrada (the Vikings)
+**Harald or Ragnar?** Looked at again on 2026-12-30, at the author's word. Harald, recommended.
+- **Harald** has five battles of different kinds in four countries, most of them placed and dated, and a death everyone agrees on. 1066 is in the Anglo-Saxon Chronicle; his service in Sicily and Bulgaria is in Greek writing. The sagas came over a century later and flatter kings, so the birds set alight stay a tale.
+- **Ragnar** has one dated event behind him, the raid on Paris in 845, led by a Reginherus who is known from nothing else and may not be him. The snake pit and the rest are saga. Four battles of five would be made up, and Paris was paid off, not fought out.
+- **Ragnar's sons** are the good campaign hiding in his name: the Great Army of 865 to 878. It could be an expansion. Not checked yet.
+
 | # | Battle | Map | The enemy's mix | What makes it that battle |
 |---|---|---|---|---|
 | 1 | Stiklestad, 1030 * | Open | Norwegian farmers: Vikings against Vikings | He is fifteen, and on the losing side |
@@ -161,6 +168,7 @@ One campaign under way for each army, kept on the device, as a battle is now. Ea
 | 6 | Žižka: the knights as a mix, then his five battles (built, round 126; three of the five above 70%, round 129) | As step 3 |
 | 7 | Edward III: his five battles (built, round 128) | 55 to 67% each |
 | 8 | Yoshitsune: his five battles (built, round 130) | 42 to 62% each on the road |
+| 9 | Subutai: his five battles (built, round 131) | 50 to 67% each on the road |
 
 ## Decided (the author, 2026-12-28)
 1. Hannibal first. 2. Mixes of our own troops, repainted, always said on the page. 3. When you lose: fight again, or march on beaten with no pay. 4. No separate army of knights; Egypt stays on hold.

@@ -34,6 +34,13 @@ const CAMPAIGNS = {
     { id: 'yashima', name: 'Yashima', year: '1185', foe: 'YSH', map: 'lake', role: 'def', note: 'The Taira have an island for a base and are watching the sea. You have come by land.' },
     { id: 'koromogawa', name: 'Koromogawa', year: '1189', foe: 'KRM', map: 'hill', role: 'def', note: 'Your brother wants you dead, and the last friend you had has a son who will oblige him.' },
   ] },
+  subutai: { name: 'Subutai', army: 'MON', battles: [
+    { id: 'kalka', name: 'Kalka', year: '1223', foe: 'KLK', map: 'ford', role: 'def', note: 'May. The princes of the Rus have been chasing you across the steppe for days. This is where you stop.' },
+    { id: 'sanfeng', name: 'Sanfeng', year: '1232', foe: 'SNF', map: 'open', role: 'def', note: 'February. The last field army of the Jin is on its way home to save its capital, and you are in the road.' },
+    { id: 'vladimir', name: 'Vladimir', year: '1238', foe: 'VLD', map: 'siege', role: 'att', note: 'February. The Grand Prince has gone to find an army. His city is on its own.' },
+    { id: 'kiev', name: 'Kiev', year: '1240', foe: 'KIE', map: 'siege', role: 'att', note: 'The turn of the winter. A great city, a stubborn commander, and no prince in it.' },
+    { id: 'mohi', name: 'Mohi', year: '1241', foe: 'MOH', map: 'ford', role: 'def', where: 'the reeds behind the camp', hidden: [['a10', 'HA'], ['b10', 'HA']], note: 'April. The King of Hungary holds the bridge. Two of your riders have crossed lower down and are behind him.' },
+  ] },
 };
 const battleOf = (id) => { for (const c of Object.values(CAMPAIGNS)) for (const b of c.battles) if (b.id === id) return { ...b, army: c.army, campaign: c.name }; return null; };
 const roadOf = (id) => Object.keys(CAMPAIGNS).find((k) => CAMPAIGNS[k].battles.some((b) => b.id === id)) || null; // which campaign a battle belongs to

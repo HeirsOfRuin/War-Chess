@@ -71,4 +71,19 @@ Object.assign(MIXES, {
   KRM: SAMURAI('Yasuhira\'s men', '#8fb4e6', '#23406e', NORTH, [4, 5, 3, 8], 'Followers',
     [['Up to the house', 'Foot in front, riders on both wings.', ['_J_JCJ_J__', '_RARARA___', 'GGGGRRGGGG']], ['Riders first', 'The horse in the middle.', ['__JJCJJ___', '_RAR_ARA__', 'GGGGRRGGGG']]]),
 });
+// Subutai's enemies (docs/HISTORY-subutai.md). The Rus' are the Vikings' foot with armoured riders and Cuman bowmen, in red; the Jin are lancers, crossbows and
+// spearmen in gold; Hungary is England's knights in green, with crossbows and light horse. The colours are ours.
+const RUS = { '#3f6a50': '#a5352c', '#6f8f6a': '#a8794c', '#9a7a4a': '#9c6a48', '#2f5fa0': '#7d4a2c', '#6a3a28': '#8f2f28', '#7a2a1c': '#d8b24a', '#6f86a8': '#a8794c', '#c48f62': '#d8a67e' };
+const JIN = { '#2f5fa0': '#b9862c', '#6f86a8': '#c9a862', '#6a3a28': '#94681f', '#7a2a1c': '#3a3026', '#7a3a26': '#94681f', '#a8452f': '#94681f', ...PLAIN };
+const RUSSIAN = (name, n, rows, more = {}) => { const [H, L, A, B, S] = n, units = { C: [T.C, 'VIK', 1, 'Prince'] }; if (H) units.H = [T.VH, 'VIK', H, 'Guardsmen']; if (L) units.L = [T.HL, 'MON', L, 'Armoured riders']; if (A) units.A = [T.HA, 'MON', A, 'Cumans']; if (B) units.B = [T.VA, 'VIK', B, 'Bowmen']; units.S = [T.VB, 'VIK', S, more.town ? 'Townsmen' : 'Spearmen'];
+  return { name, plan: 'VIK', livery: '#ee8f7c', base: '#7a2420', men: T.VB, paint: RUS, units, rows, ...(more.town ? { even: true } : {}) }; };
+Object.assign(MIXES, {
+  KLK: RUSSIAN('The Rus and the Cumans', [3, 3, 4, 2, 7], [['The chase', 'Cumans and riders out in front of the foot.', ['____CH____', '_HSBSSBSH_', 'AALSSLSLAA']], ['Closed up', 'Spearmen in front, horse on both wings.', ['_A_LCL__A_', 'ALHBHHB__A', '__SSSSSSS_']]]),
+  SNF: { name: 'The Jin', plan: 'MON', livery: '#f0cf6a', base: '#77560f', men: T.LI, paint: JIN, units: { C: [T.C, 'MON', 1, 'Commander'], L: [T.HL, 'MON', 4, 'Heavy lancers'], X: X(3), S: [T.LI, 'MON', 10, 'Spearmen'] },
+    rows: [['Dug in on the hill', 'Foot in front, lancers behind them.', ['__L_CL____', '__LXXLX___', 'SSSSSSSSSS']], ['Breaking out', 'Lancers on both wings.', ['L___C____L', 'L_XX_X__L_', 'SSSSSSSSSS']]] },
+  VLD: RUSSIAN('Vladimir', [5, 0, 0, 5, 10], [['Behind the wall', 'Guardsmen and townsmen on the wall, bowmen over their shoulders.', ['___SCS____', '_SSBBBBBSS', 'SSSHHHHH_S']], ['A deep centre', 'The best men behind the gate.', ['___SCS____', '_SBBH_BBBS', 'SSSHHHHSSS']]], { town: true }),
+  KIE: RUSSIAN('Kiev', [6, 0, 0, 5, 10], [['Behind the wall', 'Guardsmen and townsmen on the wall, bowmen over their shoulders.', ['___SCS____', '_SSBBBBBSS', 'SSSHHHHHHS']], ['A deep centre', 'The best men behind the gate.', ['___SCS____', '_SBBHHBBBS', 'SSSHHHHSSS']]], { town: true }),
+  MOH: KNIGHTS('The King of Hungary\'s army', '#8fcf9a', '#2a5a3a', { '#8c3a2c': '#4b7352', '#b03022': '#2f7a4a', '#2b4f94': '#ece0c4', '#7c3328': '#4a5f4c', '#2f5fa0': '#4b7352', '#a8452f': '#ece0c4', ...PLAIN }, { K: K(5), X: X(6), A: [T.HA, 'MON', 3, 'Light horse'], B: B(7) },
+    [['At the bridge', 'Crossbows at the water, knights behind them.', ['__KKCKK___', 'XAXXKXXXA_', 'ABBBBBBB__']], ['Out of the camp', 'Knights in the middle, light horse on the wings.', ['_A_KCK_X__', 'AXXXKKKXXA', '_BBBBBBB__']]], { arms: ['#2f7a4a', '#ece0c4'] }),
+});
 module.exports = { MIXES };

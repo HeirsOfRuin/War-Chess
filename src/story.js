@@ -66,5 +66,24 @@ const STORY = { hannibal: {
     koromogawa: { before: '1189. You won your brother his war and he has hunted you ever since. Old Hidehira of the north took you in, but Hidehira is dead, and his son Yasuhira has given way to Yoritomo. There are a great many men coming up to the house.',
       won: 'They go back down, and you are alive. It did not happen. You had a few dozen men, and you died by your own hand in that house. They say Benkei was found dead on his feet. Before the year was out Yoritomo had destroyed Yasuhira too.',
       lost: 'So it ended. You had a few dozen men, and you died by your own hand in that house. They say Benkei was found dead on his feet. Before the year was out Yoritomo had destroyed Yasuhira too. In the north some still say that you got away.' },
+  } }, subutai: {
+  title: 'Subutai\'s war', who: 'You lead the Mongols, 1223 to 1241, behind Subutai, the khans\' general. One army, five battles: whoever falls stays fallen, unless you pay to replace him.',
+  small: 'The armies are a fraction of the size they were, and the enemy are men from this game, repainted. At Vladimir and Kiev you have a ram and a tower in place of the stone-throwers.',
+  pages: {
+    kalka: { before: 'May 1223. You and Jebe are a long way from home with one army. The princes of the Rus have come after you with their Cuman friends, and you have been running from them for days. They are strung out for miles behind you, and they cannot agree on who commands.',
+      won: 'They ran. In history one prince and the Cumans attacked without telling the others, and were thrown back through the men behind. The Prince of Kiev held out on a hill and was taken three days later. The story goes that he and others were laid under boards, and the victors sat down to dinner on top.',
+      lost: 'The princes have their victory. In history one of them attacked with the Cumans before the rest were up, and they were thrown back through the men behind.' },
+    sanfeng: { before: 'February 1232. Tolui commands, and you are with him. The Jin are marching to save their capital with the last army they have. It has been snowing hard, and they have had little to eat.',
+      won: 'There is no Jin army now. In history they broke and ran in every direction, and Wanyan Heda, who commanded them, was taken.',
+      lost: 'The Jin are through, and on the road home. In history they broke in the snow and ran in every direction, and it was the last army they had.' },
+    vladimir: { before: 'February 1238. Batu leads this war, and you are its general. Vladimir is the Grand Prince\'s own city. He has gone to raise an army and left his family inside.',
+      won: 'The city burns. In history it took a few days. The Grand Prince\'s family died in the cathedral. He was killed himself a month later, at the Sit River, with the army he had gone to find.',
+      lost: 'The walls hold. In history they lasted a few days, and the Grand Prince was killed a month later with the army he had gone to find.' },
+    kiev: { before: 'The end of 1240. Kiev has no prince in it, only a commander called Dmytro, and he does not mean to open the gate. Batu wants the city before you go on into Hungary.',
+      won: 'Kiev is yours. In history the stone-throwers broke in beside the Lach Gate. People crowded into the Church of the Tithes, and it came down on them. Dmytro was brought out wounded, and was let live for his courage.',
+      lost: 'Dmytro has held it. In history the stone-throwers broke in beside the Lach Gate and the city fell. He was wounded, and was let live for his courage.' },
+    mohi: { before: 'April 1241. King Béla of Hungary is across the Sajó, camped inside a ring of wagons, and his crossbowmen have the bridge. Batu will go at it from the front. You have found another way over, lower down.',
+      won: 'The camp is taken, and the King of Hungary is riding for his life. So it went in 1241: stone-throwers cleared the bridge at dawn, and you came in from behind. Béla got away. You died in 1248, an old man.',
+      lost: 'The Hungarians hold the river. In history stone-throwers cleared the bridge at dawn, you came in from behind, and the camp was taken. Béla got away.' },
   } } };
 module.exports = { STORY };

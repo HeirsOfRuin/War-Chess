@@ -44,6 +44,12 @@ const ORDERS = {
   // They were looking out to sea: nobody stirs at first, then they come to push him off the beach.
   yashima: { list: [{ men: ['FA', 'GN', 'RT', 'JM'], to: 16, stand: 25 }, { men: ['GN', 'RT', 'JM'], from: 17, drive: 20 }] },
   koromogawa: { list: [{ men: ['JM', 'RT', 'GN'], drive: 12, lane: [1, 8] }] },
+  // Subutai's enemies. A nine days' chase had strung the Rus out: the horse comes on first and the foot when it can.
+  kalka: { list: [{ men: ['HA', 'HL'], drive: 30 }, { men: ['VB', 'VH'], drive: 20 }] },
+  // Trying to get through to their capital, all together.
+  sanfeng: { list: [{ men: ['HL', 'LI'], drive: 12 }] },
+  // Crossbows hold the water; the knights come out of the camp when it is light.
+  mohi: { list: [{ men: ['XB', 'BM', 'HA'], to: 24, stand: 25 }, { men: ['HK'], to: 24, stand: 15 }, { men: ['HK', 'BM'], from: 25, drive: 15 }] },
 };
 const horse = (ty) => R.CAVALRY.has(ty), apart = (a, b) => Math.max(Math.abs(rowOf(a) - rowOf(b)), Math.abs(colOf(a) - colOf(b)));
 // Steps from every square to the far edge's second row inside the lane, over ground this kind of man can cross.

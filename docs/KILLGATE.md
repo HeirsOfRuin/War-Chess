@@ -2736,3 +2736,19 @@ Battles won of five: none 2, one 14, two 3, three 13, four 12, five 4.
 - Yashima lost its archer after the campaigns were run, and has not been run on the road since.
 - **Hidden men in a siege** needed no new rule. Two riders behind the wall were worth a great deal: 95% (20 games) against 34.5 points, about even against 45.
 - **A fault found on the way:** men in hiding were counted as lost, so the besieger's reinforcements came 8 points early. Mended (`reinforceTurn`), and held by `sim/check-ambush.js`. No earlier battle had both.
+
+### Round 131 (2026-12-30): Subutai's five battles
+The author: "While I play a campaign, start on Subutai's". Fitted to whole campaigns from the start, after round 130. Captain both sides, the Mongols' usual army, 48 campaigns, seed 2640000, ±14.
+
+| Battle | Enemy, points | Won |
+|---|---|---|
+| Kalka | The Rus and the Cumans, 49.5 | 54% |
+| Sanfeng | The Jin, 37 | 50 |
+| Vladimir | The Rus, 40 | 60 |
+| Kiev | The Rus, 43 | 60 |
+| Mohi | The King of Hungary, 50.5; two horse archers hidden behind him | 67 |
+
+Battles won of five: none 3, one 8, two 7, three 11, four 10, five 9.
+- **The runs jump about.** Kalka read 72 and then 82% on two runs of 40 with nothing changed, Mohi 60 and 88. Kalka and Mohi were each given one man more after that, and Sanfeng was changed twice. Kiev was never touched after its first whole run: 55, 70, 60, so 62% ±8 over 128.
+- **Winning feeds itself more than for the samurai.** The Mongols come out of a win with 23 to 28 points and can reach the last battles stronger than they set out: with over 44 points Mohi was won 16 times in 18.
+- Not measured one at a time with a whole army, so from the scenario list they may be easier or harder than this.

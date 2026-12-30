@@ -146,14 +146,14 @@ select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .go { display: flex; flex-wrap: wrap; gap: 8px; } .go button { flex: 1 1 200px; min-height: 52px; }
 @media (max-width: 1080px) { .dock { grid-template-columns: minmax(0, 1fr) auto; } .dock .unit { grid-column: 1 / -1; } }
 @media (max-width: 700px) {
-  #top { grid-template-columns: 1fr 1fr; gap: 4px 14px; padding: 6px 12px; } #top .status { grid-column: 1 / -1; grid-row: 2; font-size: 17px; }
+  #top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 14px; padding: 6px 12px; } #top .status { grid-column: 1 / -1; grid-row: 2; font-size: 17px; }
   .dock { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 6px 10px; } .acts { overflow-x: auto; } .acts button { flex: 1 0 auto; padding-inline: 10px; } .acts:has(button:nth-of-type(3)) { gap: 5px; } .acts:has(button:nth-of-type(3)) button { padding-inline: 7px; font-size: 14px; } .acts .choices { width: 100%; gap: 5px; } .acts .choice { flex: 1 1 auto; } .acts .choice span { width: 100%; justify-content: center; padding-inline: 5px; font-size: 15px; }
   #drawer .views .label { display: none; }
   .tools button { flex: 1 1 0; padding: 8px 2px; font-size: 15px; } #drawer { left: 10px; right: 10px; width: auto; max-height: min(66%, calc(100% - var(--dock, 80px) - 20px)); }
 }
 @media (max-height: 520px) and (orientation: landscape) { /* a phone on its side: the bars stand beside the board */
   #stage { grid-template: "board top" auto "board dock" minmax(0, 1fr) / minmax(0, 1fr) 270px; }
-  #top { grid-template-columns: 1fr 1fr; gap: 2px 12px; padding: 6px 10px; border: 0; } #top .status { grid-column: 1 / -1; grid-row: 2; font-size: 16px; }
+  #top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px 12px; padding: 6px 10px; border: 0; } #top .status { grid-column: 1 / -1; grid-row: 2; font-size: 16px; }
   .dock { grid-template-columns: minmax(0, 1fr); align-content: end; border: 0; padding: 4px 10px 8px; overflow-y: auto; } .acts, .tools { flex-wrap: wrap; } .acts button { flex: 1 1 auto; padding-inline: 8px; font-size: 15px; } .tools button { flex: 1 1 30%; padding: 6px 2px; font-size: 14px; }
   #stage #top p.status.long { font-size: 15.5px; }
   #top .army { grid-template-columns: minmax(0, 1fr); } #top .army > svg { display: none; }
@@ -190,7 +190,7 @@ button.on { background: var(--mon); border-color: var(--mon); color: #fff; }
 .army { display: grid; gap: 4px; }
 .army .top { display: flex; justify-content: space-between; font-size: 15px; }
 .army .top { gap: 6px; white-space: nowrap; }
-.army .top b { overflow: hidden; text-overflow: ellipsis; }
+.army .top b { overflow: hidden; text-overflow: ellipsis; } .army .top > span { flex: none; }
 .army .top b { font-family: var(--font-display); }
 .bar { position: relative; height: 12px; border-radius: 6px; background: var(--ground-2); border: 1px solid var(--rule); overflow: hidden; }
 /* the armoury: beads on a rail, the spent ones slid to the far end */
