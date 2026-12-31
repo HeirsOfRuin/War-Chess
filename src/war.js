@@ -99,7 +99,7 @@ const DEFAULT_RULES = {
   lancerNear: false,    // Mongol lancers may also take a man right beside them (standard since round 74)
   flLine: false,        // Hussite flailmen move 1 along a row or column, as billmen do (standard since round 74)
   gaLine: false,        // the same for Carthage's Gauls (standard since round 74)
-  levyLine: false,      // the same for the last four: the Mongol and Assyrian levies, the samurai's followers and the Vikings' bondi (being measured)
+  levyLine: null,       // the same for the kinds listed here, of the last four: the Mongol and Assyrian levies, the samurai's followers and the Vikings' bondi (being measured)
   nuRide: 3,            // how far the Numidians ride; 4 since round 74
   testudo: false,       // Rome: four legionaries in a square can't be shot, but don't count as formed and can't throw (round 41)
   volley: false,        // England: a longbow shot goes into a shield wall if a second longbowman could shoot the same man (round 37)
@@ -561,7 +561,7 @@ function genMoves(s, rules) {
       }
     } else if (ty === T.BM || ty === T.LI || ty === T.GN || ty === T.VB || ty === T.AX || ty === T.GA || ty === T.FL || ty === T.AL) {
       const rr = r + fwd;
-      if ((ty === T.BM && rules.bmMove === 'line') || ty === T.AX || (ty === T.FL && rules.flLine) || (ty === T.GA && rules.gaLine) || (rules.levyLine && (ty === T.LI || ty === T.GN || ty === T.VB || ty === T.AL))) {
+      if ((ty === T.BM && rules.bmMove === 'line') || ty === T.AX || (ty === T.FL && rules.flLine) || (ty === T.GA && rules.gaLine) || (rules.levyLine && rules.levyLine.includes(ty))) {
         for (const [dr, dc] of DIR4) { const r2 = r + dr, c2 = c + dc; if (onBoard(r2, c2) && !b[sq(r2, c2)] && canLand(sq(r2, c2))) add({ k: 'm', f, to: sq(r2, c2) }, false); }
       } else if (onBoard(rr, c) && !b[sq(rr, c)] && canLand(sq(rr, c))) add({ k: 'm', f, to: sq(rr, c) }, false);
       for (const dc of rules.levyFront ? [-1, 0, 1] : [-1, 1]) if (onBoard(rr, c + dc) && isEnemy(b[sq(rr, c + dc)]) && (!siege || canLand(sq(rr, c + dc)))) add({ k: 'm', f, to: sq(rr, c + dc) }, false);

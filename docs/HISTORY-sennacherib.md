@@ -1,14 +1,14 @@
 # Sennacherib's five battles: what the story pages may say (2026-12-30)
 
-Checked by web search, from summaries only: the pages, his own inscriptions among them, could not be opened from here. Most of what is known he wrote himself, to be admired. A claim not in the first column is not written into a page as fact.
+Checked by web search, and on 2026-12-31 against the Babylonian Chronicle itself (`docs/HISTORY-CHECK.md`). His own inscriptions could not be opened from here. Most of what is known he wrote himself, to be admired. A claim not in the first column is not written into a page as fact.
 
 | Battle | Safe to say | Disagreed, or his own boast, so say so or leave out | Not confirmed: leave out |
 |---|---|---|---|
 | **Kish**, about 703 BC | Merodach-Baladan had taken Babylon, with Elam's help; a force sent ahead to Kish did badly; Sennacherib took Cutha and won at Kish; Merodach-Baladan got away and hid | 704, 703 or 702 | Numbers |
 | **Lachish**, 701 BC | Hezekiah's Judah had stopped paying; Lachish was its second city; the Assyrians built a siege ramp, still there, and brought rams; arrowheads and sling stones were found in it; he had it carved on his palace walls at Nineveh | 13,000 to 20,000 tons of stone in the ramp | Who commanded the town |
-| **The Diyala**, 693 BC | He had raided Elam by sea; Elam came into Babylonia behind him and took his son Ashur-nadin-shumi, who ruled Babylon, and he was never seen again; the armies met at the Diyala and Assyria is counted the winner, at a high price | 694 or 693 for each step. Who led the Elamites. That it cost him dearly: historians say so because no campaign is known for 692 | |
+| **The Diyala**, 693 BC | He had raided Elam by sea; Elam came into Babylonia behind him and took his son Ashur-nadin-shumi, who ruled Babylon, and he was never seen again; the armies met at the Diyala and Assyria is counted the winner | 694 or 693 for each step. Who led the Elamites. The Chronicle puts that year's battle near Nippur, where he took Babylon's new king, and has him plundering Elam straight after. That it cost him dearly: historians say so because no campaign is known for 692 | |
 | **Halule**, 691 BC | Babylon and Elam together; both sides claimed it; he wrote that they came like locusts in spring and that his horses waded in blood; the Babylonian Chronicle says the Assyrians went home | That both kings fled: his account | |
-| **Babylon**, 689 BC | Elam's king had a stroke after Halule and sent no help; besieged and taken; he wrecked it and wrote that he had put it under water; he was killed by his own sons in 681 | Up to fifteen months. The rubble in the Arahtu canal. That Babylon was why he was killed | That his god's statue was carried off |
+| **Babylon**, 689 BC | Elam's king had a stroke after Halule and sent no help; besieged and taken; he wrecked it and wrote that he had put it under water; he was killed by a son in 681 (the Chronicle) | Up to fifteen months. The rubble in the Arahtu canal. That Babylon was why he was killed | That his god's statue was carried off |
 
 **What our battles change:**
 - Lachish has a ram and a tower and no ramp.

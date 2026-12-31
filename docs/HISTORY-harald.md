@@ -1,6 +1,6 @@
 # Harald Hardrada's five battles: what the story pages may say (2026-12-30)
 
-Checked by web search, from summaries only: the saga and the Anglo-Saxon Chronicle could not be opened from here. The saga is Snorri's, written well over a century after. A claim not in the first column is not written into a page as fact.
+Checked by web search, and on 2026-12-31 against the saga and the Anglo-Saxon Chronicle themselves (`docs/HISTORY-CHECK.md`). The saga is Snorri's, written well over a century after. A claim not in the first column is not written into a page as fact.
 
 | Battle | Safe to say | Disagreed, or the saga's own, so say so or leave out | Not confirmed: leave out |
 |---|---|---|---|
@@ -8,7 +8,7 @@ Checked by web search, from summaries only: the saga and the Anglo-Saxon Chronic
 | **Sicily**, from 1038 | He served the Greek emperor under Maniakes with his own Northmen | The birds that carried fire home to their nests: the saga, and told of other captains too | The town's name |
 | **Bulgaria**, 1041 | Peter Delyan led a revolt; the emperor Michael went himself; a Greek who knew of him says Harald fought there as became his birth; his poet called him burner of the Bulgars | That the Northmen won it at Ostrovo | |
 | **Fulford**, 20 September 1066 | Edwin and Morcar's men stood between the river and a ditch and a marsh; the English struck first and did well; many drowned; York gave itself up; he had been King of Norway about twenty years | So many dead in the ditch that the Norwegians crossed dry-shod: the saga. That Morcar was killed: the saga, and wrong | |
-| **Stamford Bridge**, 25 September 1066 | Harold of England, who had been in the south watching for the Normans, came north and caught them; Harald was killed; 24 ships of about 300 were enough to take them home; the Normans landed three days after | One man holding the bridge, killed from below: a late addition to the Chronicle. Mail left at the ships because the day was warm, and seven feet of English ground: the saga | An arrow in the throat; Eystein Orri's run from the ships |
+| **Stamford Bridge**, 25 September 1066 | Harold of England, who had been in the south watching for the Normans, came north and caught them; Harald was killed; 24 ships of about 300 were enough to take them home; the Normans landed three days after | One man holding the bridge, killed from below: a late addition to the Chronicle. Mail left at the ships because the day was warm, and seven feet of English ground: the saga | Eystein Orri's run from the ships. An arrow in the throat may now be said, as the saga's (chapter 96) |
 
 **What our battles change:**
 - He was a boy at Stiklestad and his brother's army lost. You command it.
