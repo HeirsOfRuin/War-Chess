@@ -30,7 +30,8 @@ The author: "What begin with on the android app". Read as: what do we start with
    - **Back** goes to the game first. With nowhere left to go it puts the app away and does not close it.
    - **Saves** are the app's own. "Move your saves" in the settings brings them from the browser or claude.ai. Removing the app removes them.
    - **The signing key is not in git, because this repository is public.** It is `app/keys/campus-martius-test.jks`, and the author keeps the copy. A phone takes an update only if it is signed with the same key; with a new key the old app, and its saves, must be removed first. It is for testing only: a store release gets its own.
-   - **Not known until it is tried on a phone: that the game runs in it.** On a simulated Android 15 phone the app installed, started and asked for the game's page; then the simulator's web view crashed. It crashed the same way on a page of one word in another app, so the fault is the simulator's (this machine has no hardware help for one). No screen of the app has been seen.
+   - **It runs on the author's phone (2026-12-31):** "The app opens and plays, Back works fine". Not told yet: whether a battle is still there after the app is closed from recent apps, and its speed (step 1).
+   - **It can't be tried on this machine.** On a simulated Android 15 phone the app installs and starts, but the simulator's web view crashes on any page, even one of a single word in another app.
    - **Building needs** Java 21, the Android SDK (platform 37, build tools 36 and 37), `npm ci` in `app/`, and a network that reaches dl.google.com.
 5. **The store, only if wanted.** It needs a Google developer account, a privacy page and a round of testers. The terms and the fee are to be checked on the day.
 
