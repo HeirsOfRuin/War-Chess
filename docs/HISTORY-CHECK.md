@@ -1,18 +1,18 @@
 # The history check (2026-12-31)
 
-All forty battle pages in `src/story.js` were read against their own tables in `docs/HISTORY-*.md`. Where an original could be reached from here, the page was read against that too. **Nothing in the stories has been changed: the wording below waits for the author.**
+All forty battle pages in `src/story.js` were read against their own tables in `docs/HISTORY-*.md`. Where an original could be reached from here, the page was read against that too. **The seven changes of wording below were made on 2026-12-31, at the author's word ("Yes to both").**
 
 ## Read against the originals
 | Campaign | Original | Result |
 |---|---|---|
 | Hannibal | [Polybius, books 3](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/3*.html) and [15](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/15*.html) | Stands. The javelin at Saguntum is Livy's, still from summaries |
-| Harald | [Snorri's saga](https://www.gutenberg.org/ebooks/598), chapters 1, 6, 87 to 96; [the Anglo-Saxon Chronicle](https://www.gutenberg.org/ebooks/657), 1066 | Stands: about fifteen and led east over the ridge, the birds, the English gaining first at Fulford, the hot day and the armour left behind, 300 ships and 24, the Normans on 28 September. One word to change |
-| Sennacherib | [The Babylonian Chronicle](https://www.livius.org/sources/content/mesopotamian-chronicles-content/abc-1-from-nabu-nasir-to-samas-suma-ukin/abc-1.iii), columns ii and iii | Two lines to change. His own inscriptions could not be opened |
+| Harald | [Snorri's saga](https://www.gutenberg.org/ebooks/598), chapters 1, 6, 87 to 96; [the Anglo-Saxon Chronicle](https://www.gutenberg.org/ebooks/657), 1066 | Stands: about fifteen and led east over the ridge, the birds, the English gaining first at Fulford, the hot day and the armour left behind, 300 ships and 24, the Normans on 28 September. One word changed |
+| Sennacherib | [The Babylonian Chronicle](https://www.livius.org/sources/content/mesopotamian-chronicles-content/abc-1-from-nabu-nasir-to-samas-suma-ukin/abc-1.iii), columns ii and iii | Two claims changed. His own inscriptions could not be opened |
 | Trajan | Cassius Dio, book 68 (read on 2026-12-30) | Stands |
 | Žižka, Edward, Yoshitsune, Subutai | None read | Checked from summaries only, as before |
 
-## Wording to change
-| Page | It says | The trouble | Proposed |
+## Wording changed
+| Page | It said | The trouble | It says now |
 |---|---|---|---|
 | **The Diyala**, won | "it cost so much that you did not march anywhere the next year" | The Chronicle has him down in Elam plundering straight after that year's battle, which it puts near Nippur. The heavy cost is a guess historians make from a quiet 692 | "The river is yours. In history it was counted a win. The Babylonians put that year's battle near Nippur, and say you took their new king prisoner there. You never got your son back." |
 | **The Diyala**, lost | "at a great price" | The same guess | "Elam holds the river. In history it was counted your win. You never got your son back." |
