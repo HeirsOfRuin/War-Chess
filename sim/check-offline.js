@@ -15,6 +15,7 @@ let ok = 0, bad = 0; const is = (x, what) => { if (x) ok++; else { bad++; consol
   await p.evaluate(() => __wc.apply(__wc.legal()[0])); await p.waitForFunction(() => __wc.s.side === __wc.g.player && __wc.g.moves.length >= 2, null, { timeout: 60000 });
   is(true, 'the enemy answers'); await p.waitForTimeout(3000);
   is(await p.evaluate(() => { const b = __wc.T3.blocks; return !b || Object.values(b).every((x) => !x || Object.keys(x).length); }), 'no carved figure is missing');
+  is(await p.evaluate(async () => { const T = __wc.T3; try { T.setStyle('maple'); for (const a of ['ASY', 'HUS']) T.block(a, 'C'); await new Promise((r) => setTimeout(r, 1500)); const ok = ['ASY', 'HUS'].every((a) => T.blocks[a] && T.block(a, 'C') === false) && T.wild.every((o) => !o.visible); T.setStyle('painted'); return ok && T.wild.every((o) => o.visible); } catch (e) { return false; } }), 'on maple an army with no carved figures stands in its plain ones, and no grass grows');
   const was = await p.evaluate(() => __wc.record()); is(!p.net.length, 'nothing is asked of the network: ' + p.net[0]); is(!p.errs.length, 'no errors: ' + p.errs[0]); if (process.argv[2]) await p.screenshot({ path: process.argv[2] });
   await c.close(); [c, p] = await open(A); await p.waitForTimeout(500);
   is(await p.evaluate(() => __wc.record()) === was, 'closed and opened again, the battle is where it was');

@@ -4,6 +4,7 @@ import { ramModel, towerModel, gunModel } from './works.js';
 export const RAM_CLOTH = { ENG: '#b03022', MON: '#2b5da8', JPN: '#c5402a', VIK: '#3f6a50', ROM: '#7a2f6f', CAR: '#1f8a84', HUS: '#1f1a17', ASY: '#2e8f86' };
 import { THREE, Model } from './kit.js';
 import { dress } from './looks.js';
+import { face, onDisc } from './shields.js';
 import { STEEL, IRON, BRONZE, GOLD, WOOD, SKIN, SKIN2, HAIR, RED, LINEN, TEAL, LEATHER, OCHRE, shade, straps, man, cape, strap, mail, spear, oval, discGeo, galea, hair, bars, corselet, horse, rider } from './parts.js';
 import { MORE } from './troops2.js';
 import { ASSYRIA } from './troops3.js';
@@ -33,9 +34,8 @@ export const TROOPS = {
       galea(m, null);
       m.at([-.075, .36, .06], [0, -.12, 0], 1, () => { // the scutum
         const arc = 1.75, shell = (r, c, h, y = 0) => m.add(new THREE.CylinderGeometry(r, r, h, 12, 1, true, -arc / 2, arc), c, [0, y, 0]);
-        shell(.205, GOLD, .56); shell(.212, RED, .52); shell(.2, LEATHER, .55);
-        m.ball([0, 0, .215], [.05, .05, .035], GOLD, true);
-        for (const s of [-1, 1]) { m.box([0, s * .145, .217], [.018, .16, .012], GOLD); for (const k of [-1, 1]) m.box([k * .075, s * .13, .2], [.085, .018, .014], GOLD, [0, k * .38, s * k * .6]).box([k * .09, s * .175, .194], [.06, .015, .014], GOLD, [0, k * .45, s * k * .6]); } });
+        shell(.205, GOLD, .56); face(m, new THREE.CylinderGeometry(.212, .212, .53, 14, 1, true, -arc / 2, arc), 'bolt', [RED, GOLD], .212 * arc / .53, (x, y, z) => [Math.atan2(x, z) / (arc / 2), y / .265]); shell(.2, LEATHER, .55);
+        m.ball([0, 0, .215], [.05, .05, .035], GOLD, true); });
       if (thrown) { m.at([.25, .42, .12], [.75, 0, 0], 1, () => { m.slab([[-.02, .03], [.02, .03], [.022, .2], [0, .27], [-.022, .2]], .012, STEEL, [0, 0, -.006], [0, 0, 0], 1, true).ball([0, .03, 0], [.036, .014, .022], GOLD, true).rod([0, -.04, 0], [0, .03, 0], .014, LINEN).ball([0, -.055, 0], .021, WOOD); }); return; }
       m.rod([.25, .1, -.1], [.25, .74, .04], .017, WOOD).ball([.25, .74, .04], .028, WOOD).rod([.25, .74, .04], [.25, 1.0, .097], .008, IRON, .006, true).cone([.25, 1.02, .102], .017, .06, STEEL, [.22, 0, 0], true, 5);
     },
@@ -44,13 +44,13 @@ export const TROOPS = {
       mail(m, [[.15, .265], [.138, .32], [.122, .37], [.127, .43], [.145, .49], [.156, .54], [.146, .582], [.1, .614]], .78, [.372, .124]); m.band(.612, .06, .017, OCHRE, .9);
       for (const k of [-1, 1]) m.limb([k * .1, .608, -.03], [k * .085, .555, .098], .022, shade(IRON, .9), .018).at([k * .078, .69, .03], [0, k * 1.22, 0], 1, () => m.slab([[-.028, .035], [.028, .035], [.03, -.01], [.012, -.05], [-.02, -.03]], .008, BRONZE, [0, 0, 0], [0, 0, 0], 1, true));
       const H = m.look === 1 || m.look === 3 ? IRON : BRONZE; m.ball([0, .745, 0], [.092, .085, .096], H, true).band(.735, .094, .009, m.look === 1 ? BRONZE : GOLD, 1.04, true); if (m.look === 2) m.cone([0, .845, 0], .05, .09, H, [0, 0, 0], true, 14).ball([0, .895, 0], .011, H, true); else m.ball([0, .835, 0], .02, H, true); if (m.look === 3) bars(m, BRONZE, .096);
-      oval(m, .165, .255, '#2f6f86', GOLD, [-.1, .38, .22], [0, -.15, 0], BRONZE); m.box([-.103, .38, .238], [.014, .43, .01], GOLD, [0, -.15, 0]);
+      oval(m, .165, .255, '#2f6f86', GOLD, [-.1, .38, .22], [0, -.15, 0], BRONZE);
       spear(m, .24, .08, .98);
     },
     EQ(m) { // auxiliary horse, spear raised, red plume
       horse(m, '#8a5a36', '#2d1e14', { cloth: RED, bridle: LEATHER });
       m.at([0, .51, -.04], [0, 0, 0], 1, () => { rider(m, { tunic: RED, trim: GOLD, legs: '#8d6b45', r: [.21, .33, .02] }); mail(m, [[.128, .005], [.105, .075], [.124, .15], [.138, .21], [.124, .258], [.084, .288]], .8, [.072, .107]);
-        m.at([0, -.335, 0], [0, 0, 0], 1, () => galea(m, RED)); oval(m, .1, .17, '#c79a3a', LINEN, [-.215, .1, .08], [0, -1.1, 0]);
+        m.at([0, -.335, 0], [0, 0, 0], 1, () => galea(m, RED)); oval(m, .1, .17, '#c79a3a', LINEN, [-.215, .1, .08], [0, -1.1, 0], STEEL, 'wreath', RED);
         m.at([.21, .33, .02], [1.05, 0, 0], 1, () => { m.rod([0, -.36, 0], [0, .42, 0], .012, WOOD); m.cone([0, .47, 0], .026, .11, STEEL, [0, 0, 0], true, 6); }); });
     },
     SC(m) { // the scorpion on its stand, one man bent to the winch
@@ -95,8 +95,8 @@ export const TROOPS = {
       man(m, { tunic: TEAL, trim: OCHRE, torso: LINEN, skin: SKIN2, greaves: BRONZE, skirt: [.36, .2, .142], l: [-.13, .41, .18], r: [.24, .43, .08] }); corselet(m, '#5e2350', BRONZE);
       const H = m.look === 2 ? IRON : BRONZE; m.ball([0, .745, 0], [.094, .08, .097], H, true, 2).ring([0, .73, 0], .096, .011, BRONZE, [Math.PI / 2, 0, 0]);
       if (m.look === 1) { m.ball([0, .83, 0], [.022, .018, .022], H, true); for (const k of [-1, 1]) m.limb([k * .088, .725, .02], [k * .072, .665, .045], .018, H, .013); } else if (m.look === 3) m.limb([0, .8, 0], [0, .86, .035], .042, H, .024).ball([0, .868, .045], .022, H, true); else m.cone([0, .85, 0], .06, .14, H, [0, 0, 0], true, 10); // a knob and cheek pieces, a cap bent forward, or a point
-      m.at([-.1, .4, .23], [0, -.15, 0], 1, () => { m.add(discGeo(), LEATHER, [0, 0, -.008], [Math.PI / 2, 0, 0], [.2, .03, .2]).add(discGeo(), BRONZE, [0, 0, 0], [Math.PI / 2, 0, 0], [.215, .03, .215], true).add(discGeo(), LINEN, [0, 0, .008], [Math.PI / 2, 0, 0], [.188, .03, .188]);
-        m.box([0, -.045, .027], [.024, .2, .012], WOOD).box([0, -.145, .027], [.12, .016, .012], WOOD); for (const k of [-1, 1]) { for (const [a, b, c, d] of [[.07, .1, .125, .015], [.045, .125, .1, .1], [.05, .065, .08, -.02]]) m.rod([0, .05, .03], [k * a, b, .03], .013, '#2f6b3a').rod([k * a, b, .03], [k * c, d, .03], .013, '#2f6b3a', .003); m.ball([k * .02, .025, .034], .016, RED); } });
+      m.at([-.1, .4, .23], [0, -.15, 0], 1, () => { m.add(discGeo(), LEATHER, [0, 0, -.008], [Math.PI / 2, 0, 0], [.2, .03, .2]).add(discGeo(), BRONZE, [0, 0, 0], [Math.PI / 2, 0, 0], [.215, .03, .215], true);
+        face(m, discGeo(), 'palm', [LINEN, '#2f6b3a', WOOD, RED, TEAL], 1, onDisc, [0, 0, .008], [Math.PI / 2, 0, 0], [.196, .03, .196]); });
       spear(m, .24, .08, 1.06);
     },
     SL(m) { // the slinger: left hand out to aim, the loaded sling drawn back over his head
@@ -114,12 +114,11 @@ export const TROOPS = {
       for (const [k, z, f] of [[-1, .02, .055], [1, -.01, -.05]]) { const hip = [k * .06, .31, 0], knee = [k * .083, .178, z + .022], ank = [k * .098, .075, f]; for (const q of [.35, .62, .9]) m.wrap(hip, knee, q, .058 - q * .015, .005, q === .62 ? OCHRE : '#2f4a2b'); for (const q of [.3, .65]) m.wrap(knee, ank, q, .044 - q * .008, .005, q > .5 ? OCHRE : '#2f4a2b'); // the check
         for (const a of [-1, 1]) m.rod([hip[0] + a * .034, hip[1], hip[2] + .046], [knee[0] + a * .025, knee[1], knee[2] + .035], .004, '#2f4a2b').rod([hip[0] + a * .034, hip[1], hip[2] - .046], [knee[0] + a * .025, knee[1], knee[2] - .035], .004, '#2f4a2b'); }
       const Y = ['#c98b3a', '#8f4a28', '#7a5230', '#cdb078'][m.look || 0]; m.ball([0, .75, -.02], [.092, .078, .092], Y); for (let i = 0; i < 6; i++) { const a = 2.1 + i * .42; m.cone([Math.sin(a) * .085, .69, Math.cos(a) * .085], .033, .15, Y, [Math.PI + Math.cos(a) * .2, 0, 0], false, 5); } for (const k of [-1, 1]) m.rod([0, .685, .09], [k * .045, .65, .085], .014, Y, .006); if (m.look === 2) m.ball([0, .757, 0], [.096, .08, .099], BRONZE, true).band(.735, .098, .009, shade(BRONZE, .75), 1.03, true).ball([0, .845, 0], [.02, .026, .02], BRONZE, true); if (m.look === 3) for (const k of [-1, 1]) m.limb([k * .075, .68, .03], [k * .082, .57, .075], .019, Y, .01); // a helmet with a knob; two plaits
-      m.at([-.1, .38, .23], [0, -.15, 0], 1, () => { m.add(discGeo(), LEATHER, [0, 0, -.008], [Math.PI / 2, 0, 0], [.152, .02, .32]).add(discGeo(), LINEN, [0, 0, 0], [Math.PI / 2, 0, 0], [.16, .02, .33]).add(discGeo(), OCHRE, [0, 0, .008], [Math.PI / 2, 0, 0], [.14, .02, .305]).ball([0, 0, .02], [.017, .27, .02], WOOD).ball([0, 0, .035], [.075, .045, .03], STEEL, true);
-        for (const s of [-1, 1]) for (const k of [-1, 1]) m.ring([k * .065, s * .15, .018], .032, .008, LINEN, [0, 0, 0], false, 4.6, 12); });
+      m.at([-.1, .38, .23], [0, -.15, 0], 1, () => { m.add(discGeo(), LEATHER, [0, 0, -.008], [Math.PI / 2, 0, 0], [.152, .02, .32]).add(discGeo(), LINEN, [0, 0, 0], [Math.PI / 2, 0, 0], [.16, .02, .33]); face(m, discGeo(), 'gaul' + (m.look || 0), [OCHRE, LINEN], .152 / .32, onDisc, [0, 0, .008], [Math.PI / 2, 0, 0], [.152, .02, .32]); m.ball([0, 0, .02], [.017, .27, .02], WOOD).ball([0, 0, .035], [.075, .045, .03], STEEL, true); });
       m.at([.23, .62, .02], [-.35, 0, -.3], 1, () => { m.slab([[-.024, .04], [.024, .04], [.022, .4], [0, .45], [-.022, .4]], .012, STEEL, [0, 0, -.006], [0, 0, 0], 1, true).box([0, .035, 0], [.1, .022, .03], GOLD, [0, 0, 0], true).ball([0, -.05, 0], .024, GOLD, true); });
     },
   },
   ...MORE, ASY: ASSYRIA,
 };
-export function buildTroop(army, key, carving = false, light = false, look = 0) { const m = new Model(); m.carving = carving; m.light = light; if (!carving) dress(m, army, key, look); if (key === 'TW') { towerModel(m, RAM_CLOTH[army]); return m; } if (key === 'GG') { gunModel(m, RAM_CLOTH[army]); return m; } if (key === 'RM') { ramModel(m, RAM_CLOTH[army]); return m; } // every army's ram is the same machine under its own pennon
+export function buildTroop(army, key, carving = false, light = false, look = 0, plain = false) { const m = new Model(); m.plain = plain; m.carving = carving; m.light = light; if (!carving) dress(m, army, key, look); if (key === 'TW') { towerModel(m, RAM_CLOTH[army]); return m; } if (key === 'GG') { gunModel(m, RAM_CLOTH[army]); return m; } if (key === 'RM') { ramModel(m, RAM_CLOTH[army]); return m; } // every army's ram is the same machine under its own pennon
   m.at([0, 0, 0], [0, 0, 0], key === 'EL' ? 1.12 : key === 'CH' ? 1.2 : .97, () => TROOPS[army][key](m)); return m; }

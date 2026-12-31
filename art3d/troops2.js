@@ -1,5 +1,6 @@
 // The troops of England, the Mongols, the samurai, the Vikings and the Hussites. From memory of the period, like the badges.
 import { THREE, PLATE, MAIL } from './kit.js';
+import { face, onDisc, HEATER, PAVISE } from './shields.js';
 import { STEEL, IRON, BRONZE, GOLD, WOOD, SKIN, HAIR, LINEN, LEATHER, shade, hair, bars, man, cape, strap, mail, spear, discGeo, horse, rider } from './parts.js';
 const PI = Math.PI, RED = '#b03022', BLUE = '#2b4f94', LAPIS = '#2f5fa0', LAC = '#29231f', VERM = '#c5402a', GREEN = '#3f6a50', FUR = '#6d5138', SKIN3 = '#c48f62';
 const along = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
@@ -17,12 +18,14 @@ function bow(m, grip, draw, curve, low, color, r = .013, bind = null) {
   m.at(grip, [0, yaw, 0], 1, () => { const nock = [0, dy, -D];
     for (const s of [1, -low]) { const p = curve.map(([z, y]) => [0, y * s, z]); p.slice(1).forEach((q, i) => { m.limb(p[i], q, r * (1 - i * .13), color, r * (.87 - i * .13)); if (bind) m.wrap(p[i], q, .5, r * 1.02, .004, bind); }); m.rod(p.at(-1), nock, .0032, LINEN); }
     m.rod(nock, [0, 0, .1], .0065, '#d8c39a').cone([0, 0, .12], .014, .05, STEEL, [PI / 2, 0, 0], true, 5); for (const a of [0, 2.1, 4.2]) m.box([Math.sin(a) * .012, dy + Math.cos(a) * .012, -D + .05], [.003, .022, .06], LINEN, [0, 0, -a]); }); }
+const outline = (H, depth) => new THREE.ExtrudeGeometry(new THREE.Shape(H.map(([x, y]) => new THREE.Vector2(x, y))), { depth, bevelEnabled: false }); // a flat shield, to be painted
+function sheetGeo(f, nu, nv) { const g = new THREE.PlaneGeometry(1, 1, nu, nv), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setXYZ(i, ...f(p.getX(i) + .5, p.getY(i) + .5)); g.computeVertexNormals(); return g; } // a curved one
 const LONG = [[0, 0], [-.008, .17], [-.05, .33], [-.115, .45]], HORN = [[-.03, 0], [.04, .08], [.03, .16], [-.055, .23], [-.045, .285]], YUMI = [[0, 0], [.005, .2], [-.045, .38], [-.11, .49], [-.105, .55]];
 function arrows(m, p, rot, n, color, tip = LINEN) { m.at(p, rot, 1, () => { m.cyl([0, 0, 0], .04, .034, .17, color, [0, 0, 0], false, 12).ring([0, .08, 0], .04, .006, GOLD, [PI / 2, 0, 0]); for (let i = 0; i < n; i++) { const a = i / n * PI * 2, x = Math.sin(a) * .023, z = Math.cos(a) * .023; m.rod([x, 0, z], [x * 1.3, .16, z * 1.3], .005, '#d8c39a').box([x * 1.3, .15, z * 1.3], [.017, .05, .004], tip, [0, a, 0]); } }); }
-// a round board shield, painted in wedges
-function round(m, p, rot, R, colors, edge, boss = STEEL) {
-  m.at(p, rot, 1, () => { m.add(discGeo(), LEATHER, [0, 0, -.01], [PI / 2, 0, 0], [R * .97, .02, R * .97]).ring([0, 0, 0], R, .011, edge, [0, 0, 0], false); const n = colors.length;
-    colors.forEach((c, i) => m.add(new THREE.CylinderGeometry(R * .98, R * .98, .018, Math.ceil(28 / n), 1, false, i / n * PI * 2, PI * 2 / n), c, [0, 0, .004], [PI / 2, 0, 0])); m.ball([0, 0, .018], [R * .25, R * .25, .035], boss, true).ring([0, 0, .015], R * .26, .006, boss); }); }
+// a round board shield in its owner's two colours
+function round(m, p, rot, R, colors, edge, boss = STEEL, design = 'norse' + (m.look || 0)) {
+  m.at(p, rot, 1, () => { m.add(discGeo(), LEATHER, [0, 0, -.01], [PI / 2, 0, 0], [R * .97, .02, R * .97]).ring([0, 0, 0], R, .011, edge, [0, 0, 0], false); face(m, discGeo(), design, colors, 1, onDisc, [0, 0, .004], [PI / 2, 0, 0], [R * .98, .018, R * .98]);
+    m.ball([0, 0, .018], [R * .25, R * .25, .035], boss, true).ring([0, 0, .015], R * .26, .006, boss); }); }
 
 // ---------- armour ----------
 // rows of small plates laced together: each row flares over the one below
@@ -118,13 +121,13 @@ export const MORE = {
     MA(m) { // plate and mail, a pointed visor, the cross of St George on his shield
       man(m, { tunic: RED, trim: GOLD, sleeve: PLATE, long: true, legs: PLATE, shoe: PLATE, greaves: PLATE, skirt: [.36, .245, .152], l: [-.13, .41, .18], r: [.24, .5, .1] }); m.turn([[.127, .34], [.123, .39], [.138, .46], [.155, .53], [.145, .582], [.1, .612]], RED, .8).band(.366, .13, .012, GOLD, .83, true); bascinet(m, true);
       for (const k of [-1, 1]) m.ball([k * .152, .572, 0], [.058, .044, .064], PLATE).ball([k * .157, .545, 0], [.05, .034, .057], PLATE);
-      m.at([-.1, .4, .215], [0, -.15, 0], 1, () => { const H = [[-.135, .15], [0, .165], [.135, .15], [.135, .0], [.1, -.1], [0, -.215], [-.1, -.1], [-.135, 0]]; m.slab(H.map(([x, y]) => [x * 1.07, y * 1.05]), .008, GOLD, [0, 0, -.003]).slab(H, .008, LEATHER, [0, 0, -.008]).slab(H, .012, '#efe6d0', [0, 0, 0]).box([0, -.02, .014], [.042, .35, .008], RED).box([0, .045, .0145], [.262, .042, .008], RED); });
+      m.at([-.1, .4, .215], [0, -.15, 0], 1, () => { const H = HEATER; m.slab(H.map(([x, y]) => [x * 1.07, y * 1.05]), .008, GOLD, [0, 0, -.003]).slab(H, .008, LEATHER, [0, 0, -.008]); face(m, outline(H, .012), 'george', ['#efe6d0', RED], .135 / .215, (x, y) => [x / .135, y / .215]); });
       sword(m, [.24, .5, .1], [.3, 0, -.12], .46, { guard: .13 });
     },
     HK(m) { // a knight of the household: the horse in a long blue cloth, a lance with a pennon
       horse(m, '#6d4a33', '#2d1e14', { walk: true }); trapper(m, BLUE, GOLD); for (const k of [-1, 1]) for (const [y, z] of [[.3, .11], [.3, -.21], [.23, -.05], [.24, .18]]) m.at([k * .147, y, z], [0, k * PI / 2, 0], 1, () => lily(m, 0, 0, 0, 1.7)); chanfron(m);
       saddle(m, () => { rider(m, { tunic: RED, trim: GOLD, sleeve: PLATE, long: true, legs: PLATE, r: [.21, .22, .08], l: [-.15, .16, .15] }); seat(m, () => { m.turn([[.128, .34], [.124, .39], [.138, .46], [.155, .53], [.145, .582], [.1, .612]], RED, .82).band(.37, .13, .012, GOLD, .84, true); bascinet(m, true); for (const k of [-1, 1]) m.ball([k * .152, .572, 0], [.058, .044, .062], PLATE); });
-        m.at([-.19, .13, .14], [0, -.9, 0], .72, () => { const H = [[-.135, .15], [0, .165], [.135, .15], [.135, .0], [.1, -.1], [0, -.215], [-.1, -.1], [-.135, 0]]; m.slab(H.map(([x, y]) => [x * 1.08, y * 1.06]), .008, GOLD, [0, 0, -.003]).slab(H, .008, LEATHER, [0, 0, -.008]).slab(H, .012, BLUE, [0, 0, 0]); lily(m, -.055, .06, .014, 3); lily(m, .055, .06, .014, 3); lily(m, 0, -.06, .014, 3); });
+        m.at([-.19, .13, .14], [0, -.9, 0], .72, () => { const H = HEATER; m.slab(H.map(([x, y]) => [x * 1.08, y * 1.06]), .008, GOLD, [0, 0, -.003]).slab(H, .008, LEATHER, [0, 0, -.008]); face(m, outline(H, .012), 'lilies', [BLUE, GOLD], .135 / .215, (x, y) => [x / .135, y / .215]); });
         m.at([.21, .22, .08], [.32, 0, 0], 1, () => { m.rod([0, -.26, 0], [0, .52, 0], .015, '#e2d3ab', .009).cone([0, .56, 0], .02, .09, STEEL, [0, 0, 0], true, 6).cone([0, .035, 0], .038, .05, PLATE, [PI, 0, 0], true, 12); m.slab([[0, .5], [0, .4], [-.17, .44], [-.12, .455], [-.17, .485]], .008, RED, [0, 0, -.004]); }); });
     },
     BM(m) { // a padded coat, an iron hat, the hooked bill
@@ -142,7 +145,7 @@ export const MORE = {
     KS(m) { // the khan's guard: gilded plates, a plume, a drawn sabre
       horse(m, '#33261e', '#17110d', { cloth: LAPIS, bridle: '#c9973a' }); tassel(m, [0, .52, .215], RED);
       saddle(m, () => { rider(m, { tunic: LAPIS, trim: GOLD, skin: SKIN3, legs: '#5a4632', long: true, bracer: GOLD, r: [.21, .36, .04], l: [-.16, .14, .15] }); seat(m, () => { lamellar(m, .35, .58, .126, .15, .82, 6, '#c9973a', LAPIS, true); steppe(m, GOLD, RED, null); beard(m, HAIR); for (const k of [-1, 1]) for (let i = 0; i < 3; i++) m.ball([k * (.145 + i * .014), .585 - i * .033, 0], [.05, .026, .062], i % 2 ? '#a97d2e' : '#c9973a', true); });
-        round(m, [-.2, .13, .14], [0, -.9, 0], .1, [LAPIS], GOLD, GOLD); sword(m, [.21, .36, .04], [.5, 0, -.35], .42, { curve: .05, guard: .07 }); });
+        round(m, [-.2, .13, .14], [0, -.9, 0], .1, [LAPIS, GOLD], GOLD, GOLD, 'steppe'); sword(m, [.21, .36, .04], [.5, 0, -.35], .42, { curve: .05, guard: .07 }); });
     },
     HA(m) { // a light rider in coat and fur hat, bow drawn
       const G = [-.17, .27, .24], D = [.08, .31, .02]; horse(m, '#a9794a', '#3a2718', { bridle: LEATHER, cloth: '#a8452f' });
@@ -180,7 +183,7 @@ export const MORE = {
     },
     GN(m) { // a follower behind his standing shield
       man(m, { tunic: '#a7663f', trim: LAC, legs: '#a7663f', wraps: '#d9c9a2', shoe: '#c9ad74', r: [.24, .46, .06], l: [-.15, .4, .09], skirt: [.38, .26, .15] }); m.band(.38, .115, .016, LINEN, .84); lamellar(m, .4, .54, .124, .142, .8, 3, LAC, '#d9a93f'); eboshi(m);
-      m.at([-.07, .02, .24], [-.09, -.12, 0], 1, () => { m.box([0, .28, 0], [.27, .56, .02], '#c79a55'); for (const x of [-.045, .045]) m.box([x, .28, .0105], [.004, .56, .002], '#7a5730'); for (const y of [.07, .5]) m.box([0, y, .012], [.276, .03, .008], LAC); m.cyl([0, .29, .012], .088, .088, .008, '#efe6d0', [PI / 2, 0, 0], false, 26); for (let i = 0; i < 3; i++) m.at([0, .29, .018], [0, 0, i * PI * 2 / 3], 1, () => { m.ball([0, .036, 0], [.026, .026, .006], LAC); for (let j = 0; j < 5; j++) { const a = .5 + j * .33; m.ball([Math.sin(a) * .058, Math.cos(a) * .058, 0], [.017 - j * .0026, .017 - j * .0026, .005], LAC); } }); m.rod([0, .42, -.01], [0, .02, -.14], .012, '#7a5730'); });
+      m.at([-.07, .02, .24], [-.09, -.12, 0], 1, () => { m.box([0, .28, 0], [.27, .56, .02], '#c79a55'); face(m, new THREE.PlaneGeometry(.27, .56), 'tate', ['#c79a55', LAC, '#efe6d0'], .27 / .56, (x, y) => [x / .135, y / .28], [0, .28, .0115]); m.rod([0, .42, -.01], [0, .02, -.14], .012, '#7a5730'); });
       m.rod([.24, .02, .06], [.24, .92, .06], .012, WOOD).slab([[-.013, 0], [.013, 0], [.016, .08], [0, .17], [-.012, .1]], .011, STEEL, [.24, .92, .055], [0, 0, 0], 1, true).cyl([.24, .915, .06], .018, .018, .03, LAC, [0, 0, 0], true);
     },
   },
@@ -207,7 +210,7 @@ export const MORE = {
     },
     VB(m) { // a free farmer: the painted round shield, a spear
       man(m, { tunic: '#9a7a4a', trim: '#8f3a2a', legs: '#4d5544', wraps: '#c4b186', long: true, l: [-.13, .4, .18], r: [.24, .43, .08], skirt: [.38, .21, .17] }); m.band(.385, .115, .014, LEATHER, .84).turn([[.16, .565], [.135, .6], [.09, .64]], GREEN, .8); beard(m, '#c79a4a', .02); helm(m, IRON, true, true);
-      round(m, [-.1, .4, .225], [0, -.15, PI / 4], .205, [RED, '#d9a93f', RED, '#d9a93f'], LEATHER); for (let i = 0; i < 12; i++) { const a = i / 12 * PI * 2; m.ball([-.1 + Math.cos(a) * .185 * .99, .4 + Math.sin(a) * .185, .238 + Math.cos(a) * .028], .007, BRONZE, true); } spear(m, .24, .08, 1.04);
+      round(m, [-.1, .4, .225], [0, -.15, 0], .205, [RED, '#d9a93f'], LEATHER); for (let i = 0; i < 12; i++) { const a = i / 12 * PI * 2; m.ball([-.1 + Math.cos(a) * .185 * .99, .4 + Math.sin(a) * .185, .238 + Math.cos(a) * .028], .007, BRONZE, true); } spear(m, .24, .08, 1.04);
     },
   },
   HUS: {
@@ -240,12 +243,12 @@ export const MORE = {
     },
     XB(m) { // a crossbowman behind a standing pavise painted with the chalice
       m.at([.05, 0, -.07], [0, 0, 0], 1, () => { man(m, { tunic: '#7a3a26', trim: OCH, legs: '#4a4038', sleeve: '#7a3a26', long: true, l: [-.05, .6, .26], r: [.1, .6, .07], skirt: [.38, .24, .15] }); quilt(m, '#7a3a26'); m.band(.375, .124, .012, LEATHER, .84); hood(m, OCH); crossbow(m, [.025, .64, .18], [0, -.1, 0], 1); arrows(m, [.16, .3, -.06], [.2, 0, -.2], 6, LEATHER, '#e8dcc0'); });
-      m.at([-.07, .015, .245], [-.1, -.08, 0], 1, () => { const W = .145, H = .5, f = (o, z) => (u, v) => { const x = (u * 2 - 1), rib = Math.exp(-x * x * 26) * .032; return [x * (W + o), -o + v * (H + o * 2), z - x * x * .03 + rib]; }; m.sheet(f(.012, -.008), 20, 3, '#33230f').sheet(f(0, 0), 20, 8, OCH, null); for (const x of [-1, 1]) m.limb([x * .15, 0, -.035], [x * .15, .5, -.035], .011, '#4a3018').ball([0, 0, 0], .001, OCH); m.limb([-.15, .5, -.035], [.15, .5, -.035], .011, '#4a3018'); m.at([0, .27, .034], [0, 0, 0], 1, () => chalice(m, .23, '#8f1f16')); m.rod([0, .36, -.03], [0, .0, -.17], .012, WOOD); });
+      m.at([-.07, .015, .245], [-.1, -.08, 0], 1, () => { const W = .145, H = .5, f = (o, z) => (u, v) => { const x = (u * 2 - 1), rib = Math.exp(-x * x * 26) * .032; return [x * (W + o), -o + v * (H + o * 2), z - x * x * .03 + rib]; }; m.sheet(f(.012, -.008), 20, 3, '#33230f'); face(m, sheetGeo(f(0, 0), m.light ? 12 : 20, 4), 'chalice', [OCH, '#8f1f16', '#3a2718'], W / (H / 2), (x, y) => [x / W, y / (H / 2) - 1]); for (const x of [-1, 1]) m.limb([x * .15, 0, -.035], [x * .15, .5, -.035], .011, '#4a3018').ball([0, 0, 0], .001, OCH); m.limb([-.15, .5, -.035], [.15, .5, -.035], .011, '#4a3018'); if (m.plain) m.at([0, .27, .034], [0, 0, 0], 1, () => chalice(m, .23, '#8f1f16')); m.rod([0, .36, -.03], [0, .0, -.17], .012, WOOD); });
     },
     HH(m) { // light horse: a kettle hat, a padded coat, a lance with a black pennon
       horse(m, '#8f8a80', '#4b4640', { walk: true, cloth: '#3a2f28', bridle: LEATHER });
       saddle(m, () => { rider(m, { tunic: OCH, trim: '#5a3a18', long: true, legs: '#5f4a36', r: [.21, .22, .08], l: [-.15, .16, .15] }); seat(m, () => { quilt(m, OCH, .96); kettle(m); beard(m, '#4a3422'); });
-        m.at([-.19, .14, .15], [0, -.9, 0], .74, () => { const S = [[-.13, .16], [0, .175], [.13, .16], [.125, -.04], [.07, -.16], [0, -.19], [-.07, -.16], [-.125, -.04]]; m.slab(S.map(([x, y]) => [x * 1.08, y * 1.06]), .01, '#4a3018', [0, 0, -.006]).slab(S, .012, '#1f1a17'); m.at([0, .01, .013], [0, 0, 0], 1, () => chalice(m, .19, '#c5331f')); });
+        m.at([-.19, .14, .15], [0, -.9, 0], .74, () => { const S = PAVISE; m.slab(S.map(([x, y]) => [x * 1.08, y * 1.06]), .01, '#4a3018', [0, 0, -.006]); face(m, outline(S, .012), 'chalice2', ['#1f1a17', '#c5331f', OCH], .13 / .19, (x, y) => [x / .13, y / .19]); if (m.plain) m.at([0, .01, .013], [0, 0, 0], 1, () => chalice(m, .19, '#c5331f')); });
         m.at([.21, .22, .08], [.3, 0, 0], 1, () => { m.rod([0, -.26, 0], [0, .54, 0], .014, WOOD, .01).cone([0, .58, 0], .021, .09, STEEL, [0, 0, 0], true, 6).slab([[0, .52], [0, .4], [-.18, .46]], .008, '#1f1a17', [0, 0, -.004]); }); });
     },
   },

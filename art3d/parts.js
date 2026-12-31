@@ -1,6 +1,6 @@
 // What every figure is made from: men, riders, horses, armour and arms. One large figure to a token, wide in the shoulder and big in the shield so the shape reads at the
 // size of a phone square. Feet stand at y = 0 (the top of the base); a man is about 0.8 tall.
-import { THREE, MAIL, skinned } from './kit.js'; import { FACE } from './looks.js';
+import { THREE, MAIL, skinned } from './kit.js'; import { FACE } from './looks.js'; import { face, onDisc } from './shields.js';
 export const STEEL = '#b9c0c4', IRON = '#7f878c', BRONZE = '#c08a45', GOLD = '#dba93c', WOOD = '#7a5230', SKIN = '#d39b72', SKIN2 = '#8a5a3c', HAIR = '#3a2718';
 export const RED = '#a8291d', LINEN = '#ece0c4', TEAL = '#1f7a75', LEATHER = '#6b4326', OCHRE = '#c4702f';
 
@@ -80,11 +80,11 @@ function mailShapes(m, prof, z, belt) {
   m.add(new THREE.LatheGeometry(pts, 20), MAIL, [0, 0, 0], [0, 0, 0], [1, 1, z], true).band(prof[0][1], prof[0][0], .006, shade(IRON, .75), z, true); if (belt) m.band(belt[0], belt[1] + .008, .012, LEATHER, z).ball([0, belt[0], (belt[1] + .014) * z], [.02, .018, .008], BRONZE, true);
 }
 export function spear(m, x, z, h, color = STEEL) { m.rod([x, .02, z], [x, h, z], .013, WOOD); m.cone([x, h + .055, z], .028, .12, color, [0, 0, 0], true, 6); }
-export function oval(m, w, h, color, edge, p, rot, boss = STEEL) {
-  m.at(p, rot, 1, () => { m.add(discGeo(), edge, [0, 0, 0], [Math.PI / 2, 0, 0], [w, .022, h]); m.add(discGeo(), LEATHER, [0, 0, -.008], [Math.PI / 2, 0, 0], [w * .95, .022, h * .97]); m.add(discGeo(), color, [0, 0, .008], [Math.PI / 2, 0, 0], [w * .88, .022, h * .9]);
+export function oval(m, w, h, color, edge, p, rot, boss = STEEL, design = 'wreath', ...cols) {
+  m.at(p, rot, 1, () => { m.add(discGeo(), edge, [0, 0, 0], [Math.PI / 2, 0, 0], [w, .022, h]); m.add(discGeo(), LEATHER, [0, 0, -.008], [Math.PI / 2, 0, 0], [w * .95, .022, h * .97]); face(m, discGeo(), design, [color, ...(cols.length ? cols : [edge])], w / h, onDisc, [0, 0, .008], [Math.PI / 2, 0, 0], [w * .92, .022, h * .94]);
     m.ball([0, 0, .025], [.048, .048, .032], boss, true); });
 }
-export const discGeo = () => new THREE.CylinderGeometry(1, 1, 1, 20);
+export const discGeo = () => new THREE.CylinderGeometry(1, 1, 1, 30);
 // the Roman helmet: bowl, brow guard, ribbed neck guard, shaped cheek plates, a bristle crest in its holder
 export function galea(m, crest, metal = IRON) { m.as('body', null, () => galeaShapes(m, crest, metal)); }
 function galeaShapes(m, crest, metal) {

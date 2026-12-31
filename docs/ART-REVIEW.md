@@ -14,7 +14,8 @@ The shapes were good and the surfaces were not: every one was a smooth single co
 | A soft shadow where a base meets the ground, and finer grass close in | `art3d/table.js`, `art3d/scene.js` |
 | Hands: the sleeve poked through the fist. Mended | `art3d/parts.js` |
 | The ground: earth worn bare in patches and round houses and the gate, small stones, clumps of curved grass, flowers by water and on the open field, short dry grass on the hill; a duller bed at the ford | `meadow` and `worn` in `art3d/ground.js`, `landMaterial` in `art3d/scene.js`. Everything keeps to the corners and edges of a square, clear of a base, because none of it is a rule. The maple and marble boards have none of it |
-| Faces and heads: four men of every foot kind and two of every rider. Each has his own face, skin, hair, beard and helmet or cap. Commanders, elephants, engines and wagons stay one of a kind | `art3d/looks.js`. A look follows its man, and never touches the shield, the weapon or the colour of the coat, which say what he is. Off the carved boards |
+| Faces and heads: four men of every foot kind and two of every rider. Each has his own face, skin, hair, beard and helmet or cap. Commanders, elephants, engines and wagons stay one of a kind | `art3d/looks.js`. A look follows its man, and never touches the weapon, the colour of the coat or the colours of the shield, which say what he is. Off the carved boards |
+| Shields: a painted face for each, with boards, brush marks, chips and a worn rim. The Gauls and the bondi have four designs in the same two colours; every other kind has one | `art3d/shields.js`, one picture drawn in code when first needed. What each rests on: `docs/HISTORY-shields.md` |
 
 Cost, on this machine's software renderer: 272 ms a picture for 270 before at the usual distance, 235 for 226 close in. A phone's own chip is not measured. If it can't keep up the board draws less sharply, as before.
 
@@ -22,10 +23,11 @@ The ground adds about 7% at the usual distance (262 ms for 245) and 4% close in 
 
 The faces add about 2% (267 ms for 260 at the usual distance, 206 for 204 close in, two runs each, one after the other). There are 80 things to draw for 52, so a phone with a slow processor is the one to watch. The extra men are built one a picture after the board opens, so that it opens no later.
 
-The helmets, caps and beards are from memory of each period. They wait for the dress check, with the shields.
+The helmets, caps and beards are from memory of each period. They wait for the dress check.
+
+The painted shields cost nothing that could be measured (262 ms for 266 at the usual distance, 205 for 209 close in, two runs each), and have fewer faces than the raised bars they replace.
 
 ## Next, in the order recommended
-1. **Shields.** Painted devices with worn edges and planks, checked against the period first.
-2. **Woods, water, walls and houses** in the same finish as the men.
-3. **Blows.** Dust from hooves and falls, a flash on steel, a flag that moves.
-4. **The menu.** The lower third of the front page is empty, and the thin icons are plainer than the board above them: carved brass ones, and a scene for each campaign.
+1. **Woods, water, walls and houses** in the same finish as the men.
+2. **Blows.** Dust from hooves and falls, a flash on steel, a flag that moves.
+3. **The menu.** The lower third of the front page is empty, and the thin icons are plainer than the board above them: carved brass ones, and a scene for each campaign.

@@ -68,7 +68,7 @@ export class Model {
   geometry(kind) {
     const list = this.parts[kind]; if (!list.length) return null;
     const n = list.reduce((a, [p]) => a + p.length, 0), pos = new Float32Array(n), col = new Float32Array(n), nor = new Float32Array(n);
-    let o = 0; for (const [p, c, q] of list) { pos.set(p, o); nor.set(q, o); for (let i = 0; i < p.length; i += 3) { col[o + i] = c.r; col[o + i + 1] = c.g; col[o + i + 2] = c.b; } o += p.length; }
+    let o = 0; for (const [p, c, q] of list) { pos.set(p, o); nor.set(q, o); if (c.length) col.set(c, o); else for (let i = 0; i < p.length; i += 3) { col[o + i] = c.r; col[o + i + 1] = c.g; col[o + i + 2] = c.b; } o += p.length; }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); if (this.flat) g.computeVertexNormals(); else g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
     return g;

@@ -41,7 +41,7 @@ export function writeOffline(root) {
   page = one(page, '<title>Campus Martius playtest</title>', '<title>Campus Martius</title>');
   page = page.replace(/\blocalStorage\b/g, 'CM_STORE'); page = one(page, 'else location.reload()', 'else CM_STORE.settled().then(() => location.reload())'); page = one(page, '\n<script>\n', '\n<script type="text/plain" id="game">\n'); // held until the saves are read
   const dir = 'dist/art3d/', files = [...readdirSync(join(root, dir)).filter((f) => f.endsWith('.js')), 'vendor/three.module.min.js', ...readdirSync(join(root, dir, 'blocks')).filter((f) => f.endsWith('.js')).map((f) => 'blocks/' + f)];
-  const held = files.map((f) => { let s = read(dir + f); if (f === 'table.js') s = one(s, 'import(`./blocks/${army}.js`)', 'import(CM_FILE(`blocks/${army}.js`))');
+  const held = files.map((f) => { let s = read(dir + f); if (f === 'table.js') s = one(s, 'import(`./blocks/${army}.js`)', 'Promise.resolve().then(() => import(CM_FILE(`blocks/${army}.js`)))');
     return `<script type="application/json" id="f:${f}">${JSON.stringify(s).replace(/</g, '\\u003c')}</script>`; }).join('\n');
   const icon = `data:image/png;base64,${read('play/icon/icon-192.png', 'base64')}`;
   // The opening picture: on the screen while the phone reads the rest of the file, gone when the game is up.

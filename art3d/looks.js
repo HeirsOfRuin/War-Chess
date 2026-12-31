@@ -1,6 +1,6 @@
 // What makes one man of a kind different from the next: four looks, 0 to 3. Look 0 is the figure as first drawn, and commanders, machines and the
-// carved boards only ever have that one. A look changes the face, the hair, the beard and what is on his head, and never his shield, his weapon or
-// the colour of his coat: those say what he is, and a player must be able to trust them.
+// carved boards only ever have that one. A look changes the face, the hair, the beard and what is on his head, and never his weapon or the
+// colours of his coat and shield: those say what he is, and a player must be able to trust them. (Gauls and bondi: the same colours, their own design.)
 // From memory of the period, to be checked with the rest of the dress (docs/HISTORY-CHECK.md).
 export const LOOKS = 4, RIDERS = 2;
 const PLAIN = /^(C|EL|WW|RM|TW|GG|SC|CH)$/, RIDES = /^(EQ|NU|HK|KS|HA|HL|JM|HH|HO)$/;

@@ -86,7 +86,8 @@ export class Table {
   // The carved boards use whole blocks (block.mjs), fetched an army at a time when first needed. If they can't be had,
   // the assembled figures stand in, in the same wood or stone.
   block(army, key) { army = LENT[army + key] || army; const all = this.blocks ||= {}, k = army + key; if (!(army in all)) { all[army] = null; import(`./blocks/${army}.js`).then((m) => { all[army] = m.default; }, () => { all[army] = {}; }).then(() => { this.place(); this.dirty = true; }); } const b = all[army]; if (!b) return null; return b[key] ? (this.cutGeo ||= {})[k] ||= unpackBlock(b[key]) : false; }
-  setStyle(st) { this.style = st; const B = BLOCKS[st]; for (const o of this.wild || []) o.visible = !B;
+  setStyle(st) { this.style = st; const B = BLOCKS[st]; this.lots = (this.shelf ||= {})[!!B] ||= {}; // a carved board's stand-ins have no painted faces
+    for (const o of this.wild || []) o.visible = !B;
     for (const m of this.rail) m.material = this.surface(m.userData.k === 'metal' ? 'railmetal' : 'rail'); for (const o of this.field.children) if (o.userData.k) o.material = this.surface(o.userData.k);
     for (const [k, painted, cut] of [['move', '#fff6d2', '#1f6f49'], ['sel', '#ffd45e', '#e07c00']]) this.marksKit[k][1].color.set(B ? cut : painted); // cream dots vanish on pale wood and stone
     this.mat.water.color.set(B ? (B.wood ? '#73a4aa' : '#9cc0cc') : '#5f97a3'); this.mat.water.opacity = B ? .72 : .84; this.place(); this.dirty = true; }
@@ -162,7 +163,7 @@ export class Table {
   actors(list, face) {
     const pool = this.acting ||= {}; for (const k in pool) for (const g of pool[k]) g.visible = false;
     const n = {}, up = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion(), l = new THREE.Quaternion(), ax = new THREE.Vector3();
-    for (const p of list) { const k = p.fig, id = k + (this.fine ? '' : '~'), rig = (this.rigs ||= {})[id] ||= this.rigOf(k), i = n[k] = (n[k] || 0) + 1; let g = (pool[id] ||= [])[i - 1];
+    for (const p of list) { const k = p.fig, id = k + (this.fine ? '' : '~') + (BLOCKS[this.style] ? '|' : ''), rig = (this.rigs ||= {})[id] ||= this.rigOf(k), i = n[k] = (n[k] || 0) + 1; let g = (pool[id] ||= [])[i - 1];
       if (!g) { g = new THREE.Group(); for (const x of rig.meshes) { const o = new THREE.Mesh(x.geometry); o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; o.userData = { bone: x.bone, kind: x.kind }; g.add(o); } this.figures.add(g); pool[id].push(g); }
       g.visible = true; for (const o of g.children) o.material = this.surface(o.userData.kind, p.side);
       q.setFromAxisAngle(up, face(p)); const an = Math.hypot(p.tx || 0, p.tz || 0); if (an > .0005) q.premultiply(l.setFromAxisAngle(ax.set(p.tz / an, 0, -p.tx / an), an));
@@ -170,7 +171,7 @@ export class Table {
   }
   // A figure is named army, kind and look: ROMLG is a legionary as first drawn, ROMLG#2 another man of the kind (looks.js).
   lookOf(p) { const n = this.v === 'plan' || BLOCKS[this.style] ? 1 : looksOf(p.key.replace(/x$/, '')); return n < 2 ? '' : ((l) => l ? '#' + l : '')(Math.min(n - 1, Math.floor((this.own(p, 5) + 1) / 2 * n))); }
-  figure(k, light) { const [id, look] = k.split('#'); return buildTroop(id.slice(0, 3), id.slice(3), false, light, +look || 0); }
+  figure(k, light) { const [id, look] = k.split('#'); return buildTroop(id.slice(0, 3), id.slice(3), false, light, +look || 0, !!BLOCKS[this.style]); }
   lot(k, fine) { return shadeModel(this.parts(this.figure(k, !fine))); }
   // The other looks are built one a frame once the board is up, so that it doesn't open late; till then each man stands as the first of his kind.
   others() { const k = this.want.values().next().value; this.want.delete(k); this.lots[this.fine][k] ||= this.lot(k, this.fine); if (!this.want.size) { this.place(); this.dirty = true; } }

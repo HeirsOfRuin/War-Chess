@@ -44,9 +44,9 @@ mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist/war-chess.html'), page);
 // The 3D board's modules sit beside the page and load only when it is used.
 // The page falls back to the flat board without a word if a 3D file doesn't parse, so it has to be caught here.
-for (const f of ['table.js', 'kit.js', 'troops.js', 'troops2.js', 'troops3.js', 'parts.js', 'carve.js', 'paint.js', 'looks.js', 'ground.js', 'works.js', 'rig.js', 'scene.js']) execFileSync(process.execPath, ['--input-type=module', '--check'], { input: readFileSync(join(root, 'art3d', f)), stdio: ['pipe', 'inherit', 'inherit'] });
+for (const f of ['table.js', 'kit.js', 'troops.js', 'troops2.js', 'troops3.js', 'parts.js', 'carve.js', 'paint.js', 'looks.js', 'shields.js', 'ground.js', 'works.js', 'rig.js', 'scene.js']) execFileSync(process.execPath, ['--input-type=module', '--check'], { input: readFileSync(join(root, 'art3d', f)), stdio: ['pipe', 'inherit', 'inherit'] });
 mkdirSync(join(root, 'dist/art3d/vendor'), { recursive: true });
-for (const f of ['table.js', 'kit.js', 'troops.js', 'troops2.js', 'troops3.js', 'parts.js', 'carve.js', 'paint.js', 'looks.js', 'ground.js', 'works.js', 'rig.js', 'scene.js', 'vendor/three.module.min.js', 'vendor/three-LICENSE']) copyFileSync(join(root, 'art3d', f), join(root, 'dist/art3d', f));
+for (const f of ['table.js', 'kit.js', 'troops.js', 'troops2.js', 'troops3.js', 'parts.js', 'carve.js', 'paint.js', 'looks.js', 'shields.js', 'ground.js', 'works.js', 'rig.js', 'scene.js', 'vendor/three.module.min.js', 'vendor/three-LICENSE']) copyFileSync(join(root, 'art3d', f), join(root, 'dist/art3d', f));
 console.log('dist/war-chess.html', (page.length / 1024).toFixed(0) + ' KB');
 await (await import('../art3d/block.mjs')).carveAll(); // the carved figures, only when their sources changed
 (await import('./offline.mjs')).writeOffline(root); // the same game in one file, for playing with no network
