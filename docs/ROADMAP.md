@@ -54,12 +54,12 @@ There is no printed test, since the author can't make one. What is awkward by ha
 | 14f | Rome's orders at the Trebia and Cannae, and Rome storming a hill: on the page since 2026-12-30 (round 136) | D, done |
 | 15 | Rules some of those were to need: start surrounded (Kutná Hora), holding a river crossing (Stamford Bridge). Both campaigns were built without them; take up only if the author misses them | D |
 | 16 | History checks. Everything marked * in the campaign plan; the armies' rosters and dress. Encyclopedias are good enough to choose by, not to write story from | C, D |
-| 17 | Phone speed and battery: never timed on a real phone. The 3D board made lighter on 2026-12-30 (`docs/ANDROID.md`); View now shows its speed | E |
+| 17 | Phone speed and battery: 60 pictures a second on the author's phone (2026-12-31), sharpness dropped and now given back (`docs/ANDROID.md`). Battery and heat not told yet | E |
 | 18 | Playing without a connection | E |
 | 18b | An Android app: the page wrapped, in five steps (`docs/ANDROID.md`). Steps 2 to 4, playing offline, phone manners and a test app to install by hand, are built (2026-12-30). It starts with item 17 | E |
 | 19 | Moving your saves to another device | E, if wanted |
 | 20 | Rules and records on ivory cards everywhere (`docs/STYLE.md`); faint signs of the fight on the ground (offered, not approved) | E |
-| 21 | Old rule choices under More options (v0.2, unlimited arrows, the leap): remove, or keep for old games only | E |
+| 21 | Old rule choices (v0.2, unlimited arrows, the leap): can't be chosen since 2026-12-31; battles begun under them play on | E, done |
 
 ### Known weak spots in the balance
 - **Carthage** was the weakest army at 43% over three maps. A fourth slinger for the third African takes it to 52% (rule set 16). The Vikings and England still beat it.

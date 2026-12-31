@@ -261,7 +261,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
       </details>
       <div id="rulesArmies"></div>
       <details class="topic" data-topic="notes"><summary>Older rules and history notes</summary>
-        <p class="sub">Older rules, under Settings, Rules for testing. v0.2: one shot removes a piece, the Commander can be shot, and enemy cavalry that takes a piece and ends beside an English billman is struck down (set bills).</p>
+        <p class="sub">A battle you began under older rules is played out by them; a new one can't choose them. In v0.2 one shot removes a piece, the Commander can be shot, and enemy cavalry that takes a piece and ends beside an English billman is struck down (set bills).</p>
         <p class="note">History notes: stakes before English archers belong to Agincourt (1415), so 14th-century England digs pits; pits at Crécy are from memory and not yet checked. The longbow outranging the Mongol bow is a game choice, not a claim. The Hakata Bay stone wall (built after the 1274 invasion) is from memory and not yet checked.</p>
       </details>
     </div>
@@ -380,7 +380,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   try { const saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && saved.phase) g = Object.assign(fresh(), saved.ver ? {} : { ver: 'v02' }, 'adv' in saved || saved.phase === 'muster' ? {} : { adv: 0 }, 'hw' in saved || saved.phase === 'muster' ? {} : { qall: false, hw: 'stand' }, 'lan' in saved || saved.phase === 'muster' ? {} : { lan: 'leap', bolt: false }, 'tempo' in saved || saved.phase === 'muster' ? {} : { tempo: 0 }, 'more' in saved || saved.phase === 'muster' ? {} : { more: 0 }, 'qsc' in saved || saved.phase === 'muster' ? {} : { qsc: false }, 'bm' in saved || saved.phase === 'muster' ? {} : { bm: 'pawn' }, { dv: 1 }, saved); } catch (e) {}
   // The defaults changed on 2026-12-24 (quivers for all, scorpions' bolts for good, the Mongols' larger attack). A battle in
   // progress keeps the rules it began with; the next one, or a setup page not yet started, gets the new defaults.
-  const newDefaults = (o) => { if (!(o.dv >= 2)) Object.assign(o, { quiver: 3, qall: true, qsc: 'once', more: 'std' }); if (!(o.dv >= 5)) o.bm = 'line'; if (o.map === 'river') o.map = 'ford'; o.dv = 22; o.own2 = SETUP.renew(o.own2); return o; }; // 3: the samurai's shorter mounted bow, Carthage's longer slings and charge; 4: two longbowmen shoot into a shield wall, Viking bows 3; 5: billmen move any way along a row or column; 6: the Roman testudo; 7: household knights and Rome's cavalry ride up to 2 along a row or column; 8: the Keshig ride 3; 9: on the hill the extra men come as reinforcements, a figure for each pairing; 11: Assyria's own figures there; 12: lancers take a man beside them, flailmen and Gauls step along rows and columns, Numidians ride 4, a wounded elephant runs 1, and new figures on the hill for the three armies; 13: the Mongols' lancers ride down wounded men in formation; 14: one-point foot take the enemy straight in front as well; 15: the attackers' help on the hill fitted again for every pairing; 16: Carthage has a fourth slinger for its third African; 17: a ram and a tower in every siege; 18: ten beads an army, one hill for every army; 19: a pilum takes two beads, and Rome is smaller at the Trebia and Zama; 20: a cart a side and a shorter ditch on the hill, and Rome's legionary back at Zama; 21: one more legionary at Trasimene; 22: the slope: whoever goes up onto a hill stops there, and no ditch
+  const newDefaults = (o) => { if (!(o.dv >= 2)) o.more = 'std'; Object.assign(o, { ver: 'v03', quiver: 3, qall: true, qsc: 'once', lan: 'ride' }); /* v0.2, unlimited arrows and the lancers' leap can't be chosen since 2026-12-31: only a battle begun under them keeps them */ if (!(o.dv >= 5)) o.bm = 'line'; if (o.map === 'river') o.map = 'ford'; o.dv = 22; o.own2 = SETUP.renew(o.own2); return o; }; // 3: the samurai's shorter mounted bow, Carthage's longer slings and charge; 4: two longbowmen shoot into a shield wall, Viking bows 3; 5: billmen move any way along a row or column; 6: the Roman testudo; 7: household knights and Rome's cavalry ride up to 2 along a row or column; 8: the Keshig ride 3; 9: on the hill the extra men come as reinforcements, a figure for each pairing; 11: Assyria's own figures there; 12: lancers take a man beside them, flailmen and Gauls step along rows and columns, Numidians ride 4, a wounded elephant runs 1, and new figures on the hill for the three armies; 13: the Mongols' lancers ride down wounded men in formation; 14: one-point foot take the enemy straight in front as well; 15: the attackers' help on the hill fitted again for every pairing; 16: Carthage has a fourth slinger for its third African; 17: a ram and a tower in every siege; 18: ten beads an army, one hill for every army; 19: a pilum takes two beads, and Rome is smaller at the Trebia and Zama; 20: a cart a side and a shorter ditch on the hill, and Rome's legionary back at Zama; 21: one more legionary at Trasimene; 22: the slope: whoever goes up onto a hill stops there, and no ditch
   if (window.claude?.hot?.data?.g) g = Object.assign(fresh(), window.claude.hot.data.g);
   if (g.phase === 'muster') newDefaults(g);
   window.claude?.hot?.snapshot?.(() => ({ g }));
@@ -806,25 +806,20 @@ onmessage = (ev) => {
   // Write only what changed, and keep the keyboard's place when a bar is redrawn.
   function put(el, h) { if (el._h === h) return; el._h = h; const a = document.activeElement, id = el.contains(a) && a.id, nm = el.contains(a) && a.name, v = a && a.value; el.innerHTML = h; (id ? $(id) : nm ? [...el.querySelectorAll(`[name="${nm}"]`)].find((x) => x.type !== 'radio' || x.value === v) : null)?.focus(); }
   const radio = (nm, val, cur, label, extra = '') => `<label class="choice"><input type="radio" name="${nm}" value="${val}" ${String(val) === String(cur) ? 'checked' : ''}><span>${extra}${label}</span></label>`;
-  // Everything that is seldom changed: [setting, label, choices, when it applies]. The standard is STD.
-  const STD = { first: 'toss', own: 0, hw: 'value', tempo: 3, more: 'std', ver: 'v03', lb: 4, quiver: 3, qsc: 'once', over: true, counter: 'BM', bm: 'line', ha: 2, adv: 3, lan: 'ride', bolt: true };
+  // Everything that is seldom changed: [setting, label, choices]. The standard is STD.
+  const STD = { first: 'toss', own: 0, hw: 'value', tempo: 3, more: 'std', lb: 4, over: true, bm: 'line', ha: 2, adv: 3, bolt: true };
   const OPTIONS = [
     ['first', 'First move', [['toss', 'Coin toss'], ['me', 'You'], ['them', 'The enemy']]],
     ['own', 'Terrain', [[0, 'In the middle only'], [2, 'Plus 2 tiles in your own half']]],
     ['hw', 'Hill: who wins at the end', [['value', 'Whoever has more on it'], ['stand', 'The holder, by surviving']]],
-    ['tempo', 'Hill and siege: attacker\'s moves', [[3, 'Two, every few turns'], [0, 'One a turn']], V3],
-    ['more', 'Hill and siege: reinforcements', [['std', 'One of each kind'], [0, 'None']], V3],
-    ['ver', 'Rule set', [['v03', 'v0.3: shots wound'], ['v02', 'v0.2: shots kill']]],
+    ['tempo', 'Hill and siege: attacker\'s moves', [[3, 'Two, every few turns'], [0, 'One a turn']]],
+    ['more', 'Hill and siege: reinforcements', [['std', 'One of each kind'], [0, 'None']]],
     ['lb', 'Longbow range', [[4, '4'], [3, '3']]],
     ['ha', 'Horse bow range', [[2, '2'], [1, '1']]],
-    ['quiver', 'Arrows', [[3, '3 shots, then refill'], [0, 'Unlimited']], () => !stock()],
-    ['qsc', 'Scorpion bolts', [['once', '3 for the battle'], [true, '3, and refill'], [false, 'Unlimited']], () => g.quiver > 0 && !stock()],
     ['over', 'Shooting over your own men', [[true, 'Yes'], [false, 'No']]],
     ['bm', 'Billmen move', [['line', '1 forward, back or sideways'], ['pawn', '1 forward']]],
-    ['counter', 'Set bills', [['BM', 'Billmen'], ['BMMA', 'Billmen and men-at-arms'], ['', 'None']], () => !V3()],
-    ['adv', 'Foot advance in lines', [[3, 'Up to 3 together'], [0, 'One piece a turn']], V3],
-    ['lan', 'Lancers', [['ride', 'Ride 2, charge 2 or 3'], ['leap', 'Knight\'s move, charge up to 4']], V3],
-    ['bolt', 'Scorpions into a shield wall', [[true, 'Yes'], [false, 'No']], V3],
+    ['adv', 'Foot advance in lines', [[3, 'Up to 3 together'], [0, 'One piece a turn']]],
+    ['bolt', 'Scorpions into a shield wall', [[true, 'Yes'], [false, 'No']]],
   ];
   // The shop: what each man costs and how many you take. The dock's buttons wait until the list is allowed.
   function stall() {
@@ -862,7 +857,7 @@ onmessage = (ev) => {
     return `${head}${tale}<div class="group"><div class="label">${pts(c.purse)} ${c.purse === 1 ? 'point' : 'points'} to spend</div><p class="sub">${last.won ? `The win paid ${pts(last.pay)}.` : 'A lost battle pays nothing.'} A fallen man costs half to replace. The army may grow to ${ROAD.TUNE.cap} points; it stands at ${pts(SHOP.cost(c.men))} by the shop's prices. What you don't spend, you keep.</p>${ranks(c.men, true)}</div>${honours(c)}
       ${last.won ? '' : `<p class="sub">Fight it again as it was, or march on beaten. If you march with fewer than ${ROAD.TUNE.floor} points of men, others join you.</p>`}<div class="go">${last.won ? '' : '<button id="roadAgain">Fight it again</button>'}<button class="primary" id="roadOn">March to ${list[c.at + 1].name.replace('Trebia', 'the Trebia')}</button></div>${foot}`;
   }
-  const changed = () => OPTIONS.filter((o) => (!o[3] || o[3]()) && String(g[o[0]]) !== String(STD[o[0]]));
+  const changed = () => OPTIONS.filter((o) => String(g[o[0]]) !== String(STD[o[0]]));
   // ---------- the menu (docs/STYLE.md, "The menu") ----------
   // A page is a path: 'home', 'battles', 'battles/map', 'scenarios/zizka/brod', 'campaigns/hannibal', 'rules/siege'... Back goes one step up.
   // Every list is read from the game's own tables: a new army, map, campaign or rule topic shows by itself. A new kind of page is one line in PAGES.
@@ -906,7 +901,7 @@ onmessage = (ev) => {
   const scene = () => { const m = SETUP.MAPS[g.map], town = g.map === 'siege'; return `<p class="blurb">${m.note}</p><div class="choices">${radio('role', 'def', g.role, town ? 'You hold the town' : 'You hold the hill')}${radio('role', 'att', g.role, 'You attack it')}</div>${menu(rows.mine() + rows.foe() + rows.depth())}<p class="sub">${rules().holdPlies / 2} turns each. ${waves() ? comers() : ''}</p>${goBar()}`; };
   const history = () => { const b = battleOf(g.battle); return `<p class="blurb">You are ${NAMES[b.army][0]}. ${b.note}</p>${menu(goTo('rules/' + b.army, armyBadge(b.army), armyName(b.army), 'See what they can do', { row: 'Your army' }) + rows.depth())}<p class="sub">Against you: ${NAMES[b.foe][0]}. They are men from this game, repainted.${HOLD() ? ` ${rules().holdPlies / 2} turns each. ${waves() ? comers() : ''}` : ''}</p>${goBar()}`; };
   const TOPICS = [...document.querySelectorAll('#rulesText [data-topic]')].map((d) => [d.dataset.topic, d.querySelector('summary').textContent]);
-  const optHtml = () => `<p class="blurb">For testing older rules against the standard ones. Leave these alone for an ordinary battle.</p><div class="opts">${OPTIONS.filter((o) => !o[3] || o[3]()).map(([k, label, vals]) => `<label class="${String(g[k]) !== String(STD[k]) ? 'changed' : ''}">${label}<select name="${k}">${vals.map(([v, t]) => `<option value="${v}" ${String(v) === String(g[k]) ? 'selected' : ''}>${esc(typeof t === 'function' ? t() : t)}</option>`).join('')}</select></label>`).join('')}</div>${changed().length ? '<div class="row"><button id="reset">Back to standard</button></div>' : '<p class="sub">Everything is standard.</p>'}`;
+  const optHtml = () => `<p class="blurb">For testing older rules against the standard ones. Leave these alone for an ordinary battle.</p><div class="opts">${OPTIONS.map(([k, label, vals]) => `<label class="${String(g[k]) !== String(STD[k]) ? 'changed' : ''}">${label}<select name="${k}">${vals.map(([v, t]) => `<option value="${v}" ${String(v) === String(g[k]) ? 'selected' : ''}>${esc(typeof t === 'function' ? t() : t)}</option>`).join('')}</select></label>`).join('')}</div>${changed().length ? '<div class="row"><button id="reset">Back to standard</button></div>' : '<p class="sub">Everything is standard.</p>'}`;
   // Campaigns, layouts and the battle in hand, as one piece of text: the offline game keeps its own saves and cannot see the web page's.
   const SAVED = [STORE, LAYOUTS, ROADS], MARK = 'campus-martius-saves ';
   const savesOut = () => { save(); return MARK + JSON.stringify(Object.fromEntries(SAVED.map((k) => { try { return [k, JSON.parse(localStorage.getItem(k) || 'null')]; } catch (e) { return [k, null]; } }).filter((x) => x[1]))); };
@@ -1143,9 +1138,9 @@ onmessage = (ev) => {
     else if (g.battle && /^(mine|foe|map|role)$/.test(el.name)) { g.battle = ''; if (mixed(g.foe)) g.foe = g.mine === 'ROM' ? 'CAR' : 'ROM'; } // any other choice leaves the campaign
     if (el.name === 'mine') { g.mine = v; g.form = 0; if (g.foe === v) g.foe = ARMIES.find((a) => a !== v); } else if (el.name === 'foe') { g.foe = v; g.eform = 0; } else if (el.name === 'depth') g.depth = +v; else if (el.name === 'first') g.first = v;
     else if (el.name === 'map') { g.map = v; g.player = HOLD() && g.role === 'att' ? 1 : 0; } else if (el.name === 'role') { g.role = v; g.player = v === 'att' ? 1 : 0; }
-    else if (el.name === 'ver') g.ver = v; else if (el.name === 'lb') g.lb = +v; else if (el.name === 'quiver') g.quiver = +v; else if (el.name === 'over') g.over = v === 'true'; else if (el.name === 'lan') g.lan = v; else if (el.name === 'tempo') g.tempo = +v; else if (el.name === 'more') g.more = v === 'std' ? v : +v; else if (el.name === 'qsc') g.qsc = v === 'once' ? v : v === 'true'; else if (el.name === 'bolt') g.bolt = v === 'true';
+    else if (el.name === 'lb') g.lb = +v; else if (el.name === 'over') g.over = v === 'true'; else if (el.name === 'tempo') g.tempo = +v; else if (el.name === 'more') g.more = v === 'std' ? v : +v; else if (el.name === 'bolt') g.bolt = v === 'true';
     else if (el.name === 'kind') g.kind = +v; else if (el.name === 'purse') { g.purse = +v; g.form = 0; }
-    else if (el.name === 'counter') g.counter = v; else if (el.name === 'bm') g.bm = v;
+    else if (el.name === 'bm') g.bm = v;
     else if (el.name === 'ha') g.ha = +v; else if (el.name === 'own') g.own = +v; else if (el.name === 'adv') g.adv = +v; else if (el.name === 'hw') g.hw = v; else if (el.name === 'form') { ui.sel = -1; if (+v === OWN) { const a = AR()[g.player]; keepOwn(SETUP.layoutOk(layouts[ownKey(a)], a, setForm(g.player, 0)) ? layouts[ownKey(a)] : SETUP.copyLayout(formOf(g.player), mirrorOf(g.player))); } else g.form = +v; }
   }
   P.addEventListener('change', (ev) => {

@@ -15,7 +15,7 @@ export function enlist(code, mix, from) { if (TROOPS[code]) return; TROOPS[code]
 const ENAMEL = { ENG: '#962a1f', MON: '#24508c', JPN: '#2a231e', VIK: '#2f4d3c', ROM: '#5a2a55', CAR: '#1b6763', HUS: '#a06a18', ASY: '#c2aa7c' }, BG = '#24150c', BASE = .1, MAX = 72, ease = (t) => t * t * (3 - 2 * t);
 const MOUNTED = /^(EQ|NU|HK|KS|HA|HL|JM|HH|EL|HO|CH)/;
 // Drawing sharpness, from the best down: [canvas pixels to a screen pixel at most, shadow map's side]. A phone that can't keep up steps down (pace).
-const SHARP = [[2, 2048], [1.5, 1536], [1.15, 1024]], SLOW = 30, NEAR = [95, 110]; // SLOW: ms a frame. NEAR: pixels to a square, under which the men are built with fewer faces, and over which with all
+const SHARP = [[2, 2048], [1.5, 1536], [1.15, 1024]], SLOW = 30, QUICK = 20, NEAR = [95, 110]; // SLOW, QUICK: ms a frame, to step down and to step back up. NEAR: pixels to a square, under which the men are built with fewer faces, and over which with all
 const row = (q) => Math.floor(q / 10), col = (q) => q % 10;
 const VIEWS = { table: { x: 0, z: .3, y: 0, a: 0, t: .82, d: .92, k: 1 }, low: { x: 0, z: .4, y: .2, a: .5, t: 1.27, d: .62 }, plan: { x: 0, z: 0, y: 0, a: 0, t: .001, d: 1 }, hero: { x: -.4, z: 1.7, y: .4, a: .5, t: 1.14, d: .36 }, foe: { x: 0, z: -2.6, y: .4, a: -.45, t: 1.1, d: .4 }, field: { x: 0, z: .1, y: 0, a: .42, t: .8, d: .74 } }; // hero, foe and field are the setup screen's: your army, the enemy's, the ground
 
@@ -281,7 +281,9 @@ export class Table {
     if (this.tags) { this.tags.visible = this.v !== 'plan'; const px = 2 * D * Math.tan(this.cam.fov * Math.PI / 360) / this.el.clientHeight; for (const o of this.tags.children) { const n = Math.min(.95, Math.max(.62, 32 * px)); o.scale.set(n, n / this.c0.k, 1); } } this.scene.fog.near = D + 14; this.scene.fog.far = D + 40; this.gl.render(this.scene, this.cam); }
   // How fast the board is keeping up while it moves: over 24 frames running, if they come slower than SLOW, draw it less sharply from here on.
   pace(now) { const d = now - this.drawn; if (this.drawn && d < 500) { this.took = (this.took || 0) + d; this.ran = (this.ran || 0) + 1; } this.drawn = now; if (!(this.ran >= 24)) return;
-    const ms = this.took / this.ran; this.took = this.ran = 0; this.fps = Math.round(1000 / ms); if (ms > SLOW && this.level < SHARP.length - 1) this.sharp(this.level + 1); }
+    const ms = this.took / this.ran; this.took = this.ran = 0; this.fps = Math.round(1000 / ms); this.tries = this.tries || [0, 0, 0]; this.easy = ms < QUICK ? (this.easy || 0) + 1 : 0;
+    if (ms > SLOW && this.level < SHARP.length - 1) { this.tries[this.level]++; this.easy = 0; this.sharp(this.level + 1); }
+    else if (this.level && this.easy >= 3 && this.tries[this.level - 1] < 3) { this.easy = 0; this.sharp(this.level - 1); } } // back up once it is quick again: a stutter while a battle loads is not a slow phone. A sharpness that failed three times is left alone
   sharp(n) { this.level = n; const [most, side] = SHARP[n], sh = this.sun.shadow; this.gl.setPixelRatio(Math.min(most, devicePixelRatio)); sh.mapSize.set(side, side); if (sh.map) { sh.map.dispose(); sh.map = null; } this.shade = this.dirty = true; }
   // One finger or the mouse moves the board. The right button, or Shift, turns it; two fingers move, turn and zoom together.
   input() { const el = this.el, ptr = new Map(); let moved = 0, turning = false;
