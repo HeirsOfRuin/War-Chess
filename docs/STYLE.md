@@ -75,7 +75,7 @@ The author: "reestablish the menu to be a polished and professional style that c
 - **The menu writes itself.** A page is a path (`scenarios/zizka/brod`) and one line in `PAGES` in `play/page.html`; its lists are read from the game's tables. To add:
   | What | Where | Menu work |
   |---|---|---|
-  | A campaign or a battle in one | `src/campaign.js`, `src/story.js` | none |
+  | A campaign or a battle in one | `src/campaign.js`, `src/story.js` | none; for its picture run `node play/scenes.mjs <id>` once, or it shows its badge |
   | An army | `ARMIES`, its badge, `RULE_ARMIES` | none |
   | A field or a map in testing | `MAPS` in `src/setup.js` (`trial: true` gives it the tag) | an icon in `ICON`, or it gets the open field's |
   | A set piece like the hill or the siege | `MAPS`, and its key in `SCENES` with a line in `SAY` | those two |
@@ -84,3 +84,4 @@ The author: "reestablish the menu to be a polished and professional style that c
 - **Back** goes to the page you came from, as does Escape. After a battle you are on the page you chose it from.
 - The rules are one text, shown a topic at a time in the menu and folded in the drawer during a battle.
 - Walked by machine at 390, 360 and 1280 wide: no page scrolls sideways and no button is under 44 pixels.
+- **2026-12-31, polish.** Icons are struck brass coins the size of the armies' badges (`COIN` in `play/page.html`: give it the same line drawing as before). Each campaign's plate is a picture of its leader and his men, taken from the game's own figures and ground by `play/scenes.mjs`; `MOOD` there sets its sky, hills and who stands by him. On a phone the front page's board takes whatever height the buttons leave. The weather and the hills are for mood, not history.

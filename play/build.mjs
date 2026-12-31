@@ -1,6 +1,6 @@
 // Builds the playtest page: play/page.html with the real rules engine, setup, bot and badge art inlined.
 // usage: node play/build.mjs   ->  dist/war-chess.html
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -35,8 +35,11 @@ const pieces = between('// <pieces>', '// </pieces>').replace(/^[^\n]*\n/, '');
 const defs = between('<!-- <pieces-defs> -->', '<!-- </pieces-defs> -->');
 const artJs = `const ART = (function () {\n${pieces}\n  return { badge, UNITS, terrain: T };\n})();`;
 
+// The campaigns' pictures (play/scenes.mjs makes them). A campaign without one shows its badge.
+const scenes = Object.fromEntries(readdirSync(join(root, 'play/scenes')).filter((f) => f.endsWith('.webp')).map((f) => [f.slice(0, -5), 'data:image/webp;base64,' + readFileSync(join(root, 'play/scenes', f), 'base64')]));
+
 let page = read('play/page.html');
-for (const [k, v] of [['/*ENGINE*/', engine], ['/*SOUND*/', read('play/sound.js')], ['/*ART*/', artJs], ['<!--DEFS-->', defs]]) {
+for (const [k, v] of [['/*ENGINE*/', engine], ['/*SOUND*/', read('play/sound.js')], ['/*ART*/', artJs], ['<!--DEFS-->', defs], ['/*SCENES*/{}', JSON.stringify(scenes)]]) {
   if (!page.includes(k)) throw new Error('placeholder missing: ' + k);
   page = page.replace(k, () => v);
 }
