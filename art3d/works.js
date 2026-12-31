@@ -50,7 +50,7 @@ export function works(m, rnd) {
     for (let i = 0; i < 26; i++) { const a = (rnd(i, x, 1) - .5) * .8, b = (rnd(i, z, 2) - .5) * .95, s = .05 + rnd(i, 3, x) * .06; m.box([x + a, .025 + Math.max(0, .1 - Math.abs(b) * .16) * rnd(i, 5, 5), z + b], [s * 1.5, s, s * 1.2], STONE[i % 4], [rnd(i, 6, 1) - .5, rnd(i, 7, 2) * 3, rnd(i, 8, 3) - .5]); }
   }
   // A pennon on each side of the gate, so it can be picked out from above.
-  const pennons = (x, z) => { for (const k of [-1, 1]) m.rod([x + k * .5, WALK, z - .5], [x + k * .5, 1.16, z - .5], .012, '#5b3d24').ball([x + k * .5, 1.17, z - .5], [.02, .02, .02], '#dba93c', true).slab([[0, 0], [0, .17], [.27, .085]], .01, '#b03022', [x + k * .5, .97, z - .505]).slab([[0, .05], [0, .12], [.16, .085]], .014, '#e3c063', [x + k * .5, .97, z - .507]); };
+  const pennons = (x, z) => { for (const k of [-1, 1]) (m.flown ||= []).push([x + k * .5, .97, z - .506]) && m.rod([x + k * .5, WALK, z - .5], [x + k * .5, 1.16, z - .5], .012, '#5b3d24').ball([x + k * .5, 1.17, z - .5], [.02, .02, .02], '#dba93c', true).slab([[0, 0], [0, .17], [.27, .085]], .01, '#b03022', [x + k * .5, .97, z - .505]).slab([[0, .05], [0, .12], [.16, .085]], .014, '#e3c063', [x + k * .5, .97, z - .507]); };
   // Against the outside, to one side of the square so that a man can stand at its foot.
   function ladder(x, z) { const A = [.3, .01, -.8], B = [.3, .86, -.585], w = .075, at = (t, k) => [x + A[0] + k * w, A[1] + (B[1] - A[1]) * t, z + A[2] + (B[2] - A[2]) * t];
     for (const k of [-1, 1]) m.rod(at(0, k), at(1, k), .017, '#a97c48'); for (let i = 1; i < 9; i++) m.rod(at(i / 9, -1), at(i / 9, 1), .011, '#c39a63'); }

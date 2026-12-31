@@ -20,7 +20,7 @@ export function groundStuff(r, g, b, metal) {
 // How open each point lies, from 0 (in a corner, under a helmet, between a shield and the man) to 1. The whole model is laid in a grid of small
 // cells, and each point looks out along nine lines for one that is taken. pairs: [[kind, geometry]], all of one model, so that armour shades cloth.
 const SMALL = .021, REACH = [.034, .062, .1, .16], WEIGH = [1, .75, .5, .25], COS = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => k === 8 ? 0 : .8 * Math.cos(k * Math.PI / 4)), SIN = COS.map((_, k) => k === 8 ? 0 : .8 * Math.sin(k * Math.PI / 4));
-export function shadeModel(pairs, kindOf = stuffOf, CELL = SMALL) { if (!pairs.length) return pairs;
+export function shadeModel(pairs, kindOf = stuffOf, CELL = SMALL, fly = null) { if (!pairs.length) return pairs;
   const lo = [9, 9, 9], hi = [-9, -9, -9]; for (const [, g] of pairs) { const p = g.attributes.position.array; for (let i = 0; i < p.length; i++) { const k = i % 3; if (p[i] < lo[k]) lo[k] = p[i]; if (p[i] > hi[k]) hi[k] = p[i]; } }
   const far = REACH.map((d) => d * CELL / SMALL), n = lo.map((v, k) => Math.ceil((hi[k] - v) / CELL) + 2), full = new Uint8Array(n[0] * n[1] * n[2]);
   const [n0, n1, n2] = n, [l0, l1, l2] = lo;
@@ -35,15 +35,21 @@ export function shadeModel(pairs, kindOf = stuffOf, CELL = SMALL) { if (!pairs.l
       if (col[o] !== lr || col[o + 1] !== lg || col[o + 2] !== lb) { lr = col[o]; lg = col[o + 1]; lb = col[o + 2]; stuff = kindOf(lr, lg, lb, kind === 'metal'); }
       const w = i * 4, dev = col[o] >= 99; out[w] = dev ? col[o] - 100 : was[o]; out[w + 1] = dev ? col[o + 1] : was[o + 1]; // on a shield's painted face these say where on the sheet (shields.js)
         if (stuff === LEAF) out[w] = 0; // carved from maple, a leaf keeps none of its green
-        out[w + 2] = 1 - shut / 5.8; out[w + 3] = dev ? DEVICE + col[o + 2] : stuff; }
+        out[w + 2] = 1 - shut / 5.8; out[w + 3] = (dev ? DEVICE + col[o + 2] : stuff) + (fly ? .45 * fly(p[o], p[o + 1], p[o + 2]) : 0); } // the fraction is how far a flag's point hangs from its pole
     for (let i = 0; i < m * 3; i += 3) if (col[i] >= 99) col[i] = col[i + 1] = col[i + 2] = 1;
     g.setAttribute('carve', new THREE.BufferAttribute(out, 4)); }
   return pairs;
 }
 // Lay the finish on a material whose geometry has been through shadeModel.
+// The wind in the flags. It blows only while the board is being drawn anyway; when nothing moves they hang in a fold, as they were.
+export const WIND = { value: 1.7 };
+const FLY = `float flag = max(0., carve.w - floor(carve.w + .5)) / .45; vec4 stood = modelMatrix * ${'\n'}#ifdef USE_INSTANCING
+instanceMatrix *
+#endif
+vec4(0., 0., 0., 1.); float wave = flag * 5.2 - gust * 6. + stood.x * 1.7 + stood.z * 2.3 + position.y * 1.6;`;
 export function painted(mat) {
-  mat.onBeforeCompile = (s) => { s.uniforms.sheet = SHEET; s.uniforms.sheetRows = ROWS;
-    s.vertexShader = 'attribute vec4 carve; attribute vec3 run; varying vec4 vCv; varying vec3 vOb, vOn, vRun;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvCv = carve; vOb = position; vOn = normal; vRun = run;');
+  mat.onBeforeCompile = (s) => { s.uniforms.sheet = SHEET; s.uniforms.gust = WIND; s.uniforms.sheetRows = ROWS;
+    s.vertexShader = 'attribute vec4 carve; attribute vec3 run; varying vec4 vCv; varying vec3 vOb, vOn, vRun; uniform float gust;\n' + s.vertexShader.replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n${FLY}\nobjectNormal.x += flag * cos(wave) * .75 * sign(objectNormal.z);`).replace('#include <begin_vertex>', '#include <begin_vertex>\nvCv = carve; transformed.z += flag * sin(wave) * .048; vOb = position; vOn = normal; vRun = run;');
     s.fragmentShader = 'varying vec4 vCv; varying vec3 vOb, vOn, vRun; uniform sampler2D sheet; uniform float sheetRows; float gH = 0., gR = 0.;\n' + NOISE + '\n' + s.fragmentShader
       .replace('#include <color_fragment>', `#include <color_fragment>
 { float stuff = floor(vCv.w + .5), open = clamp(vCv.z, 0., 1.), px = length(fwidth(vOb)), blot = cn(vOb * 17. + 3.) - .5; vec3 an = abs(vOn);

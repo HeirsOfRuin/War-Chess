@@ -6,7 +6,8 @@ import { buildTroop, TROOPS, RAM_CLOTH } from './troops.js';
 import { makeGround, makeFrame, X, Z } from './ground.js';
 import { grassMaterial, landMaterial, waterMaterial, tableTop, smoke, LIGHT, LIVERY, EDGE } from './scene.js';
 import { BLOCKS, carved, carveAttribute, unpackBlock } from './carve.js';
-import { painted, shadeModel, groundStuff } from './paint.js';
+import { painted, shadeModel, groundStuff, WIND } from './paint.js';
+import { Blows, cut, cutFlag, flyOf, flies, pennons } from './blows.js';
 import { dress, looksOf } from './looks.js';
 const ENGINE = /^(RM|TW|GG)$/; // the siege's machines
 export const ARMIES = Object.keys(TROOPS); // the armies that have figures
@@ -99,9 +100,9 @@ export class Table {
     im.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 256; c.getContext('2d').drawImage(im, 0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (B) { this.badge[id] = carved(this.style, B.sides[side], { map: t, coat: .92 }); this.place(); } else { mat.map = t; mat.color.set('#fff'); mat.needsUpdate = true; } this.dirty = true; };
     im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="2 2 96 96" width="256" height="256">${this.o.defs}${svg}</svg>`); return mat; }
   ground(t) {
-    const key = Array.from(t).join(''); if (key === this.t) return; this.t = key; for (const o of [...this.field.children]) { o.geometry?.dispose(); this.field.remove(o); }
-    const G = makeGround(t); this.H = (q) => G.height(row(q), col(q)); const add = (g, m, k) => { const o = new THREE.Mesh(g, k ? this.surface(k) : m); o.userData.k = k; o.receiveShadow = true; this.field.add(o); return o; };
-    add(carveAttribute(G.geometry), null, 'land').castShadow = true; for (const [k, g] of shadeModel(this.parts(G.props), groundStuff, .034)) add(g, null, k === 'metal' ? 'propmetal' : 'prop').castShadow = true;
+    const key = Array.from(t).join(''); if (key === this.t) return; this.t = key; this.on = t; for (const o of [...this.field.children]) { o.geometry?.dispose(); this.field.remove(o); }
+    const G = makeGround(t), up = G.props.flown && pennons(G.props.flown); cut(G.props, up); this.H = (q) => G.height(row(q), col(q)); const add = (g, m, k) => { const o = new THREE.Mesh(g, k ? this.surface(k) : m); o.userData.k = k; o.receiveShadow = true; this.field.add(o); return o; };
+    add(carveAttribute(G.geometry), null, 'land').castShadow = true; for (const [k, g] of shadeModel(this.parts(G.props), groundStuff, .034, flies(up))) add(g, null, k === 'metal' ? 'propmetal' : 'prop').castShadow = true;
     this.wild = [add(G.grass, this.mat.grass ||= grassMaterial()), ...this.parts(G.loose).map(([, g]) => add(g, this.mat.paint))]; for (const o of this.wild) o.visible = !BLOCKS[this.style]; // a board carved from one block has nothing loose on it
     for (const [g, bog] of G.water) add(g, bog ? this.mat.bog : this.mat.water);
     for (let q = 0; q < 100; q++) if (t[q] === 11) { const o = smoke(X(col(q)) + .12, .62, Z(row(q)), q); o.userData.smoke = true; this.field.add(o); }
@@ -172,13 +173,13 @@ export class Table {
   }
   // A figure is named army, kind and look: ROMLG is a legionary as first drawn, ROMLG#2 another man of the kind (looks.js).
   lookOf(p) { const n = this.v === 'plan' || BLOCKS[this.style] ? 1 : looksOf(p.key.replace(/x$/, '')); return n < 2 ? '' : ((l) => l ? '#' + l : '')(Math.min(n - 1, Math.floor((this.own(p, 5) + 1) / 2 * n))); }
-  figure(k, light) { const [id, look] = k.split('#'); return buildTroop(id.slice(0, 3), id.slice(3), false, light, +look || 0, !!BLOCKS[this.style]); }
-  lot(k, fine) { return shadeModel(this.parts(this.figure(k, !fine))); }
+  figure(k, light) { const [id, look] = k.split('#'); return cutFlag(buildTroop(id.slice(0, 3), id.slice(3), false, light, +look || 0, !!BLOCKS[this.style]), id.replace(/x$/, '')); }
+  lot(k, fine) { return shadeModel(this.parts(this.figure(k, !fine)), undefined, undefined, flyOf(k.split('#')[0].replace(/x$/, ''))); }
   // The other looks are built one a frame once the board is up, so that it doesn't open late; till then each man stands as the first of his kind.
   others() { const k = this.want.values().next().value; this.want.delete(k); this.lots[this.fine][k] ||= this.lot(k, this.fine); if (!this.want.size) { this.place(); this.dirty = true; } }
   // Coming close, the men with all their faces are built one kind a frame, so the zoom doesn't catch; the plainer ones stand in until the last is done.
   finer() { const all = (this.lots ||= {}).true ||= {}, of = (p) => [p.army + p.key, p.army + p.key + this.lookOf(p)], k = this.pieces.flatMap(of).find((k) => !all[k]); if (k) { all[k] = this.lot(k, true); return; } this.fine = this.dirty = true; if (this.pieces.length) this.place(); }
-  rigOf(k) { const r = makeRig(this.figure(k, !this.fine), k.split('#')[0].slice(3).replace(/x$/, '')); for (const x of r.meshes) x.geometry = carveAttribute(weld(x.geometry)); shadeModel(r.meshes.map((x) => [x.kind, x.geometry])); return r; }
+  rigOf(k) { const r = makeRig(this.figure(k, !this.fine), k.split('#')[0].slice(3).replace(/x$/, '')); for (const x of r.meshes) x.geometry = carveAttribute(weld(x.geometry)); shadeModel(r.meshes.map((x) => [x.kind, x.geometry]), undefined, undefined, flyOf(k.split('#')[0].replace(/x$/, ''))); return r; }
   // ---------- a move, played out ----------
   // The camera goes first if it has to; then the man walks up, strikes, the loser goes down and the winner steps in. All times in ms.
   start(m, before) {
@@ -195,7 +196,13 @@ export class Table {
     // The last blow is played slower and closer. Then the beaten army runs, or its men are held where they stand, and the winners raise their weapons.
     A.slow = 1; if (m.over) { A.slow = 1.45; A.win = m.over.win; A.routs = m.over.flee ? 1 - m.over.win : -1; A.broke = A.end + 200; A.end = A.broke + 1500;
       const at = (m.shot || A.take || slides[0] || [])[1]; if (at !== undefined && this.followOn !== false && this.v !== 'plan' && !this.back) { const c = this.c1, x = X(col(at)), z = Z(row(at)); this.back = [c.d * .74, c.d, c.x, c.z]; Object.assign(c, { d: c.d * .74, x: c.x + (x - c.x) * .55, z: c.z + (z - c.z) * .55 }); this.near = [c.x, c.z]; this.dirty = true; } }
-    this.anim = A;
+    A.now = now; this.anim = A; (this.air ||= []).push(A); // what it throws up hangs a moment after the men have stopped
+  }
+  // Dust, spray, sparks and smoke of the moves just played (blows.js). Not on the carved boards, nor in the plan view.
+  dust(now) {
+    if (!this.air?.length) return false; this.air = this.air.filter((a) => now - a.at < (a.end + 900) * a.slow && (a === this.anim || now - a.at > a.end * a.slow - 60));
+    if (!this.blows) { this.blows = new Blows(); this.scene.add(this.blows.mesh); this.around = { ease, H: (q) => this.H(q), kind: (q) => this.on[q], mounted: (k) => MOUNTED.test(k), heavy: (k) => ENGINE.test(k) || k === 'EL' || k === 'WW', gun: (k) => k === 'WW' }; }
+    this.blows.set(BLOCKS[this.style] || this.v === 'plan' ? [] : this.air.map((a) => ({ a, t: (now - a.at) / a.slow })), this.around); return true;
   }
   // how long until the board is at rest
   rest() { return this.anim ? Math.max(0, this.anim.end * this.anim.slow - (performance.now() - this.anim.at)) : 0; }
@@ -296,8 +303,8 @@ export class Table {
   frame() {
     if (!this.el.clientWidth) return; let mv = false; if (this.close && !this.fine) this.finer(); else if (!this.anim && this.want?.size) this.others(); const tick = performance.now(), pull = 1 - Math.exp(-7 * Math.min(.05, (tick - (this.tick || 0)) / 1000)); this.tick = tick; if (this.anim) { this.place(); this.dirty = true; }
     for (const k in this.c0) { const d = this.c1[k] - this.c0[k]; if (Math.abs(d) > .0004) { this.c0[k] += this.still ? d : d * pull; mv = true; } }
-    if (this.bead && this.beadAt && this.slide(tick)) mv = this.shade = true;
-    if (!mv && !this.dirty) { this.drawn = 0; return; } this.dirty = false; const D = this.stand(); this.pace(tick);
+    if (this.dust(performance.now())) mv = true; if (this.bead && this.beadAt && this.slide(tick)) mv = this.shade = true;
+    if (!mv && !this.dirty) { this.drawn = 0; return; } this.dirty = false; const D = this.stand(); if (!this.still) WIND.value = (WIND.value + Math.min(.05, (tick - (this.blew || 0)) / 1000)) % 628.3185; this.blew = tick; this.pace(tick);
     { const px = this.el.clientHeight * this.gl.getPixelRatio() / (2 * D * Math.tan(this.cam.fov * Math.PI / 360)), near = px > NEAR[this.fine ? 0 : 1]; this.close = near; if (!near && this.fine) { this.fine = false; if (this.pieces.length) this.place(); } } if (this.shade) { this.gl.shadowMap.needsUpdate = true; this.shade = false; } for (const o of this.field.children) if (o.userData.smoke) o.visible = this.v !== 'plan';
     if (this.tags) { this.tags.visible = this.v !== 'plan'; const px = 2 * D * Math.tan(this.cam.fov * Math.PI / 360) / this.el.clientHeight; for (const o of this.tags.children) { const n = Math.min(.95, Math.max(.62, 32 * px)); o.scale.set(n, n / this.c0.k, 1); } } this.scene.fog.near = D + 14; this.scene.fog.far = D + 40; this.gl.render(this.scene, this.cam); }
   // How fast the board is keeping up while it moves: over 24 frames running, if they come slower than SLOW, draw it less sharply from here on.
