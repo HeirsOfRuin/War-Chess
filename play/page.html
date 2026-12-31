@@ -125,7 +125,7 @@ svg.line { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: 
 .marks > span { position: relative; flex: none; display: flex; align-items: center; gap: 4px; height: 32px; padding: 0 7px; border: 1px solid #7d5a26; border-radius: 6px; background: rgba(29, 17, 10, .62); white-space: nowrap; overflow: hidden; } .marks > span.now { border-color: var(--gold); color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
 .marks svg { flex: none; width: 19px; height: 19px; } .marks svg.line { width: 17px; height: 17px; color: var(--gold); } .marks i { font-style: normal; color: var(--brass); } .marks u { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--brass); text-decoration: none; }
 .told { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px 12px; align-items: center; } .told svg { width: 40px; height: 40px; }
-@media (max-width: 389px) { #stage #top button.marks { gap: 3px; font-size: 14.5px; } .marks > span { padding: 0 4px; gap: 2px; } .marks svg { width: 16px; height: 16px; } .marks svg.line { width: 15px; height: 15px; } }
+@media (max-width: 389px) { .unit { font-size: 14px; padding: 0 2px; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; } .unit svg { width: 40px; height: 40px; } #stage #top button.marks { gap: 3px; font-size: 14.5px; } .marks > span { padding: 0 4px; gap: 2px; } .marks svg { width: 16px; height: 16px; } .marks svg.line { width: 15px; height: 15px; } }
 @media (max-height: 520px) and (orientation: landscape) { #stage #top button.marks { flex-wrap: wrap; gap: 3px 4px; padding: 0; } .marks > span { height: 24px; } } /* beside the board there is height to spare, and no width */
 .dock { grid-area: dock; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 16px; align-items: center; padding: 8px 14px; border-top: 2px solid var(--brass); }
 .unit { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center; height: 62px; width: 100%; padding: 0 6px; border: 0; text-align: left; font-size: 15px; line-height: 1.25; }
@@ -133,6 +133,7 @@ svg.line { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: 
 .unit svg { width: 44px; height: 44px; }
 .unit span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .unit b { font-family: var(--font-display); }
+.unit em { font-style: normal; font-weight: 700; color: var(--gold); white-space: nowrap; }
 .unit u { color: var(--ink-soft); text-underline-offset: 2px; }
 .acts, .tools { display: flex; gap: 8px; align-items: center; }
 .acts { min-height: 44px; }
@@ -172,6 +173,7 @@ select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (max-height: 520px) and (orientation: landscape) { /* a phone on its side: the bars stand beside the board */
   #stage { grid-template: "board top" auto "board dock" minmax(0, 1fr) / minmax(0, 1fr) 270px; }
   #top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px 12px; padding: 6px 10px; border: 0; } #top .mid { grid-column: 1 / -1; grid-row: 2; } #top .status { font-size: 16px; }
+  .unit { height: auto; min-height: 62px; } .unit span { -webkit-line-clamp: 5; }
   .dock { grid-template-columns: minmax(0, 1fr); align-content: end; border: 0; padding: 4px 10px 8px; overflow-y: auto; } .acts, .tools { flex-wrap: wrap; } .acts button { flex: 1 1 auto; padding-inline: 8px; font-size: 15px; } .tools button { flex: 1 1 30%; padding: 6px 2px; font-size: 14px; }
   #stage #top p.status.long { font-size: 15.5px; }
   #top .army { grid-template-columns: minmax(0, 1fr); } #top .army > svg { display: none; }
@@ -814,8 +816,8 @@ onmessage = (ev) => {
       apply(hit.find((m) => m.k !== 's' || m.st < 0) || hit[0]); return;
     }
     const p = s.b[q];
-    if (p && sideOf(p) === g.player && (s.bonus < 0 || (s.any ? !(q >= s.bonus && q < s.bonus + s.bonusN) : isCav(typeOf(p)) && q !== s.bonus))) { ui.sel = ui.sel === q ? -1 : q; ui.mode = ''; }
-    else { ui.sel = -1; ui.mode = ''; }
+    if (p && sideOf(p) === g.player && (s.bonus < 0 || (s.any ? !(q >= s.bonus && q < s.bonus + s.bonusN) : isCav(typeOf(p)) && q !== s.bonus))) { ui.sel = ui.sel === q ? -1 : q; ui.mode = ''; ui.look = -1; }
+    else { ui.look = p && ui.look !== q ? q : -1; ui.sel = -1; ui.mode = ''; } // an enemy, or a man who can't move now: only told about
     render();
   }
 
@@ -1066,14 +1068,20 @@ onmessage = (ev) => {
     if (arrows(p) && !(typeOf(p) === T.SC && g.qsc === 'once')) x += ` It refills by ending a move ${g.qall ? '' : 'in your back two ranks or '}beside your Commander.`;
     return x.trim();
   }
+  // The piece being told about: the one picked up, or else one only looked at (an enemy, or a man who can't move now).
+  const told = () => { const q = ui.sel >= 0 ? ui.sel : ui.look >= 0 ? ui.look : -1; return s && q >= 0 && s.b[q] ? q : -1; };
+  function asked(f) { const was = ui.sel, q = told(); ui.sel = q; try { return f(q, s.b[q]); } finally { ui.sel = was; } } // moveText and the rest read the piece at ui.sel
+  const brief = (t) => t.replace(', to an empty square', '').replace(', straight or diagonally', ''); // the bar has three lines; More has all of it
+  // What a piece counts for, the same number the armies' strength is made of.
+  const points = (ty) => ty === T.C ? 'worth the battle' : R.VALUE[ty] ? word(R.VALUE[ty], 'point') : 'no points';
+  const state = (q) => s.w[q] > 0 ? (typeOf(s.b[q]) === T.RM ? ', hit' : ', wounded') : s.w[q] < 0 ? ', veteran' : '';
   function unitHtml() {
     if (g.phase === 'ground') { const steps = SETUP.terrainSteps(rules()), st = steps[g.tstep], n = steps.slice(g.tstep).filter((x) => x.side === g.player).length;
       return `<div class="unit plain"><span><b>${word(n, 'tile')} left. Tap a marked square${st && st.zone === 'own' ? ' in your own half' : ''}.</b> ${{ [TER.WOODS]: 'Woods block shots and stop cavalry.', [TER.MARSH]: 'Marsh keeps cavalry out.', [TER.HILL]: 'A hill adds 1 to an archer\'s range, and whoever goes up onto it stops there.', [TER.ROCK]: 'Nobody enters rocks and no shot passes them.', [TER.MUD]: 'Mud stops cavalry, and breaks the formation of men standing in it.' }[g.kind]}</span></div>`; }
     if (g.phase === 'array') { const f = formOf(g.player);
-      if (ui.sel >= 0) { const b = new Int8Array(100); SETUP.deploy(b, g.player, f, mirrorOf(g.player)); const p = b[ui.sel]; if (p) return `<div class="unit">${badgeSvg(p)}<span><b>${manName(typeOf(p), g.player)} ${name(ui.sel)}.</b> Tap a square in your three ranks to move there, or another piece to trade places.</span></div>`; }
+      if (ui.sel >= 0) { const b = new Int8Array(100); SETUP.deploy(b, g.player, f, mirrorOf(g.player)); const p = b[ui.sel]; if (p) return `<div class="unit">${badgeSvg(p)}<span><b>${manName(typeOf(p), g.player)} ${name(ui.sel)},</b> <em>${points(typeOf(p))}</em>. Tap a square in your three ranks to move there, or another piece to trade places.</span></div>`; }
       return `<div class="unit plain"><span><b>${esc(f.name)}.</b> ${g.form === OWN ? 'Kept for your next battle with this army.' : esc(f.note)} Tap a piece to move it.</span></div>`; }
-    const p = ui.sel >= 0 ? s.b[ui.sel] : 0;
-    if (p) return `<button class="unit" id="unitMore" data-open="unit" aria-label="More about ${unitName(s, ui.sel)}">${badgeSvg(p, '', keyAt(ui.sel, p))}<span><b>${unitName(s, ui.sel)} ${name(ui.sel)}</b>${s.w[ui.sel] > 0 ? (typeOf(p) === T.RM ? ', hit' : ', wounded') : s.w[ui.sel] < 0 ? ', veteran' : ''}${arrows(p) ? ', ' + arrows(p).toLowerCase() : ''} <u>More</u><br>Moves: ${moveText(p)}. Attacks: ${attackText(p)}.</span></button>`;
+    if (told() >= 0) return asked((q, p) => `<button class="unit" id="unitMore" data-open="unit" aria-label="More about ${unitName(s, q)}">${badgeSvg(p, '', keyAt(q, p))}<span><b>${unitName(s, q)} ${name(q)}</b> <em>${points(typeOf(p))}</em>${state(q)}${arrows(p) ? ', ' + arrows(p).toLowerCase() : ''} <u>More</u><br>Moves: ${brief(moveText(p))}. Attacks: ${brief(attackText(p))}.</span></button>`);
     const l = logLines().slice(-2);
     return `<div class="unit plain"><span>${l.length ? l.map(([, sd, t]) => `<b class="status ${AR()[sd]}" style="font-size:15px">${nm(sd, 1)}:</b> ${esc(t)}`).join('<br>') : 'Tap one of your pieces to see where it can go.'}</span></div>`;
   }
@@ -1123,7 +1131,7 @@ onmessage = (ev) => {
     view: viewHtml,
     clock: () => `<div class="told">${clock().map(([k, , t]) => `${COIN(GLYPH[k])}<p>${t}</p>`).join('')}</div>${s.res && s.res.some((x) => x.length) ? '<p class="doctrine">The line under a reinforcement mark fills as that army loses men.</p>' : ''}${gear(0)}${gear(1)}`,
     menu: () => `<div class="row"><button data-open="rules">Rules</button>${COPY}<button id="new">New battle</button></div><div class="group"><label class="label" for="notes">Playtest notes, copied with the record</label><textarea id="notes" placeholder="What felt wrong, too strong, too weak or dull?">${esc(g.notes)}</textarea></div>${COPIED}`,
-    unit: () => { const p = s.b[ui.sel]; return `<p>Moves: ${moveText(p)}.</p><p>Attacks: ${attackText(p)}.</p>${arrows(p) ? `<p>${arrows(p)}.</p>` : ''}${extra(p) ? `<p>${extra(p)}</p>` : ''}`; },
+    unit: () => asked((q, p) => { const v = R.VALUE[typeOf(p)]; return `<p><b>${typeOf(p) === T.C ? 'He counts for no points, but his army loses the battle if he falls.' : v ? `Worth ${word(v, 'point')} of its army\'s strength.` : 'Worth no points: it is a machine.'}</b></p><p>Moves: ${moveText(p)}.</p><p>Attacks: ${attackText(p)}.</p>${arrows(p) ? `<p>${arrows(p)}.</p>` : ''}${extra(p) ? `<p>${extra(p)}</p>` : ''}`; }),
     over: () => { const w = s.winner, l = 1 - w, why = w === 2 ? (s.reason === 'quiet' ? '50 turns each without a capture' : s.reason === 'stalemate' ? 'No legal move' : 'The turn limit') : { commander: `${nm(l, 1)} lost their Commander`, rout: `${nm(l, 1)} broke`, held: g.map === 'siege' ? 'The town held out' : 'The hill was held', taken: g.map === 'siege' ? 'The town was taken' : 'The hill was taken' }[s.reason] || '';
       return `<div class="plaque">${w === 2 ? '' : armyBadge(AR()[w])}<b>${w === 2 ? 'Neither army gives way' : esc(nm(w, 2))}</b><span>${esc(why)}, after ${word(Math.ceil(s.ply / 2), 'turn')} each.</span></div><div class="fallen">${[g.player, 1 - g.player].map((sd) => { const f = fallen(sd), n = f.reduce((t, x) => t + x[1], 0); return `<div><h3>${esc(nm(sd, 1))}</h3>${n ? `${n} lost<div class="lost">${f.map(([ty, k]) => `<span title="${R.NAME[ty]}">${badgeSvg(ty + R.SIDE * sd)}${k}</span>`).join('')}</div>` : 'Nobody lost'}</div>`; }).join('')}</div><div class="row">${COPY}${g.men ? '<button class="primary" id="roadBack">Go on with the campaign</button>' : '<button class="primary" id="new">New battle</button>'}</div>${COPIED}<details ${g.notes ? 'open' : ''}><summary>Playtest notes</summary><textarea id="notes" aria-label="Playtest notes, copied with the record" placeholder="What felt wrong, too strong, too weak or dull?">${esc(g.notes)}</textarea></details>`; },
     rules: () => '',
@@ -1132,7 +1140,7 @@ onmessage = (ev) => {
   function fallen(sd) { const n = {}; const c = (b, k) => { for (let q = 0; q < 100; q++) if (b[q] && sideOf(b[q]) === sd) n[typeOf(b[q])] = (n[typeOf(b[q])] || 0) + k; }; c(g.b0, 1); const all = (rules().reserves || [])[sd] || [], wait = s.res ? s.res[sd] : []; for (const ty of all.slice(0, all.length - wait.length)) n[ty] = (n[ty] || 0) + 1; const am = rules().ambush; if (am && am.side === sd) for (const [, ty] of am.men.slice(0, am.men.length - (s.hid || []).length)) n[ty] = (n[ty] || 0) + 1; c(s.b, -1); return Object.entries(n).filter((x) => x[1] > 0 && +x[0] !== T.RM).map(([t, k]) => [+t, k]).sort((a, b) => (R.VALUE[b[0]] || 99) - (R.VALUE[a[0]] || 99)); }
   const rulesFor = (list) => { for (const el of document.querySelectorAll('[data-army]')) el.hidden = !list.includes(el.dataset.army); }; // in a battle, only the two armies on the board
   function fill(k) {
-    const body = $('drawerBody'); $('drawerTitle').textContent = k === 'unit' ? `${unitName(s, ui.sel)} ${name(ui.sel)}` : k === 'over' ? result() : TITLES[k];
+    const body = $('drawerBody'); $('drawerTitle').textContent = k === 'unit' ? asked((q) => `${unitName(s, q)} ${name(q)}`) : k === 'over' ? result() : TITLES[k];
     $('drawer').classList.toggle('wide', k === 'rules');
     if (k === 'rules') { body._h = null; body.replaceChildren($('rulesText')); rulesFor(AR().flatMap((a) => mixed(a) ? Object.values(FROM[a]) : a)); return; }
     const end = body.scrollTop + body.clientHeight >= body.scrollHeight - 8 || body._k !== k; put(body, DRAW[k]()); if (k === 'moves' && end) body.scrollTop = body.scrollHeight; body._k = k;
@@ -1146,7 +1154,7 @@ onmessage = (ev) => {
     if (setup) { myActs = ''; renderMuster(); if (!was) scrollTo(0, 0); return; }
     if (g.phase === 'ground' || g.phase === 'array') s = null;
     put($('top'), strip(g.player, 1) + statusHtml() + strip(1 - g.player, 1)); if (s && stock()) mountRails(); put($('unit'), unitHtml()); put($('acts'), actsHtml()); put($('tools'), toolsHtml());
-    if (drawer === 'unit' && !(s && ui.sel >= 0 && s.b[ui.sel])) shut(); else if (['armies', 'moves', 'unit', 'clock'].includes(drawer)) fill(drawer);
+    if (drawer === 'unit' && told() < 0) shut(); else if (['armies', 'moves', 'unit', 'clock'].includes(drawer)) fill(drawer);
   }
   // The drawer stands on the dock, whatever its height.
   new ResizeObserver(() => { $('stage').style.setProperty('--dock', $('dock').offsetHeight + 'px'); $('stage').style.setProperty('--top', $('top').offsetHeight + 'px'); }).observe($('dock'));
