@@ -238,7 +238,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
     <div class="rules" id="rulesText">
       <details class="topic" data-topic="basics"><summary>How a battle is won</summary>
         <p>Take the enemy Commander, or break their army: an army that has lost 60% of its starting value routs. 50 turns each without a capture is a draw.</p>
-        <p><b>Hand to hand.</b> A piece taken in hand-to-hand fighting is removed. A foot piece with another foot piece of its own side beside it on its row is formed, and cavalry can't take it. Up to three foot side by side may step forward together as one move.</p>
+        <p><b>Hand to hand.</b> A piece taken in hand-to-hand fighting is removed. A foot piece with another foot piece of its own side beside it on its row is formed, and cavalry can't take it. Up to three foot side by side may step forward together as one move. Levies move alike in every army: 1 square forward, back or sideways, and they strike 1 forward, straight or diagonally.</p>
       </details>
       <details class="topic" data-topic="shooting"><summary>Shooting and ammunition</summary>
         <p><b>Shooting.</b> An archer shoots an enemy in range along a straight line (row, column or diagonal) without moving; that is its whole turn. The first shot wounds (a red mark); a second shot removes the piece. The Commander can't be shot. Archers shoot over their own men. Woods block a shot, and an archer with an enemy beside it can't shoot. </p>
@@ -316,15 +316,15 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
     [T.KS]: ['Up to 3 in a straight line', 'The same'],
     [T.HA]: ['Up to 3 in a straight line, to empty squares', 'Shoot up to 2, then may step 1 square'],
     [T.HL]: ['Up to 2 in a straight line, to empty squares', 'Charge: up to 3 in a straight line through empty squares, taking at the end'],
-    [T.LI]: ['1 forward', '1 forward, straight or diagonally'],
+    [T.LI]: ['1 square along a row or column, to an empty square', '1 forward, straight or diagonally'],
     [T.JM]: ['Up to 2 in a straight line', 'The same, or shoot up to 2 (no step)'],
     [T.RT]: ['1 square, any direction', 'The same'],
     [T.FA]: ['1 square along a row or column, to an empty square', 'Shoot up to 2'],
-    [T.GN]: ['1 forward', '1 forward, straight or diagonally'],
+    [T.GN]: ['1 square along a row or column, to an empty square', '1 forward, straight or diagonally'],
     [T.VH]: ['1 square, any direction', 'The same'],
     [T.VC]: ['Up to 2 in a straight line, on foot', 'The same'],
     [T.VA]: ['1 square along a row or column, to an empty square', 'Shoot up to 3'],
-    [T.VB]: ['1 forward', '1 forward, straight or diagonally'],
+    [T.VB]: ['1 square along a row or column, to an empty square', '1 forward, straight or diagonally'],
     [T.LG]: ['1 square, any direction; or change places with a legionary or auxiliary beside it', 'The same, or throw a pilum up to 2'],
     [T.AX]: ['1 square along a row or column, to an empty square', '1 forward, straight or diagonally'],
     [T.EQ]: ['Up to 2 along a row or column', 'The same'],
@@ -342,7 +342,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
     [T.AB]: ['1 square along a row or column, to an empty square', 'Shoot up to 4'],
     [T.CH]: ['Up to 4 along a row or column, over open ground, hills and fords only', 'The same, even a man in formation; from one who isn\'t, it may ride on 1 square further'],
     [T.HO]: ['Up to 2 along a row or column', 'The same'],
-    [T.AL]: ['1 forward', '1 forward, straight or diagonally'],
+    [T.AL]: ['1 square along a row or column, to an empty square', '1 forward, straight or diagonally'],
   };
   const isCav = (ty) => R.CAVALRY.has(ty);
   const name = (sqr) => FILES[colOf(sqr)] + (rowOf(sqr) + 1);
@@ -383,7 +383,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   try { const saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && saved.phase) g = Object.assign(fresh(), saved.ver ? {} : { ver: 'v02' }, 'adv' in saved || saved.phase === 'muster' ? {} : { adv: 0 }, 'hw' in saved || saved.phase === 'muster' ? {} : { qall: false, hw: 'stand' }, 'lan' in saved || saved.phase === 'muster' ? {} : { lan: 'leap', bolt: false }, 'tempo' in saved || saved.phase === 'muster' ? {} : { tempo: 0 }, 'more' in saved || saved.phase === 'muster' ? {} : { more: 0 }, 'qsc' in saved || saved.phase === 'muster' ? {} : { qsc: false }, 'bm' in saved || saved.phase === 'muster' ? {} : { bm: 'pawn' }, { dv: 1 }, saved); } catch (e) {}
   // The defaults changed on 2026-12-24 (quivers for all, scorpions' bolts for good, the Mongols' larger attack). A battle in
   // progress keeps the rules it began with; the next one, or a setup page not yet started, gets the new defaults.
-  const newDefaults = (o) => { if (!(o.dv >= 2)) o.more = 'std'; Object.assign(o, { ver: 'v03', quiver: 3, qall: true, qsc: 'once', lan: 'ride' }); /* v0.2, unlimited arrows and the lancers' leap can't be chosen since 2026-12-31: only a battle begun under them keeps them */ if (!(o.dv >= 5)) o.bm = 'line'; if (o.map === 'river') o.map = 'ford'; o.dv = 22; o.own2 = SETUP.renew(o.own2); return o; }; // 3: the samurai's shorter mounted bow, Carthage's longer slings and charge; 4: two longbowmen shoot into a shield wall, Viking bows 3; 5: billmen move any way along a row or column; 6: the Roman testudo; 7: household knights and Rome's cavalry ride up to 2 along a row or column; 8: the Keshig ride 3; 9: on the hill the extra men come as reinforcements, a figure for each pairing; 11: Assyria's own figures there; 12: lancers take a man beside them, flailmen and Gauls step along rows and columns, Numidians ride 4, a wounded elephant runs 1, and new figures on the hill for the three armies; 13: the Mongols' lancers ride down wounded men in formation; 14: one-point foot take the enemy straight in front as well; 15: the attackers' help on the hill fitted again for every pairing; 16: Carthage has a fourth slinger for its third African; 17: a ram and a tower in every siege; 18: ten beads an army, one hill for every army; 19: a pilum takes two beads, and Rome is smaller at the Trebia and Zama; 20: a cart a side and a shorter ditch on the hill, and Rome's legionary back at Zama; 21: one more legionary at Trasimene; 22: the slope: whoever goes up onto a hill stops there, and no ditch
+  const newDefaults = (o) => { if (!(o.dv >= 2)) o.more = 'std'; Object.assign(o, { ver: 'v03', quiver: 3, qall: true, qsc: 'once', lan: 'ride' }); /* v0.2, unlimited arrows and the lancers' leap can't be chosen since 2026-12-31: only a battle begun under them keeps them */ if (!(o.dv >= 5)) o.bm = 'line'; if (o.map === 'river') o.map = 'ford'; o.dv = 23; o.own2 = SETUP.renew(o.own2); return o; }; // 3: the samurai's shorter mounted bow, Carthage's longer slings and charge; 4: two longbowmen shoot into a shield wall, Viking bows 3; 5: billmen move any way along a row or column; 6: the Roman testudo; 7: household knights and Rome's cavalry ride up to 2 along a row or column; 8: the Keshig ride 3; 9: on the hill the extra men come as reinforcements, a figure for each pairing; 11: Assyria's own figures there; 12: lancers take a man beside them, flailmen and Gauls step along rows and columns, Numidians ride 4, a wounded elephant runs 1, and new figures on the hill for the three armies; 13: the Mongols' lancers ride down wounded men in formation; 14: one-point foot take the enemy straight in front as well; 15: the attackers' help on the hill fitted again for every pairing; 16: Carthage has a fourth slinger for its third African; 17: a ram and a tower in every siege; 18: ten beads an army, one hill for every army; 19: a pilum takes two beads, and Rome is smaller at the Trebia and Zama; 20: a cart a side and a shorter ditch on the hill, and Rome's legionary back at Zama; 21: one more legionary at Trasimene; 22: the slope: whoever goes up onto a hill stops there, and no ditch
   if (window.claude?.hot?.data?.g) g = Object.assign(fresh(), window.claude.hot.data.g);
   if (g.phase === 'muster') newDefaults(g);
   window.claude?.hot?.snapshot?.(() => ({ g }));
@@ -396,7 +396,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
   const moreOf = () => waves() ? 0 : g.more === 'std' ? (AR()[1] === 'MON' ? 0.55 : 0.4) : g.more || 0; // the Mongols need more to take a hill (round 29)
   const STOCK = 10, stock = () => V3() && g.dv >= 18 && g.quiver > 0 ? STOCK : 0; // the armoury, from set 18 on: the shots of a whole army, the same for every one (the author, 2026-12-28)
   const pilum = () => stock() && g.dv >= 19 ? 2 : 1; // beads a thrown pilum takes: two from set 19 (the author, 2026-12-29)
-  const rules = () => Object.assign({}, R.DEFAULT_RULES, { stock: stock(), pilumCost: pilum(), lbRange: g.lb, quiver: g.quiver, quiverFor: g.qall ? (g.qsc ? 'all' : 'bows') : 'HA', scRefill: g.qsc !== 'once', refillBy: g.qall ? 'cmd' : 'rows', hillWin: g.hw, fireOverFriends: g.over, counter: V3() ? '' : g.counter, bmMove: g.bm, haRange: g.ha, ownTiles: g.own, advance: V3() ? g.adv || 0 : 0, armies: AR(), map: g.map || 'open', ...(V3() && g.dv >= 3 ? { jmRange: R.V04.jmRange, slRange: R.V04.slRange, elCharge: R.V04.elCharge } : {}), ...(V3() && g.dv >= 4 ? { volley: true, vaRange: R.V04.vaRange } : {}), ...(V3() && g.dv >= 7 ? { hkLine: R.V04.hkLine, eqLine: R.V04.eqLine, cavCross: R.V04.cavCross } : {}), ...(NEW12() ? { lancerNear: true, flLine: true, gaLine: true, nuRide: R.V04.nuRide, elephantPanic: R.V04.elephantPanic } : {}), mixed: AR().some(mixed), ambush: g.men ? ROAD.hiding(g, ambushOf(battleOf(g.battle))) : ambushOf(battleOf(g.battle)), vets: g.men && g.vets && g.vets.length ? { side: g.player, men: g.vets } : undefined, ...(V3() && g.dv >= 13 ? { rideWounded: R.V04.rideWounded } : {}), levyFront: V3() && g.dv >= 14, hillStop: V3() && g.dv >= 22 ? 1 : 0, ksRide: V3() && g.dv >= 8 ? R.V04.ksRide : 4, testudo: V3() && g.dv >= 6, xbRange: R.V04.xbRange, wagonBoards: true, volleyXb: true,
+  const rules = () => Object.assign({}, R.DEFAULT_RULES, { stock: stock(), pilumCost: pilum(), lbRange: g.lb, quiver: g.quiver, quiverFor: g.qall ? (g.qsc ? 'all' : 'bows') : 'HA', scRefill: g.qsc !== 'once', refillBy: g.qall ? 'cmd' : 'rows', hillWin: g.hw, fireOverFriends: g.over, counter: V3() ? '' : g.counter, bmMove: g.bm, haRange: g.ha, ownTiles: g.own, advance: V3() ? g.adv || 0 : 0, armies: AR(), map: g.map || 'open', ...(V3() && g.dv >= 3 ? { jmRange: R.V04.jmRange, slRange: R.V04.slRange, elCharge: R.V04.elCharge } : {}), ...(V3() && g.dv >= 4 ? { volley: true, vaRange: R.V04.vaRange } : {}), ...(V3() && g.dv >= 7 ? { hkLine: R.V04.hkLine, eqLine: R.V04.eqLine, cavCross: R.V04.cavCross } : {}), ...(NEW12() ? { lancerNear: true, flLine: true, gaLine: true, nuRide: R.V04.nuRide, elephantPanic: R.V04.elephantPanic } : {}), mixed: AR().some(mixed), ambush: g.men ? ROAD.hiding(g, ambushOf(battleOf(g.battle))) : ambushOf(battleOf(g.battle)), vets: g.men && g.vets && g.vets.length ? { side: g.player, men: g.vets } : undefined, ...(V3() && g.dv >= 13 ? { rideWounded: R.V04.rideWounded } : {}), levyFront: V3() && g.dv >= 14, hillStop: V3() && g.dv >= 22 ? 1 : 0, levyLine: V3() && g.dv >= 23, ksRide: V3() && g.dv >= 8 ? R.V04.ksRide : 4, testudo: V3() && g.dv >= 6, xbRange: R.V04.xbRange, wagonBoards: true, volleyXb: true,
     wounds: V3(), shootCommander: !V3(), formedFoot: V3(), lancer: NEWLAN() ? 'ride' : 'leap', lancerCharge: NEWLAN() ? 3 : 4, boltsPierce: V3() && !!g.bolt, hillTempo: V3() ? (g.tempo && g.map === 'hill' ? SETUP.hillTempo(g.dv) : g.tempo || 0) : 0, attackBonus: g.map === 'hill' && V3() ? moreOf() : 0,
     ...(g.map === 'siege' ? SETUP.siegeRules(...AR(), g.dv) : {}), holdPlies: g.map === 'siege' ? SETUP.siegeClock(...AR(), g.dv) : V3() && g.dv >= 10 && g.map === 'hill' ? SETUP.hillClock(...AR(), g.dv) : R.DEFAULT_RULES.holdPlies, // 10: 70 turns each on the hill with the Hussites
     reserves: waves() ? SETUP.reserves(...AR(), g.map === 'siege' ? SETUP.siegeExtra(...AR(), g.dv) : V3() && g.dv < 11 && AR().includes('ASY') ? .4 : SETUP.hillExtra(...AR(), g.dv), g.dv) : null });
@@ -567,7 +567,7 @@ onmessage = (ev) => {
     g.t = Array.from(t); groundBots();
   }
   // ---------- your own layout: the third formation, kept for each army between battles ----------
-  const OWN = 2, LAYOUTS = 'war-chess-layouts'; let layouts = {}; try { layouts = JSON.parse(localStorage.getItem(LAYOUTS) || '{}') || {}; if (layouts.CAR) layouts.CAR = SETUP.renew(layouts.CAR); } catch (e) {}
+  const OWN = 2, LAYOUTS = 'war-chess-layouts'; let layouts = {}; try { layouts = JSON.parse(localStorage.getItem(LAYOUTS) || '{}') || {}; for (const a of ["CAR", "VIK"]) if (layouts[a]) layouts[a] = SETUP.renew(layouts[a]); } catch (e) {}
   // An army bought by value (src/shop.js): both sides get the same purse, on the maps where neither side has more men than the other.
   const buying = () => !!g.purse && !HOLD() && !g.battle;
   const bought = (sd) => { const a = AR()[sd]; return sd === g.player && (g.buys[g.purse] || {})[a] || SHOP.scaled(a, g.purse); };
@@ -590,8 +590,8 @@ onmessage = (ev) => {
     const b = new Int8Array(100);
     SETUP.deploy(b, g.player, formOf(g.player), mirrorOf(g.player));
     SETUP.deploy(b, 1 - g.player, formOf(1 - g.player), g.emirror);
-    if (!buying()) for (const sd of [0, 1]) if (!g.men || sd !== g.player) SETUP.checkArmy(b, sd, AR()[sd]);
-    if (rules().attackBonus) SETUP.reinforce(b, 1, AR()[1], rules().attackBonus);
+    if (!buying()) for (const sd of [0, 1]) if (!g.men || sd !== g.player) SETUP.checkArmy(b, sd, AR()[sd], g.dv);
+    if (rules().attackBonus) SETUP.reinforce(b, 1, AR()[1], rules().attackBonus, g.dv);
     outfit(b, 0); outfit(b, 1);
     g.b0 = Array.from(b);
     g.firstSide = g.first === 'me' ? g.player : g.first === 'them' ? 1 - g.player : (rng(300)() < 0.5 ? 0 : 1);
@@ -653,7 +653,7 @@ onmessage = (ev) => {
   const drawn = (t) => { if (rules().map !== 'siege') return t; const d = Array.from(t); if (d[34] === TER.GATE && gateHits() > 0) d[34] = 16 + gateHits(); else if (!d[34]) d[34] = 19; for (let q = 30; q < 40; q++) if (!d[q]) d[q] = 21; return d; }; // 21: where the great gun has brought the wall down
   function scene3() {
     const live = s && (g.phase === 'play' || g.phase === 'over'), marks = [], lines = [], tg = targets(), rl = rules(); let move = null, b = null;
-    if (g.phase === 'array') { b = new Int8Array(100); SETUP.deploy(b, g.player, formOf(g.player), mirrorOf(g.player)); if (g.player === 1 && rl.attackBonus) SETUP.reinforce(b, 1, AR()[1], rl.attackBonus); outfit(b, g.player); } else if (live) b = s.b;
+    if (g.phase === 'array') { b = new Int8Array(100); SETUP.deploy(b, g.player, formOf(g.player), mirrorOf(g.player)); if (g.player === 1 && rl.attackBonus) SETUP.reinforce(b, 1, AR()[1], rl.attackBonus, g.dv); outfit(b, g.player); } else if (live) b = s.b;
     if (g.phase === 'muster') { b = new Int8Array(100); for (const sd of [0, 1]) { SETUP.deploy(b, sd, setForm(sd, 0), false); outfit(b, sd); } }
     const vet = new Int8Array(100); if (b && !live && rl.vets) R.markVets(b, vet, rl);
     const back = live && lastMove && lastMove.k === 'm' && s.saved === lastMove.to && s.b[lastMove.f]; // struck at a veteran, and stayed where he was
@@ -727,7 +727,7 @@ onmessage = (ev) => {
     }
     // pieces
     let board = null;
-    if (g.phase === 'array') { const b = new Int8Array(100); SETUP.deploy(b, g.player, formOf(g.player), mirrorOf(g.player)); if (g.player === 1 && rules().attackBonus) SETUP.reinforce(b, 1, AR()[1], rules().attackBonus); outfit(b, g.player); board = b; }
+    if (g.phase === 'array') { const b = new Int8Array(100); SETUP.deploy(b, g.player, formOf(g.player), mirrorOf(g.player)); if (g.player === 1 && rules().attackBonus) SETUP.reinforce(b, 1, AR()[1], rules().attackBonus, g.dv); outfit(b, g.player); board = b; }
     else if (s && (g.phase === 'play' || g.phase === 'over')) board = s.b;
     const tg = targets();
     if (ui.sel >= 0 && s && ui.mode !== 'step' && R.rangeOf(s, ui.sel, rules()) > 0) for (const q of R.fieldOfFire(s, ui.sel, rules())) { const [x, y] = xy(q); h += `<rect x="${x + 2}" y="${y + 2}" width="96" height="96" fill="#c2482b" opacity=".13"/>`; }
@@ -1015,7 +1015,7 @@ onmessage = (ev) => {
     const v = s ? R.strength(s, sd, rules()) : 0, max = s ? s.start[sd] : 1, line = (1 - R.DEFAULT_RULES.routAt) * 100;
     return `<div class="army">${pic ? armyBadge(AR()[sd]) : ''}<div class="top"><b class="status ${AR()[sd]}" style="font-size:16px">${nm(sd, 1)}</b>${s ? `<span aria-label="${v} of ${max} left">${v}/${max}</span>` : ''}</div>${s ? `<div class="bar" title="Routs at the line"><i style="width:${v / max * 100}%;background:${COL[AR()[sd]]}"></i><em style="left:${line}%"></em></div>${stock() ? (pic ? `<div class="rail" data-sd="${sd}"></div>` : `<div class="rail" role="img" aria-label="${railName(sd)}" style="--bead:${COL[AR()[sd]]}">${railHtml(s.sup[sd])}</div>`) : ''}` : ''}</div>`;
   }
-  const moveText = (p) => typeOf(p) === T.RM ? (s.a[ui.sel] === 1 ? '1 forward' : '1 forward or sideways') : typeOf(p) === T.BM && g.bm !== 'line' ? '1 forward' : (typeOf(p) === T.HL && !NEWLAN()) || ((typeOf(p) === T.HK || typeOf(p) === T.EQ) && !rules().hkLine) ? "A knight's move" : typeOf(p) === T.KS ? `Up to ${rules().ksRide} in a straight line` : !NEW12() && (typeOf(p) === T.GA || typeOf(p) === T.FL) ? '1 forward' : !NEW12() && typeOf(p) === T.NU ? 'Up to 3 in a straight line, to empty squares' : INFO[typeOf(p)][0];
+  const moveText = (p) => [T.LI, T.GN, T.VB, T.AL].includes(typeOf(p)) && !rules().levyLine ? '1 forward' : typeOf(p) === T.RM ? (s.a[ui.sel] === 1 ? '1 forward' : '1 forward or sideways') : typeOf(p) === T.BM && g.bm !== 'line' ? '1 forward' : (typeOf(p) === T.HL && !NEWLAN()) || ((typeOf(p) === T.HK || typeOf(p) === T.EQ) && !rules().hkLine) ? "A knight's move" : typeOf(p) === T.KS ? `Up to ${rules().ksRide} in a straight line` : !NEW12() && (typeOf(p) === T.GA || typeOf(p) === T.FL) ? '1 forward' : !NEW12() && typeOf(p) === T.NU ? 'Up to 3 in a straight line, to empty squares' : INFO[typeOf(p)][0];
   function attackText(p) {
     const rg = R.rangeOf(s, ui.sel, rules()), ty = typeOf(p); if (ty === T.RM) return [`Strikes the gate from beside it; ${rules().gateBlows} blows break it`, 'At the wall it lets down a bridge, and foot walk up through it', `Fires up to ${rules().gunRange} straight ahead; ${rules().gunHits} hits bring a piece of wall down`][Math.min(2, s.a[ui.sel])];
     return (ty === T.HA ? (rg ? `Shoot up to ${rg}, then may step 1 square` : stock() ? 'None: the army\'s armoury is empty' : 'None until it refills') : ty === T.JM ? (rg ? `Take by riding, or shoot up to ${rg}` : 'Take by riding') : ty === T.LG ? (rg ? `The same, or throw its pilum up to ${rg}` : 'The same') : rg ? `Shoot up to ${rg}` : /^Shoot/.test(INFO[ty][1]) ? (stock() ? 'None: the army\'s armoury is empty' : 'None until it refills') : ty === T.HL && !NEWLAN() ? "A knight's move, or charge up to 4 in a straight line through empty squares" : ty === T.HL && !NEW12() ? 'Charge: 2 or 3 in a straight line through empty squares, taking at the end. It can\'t take a piece right beside it' : rules().levyFront ? INFO[ty][1] : INFO[ty][1].replace('1 forward, straight or diagonally', '1 diagonally forward'))

@@ -24,8 +24,8 @@ const FORMATIONS = {
     { name: 'Auxilia in front', note: 'The auxilia open the fight; the legions wait behind them with the scorpions.', rows: ['Q_LLCLL__Q', '_SLL__LLS_', 'XXX____XXX'] },
   ],
   VIK: [
-    { name: 'Shield wall', note: 'Bondi and hirdmen shoulder to shoulder across the front; bowmen and champions behind.', rows: ['_A_KCK_A__', 'A_BH__HB_A', 'BBBHBBHBBB'] },
-    { name: 'Champions forward', note: 'A shorter wall with a gap for the champions; hirdmen and bowmen in the second rank.', rows: ['AB__C__BA_', 'HBAH__HABH', 'BBBK__KBBB'] },
+    { name: 'Shield wall', note: 'Bondi and hirdmen shoulder to shoulder across the front; bowmen and champions behind.', rows: ['_A_KCK_A__', 'A_BH__BB_A', 'BBBHBBHBBB'] },
+    { name: 'Champions forward', note: 'A shorter wall with a gap for the champions; hirdmen and bowmen in the second rank.', rows: ['AB__C__BA_', 'HBAH__HABB', 'BBBK__KBBB'] },
   ],
   CAR: [
     { name: 'Elephants in front', note: 'Two elephants in the front rank, each with an empty lane behind it to run back through.', rows: ['____C___N_', 'N_S_SS_SFN', '_GGEFGEGG_'] },
@@ -66,15 +66,20 @@ function deploy(board, side, formation, mirror) {
   });
 }
 
-// Carthage before rule set 16: a third African where the fourth slinger is now (KILLGATE rounds 88, 90 and 95). A battle begun then keeps its
-// army, its formations and the reinforcements worked out from it.
-const CAR_15 = { army: { [T.C]: 1, [T.EL]: 2, [T.NU]: 3, [T.AF]: 3, [T.SL]: 3, [T.GA]: 5 }, rows: [['____C___N_', 'NFS_S__SFN', '_GGEFGEGG_'], ['N___CS__NN', 'FS_E__E_SF', '__GGFGGG__']] };
-const CAR_15_FORMS = CAR_15.rows.map((rows, i) => ({ ...FORMATIONS.CAR[i], rows }));
-const formsOf = (army, dv = 16) => army === 'CAR' && dv < 16 ? CAR_15_FORMS : FORMATIONS[army];
-// A layout of the player's own from before then: the African furthest back, and of those the first from file a, becomes the new slinger.
+// Armies as they were before a rule set changed them: Carthage before 16, with a third African where the fourth slinger is now (KILLGATE rounds 88, 90
+// and 95); the Vikings before 23, with a fourth hirdman where the eleventh bondi is (round 138). A battle begun then keeps its army, its formations and
+// the reinforcements worked out from it. `man` is the letter that went and the one that came.
+const BEFORE = {
+  CAR: { dv: 16, man: 'FS', army: { [T.C]: 1, [T.EL]: 2, [T.NU]: 3, [T.AF]: 3, [T.SL]: 3, [T.GA]: 5 }, rows: [['____C___N_', 'NFS_S__SFN', '_GGEFGEGG_'], ['N___CS__NN', 'FS_E__E_SF', '__GGFGGG__']] },
+  VIK: { dv: 23, man: 'HB', army: { [T.C]: 1, [T.VH]: 4, [T.VC]: 2, [T.VA]: 4, [T.VB]: 10 }, rows: [['_A_KCK_A__', 'A_BH__HB_A', 'BBBHBBHBBB'], ['AB__C__BA_', 'HBAH__HABH', 'BBBK__KBBB']] },
+};
+for (const a in BEFORE) BEFORE[a].forms = BEFORE[a].rows.map((rows, i) => ({ ...FORMATIONS[a][i], rows }));
+const NOW = 99, old = (army, dv) => (BEFORE[army] && dv < BEFORE[army].dv ? BEFORE[army] : null); // no `dv` given: today's armies
+const formsOf = (army, dv = NOW) => (old(army, dv) || { forms: FORMATIONS[army] }).forms, rosterOf = (army, dv = NOW) => (old(army, dv) || { army: ARMY[army] }).army;
+// A layout of the player's own from before then: the man who went, the one furthest back, and of those the first from file a, becomes the one who came.
 function renew(f) {
-  if (!f || f.army !== 'CAR' || !layoutOk(f, 'CAR', CAR_15_FORMS[0])) return f;
-  const all = f.rows.join(''), i = all.indexOf('F'), now = all.slice(0, i) + 'S' + all.slice(i + 1); return { ...f, rows: [0, 10, 20].map((k) => now.slice(k, k + 10)) };
+  const o = f && BEFORE[f.army]; if (!o || !layoutOk(f, f.army, o.forms[0])) return f;
+  const all = f.rows.join(''), i = all.indexOf(o.man[0]), now = all.slice(0, i) + o.man[1] + all.slice(i + 1); return { ...f, rows: [0, 10, 20].map((k) => now.slice(k, k + 10)) };
 }
 
 // A layout of the player's own is a formation like the others: three rows of letters, back rank first, as seen from its own side.
@@ -92,8 +97,8 @@ function layoutOk(f, army, like = FORMATIONS[army][0]) { // like: a bought army'
 // one unit at a time, always the type it has least added of in proportion to its own roster, so the
 // reinforcement has the army's own mix. They stand in the rank in front of the formation, centre
 // outward, then in any empty square behind. No randomness.
-function extraMen(army, frac, dv = 16) {
-  const roster = Object.entries(army === 'CAR' && dv < 16 ? CAR_15.army : ARMY[army]).map(([t, n]) => [+t, n]).filter(([t]) => t !== T.C);
+function extraMen(army, frac, dv) {
+  const roster = Object.entries(rosterOf(army, dv)).map(([t, n]) => [+t, n]).filter(([t]) => t !== T.C);
   const base = roster.reduce((a, [t, n]) => a + R.VALUE[t] * n, 0), target = base * frac;
   const added = {}; let value = 0; const list = [];
   for (;;) {
@@ -105,8 +110,8 @@ function extraMen(army, frac, dv = 16) {
   }
   return list;
 }
-function reinforce(board, side, army, frac) {
-  const list = extraMen(army, frac), value = list.reduce((a, t) => a + R.VALUE[t], 0);
+function reinforce(board, side, army, frac, dv) {
+  const list = extraMen(army, frac, dv), value = list.reduce((a, t) => a + R.VALUE[t], 0);
   const order = [3, 0, 1, 2].map((back) => (side === 0 ? back : 9 - back));
   const cols = [4, 5, 3, 6, 2, 7, 1, 8, 0, 9];
   const free = []; for (const r of order) for (const c of cols) if (!board[sq(r, c)]) free.push(sq(r, c));
@@ -118,17 +123,17 @@ const ARMY = {
   ENG: { [T.C]: 1, [T.LB]: 6, [T.MA]: 4, [T.HK]: 2, [T.BM]: 6 },
   MON: { [T.C]: 1, [T.KS]: 2, [T.HA]: 4, [T.HL]: 2, [T.LI]: 5 },
   JPN: { [T.C]: 1, [T.JM]: 4, [T.RT]: 5, [T.FA]: 2, [T.GN]: 7 },
-  VIK: { [T.C]: 1, [T.VH]: 4, [T.VC]: 2, [T.VA]: 4, [T.VB]: 10 },
+  VIK: { [T.C]: 1, [T.VH]: 3, [T.VC]: 2, [T.VA]: 4, [T.VB]: 11 },
   ROM: { [T.C]: 1, [T.LG]: 8, [T.AX]: 6, [T.EQ]: 2, [T.SC]: 2 },
   CAR: { [T.C]: 1, [T.EL]: 2, [T.NU]: 3, [T.AF]: 2, [T.SL]: 4, [T.GA]: 5 },
   HUS: { [T.C]: 1, [T.WW]: 4, [T.FL]: 9, [T.XB]: 5, [T.HH]: 2 },
   ASY: { [T.C]: 1, [T.SB]: 5, [T.AB]: 4, [T.CH]: 2, [T.HO]: 2, [T.AL]: 4 },
 };
 for (const [k, m] of Object.entries(MIXES)) ARMY[k] = Object.fromEntries(Object.values(m.units).map((u) => [u[0], u[2]]));
-function checkArmy(board, side, army) {
+function checkArmy(board, side, army, dv) {
   const got = {};
   for (let q = 0; q < 100; q++) if (board[q] && R.sideOf(board[q]) === side) { const t = R.typeOf(board[q]); got[t] = (got[t] || 0) + 1; }
-  const want = ARMY[army];
+  const want = rosterOf(army, dv);
   for (const t of new Set([...Object.keys(want), ...Object.keys(got)])) if ((got[t] || 0) !== (want[t] || 0)) throw new Error(army + ' ' + R.NAME[t] + ': ' + (got[t] || 0) + ', not ' + (want[t] || 0));
 }
 
@@ -192,10 +197,10 @@ function placeRam(board, tower, noRam) { if (!noRam) board[sq(6, GATE_FILE)] = R
 // Hold the hill and the siege: men who come later instead of standing on the board at the start (the author, 2026-12-27), as a share
 // of the side's own army. Above 0 the attacker's, below 0 the holder's. For rules.reserves.
 // 'each': one more man of every kind in the attacker's army, whoever he is and whoever holds, the commonest first ('each2': twice over). No table (KILLGATE round 98).
-const oneOfEach = (army) => Object.entries(ARMY[army]).map(([t, n]) => [+t, n]).filter(([t]) => t !== T.C).sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(([t]) => t);
+const oneOfEach = (army, dv) => Object.entries(rosterOf(army, dv)).map(([t, n]) => [+t, n]).filter(([t]) => t !== T.C).sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(([t]) => t);
 // 'points10': the same worth of men for every attacker, one of each kind in turn, commonest first, until no kind fits in what is left.
 function upTo(army, n) { const kinds = oneOfEach(army), out = []; let left = n; for (let on = true; on;) { on = false; for (const t of kinds) if (R.VALUE[t] <= left) { out.push(t); left -= R.VALUE[t]; on = true; } } return out; }
-function reserves(holder, attacker, extra, dv) { if (/^points\d+$/.test(extra)) return [[], upTo(attacker, +extra.slice(6))]; if (extra === 'each') return [[], oneOfEach(attacker)]; if (extra === 'both') return [oneOfEach(holder), oneOfEach(attacker)]; if (extra === 'each2') return [[], [...oneOfEach(attacker), ...oneOfEach(attacker)]]; return [extra < 0 ? extraMen(holder, -extra, dv) : [], extra > 0 ? extraMen(attacker, extra, dv) : []]; }
+function reserves(holder, attacker, extra, dv) { if (/^points\d+$/.test(extra)) return [[], upTo(attacker, +extra.slice(6))]; if (extra === 'each') return [[], oneOfEach(attacker, dv)]; if (extra === 'both') return [oneOfEach(holder, dv), oneOfEach(attacker, dv)]; if (extra === 'each2') return [[], [...oneOfEach(attacker), ...oneOfEach(attacker)]]; return [extra < 0 ? extraMen(holder, -extra, dv) : [], extra > 0 ? extraMen(attacker, extra, dv) : []]; }
 // The hill's figure for each pairing, holder first: what brought it nearest to even (KILLGATE rounds 59, 73, 75 and 79). .8 is the most: more men
 // than that arrive too late to matter. The page works a saved battle's reinforcements out from this table, so a change to it needs a new `dv` there.
 const HILL_EXTRA = {

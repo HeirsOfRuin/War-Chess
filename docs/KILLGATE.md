@@ -2951,3 +2951,22 @@ The author: "I noticed both Assyrian and vikinking bondi/levy can only move forw
 - Neither brings the Vikings down from being the strongest army.
 - By enemy it is about 18 battles each (±23), too few to read. Hills, towns and Harald's campaign are not measured.
 - **Recommended: the hirdman.** One piece swapped, no rule added. Waits for the author.
+
+### Round 138 (2026-12-31): every levy moves alike (rule set 23, being measured)
+
+The author: "Yes, but maybe all levy types move the same way". All eight kinds step 1 square along a row or column (`levyLine`), and a Viking hirdman becomes a bondi (3 and 11). Same seeds, two turns deep, open ground, ford and village, 336 set-ups each way, 84 battles an army.
+
+| Share won | Set 22 | Set 23 | Change |
+|---|---|---|---|
+| Samurai | 48% | 61% | +13 ±13 |
+| Vikings | 67% | 58% | -8 ±14 |
+| Carthage | 53% | 52% | -1 ±12 |
+| Mongols | 60% | 51% | -10 ±13 |
+| Assyria | 51% | 51% | +0 ±15 |
+| Rome | 42% | 43% | +1 ±10 |
+| Hussites | 33% | 43% | +10 ±9 |
+| England | 45% | 41% | -4 ±9 |
+
+- The armies run from 41 to 61%, for 33 to 67 before. The first half of round 137 (samurai +29, Mongols -20) was under 50 battles an army, and about twice too large.
+- **Nobody else needs to pay.** Against set 23, 84 battles each: a retainer become a follower -5 ±13, a mounted warrior become one -4 ±12, a Mongol levy become a horse archer -5 ±14, two more Mongol levies +3 ±13.
+- Hills, sieges and the campaign battles: running. Not on the page until they are read.

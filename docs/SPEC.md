@@ -148,6 +148,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-29 | Žižka's campaign is the second, as the accepted order has it, and is on the page: five battles, five repainted enemies, one saved road for each campaign (round 126) | "While I play the campaign, start on the next one", "put Žižka's campaign on the page" |
 | 2026-12-29 | The menu rebuilt as pages of buttons that write themselves from the game's tables (docs/STYLE.md, "The menu") | "reestablish the menu to be a polished and professional style that can be used for the next dozen builds or more. I don't like having to change it every time we add a campaign or battle. So having a menu with a scenario, campaign, battles, settings, and rules buttons that take you to smaller buttons" |
 | 2026-12-29 | Edward III's campaign is the third: Halidon Hill, Caen, Blanchetaque, Crécy, Calais (round 128). The last battle is the night of 1 January 1350 at Calais and not the siege of 1346 to 1347: the French relief army looked at the lines and went home without fighting. The change is his to undo | "While that runs, start on Edward III's campaign" |
+| 2026-12-31 | **Every levy moves alike**: 1 square along a row or column, and strikes as before; the Vikings have 3 hirdmen and 11 bondi. Rule set 23, KILLGATE round 138. On the page once hills, sieges and campaigns are measured; a battle begun before keeps its rules and army | "Yes, but maybe all levy types move the same way" |
 | 2026-12-31 | Seven story wordings corrected from the originals (`docs/HISTORY-CHECK.md`); three ways for the Vikings to pay for a bondi that steps sideways are measured before anything is made standard | "Yes to both" |
 | 2026-12-31 | Four levies step only forward where four like them step any way along a row or column. Measured (KILLGATE round 137), not changed. Bondi and Assyrian levy stepping sideways is even again if one hirdman becomes a bondi: waits for the author | "I noticed both Assyrian and vikinking bondi/levy can only move forward" |
 | 2026-12-31 | The menu ends above the phone's own buttons, and the front page fits a phone whole; the campaign stories checked again, against the originals where they can be read, with changes of wording to be shown to the author first | "Yes, start the history check while I test the update"; "Since layout issues with the android buttons" |
@@ -244,7 +245,7 @@ England gets pits instead. Pits at Crécy: Geoffrey le Baker, a chronicler of th
 | Keshig (cavalry) | 2 | Up to 3 in a straight line (4 until round 47, when there was one) | Same | 7 |
 | Horse archers (cavalry) | 4 | Up to 3 in a straight line, to empty squares | Shoot up to 2, then may step 1 square | 3.5 |
 | Heavy lancers (cavalry) | 2 | Up to 2 in a straight line, to empty squares | **Charge** only: up to 3 in a straight line through empty squares, capturing at the end. It may take a **wounded** man in formation (since round 76). (Until round 74: never a piece right beside it.) (Until playtest 9: a knight's move, or a charge of up to 4) | 4.5 |
-| Levied infantry | 5 | 1 forward | 1 forward, straight or diagonally (diagonally only before set 14) | 1 |
+| Levied infantry | 5 | 1 square along a row or column (1 forward before set 23) | 1 forward, straight or diagonally (diagonally only before set 14) | 1 |
 
 **Quivers of 3 for every archer (under test, round 24).** Longbowmen, Viking bowmen, foot archers,
 mounted warriors and horse archers each carry 3 shots. An archer refills to 3 by ending a move
@@ -280,7 +281,7 @@ not a claim. Both bows had long reach.
 | Mounted warriors (cavalry) | 4 | Up to 2 in a straight line | Same, or shoot up to 2, no step (3 before round 34) | 4 |
 | Retainers (naginata) | 5 | 1 square any direction | Same | 2.5 |
 | Foot archers | 2 | 1 square along a row or column, to an empty square | Shoot up to 2 | 3 |
-| Followers | 7 | 1 forward | 1 forward, straight or diagonally (diagonally only before set 14) | 1 |
+| Followers | 7 | 1 square along a row or column (1 forward before set 23) | 1 forward, straight or diagonally (diagonally only before set 14) | 1 |
 
 **Doctrine: Stone wall.** Twice per game, as a whole turn, build a wall on an empty square
 in the samurai's own half next to one of their foot (retainer, foot archer or follower).
@@ -298,10 +299,10 @@ and fights is a game choice. Eight quick games at depth 1 suggest the samurai ma
 | Unit | Count | Move | Attack | Value |
 |---|---|---|---|---|
 | Commander | 1 | 1 square any direction | Same | — |
-| Hirdmen (the jarl's household) | 4 | 1 square any direction | Same | 3 |
+| Hirdmen (the jarl's household) | 3 (4 before set 23) | 1 square any direction | Same | 3 |
 | Champions | 2 | Up to 2 in a straight line, on foot | Same | 4 |
 | Bowmen | 4 | 1 square along a row or column, to an empty square | Shoot up to 3 (2 before round 37) | 3 |
-| Bondi (free farmers, spear and shield) | 10 | 1 forward | 1 forward, straight or diagonally (diagonally only before set 14) | 1 |
+| Bondi (free farmers, spear and shield) | 11 (10 before set 23) | 1 square along a row or column (1 forward before set 23) | 1 forward, straight or diagonally (diagonally only before set 14) | 1 |
 
 The only army without cavalry, and the largest (21 pieces).
 
