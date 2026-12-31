@@ -31,6 +31,7 @@ The author: "What begin with on the android app". Read as: what do we start with
    - **Saves** are the app's own. "Move your saves" in the settings brings them from the browser or claude.ai. Removing the app removes them.
    - **The signing key is not in git, because this repository is public.** It is `app/keys/campus-martius-test.jks`, and the author keeps the copy. A phone takes an update only if it is signed with the same key; with a new key the old app, and its saves, must be removed first. It is for testing only: a store release gets its own.
    - **It runs on the author's phone (2026-12-31):** "The app opens and plays, Back works fine", and "The saves work". View read 60 pictures a second, drawn less sharply. Not known yet: heat and battery over a whole battle, and that an update installed over the app keeps its saves.
+   - **Its page runs under Android's own bars.** The menu was laid under the three buttons at the bottom (the author's phone, 2026-12-31) and now ends above them; `node sim/check-phone.js` measures it at that phone's size.
    - **It can't be tried on this machine.** On a simulated Android 15 phone the app installs and starts, but the simulator's web view crashes on any page, even one of a single word in another app.
    - **Building needs** Java 21, the Android SDK (platform 37, build tools 36 and 37), `npm ci` in `app/`, and a network that reaches dl.google.com.
 5. **The store, only if wanted.** It needs a Google developer account, a privacy page and a round of testers. The terms and the fee are to be checked on the day.

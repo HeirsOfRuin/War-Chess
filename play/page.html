@@ -54,7 +54,10 @@ svg.line { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: 
 #setup .rules { max-width: 62ch; } #setup .rules .topic:not([open]) { display: none; } #setup .rules .topic { border: 0; padding: 0; display: grid; gap: 14px; } #setup .rules summary { display: none; } #setup .topic > p + p, #setup .topic > .scroll + p { margin-top: 12px; }
 #muster { --hero: clamp(150px, 25dvh, 340px); } #muster #hero { height: var(--hero); }
 #setup { display: flex; flex-direction: column; } #muster #setup > .go { margin-top: auto; }
-@media (max-width: 899px) { #muster.home { --hero: clamp(150px, 36dvh, 380px); } #muster.reading { --hero: 110px; } #muster.reading #hero { position: relative; } #muster .side { min-height: calc(100dvh - var(--hero)); } }
+/* The phone's own buttons lie over the bottom of an app's page: the menu ends above them, and nothing scrolls behind them. A page with its own row of buttons at the foot (.go) keeps clear by itself. */
+#muster:not(:has(.go)) .side { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); } #muster::after { content: ''; position: fixed; z-index: 1; left: 0; right: 0; bottom: 0; height: env(safe-area-inset-bottom, 0px); background: var(--ground); }
+#hero::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: calc(1.4 * env(safe-area-inset-top, 0px)); background: linear-gradient(rgba(29, 17, 10, .85), rgba(29, 17, 10, .6) 60%, transparent); pointer-events: none; }
+@media (max-width: 899px) { #muster.home { --hero: clamp(150px, 36dvh, 380px); } #muster.home:has(.plate.lead) { --hero: clamp(150px, calc(100dvh - 572px - env(safe-area-inset-bottom, 0px)), 36dvh); } #muster.reading { --hero: 110px; } #muster.reading #hero { position: relative; } #muster .side { min-height: calc(100dvh - var(--hero)); } }
 @media (min-width: 900px) { #muster { --hero: 100dvh; } #muster .side { min-height: 100dvh; } }
 #drawerBody .topic p { margin: 0 0 12px; } #drawerBody .rules { gap: 0; } #rulesText { background: none; }
 #setup { gap: 14px; }
@@ -262,7 +265,7 @@ th { font: 500 14px var(--font-display); color: var(--ink-soft); }
       <div id="rulesArmies"></div>
       <details class="topic" data-topic="notes"><summary>Older rules and history notes</summary>
         <p class="sub">A battle you began under older rules is played out by them; a new one can't choose them. In v0.2 one shot removes a piece, the Commander can be shot, and enemy cavalry that takes a piece and ends beside an English billman is struck down (set bills).</p>
-        <p class="note">History notes: stakes before English archers belong to Agincourt (1415), so 14th-century England digs pits; pits at Crécy are from memory and not yet checked. The longbow outranging the Mongol bow is a game choice, not a claim. The Hakata Bay stone wall (built after the 1274 invasion) is from memory and not yet checked.</p>
+        <p class="note">History notes: Henry V had his archers carry stakes to Agincourt in 1415, so 14th-century England digs pits; that they did so at Crécy is told by a chronicler of the time, Geoffrey le Baker. The samurai's wall is the one along Hakata Bay, begun in 1276, between the two Mongol invasions. The longbow outranging the Mongol bow is a game choice, not a claim.</p>
       </details>
     </div>
   </div>

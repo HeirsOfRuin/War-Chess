@@ -148,6 +148,7 @@ Mongols. Digital, played against an engine.
 | 2026-12-29 | Žižka's campaign is the second, as the accepted order has it, and is on the page: five battles, five repainted enemies, one saved road for each campaign (round 126) | "While I play the campaign, start on the next one", "put Žižka's campaign on the page" |
 | 2026-12-29 | The menu rebuilt as pages of buttons that write themselves from the game's tables (docs/STYLE.md, "The menu") | "reestablish the menu to be a polished and professional style that can be used for the next dozen builds or more. I don't like having to change it every time we add a campaign or battle. So having a menu with a scenario, campaign, battles, settings, and rules buttons that take you to smaller buttons" |
 | 2026-12-29 | Edward III's campaign is the third: Halidon Hill, Caen, Blanchetaque, Crécy, Calais (round 128). The last battle is the night of 1 January 1350 at Calais and not the siege of 1346 to 1347: the French relief army looked at the lines and went home without fighting. The change is his to undo | "While that runs, start on Edward III's campaign" |
+| 2026-12-31 | The menu ends above the phone's own buttons, and the front page fits a phone whole; the campaign stories checked again, against the originals where they can be read, with changes of wording to be shown to the author first | "Yes, start the history check while I test the update"; "Since layout issues with the android buttons" |
 | 2026-12-31 | v0.2, unlimited arrows (with the scorpion's bolts and the set bills that went with them) and the lancers' leap can't be chosen any more. A battle begun under them is played out by them | "Yes, remove the three old choices while I test saves" |
 | 2026-12-30 | The game as an Android app to install by hand, the offline game wrapped (`docs/ANDROID.md`, step 4). Its signing key stays out of git, since the repository is public | "While I test, start wrapping it as an Android app" |
 | 2026-12-30 | A lighter 3D board, a quarter of the drawing when the camera moves; and the offline game's saves moved to a store that doesn't lose them (`docs/ANDROID.md`) | "Yes, make the 3D board lighter while I test" |
@@ -231,7 +232,7 @@ square next to a longbowman. Cavalry can't enter or cross a pit.
 the same man: in line, in range, an arrow left, no enemy beside him. England's only answer to the Vikings, who have no cavalry.
 
 History note: the stakes in front of English archers are Agincourt (1415), so 14th-century
-England gets pits instead. Pits at Crécy are from memory, not yet checked.
+England gets pits instead. Pits at Crécy: Geoffrey le Baker, a chronicler of the time, by way of modern accounts (checked 2026-12-31).
 
 ### Mongols, 13th century (army value 42)
 
