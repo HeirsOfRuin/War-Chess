@@ -115,7 +115,7 @@ Object.assign(MIXES, {
     rows: [['Behind the wall', 'Spearmen and townsmen on the wall, slingers and bowmen over their shoulders.', ['__TSCT____', '_TSASASAT_', 'TTTFFFFTTT']], ['A deep centre', 'The best men behind the gate.', ['__TSCT____', '_TSAFASAST', 'TTTFFFTTT_']]] },
   DYL: EASTERN('Elam', PLUM, [3, 5, 2, 2, 8], [['At the water', 'Bowmen behind the shields, the chariots in the middle.', ['_H_LCL_H__', '_LAAVAAL__', 'LSLSV_LSLA']], ['One long line', 'Every bowman together.', ['_H_VCV_H__', '_LAAAAAL__', 'LLSLSL_LSL']]]),
   HLL: EASTERN('Babylon and all its friends', BLUE, [2, 5, 3, 2, 9], [['Chariots on the wings', 'Bowmen in the middle.', ['_HL_C_LH__', '_LAAVAAAL_', 'VS_LLLLSLV']], ['Chariots by their king', 'Two held back.', ['LH_VCV_H__', '_LAAAAAL__', '_LSLVLLLSL']]]),
-  BBL: EASTERN('Babylon', BLUE, [3, 5, 0, 2, 13], [['Behind the wall', 'Shield-bearers over the gate, bowmen behind them.', ['_L_HCHLL__', '_LAAAAALL_', 'LLLLSSSLLL']], ['A deep centre', 'The best men behind the gate.', ['_L_HCHLL__', '_LAASAALL_', 'LLLSLASLLL']]], { even: true }),
+  BBL: EASTERN('Babylon', BLUE, [3, 5, 0, 2, 9], [['Behind the wall', 'Shield-bearers over the gate, bowmen behind them.', ['___HCH____', '_LAAAAAL__', 'LLLLSSSLLL']], ['A deep centre', 'The best men behind the gate.', ['___HCH____', '_LAASAAL__', 'LLLSLASLLL']]], { even: true }),
 });
 // Harald's enemies (docs/HISTORY-harald.md): Norwegian farmers in brown, Bulgars in wine, the English in gold, all Vikings repainted; a town in Sicily in slate blue.
 const WOOL = { '#3f6a50': '#6d5a3a', '#8f3a2a': '#8a6a44', '#6f8f6a': '#9a8a66', '#8a4a30': '#5f4a30', '#9a7a4a': '#8c7450' };

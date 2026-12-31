@@ -28,7 +28,9 @@ ok('with his shield up he can, while the rule is on', shoots(pos({ e4: T.AB, e5:
 // Movement
 let s = pos({ e4: T.SB, b2: T.HO, h2: T.AL, c5: T.CH }, { e5: T.BM, i3: T.BM, h3: T.BM });
 ok('shield-bearer: 1 any way, taking', goes(s, 'e4', 'e5') && goes(s, 'e4', 'd4') && goes(s, 'e4', 'd5') && !goes(s, 'e4', 'e6'));
-ok('levy: takes straight in front and on the forward diagonals, nowhere else', goes(s, 'h2', 'i3') && goes(s, 'h2', 'h3') && !goes(s, 'h2', 'g3') && !goes(s, 'h2', 'i2'));
+ok('levy: takes straight in front and on the forward diagonals, nowhere else', goes(s, 'h2', 'i3') && goes(s, 'h2', 'h3') && !goes(s, 'h2', 'g3'));
+ok('levy: steps sideways and back since set 23, but strikes neither way', ['g2', 'i2', 'h1'].every((k) => goes(pos({ h2: T.AL }, {}), 'h2', k) && !goes(pos({ h2: T.AL }, { [k]: T.BM }), 'h2', k)));
+ok('before set 23 he only went forward', ['g2', 'i2', 'h1'].every((k) => !goes(pos({ h2: T.AL }, {}, 0, {}, rules({ levyLine: false })), 'h2', k, rules({ levyLine: false }))) && goes(pos({ h2: T.AL }, {}), 'h2', 'h3'));
 ok('before set 14 he was stopped by a man in front', !goes(pos({ h2: T.AL }, { h3: T.BM }), 'h2', 'h3', rules({ levyFront: false })));
 ok('horse: 2 along rows and columns', goes(s, 'b2', 'b4') && !goes(s, 'b2', 'b5') && !goes(s, 'b2', 'c3'));
 ok('chariot: 4 along rows and columns', goes(s, 'c5', 'c9') && !goes(s, 'c5', 'c10') && !goes(s, 'c5', 'd6'));

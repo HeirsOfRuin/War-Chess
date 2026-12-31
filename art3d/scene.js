@@ -25,14 +25,21 @@ export function landMaterial() {
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .96 }), map = { value: detail() };
   mat.onBeforeCompile = (s) => { s.uniforms.uDetail = map;
     s.vertexShader = 'attribute float soil; varying float vSoil; varying vec2 vAt;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvSoil = soil; vAt = position.xz;');
-    s.fragmentShader = 'uniform sampler2D uDetail; varying float vSoil; varying vec2 vAt;\n' + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    s.fragmentShader = 'uniform sampler2D uDetail; varying float vSoil; varying vec2 vAt; float gLand;\nfloat lh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\n' + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
 { vec2 cell = floor(vAt); float odd = mod(cell.x + cell.y, 2.); vec2 at = odd > .5 ? vAt : vec2(vAt.y, -vAt.x);
   vec3 d = texture2D(uDetail, at * .47).rgb; float wide = texture2D(uDetail, vAt * .093 + .31).b, bare = max(vSoil, smoothstep(.54, .72, wide + (d.g - .5) * .3) * .62);
   vec3 grass = diffuseColor.rgb * mix(.5, 1.42, d.r) * mix(.86, 1.12, wide), earth = mix(diffuseColor.rgb, vec3(.34, .235, .115), .62 * (1. - vSoil)) * mix(.62, 1.36, d.g);
   vec3 e = texture2D(uDetail, vec2(at.y, -at.x) * 1.31 + .17).rgb; float near = 1. - smoothstep(.006, .02, length(fwidth(vAt))); grass *= mix(1., mix(.62, 1.4, e.r), near); grass = mix(grass, vec3(.62, .55, .28), smoothstep(.62, .9, d.r * e.b * 1.5) * .3 * near); earth *= mix(1., mix(.7, 1.3, e.g), near);
-  diffuseColor.rgb = mix(grass, earth, bare); }`); };
+  diffuseColor.rgb = mix(grass, earth, bare); gLand = mix(d.r * .7 + e.r * .3, d.g * .8, bare) * .014 * near;
+  // small stones trodden into bare earth, each inside a cell of its own
+  float px = length(fwidth(vAt)); for (int i = 0; i < 2; i++) { float n = i == 0 ? 17. : 31.; vec2 q = vAt * n + float(i) * 7.3, id = floor(q); float k = lh(id); vec2 off = fract(q) - .5 - (vec2(lh(id + 3.1), lh(id + 8.7)) - .5) * .4; off *= vec2(1., 1.25 + k * .4); float R = .1 + lh(id + 5.5) * .17, dist = length(off), on = step(1. - bare * .5, k) * (1. - smoothstep(.02, .05, px * n * .12));
+    diffuseColor.rgb *= 1. - on * .45 * (1. - smoothstep(R, R + .13, length(off - vec2(.05, .06)))); float in1 = on * (1. - smoothstep(R - .05, R, dist)); diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.27, .23, .17), vec3(.5, .45, .36), lh(id + 1.7)) * (1.05 - off.y * 1.3 - off.x), in1 * .9); gLand += in1 * (R * R - dist * dist) * .16; } }`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+{ vec3 a = dFdx(-vViewPosition), b = dFdy(-vViewPosition), c1 = cross(b, normal), c2 = cross(normal, a); float dt = dot(a, c1); vec3 g = sign(dt) * (dFdx(gLand) * c1 + dFdy(gLand) * c2); normal = normalize(abs(dt) * normal - g); }`); };
   mat.customProgramCacheKey = () => 'land'; return mat;
 }
+// Grass and flowers: a blade is lit as the ground it stands on, whichever side of it is seen, or half of them would be black.
+export function grassMaterial() { const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .9, side: THREE.DoubleSide }); mat.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize(vNormal);'); }; mat.customProgramCacheKey = () => 'grass'; return mat; }
 // River water: long ripples, darker in the middle of a stroke.
 export function waterMap() { const N = 256, r = dice(5), [c, g] = canvas(N); g.fillStyle = '#b9c6c6'; g.fillRect(0, 0, N, N); for (let i = 0; i < 260; i++) { const x = r() * N, y = r() * N, l = 14 + r() * 46, v = r() > .5; g.strokeStyle = v ? 'rgba(255,255,255,.34)' : 'rgba(60,96,104,.3)'; g.lineWidth = .8 + r() * 1.8; for (const a of [0, -N]) { g.beginPath(); g.moveTo(x + a, y); g.quadraticCurveTo(x + a + l / 2, y + (r() - .5) * 7, x + a + l, y); g.stroke(); } } const t = picture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 

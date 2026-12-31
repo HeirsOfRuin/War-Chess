@@ -2952,7 +2952,7 @@ The author: "I noticed both Assyrian and vikinking bondi/levy can only move forw
 - By enemy it is about 18 battles each (±23), too few to read. Hills, towns and Harald's campaign are not measured.
 - **Recommended: the hirdman.** One piece swapped, no rule added. Waits for the author.
 
-### Round 138 (2026-12-31): every levy moves alike (rule set 23, being measured)
+### Round 138 (2026-12-31): every levy moves alike (rule set 23, standard)
 
 The author: "Yes, but maybe all levy types move the same way". All eight kinds step 1 square along a row or column (`levyLine`), and a Viking hirdman becomes a bondi (3 and 11). Same seeds, two turns deep, open ground, ford and village, 336 set-ups each way, 84 battles an army.
 
@@ -2969,7 +2969,7 @@ The author: "Yes, but maybe all levy types move the same way". All eight kinds s
 
 - The armies run from 41 to 61%, for 33 to 67 before. The first half of round 137 (samurai +29, Mongols -20) was under 50 battles an army, and about twice too large.
 - **Nobody else needs to pay.** Against set 23, 84 battles each: a retainer become a follower -5 ±13, a mounted warrior become one -4 ±12, a Mongol levy become a horse archer -5 ±14, two more Mongol levies +3 ±13.
-- Hills, sieges and the campaign battles: running. Not on the page until they are read.
 - **Hills, sieges and campaigns, set 22 against 23.** The hill's holder 45% to 40% (-5 ±8, 201 set-ups); the town's 60% to 64% (+4 ±11, 112). The player over 23 campaign battles with these men 62% to 53% (-9 ±8, 276 set-ups).
 - **Babylon breaks:** 62% to 31% (-31 ±23, 39 set-ups). Lachish 71% to 45% (-26 ±20, 38). Vladimir, Uji, Tigris, Kish, Stamford and Hatra looked at again on 28 to 38 set-ups each: 64, 51, 50, 64, 50 and 29%, none moved further than its error but Vladimir (86 to 64, -21 ±21).
-- **Lighter enemies there, under set 23** (40 fresh set-ups each, not adopted). Babylon as it is 28% ±14; with 11 townsmen for 13, 40% ±15 (+12 ±21 on the same set-ups); with 9, 45% ±15 (+18 ±19). Lachish as it is 57% ±15; with 8 townsmen for 10, 72% ±14 (+15 ±18). Both runs together, set 23 as it is: Babylon 29% of 79, Lachish 51% of 78. Recommended: Babylon to 9 townsmen, Lachish left alone. An enemy army is the author's to change, so set 23 waits on that.
+- **Lighter enemies there, under set 23** (40 fresh set-ups each). Babylon as it is 28% ±14; with 11 townsmen for 13, 40% ±15 (+12 ±21 on the same set-ups); with 9, 45% ±15 (+18 ±19). Lachish as it is 57% ±15; with 8 townsmen for 10, 72% ±14 (+15 ±18). Both runs together, set 23 as it is: Babylon 29% of 79, Lachish 51% of 78. Recommended: Babylon to 9 townsmen, Lachish left alone. An enemy army is the author's to change, so set 23 waits on that.
+- **Adopted (2026-12-31).** The author: "Yes, make them standard, make it lighter". Babylon has 9 townsmen for 13, stood evenly on both sides, and reads **50% ±9 over 120 fresh set-ups**. Lachish and Vladimir are left alone. On the page and in the app.

@@ -4,7 +4,7 @@ import { makeRig, pose, stand } from './rig.js';
 import { THREE, dyer, weld } from './kit.js';
 import { buildTroop, TROOPS, RAM_CLOTH } from './troops.js';
 import { makeGround, makeFrame, X, Z } from './ground.js';
-import { landMaterial, waterMap, tableTop, smoke, LIGHT, LIVERY, EDGE } from './scene.js';
+import { grassMaterial, landMaterial, waterMap, tableTop, smoke, LIGHT, LIVERY, EDGE } from './scene.js';
 import { BLOCKS, carved, carveAttribute, unpackBlock } from './carve.js';
 import { painted, shadeModel } from './paint.js';
 const ENGINE = /^(RM|TW|GG)$/; // the siege's machines
@@ -85,7 +85,7 @@ export class Table {
   // The carved boards use whole blocks (block.mjs), fetched an army at a time when first needed. If they can't be had,
   // the assembled figures stand in, in the same wood or stone.
   block(army, key) { army = LENT[army + key] || army; const all = this.blocks ||= {}, k = army + key; if (!(army in all)) { all[army] = null; import(`./blocks/${army}.js`).then((m) => { all[army] = m.default; }, () => { all[army] = {}; }).then(() => { this.place(); this.dirty = true; }); } const b = all[army]; if (!b) return null; return b[key] ? (this.cutGeo ||= {})[k] ||= unpackBlock(b[key]) : false; }
-  setStyle(st) { this.style = st; const B = BLOCKS[st];
+  setStyle(st) { this.style = st; const B = BLOCKS[st]; for (const o of this.wild || []) o.visible = !B;
     for (const m of this.rail) m.material = this.surface(m.userData.k === 'metal' ? 'railmetal' : 'rail'); for (const o of this.field.children) if (o.userData.k) o.material = this.surface(o.userData.k);
     for (const [k, painted, cut] of [['move', '#fff6d2', '#1f6f49'], ['sel', '#ffd45e', '#e07c00']]) this.marksKit[k][1].color.set(B ? cut : painted); // cream dots vanish on pale wood and stone
     this.mat.water.color.set(B ? (B.wood ? '#73a4aa' : '#9cc0cc') : '#5f97a3'); this.mat.water.opacity = B ? .72 : .84; this.place(); this.dirty = true; }
@@ -99,6 +99,7 @@ export class Table {
     const key = Array.from(t).join(''); if (key === this.t) return; this.t = key; for (const o of [...this.field.children]) { o.geometry?.dispose(); this.field.remove(o); }
     const G = makeGround(t); this.H = (q) => G.height(row(q), col(q)); const add = (g, m, k) => { const o = new THREE.Mesh(g, k ? this.surface(k) : m); o.userData.k = k; o.receiveShadow = true; this.field.add(o); return o; };
     add(carveAttribute(G.geometry), null, 'land').castShadow = true; for (const [k, g] of this.parts(G.props)) add(g, null, k === 'metal' ? 'propmetal' : 'prop').castShadow = true;
+    this.wild = [add(G.grass, this.mat.grass ||= grassMaterial()), ...this.parts(G.loose).map(([, g]) => add(g, this.mat.paint))]; for (const o of this.wild) o.visible = !BLOCKS[this.style]; // a board carved from one block has nothing loose on it
     for (const [x, z, h, y, marsh] of G.water) add((marsh ? new THREE.CircleGeometry(h, 11) : new THREE.PlaneGeometry(h * 2, h * 2)).rotateX(-Math.PI / 2), marsh ? this.mat.bog : this.mat.water).position.set(x, y, z);
     for (let q = 0; q < 100; q++) if (t[q] === 11) { const o = smoke(X(col(q)) + .12, .62, Z(row(q)), q); o.userData.smoke = true; this.field.add(o); }
   }

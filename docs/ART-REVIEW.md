@@ -13,13 +13,15 @@ The shapes were good and the surfaces were not: every one was a smooth single co
 | No two men alike: a slightly different shade, height and stance, which stay with the man | `know` and `own` in `art3d/table.js` |
 | A soft shadow where a base meets the ground, and finer grass close in | `art3d/table.js`, `art3d/scene.js` |
 | Hands: the sleeve poked through the fist. Mended | `art3d/parts.js` |
+| The ground: earth worn bare in patches and round houses and the gate, small stones, clumps of curved grass, flowers by water and on the open field, short dry grass on the hill; a duller bed at the ford | `meadow` and `worn` in `art3d/ground.js`, `landMaterial` in `art3d/scene.js`. Everything keeps to the corners and edges of a square, clear of a base, because none of it is a rule. The maple and marble boards have none of it |
 
 Cost, on this machine's software renderer: 272 ms a picture for 270 before at the usual distance, 235 for 226 close in. A phone's own chip is not measured. If it can't keep up the board draws less sharply, as before.
 
+The ground adds about 7% at the usual distance (262 ms for 245) and 4% close in (203 for 196), two runs each, and one more thing to draw.
+
 ## Next, in the order recommended
-1. **The ground.** The field is now the plainest thing on the board: trodden earth, stones, flowers and longer grass at the edges, never enough to be mistaken for terrain that matters.
-2. **Faces and heads.** Three or four beards, faces and helmet trims among each army's foot, so a line is a crowd.
-3. **Shields.** Painted devices with worn edges and planks, checked against the period first.
-4. **Woods, water, walls and houses** in the same finish as the men.
-5. **Blows.** Dust from hooves and falls, a flash on steel, a flag that moves.
-6. **The menu.** The lower third of the front page is empty, and the thin icons are plainer than the board above them: carved brass ones, and a scene for each campaign.
+1. **Faces and heads.** Three or four beards, faces and helmet trims among each army's foot, so a line is a crowd.
+2. **Shields.** Painted devices with worn edges and planks, checked against the period first.
+3. **Woods, water, walls and houses** in the same finish as the men.
+4. **Blows.** Dust from hooves and falls, a flash on steel, a flag that moves.
+5. **The menu.** The lower third of the front page is empty, and the thin icons are plainer than the board above them: carved brass ones, and a scene for each campaign.

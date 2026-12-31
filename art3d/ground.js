@@ -9,6 +9,28 @@ const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i,
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 export const X = (c) => c - 4.5, Z = (r) => 4.5 - r;
 
+// What grows and lies on open ground: clumps of curved blades, a few flowers, small stones. All of it keeps to the corners and edges of a square,
+// clear of a base, and low: nothing here is a rule, so nothing here may look like one. It follows the land: flowers by water, stones and short dry
+// grass on a hill, little of anything where feet have been.
+const BLADES = [['#4f6b2c', '#93a34c'], ['#5d7431', '#a9b05a'], ['#465f2b', '#7f9544'], ['#7c7a3a', '#c7b56c']].map((p) => p.map((c) => new THREE.Color(c))), PETALS = ['#f2ecd8', '#e8c548', '#a98bc4', '#f2ecd8'].map((c) => new THREE.Color(c));
+function meadow(rnd, worn, has, stone) {
+  const pos = [], col = [], nor = [], tri = (a, b, c, ca, cb, cc) => { pos.push(...a, ...b, ...c); for (const q of [ca, cb, cc]) col.push(q.r, q.g, q.b); for (let i = 0; i < 3; i++) nor.push(0, 1, 0); };
+  const dry = has(TER.HILL, TER.RAMPART), wet = has(TER.RIVER, TER.FORD, TER.MARSH);
+  const blade = (x, y, z, turn, h, lean, wide, [low, tip]) => { const cx = Math.cos(turn), cz = Math.sin(turn), at = (f, s) => [x + cx * lean * f * f - cz * wide * s, y + h * f * (1 - .22 * f * lean / h), z + cz * lean * f * f + cx * wide * s], mid = low.clone().lerp(tip, .5); tri(at(0, -1), at(0, 1), at(.55, .75), low, low, mid); tri(at(0, -1), at(.55, .75), at(.55, -.75), low, mid, mid); tri(at(.55, -.75), at(.55, .75), at(1, 0), mid, mid, tip); };
+  const clump = (x, y, z, k, tall) => { const n = 8 + Math.floor(k * 6), ink = BLADES[dry && k > .4 ? 3 : Math.floor(k * 17) % (k > .85 ? 4 : 3)]; for (let i = 0; i < n; i++) { const a = i * 2.4 + k * 9, q = hash(i * 3.3 + k * 71, k * 19 + i); blade(x + Math.cos(a) * .06 * q, y - .006, z + Math.sin(a) * .06 * q, a, tall * (.55 + q * .6), tall * (.2 + q * .5), .0095, ink); } };
+  const flower = (x, y, z, k, ink) => { const h = .085 + k * .05, lx = (k - .5) * .03; blade(x, y - .004, z, k * 6, h * 1.05, .006, .0035, BLADES[0]); const heart = PETALS[ink === PETALS[1] ? 0 : 1], Y = y + h; for (let i = 0; i < 5; i++) { const a = i * 1.2566 + k * 5, p = (e, R, up) => [x + lx * .2 + Math.cos(e) * R, Y + up, z + Math.sin(e) * R]; tri(p(0, 0, 0), p(a - .5, .03, .006), p(a + .5, .03, .006), heart, ink, ink); } };
+  return {
+    square(r, c, H) {
+      const x = X(c), z = Z(r); for (let i = 0; i < 9; i++) {
+        const side = Math.floor(rnd(r, c, i) * 4), e = (rnd(r, c, i + 20) - .5) * .92, o = .395 + rnd(r, c, i + 40) * .085, a = side === 0 ? o : side === 1 ? -o : e, b = side === 2 ? o : side === 3 ? -o : e, k = rnd(r, c, i + 60); if (Math.hypot(a, b) < .47) continue; // clear of a base
+        const rim = Math.abs(x + a) > 4.88 || Math.abs(z + b) > 4.88, bare = worn(c + .5 + a, r + .5 - b), y = H(a, b), lush = noise((x + a) * .8 + 20, (z + b) * .8 + 20);
+        if (bare > .3 || (dry && k > .72)) { if (k > .45) for (let j = 0; j < 2; j++) stone(x + a + j * .04, y + .003, z + b + (k - .5) * .05, .011 + hash(k * 31, j) * .014, hash(k, j + 2) * .99); if (bare > .3) continue; }
+        if (lush + k * .5 < (rim ? .45 : .68)) continue; clump(x + a, y, z + b, k, (dry ? .085 : .115) + (rim ? .035 : 0) + lush * .03);
+        if (!dry && noise((x + a) * .9 + 50, (z + b) * .9 + 7) > (wet ? .5 : .62)) { const ink = PETALS[Math.floor(noise(x * .5 + 9, z * .5 + 3) * 3.99)]; for (let j = 0; j < 3; j++) { const u = hash(k * 13, j + 3) - .5, v = hash(k * 29, j + 5) - .5, fa = a + u * .13, fb = b + v * .13; if (Math.hypot(fa, fb) > .47 && Math.max(Math.abs(fa), Math.abs(fb)) < .5) flower(x + fa, H(fa, fb), z + fb, hash(k, j), ink); } }
+      } },
+    done() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return g; } };
+}
+
 export function makeGround(t) {
   const at = (r, c) => (r < 0 || c < 0 || r >= W || c >= W ? -1 : t[r * 10 + c]);
   // How deep inside a patch of the given kinds the point (u, v) is: 0 at its edge. Kinds run on past the board's rim.
@@ -32,6 +54,13 @@ export function makeGround(t) {
     const pit = inside(u, v, [TER.PIT]); if (pit) { const d = Math.hypot((u % 1) - .5, (v % 1) - .5) + wob * .4; h -= .36 * (1 - smooth(.27, .37, d)); h += .05 * smooth(.3, .38, d) * (1 - smooth(.4, .48, d)); }
     return h;
   }
+  // Where feet have worn the grass away: round houses, at the gate, and here and there on the open field. From 0 to 1, and always thinner than
+  // ground that matters (mud, ditch, village), which fills its square.
+  const has = (...k) => k.some((x) => t.includes(x)), SALT = has(TER.RAMPART) ? 31 : has(TER.HILL) ? 13 : has(TER.RIVER, TER.FORD) ? 7 : has(TER.VILLAGE) ? 21 : 0, TROD = [TER.VILLAGE, TER.CART, TER.GATE, TER.GATE1, TER.GATE2, TER.BREACH, TER.GAP, TER.BRIDGE];
+  function worn(u, v) {
+    let near = 9; const c = Math.floor(u), r = Math.floor(v); for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (TROD.includes(at(r + dr, c + dc))) near = Math.min(near, Math.hypot(Math.max(c + dc - u, 0, u - c - dc - 1), Math.max(r + dr - v, 0, v - r - dr - 1)));
+    const n = noise(u * 1.1 + 3.7 + SALT, v * 1.1 + 8.2) * .7 + noise(u * 4.3, v * 4.3) * .3; return Math.min(1, Math.max(smooth(.54, .7, n) * .85, near < 9 ? smooth(.75, .05, near + (n - .5) * .5) * .85 : 0));
+  }
   const n = N * W, pos = [], col = [], idx = [], soil = [], bareGround = new Set([TER.RIVER, TER.FORD, TER.DITCH, TER.MUD, TER.ROCK, TER.PIT, TER.VILLAGE, TER.CART, TER.WALL]), A = new THREE.Color('#aca763'), B = new THREE.Color('#6f8044'), C = new THREE.Color(), D = new THREE.Color();
   for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) {
     const u = i / N, v = j / N, h = height(Math.min(u, 9.9999), Math.min(v, 9.9999)), c = Math.min(9, Math.floor(u)), r = Math.min(9, Math.floor(v)), k = at(r, c), edge = i % N === 0 || j % N === 0;
@@ -39,8 +68,9 @@ export function makeGround(t) {
     pos.push(u - 5, h - (groove ? .01 : 0), 5 - v);
     const nn = noise(u * 7, v * 7), patch = noise(u * 1.4 + 5, v * 1.4);
     C.copy((r + c) % 2 ? A : B).lerp(D.set('#b99f5c'), patch * .32).offsetHSL(0, 0, (nn - .5) * .07);
+    if (k === TER.NONE) C.lerp(D.set((r + c) % 2 ? '#a58a58' : '#7d6238'), worn(u, v) * .72);
     if (k === TER.HILL) { C.lerp(D.set((r + c) % 2 ? '#d3a95c' : '#a87f3e'), .82); const e = inside(u, v, [TER.HILL]); if (e < .16) C.lerp(D.set('#8a7450'), .75 - e); }
-    if (water || k === TER.FORD) C.lerp(D.set(k === TER.FORD ? '#d8c48c' : '#7c7352'), smooth(0, .16, inside(u, v, [TER.RIVER, TER.FORD])));
+    if (water || k === TER.FORD) C.lerp(D.set(k === TER.FORD ? (nn > .5 ? '#b8a26c' : '#a48e5c') : '#7c7352'), smooth(0, .16, inside(u, v, [TER.RIVER, TER.FORD])));
     if (k === TER.DITCH) C.lerp(D.set('#5b432b'), smooth(0, .07, inside(u, v, [TER.DITCH])) * .9);
     if (k === TER.MARSH) C.lerp(D.set('#4a5433'), .9 * smooth(0, .15, inside(u, v, [TER.MARSH])));
     if (k === TER.MUD) C.lerp(D.set(nn > .5 ? '#6b4d30' : '#543a22'), .95 * smooth(0, .1, inside(u, v, [TER.MUD]) + (nn - .5) * .06));
@@ -51,7 +81,7 @@ export function makeGround(t) {
     if (k === TER.VILLAGE || k === TER.CART) C.lerp(D.set('#a08a5e'), .75 * smooth(0, .3, inside(u, v, [k]))); // trodden earth
     if (k >= TER.RAMPART) C.lerp(D.set('#8f8573'), .8);
     if (groove) C.multiplyScalar(.66);
-    soil.push(k >= TER.RAMPART ? 1 : bareGround.has(k) ? smooth(0, .16, inside(u, v, [k]) + (nn - .5) * .1) : 0);
+    soil.push(k >= TER.RAMPART ? 1 : bareGround.has(k) ? smooth(0, .16, inside(u, v, [k]) + (nn - .5) * .1) : k === TER.NONE ? worn(u, v) * .8 : 0);
     col.push(C.r, C.g, C.b);
   }
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = j * (n + 1) + i, b = a + 1, c = a + n + 1, d = c + 1; idx.push(a, b, d, a, d, c); }
@@ -59,12 +89,12 @@ export function makeGround(t) {
 
   const m = new Model(true), water = [];
   const rnd = (r, c, i) => hash(r * 13.7 + i * 3.1, c * 9.3 + i * 7.7);
-  const town = works(m, rnd);
+  const stone = (x, y, z, s, k, on = m) => on.at([x, y, z], [k, k * 5, k * 2], 1, () => on.ball([0, 0, 0], [s, s * .65, s * .85], ['#a79f8d', '#8f887a', '#bab19b'][Math.floor(k * 3)], false, 0));
+  const town = works(m, rnd), loose = new Model(true), field = meadow(rnd, worn, has, (...a) => stone(...a, loose));
   const tree = (x, y, z, s, k) => m.at([x, y, z], [0, k * 6, 0], s, () => {
     if (k < .35) { m.rod([0, 0, 0], [0, .2, 0], .03, '#5b3d24'); for (let i = 0; i < 4; i++) m.cone([0, .25 + i * .135, 0], .2 - i * .042, .2, i % 2 ? '#3d5a35' : '#476a3b', [0, i, 0], false, 8); return; }
     m.rod([0, 0, 0], [.015, .27, 0], .042, '#6b4a2c', .026).rod([.01, .2, 0], [.1, .33, .03], .018, '#6b4a2c');
     for (const [a, b, c, q, e] of [[0, .43, 0, .17, 0], [.12, .37, .05, .12, 1], [-.12, .38, .03, .125, 2], [.02, .37, -.12, .12, 1], [-.02, .55, .01, .115, 3]]) m.ball([a, b, c], [q, q * .85, q], ['#5e7d38', '#4f6d31', '#6b8b3f', '#7c9b48'][e]); });
-  const stone = (x, y, z, s, k) => m.at([x, y, z], [k, k * 5, k * 2], 1, () => m.ball([0, 0, 0], [s, s * .65, s * .85], ['#a79f8d', '#8f887a', '#bab19b'][Math.floor(k * 3)], false, 0));
   const stake = (x, y, z, lean, turn, h = .2) => m.at([x, y, z], [lean, turn, 0], 1, () => m.rod([0, 0, 0], [0, h, 0], .017, '#8d6a42').cone([0, h + .03, 0], .017, .06, '#d8bd8a', [0, 0, 0], false, 6));
   for (let r = 0; r < W; r++) for (let c = 0; c < W; c++) {
     const k = at(r, c), x = X(c), z = Z(r), H = (dx, dz) => height(c + .5 + dx, r + .5 - dz), put = (i, R) => { const a = i * 2.4 + rnd(r, c, 1) * 6; return [Math.cos(a) * R, Math.sin(a) * R]; };
@@ -90,10 +120,10 @@ export function makeGround(t) {
     if (k === TER.BRIDGE) m.at([x, 0, z], [0, 0, 0], 1, () => towerModel(m, '#b03022', true)); // a siege tower at the wall
     if (k === TER.FORD) for (let i = 0; i < 12; i++) { const [a, b] = put(i, .12 + (i % 4) * .1); stone(x + a, H(a, b) + .016, z + b, .04 + rnd(r, c, i) * .04, rnd(r, c, i + 6)); }
     if (k === TER.DITCH) for (let i = 0; i < 5; i++) stake(x - .4 + i * .2, H(-.4 + i * .2, -.42) - .04, z - .4, .7, 0, .2);
-    if (k === TER.NONE) for (let i = 0; i < 3; i++) if (rnd(r, c, i) > .3) { const a = (rnd(r, c, i + 2) - .5) * .86, b = (rnd(r, c, i + 4) - .5) * .86; if (Math.hypot(a, b) < .36) continue; for (let j = 0; j < 6; j++) { const e = j * 1.05, w = .3 + (j % 3) * .14; m.cone([x + a + Math.cos(e) * .022, H(a, b) + .045, z + b + Math.sin(e) * .022], .012, .1 + (j % 3) * .025, ['#5f7434', '#8b9548', '#74863d'][j % 3], [Math.sin(e) * w, 0, -Math.cos(e) * w], false, 3); } }
+    if (k === TER.NONE) field.square(r, c, H);
   }
   if (t.some((k) => k === TER.RIVER)) for (let r = 0; r < W; r++) for (let c = 0; c < W; c++) if ([TER.RIVER, TER.FORD].includes(at(r, c))) water.push([X(c), Z(r), .5, -.085]);
-  return { geometry: g, props: m, water, height: (r, c) => ({ [TER.VILLAGE]: .024, [TER.HILL]: .3, [TER.FORD]: -.07, [TER.MARSH]: -.02, [TER.DITCH]: -.225, [TER.MUD]: -.035, [TER.PIT]: .05, [TER.RAMPART]: WALK + .006, [TER.LADDER]: WALK + .006, [TER.TOWER]: TOWER_WALK + .006, [TER.BRIDGE]: WALK + .006, [TER.GATE]: .022, [TER.GATE1]: .022, [TER.GATE2]: .022, [TER.BREACH]: .022, [TER.GAP]: .022 }[at(r, c)] ?? .006), };
+  return { geometry: g, props: m, water, grass: field.done(), loose, height: (r, c) => ({ [TER.VILLAGE]: .024, [TER.HILL]: .3, [TER.FORD]: -.07, [TER.MARSH]: -.02, [TER.DITCH]: -.225, [TER.MUD]: -.035, [TER.PIT]: .05, [TER.RAMPART]: WALK + .006, [TER.LADDER]: WALK + .006, [TER.TOWER]: TOWER_WALK + .006, [TER.BRIDGE]: WALK + .006, [TER.GATE]: .022, [TER.GATE1]: .022, [TER.GATE2]: .022, [TER.BREACH]: .022, [TER.GAP]: .022 }[at(r, c)] ?? .006), };
 }
 
 // The table edge: walnut rails with a brass line, brass corners, files and ranks cut in.
