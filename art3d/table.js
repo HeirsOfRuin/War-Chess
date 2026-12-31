@@ -6,6 +6,7 @@ import { buildTroop, TROOPS, RAM_CLOTH } from './troops.js';
 import { makeGround, makeFrame, X, Z } from './ground.js';
 import { landMaterial, waterMap, tableTop, smoke, LIGHT, LIVERY, EDGE } from './scene.js';
 import { BLOCKS, carved, carveAttribute, unpackBlock } from './carve.js';
+import { painted, shadeModel } from './paint.js';
 const ENGINE = /^(RM|TW|GG)$/; // the siege's machines
 export const ARMIES = Object.keys(TROOPS); // the armies that have figures
 const LENT = {}; // a campaign army's figures: army + key -> the army each is borrowed from
@@ -19,12 +20,16 @@ const SHARP = [[2, 2048], [1.5, 1536], [1.15, 1024]], SLOW = 30, QUICK = 20, NEA
 const row = (q) => Math.floor(q / 10), col = (q) => q % 10;
 const VIEWS = { table: { x: 0, z: .3, y: 0, a: 0, t: .82, d: .92, k: 1 }, low: { x: 0, z: .4, y: .2, a: .5, t: 1.27, d: .62 }, plan: { x: 0, z: 0, y: 0, a: 0, t: .001, d: 1 }, hero: { x: -.4, z: 1.7, y: .4, a: .5, t: 1.14, d: .36 }, foe: { x: 0, z: -2.6, y: .4, a: -.45, t: 1.1, d: .4 }, field: { x: 0, z: .1, y: 0, a: .42, t: .8, d: .74 } }; // hero, foe and field are the setup screen's: your army, the enemy's, the ground
 
-const DIM = new THREE.Color(.3, .3, .34), LIT = new THREE.Color(1, 1, 1); // while a man is picked up, those not concerned go dark
+const DIM = new THREE.Color(.3, .3, .34), LIT = new THREE.Color(1, 1, 1), HUE = new THREE.Color(); // while a man is picked up, those not concerned go dark
 
 // Whose man is it, when the rings are not the armies' own colours: [yours, theirs, the man picked up].
 const RINGS = { blue: ['#2f86f0', '#d3321f', '#ffd45e'], brass: ['#ffcf52', '#120d0a', '#ffffff'] };
 
 const dashes = (g) => { g.setIndex([...g.index.array].filter((_, i) => (Math.floor(i / 24) & 1) === 0)); return g; }; // every other eighth of a ring
+
+// The soft dark a base leaves on the ground it stands on, whatever the sun does.
+const flatPlane = () => new THREE.PlaneGeometry(1.42, 1.42).rotateX(-Math.PI / 2);
+function contactMat() { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), f = g.createRadialGradient(32, 32, 14, 32, 32, 32); f.addColorStop(0, 'rgba(22,16,6,.8)'); f.addColorStop(.42, 'rgba(22,16,6,.5)'); f.addColorStop(1, 'rgba(22,16,6,0)'); g.fillStyle = f; g.fillRect(0, 0, 64, 64); return new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }); }
 
 export class Table {
   // o: badges { 'ROMLG': svg }, defs (the svg gradients they use), embed (inside a page that scrolls), full (that page doesn't scroll: the board has every finger and the wheel)
@@ -37,10 +42,10 @@ export class Table {
     sc.add(this.sky = new THREE.HemisphereLight('#fff3dc', '#8a7350', .95)); const sun = this.sun = new THREE.DirectionalLight('#ffe2b0', 3.1); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
     Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 7.6, bottom: -7.6, near: 2, far: 28 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .018; sun.position.set(-7, 11, 5); sc.add(sun);
     { const room = new THREE.Scene(), wall = (c, p, s) => { const m = new THREE.Mesh(new THREE.BoxGeometry(...s), new THREE.MeshBasicMaterial({ color: c })); m.position.set(...p); room.add(m); };
-      room.background = new THREE.Color('#a58d66'); wall('#fff4d8', [0, 9, 0], [9, .1, 9]); wall('#fffaf0', [-9, 3, 3], [.1, 6, 7]); wall('#4a3320', [0, -5, 0], [20, .1, 20]); wall('#6d86a0', [9, 3, -2], [.1, 5, 8]);
+      room.background = new THREE.Color('#a58d66'); wall('#fff4d8', [0, 9, 0], [9, .1, 9]); wall('#fffaf0', [-9, 3, 3], [.1, 6, 7]); wall('#4a3320', [0, -5, 0], [20, .1, 20]); wall('#8f979c', [9, 3, -2], [.1, 5, 8]);
       sc.environment = new THREE.PMREMGenerator(r).fromScene(room, .04).texture; sc.environmentIntensity = .95; }
     const std = (p) => new THREE.MeshStandardMaterial(p), glow = (color, opacity) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false });
-    this.mat = { paint: std({ vertexColors: true, roughness: .74, side: THREE.DoubleSide }), metal: std({ vertexColors: true, roughness: .34, metalness: .55, side: THREE.DoubleSide }), land: landMaterial(),
+    this.mat = { coat: painted(std({ vertexColors: true, roughness: .78, side: THREE.DoubleSide })), iron: painted(std({ vertexColors: true, roughness: .36, metalness: .72, side: THREE.DoubleSide })), paint: std({ vertexColors: true, roughness: .74, side: THREE.DoubleSide }), metal: std({ vertexColors: true, roughness: .34, metalness: .55, side: THREE.DoubleSide }), land: landMaterial(),
       water: std({ color: '#5f97a3', map: waterMap(), roughness: .12, metalness: .1, transparent: true, opacity: .84 }), bog: std({ color: '#4d5a3c', roughness: .15, transparent: true, opacity: .78 }),
       gold: std({ color: '#dba93c', roughness: .3, metalness: .9 }), hurt: std({ color: '#c2281c', roughness: .4, emissive: '#7a120a', emissiveIntensity: .5 }), full: std({ color: '#e0402c', roughness: .4 }), empty: std({ color: '#d9cba8', roughness: .8 }) };
     const flat = (g) => g.rotateX(-Math.PI / 2), frame = new THREE.Shape([[-.44, -.44], [.44, -.44], [.44, .44], [-.44, .44]].map((p) => new THREE.Vector2(...p))); frame.holes.push(new THREE.Path([[-.36, -.36], [-.36, .36], [.36, .36], [.36, -.36]].map((p) => new THREE.Vector2(...p))));
@@ -64,7 +69,7 @@ export class Table {
   // hurt, full, empty (rims and pips), base (the enamel, given its army).
   surface(kind, side = 0, army = '') {
     const st = this.style, B = BLOCKS[st], id = [st, kind, side, army].join(), c = this.cut ||= {};
-    if (!B) { if (kind === 'base') return c[id] ||= new THREE.MeshStandardMaterial({ color: ENAMEL[army], roughness: .28, metalness: .15 }); return this.mat[{ prop: 'paint', propmetal: 'metal', rail: 'paint', railmetal: 'metal' }[kind] || kind]; }
+    if (!B) { if (kind === 'paint' || kind === 'metal') return this.mat[kind === 'paint' ? 'coat' : 'iron']; if (kind === 'base') return c[id] ||= new THREE.MeshStandardMaterial({ color: ENAMEL[army], roughness: .28, metalness: .15 }); return this.mat[{ prop: 'paint', propmetal: 'metal', rail: 'paint', railmetal: 'metal' }[kind] || kind]; }
     if (c[id]) return c[id]; const pair = B.sides[side];
     if (kind === 'hurt' || kind === 'full') return this.mat[kind];
     if (kind === 'land') return c[id] = carved(st, B.land, { land: true });
@@ -101,9 +106,14 @@ export class Table {
   light(map) { const L = LIGHT[map] || LIGHT.open, f = this.flip ? -1 : 1, [c, n, [x, y, z]] = L.sun; this.sun.color.set(c); this.sun.intensity = n; this.sun.position.set(x * f, y, z * f); this.sky.color.set(L.sky[0]); this.sky.groundColor.set(L.sky[1]); this.sky.intensity = L.sky[2]; }
   // s: t (terrain), pieces [{ q, side, army, key, w (wounded), ammo, max }], flip (seen from side 1), marks [[q, kind]], lines [[from, to, kind]],
   // veil (the far three rows hidden), move { id, slides [[from, to]], shot [from, to], late [[from, to]] } played once
+  // No two men are quite alike: each keeps a number of his own, wherever he goes, and from it comes his cloth's shade, his height and how he stands.
+  know(before) { const free = new Set(before.filter((p) => p.man)), same = (o, p) => o.side === p.side && o.army === p.army && o.key.slice(0, 2) === p.key.slice(0, 2);
+    for (const p of this.pieces) for (const o of free) if (o.q === p.q && same(o, p)) { p.man = o.man; free.delete(o); break; }
+    for (const p of this.pieces) if (!p.man) { let best = null, far = 1e9; for (const o of free) if (same(o, p)) { const d = Math.hypot(col(o.q) - col(p.q), row(o.q) - row(p.q)); if (d < far) { far = d; best = o; } } if (best) { p.man = best.man; free.delete(best); } else p.man = (this.men = (this.men || 0) + 1); } }
+  own(p, k) { const x = Math.sin((p.man || 0) * (12.9898 + k * 41.3) + k * 7.7) * 43758.5453; return (x - Math.floor(x)) * 2 - 1; } // from -1 to 1
   update(s) {
     this.shade = true; this.ground(s.t); if (!!s.flip !== this.flip) { this.flip = !!s.flip; this.rails.forEach((g, i) => { g.visible = this.flip === !!i; }); this.view(this.v, true); } this.light(s.map);
-    const before = this.pieces; this.pieces = s.pieces; this.veil.visible = !!s.veil; this.veil.position.set(0, .3, this.flip ? 3.5 : -3.5);
+    const before = this.pieces; this.pieces = s.pieces; this.know(before); this.veil.visible = !!s.veil; this.veil.position.set(0, .3, this.flip ? 3.5 : -3.5);
     if (s.move && s.move.id !== this.moveId) { const was = this.moveId, n = (id) => +String(id).split(':')[1], next = was === -1 || (was !== null && n(s.move.id) === n(was) + 1); this.moveId = s.move.id; this.anim = null; this.settle(); if (next) this.start(s.move, before); } else if (!s.move) { this.moveId = -1; this.anim = null; } // only the next move is played: taking one back or reloading shows the board as it stands
     this.beads(s.stock || null);
     this.fled = s.fled === undefined ? -1 : s.fled; this.focus = s.focus || null; this.mine = s.mine === undefined ? -1 : s.mine; this.place(); this.mark(s.marks || [], s.lines || []); this.tagAll(this.focus || s.tags ? s.marks : []); this.dirty = true;
@@ -145,7 +155,7 @@ export class Table {
   put(key, geo, mat, list, turn, dy, group, cast = true, size = 1) {
     let o = this.inst[key]; if (!o) { o = this.inst[key] = new THREE.InstancedMesh(geo, mat, MAX); o.castShadow = cast; o.receiveShadow = true; o.frustumCulled = false; group.add(o); } o.material = mat; o.geometry = geo;
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(), ax = new THREE.Vector3(), lean = new THREE.Quaternion(), n = Math.min(MAX, list.length);
-    for (let i = 0; i < n; i++) { const p = list[i]; q.setFromAxisAngle(up, turn ? turn(p) : 0); const an = group === this.figures ? Math.hypot(p.tx || 0, p.tz || 0) : 0; if (an > .0005) q.premultiply(lean.setFromAxisAngle(ax.set(p.tz / an, 0, -p.tx / an), an)); one.setScalar(Math.max(.001, size * (p.sc === undefined ? 1 : p.sc))); o.setMatrixAt(i, m.compose(new THREE.Vector3(p.x + (p.ox || 0), p.y + dy, p.z + (p.oz || 0)), q, one)); o.setColorAt(i, p.dim ? DIM : LIT); } if (o.instanceColor) o.instanceColor.needsUpdate = true; o.count = n; o.visible = n > 0; o.instanceMatrix.needsUpdate = true; }
+    for (let i = 0; i < n; i++) { const p = list[i]; q.setFromAxisAngle(up, turn ? turn(p) : 0); const an = group === this.figures ? Math.hypot(p.tx || 0, p.tz || 0) : 0; if (an > .0005) q.premultiply(lean.setFromAxisAngle(ax.set(p.tz / an, 0, -p.tx / an), an)); one.setScalar(Math.max(.001, size * (p.sc === undefined ? 1 : p.sc))); const man = group === this.figures && !BLOCKS[this.style]; if (man) one.y *= 1 + this.own(p, 1) * .028; o.setMatrixAt(i, m.compose(new THREE.Vector3(p.x + (p.ox || 0), p.y + dy, p.z + (p.oz || 0)), q, one)); o.setColorAt(i, man ? HUE.setRGB(1 + this.own(p, 2) * .1 + this.own(p, 3) * .035, 1 + this.own(p, 2) * .1, 1 + this.own(p, 2) * .1 - this.own(p, 3) * .05).multiply(p.dim ? DIM : LIT) : p.dim ? DIM : LIT); } if (o.instanceColor) o.instanceColor.needsUpdate = true; o.count = n; o.visible = n > 0; o.instanceMatrix.needsUpdate = true; }
   // Draw the men who are moving their limbs, each from a jointed copy of his model (rig.js).
   actors(list, face) {
     const pool = this.acting ||= {}; for (const k in pool) for (const g of pool[k]) g.visible = false;
@@ -154,12 +164,12 @@ export class Table {
       if (!g) { g = new THREE.Group(); for (const x of rig.meshes) { const o = new THREE.Mesh(x.geometry); o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; o.userData = { bone: x.bone, kind: x.kind }; g.add(o); } this.figures.add(g); pool[id].push(g); }
       g.visible = true; for (const o of g.children) o.material = this.surface(o.userData.kind, p.side);
       q.setFromAxisAngle(up, face(p)); const an = Math.hypot(p.tx || 0, p.tz || 0); if (an > .0005) q.premultiply(l.setFromAxisAngle(ax.set(p.tz / an, 0, -p.tx / an), an));
-      stand(g, rig, new THREE.Matrix4().compose(new THREE.Vector3(p.x, p.y + BASE, p.z), q, new THREE.Vector3().setScalar(this.grow(p.key) * (p.sc === undefined ? 1 : p.sc))), pose(rig, p.pose)); }
+      stand(g, rig, new THREE.Matrix4().compose(new THREE.Vector3(p.x, p.y + BASE, p.z), q, new THREE.Vector3(1, 1 + this.own(p, 1) * .028, 1).multiplyScalar(this.grow(p.key) * (p.sc === undefined ? 1 : p.sc))), pose(rig, p.pose)); }
   }
-  lot(k, fine) { return this.parts(buildTroop(k.slice(0, 3), k.slice(3), false, !fine)); }
+  lot(k, fine) { return shadeModel(this.parts(buildTroop(k.slice(0, 3), k.slice(3), false, !fine))); }
   // Coming close, the men with all their faces are built one kind a frame, so the zoom doesn't catch; the plainer ones stand in until the last is done.
   finer() { const all = (this.lots ||= {}).true ||= {}, p = this.pieces.find((p) => !all[p.army + p.key]); if (p) { all[p.army + p.key] = this.lot(p.army + p.key, true); return; } this.fine = this.dirty = true; if (this.pieces.length) this.place(); }
-  rigOf(k) { const r = makeRig(buildTroop(k.slice(0, 3), k.slice(3), false, !this.fine), k.slice(3).replace(/x$/, '')); for (const x of r.meshes) x.geometry = carveAttribute(weld(x.geometry)); return r; }
+  rigOf(k) { const r = makeRig(buildTroop(k.slice(0, 3), k.slice(3), false, !this.fine), k.slice(3).replace(/x$/, '')); for (const x of r.meshes) x.geometry = carveAttribute(weld(x.geometry)); shadeModel(r.meshes.map((x) => [x.kind, x.geometry])); return r; }
   // ---------- a move, played out ----------
   // The camera goes first if it has to; then the man walks up, strikes, the loser goes down and the winner steps in. All times in ms.
   start(m, before) {
@@ -232,7 +242,7 @@ export class Table {
     if (a && t >= a.end) { this.anim = null; this.settle(); return this.place(); }
     // Your own men stand three-quarters on, so their shields can be seen from behind; riders a little more, to show the horse.
     const face = (p) => { if (ENGINE.test(p.key)) return 0; /* the ram points at the gate */ const y0 = stance(p); if (!p.turned || p.key === 'WW') return y0; let d = (p.yaw - y0) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return y0 + d * ease(p.turned); };
-    const stance = (p) => { if (p.key === 'WW') return ((this.flip ? p.side === 1 : p.side === 0) ? Math.PI : 0) + (this.flip ? Math.PI : 0) + ((p.q * 37) % 10 - 5) * .006; /* broadside on, so two side by side make a wall */ const own = this.flip ? p.side === 1 : p.side === 0, ride = /^(EQ|NU|HK|KS|HA|HL|JM|HH|HO)/.test(p.key); return (own ? Math.PI - .85 - (ride ? .5 : 0) : .28 + (ride ? .75 : 0)) + (this.flip ? Math.PI : 0) + ((p.q * 37) % 10 - 5) * .012; };
+    const stance = (p) => { if (p.key === 'WW') return ((this.flip ? p.side === 1 : p.side === 0) ? Math.PI : 0) + (this.flip ? Math.PI : 0) + ((p.q * 37) % 10 - 5) * .006; /* broadside on, so two side by side make a wall */ const own = this.flip ? p.side === 1 : p.side === 0, ride = /^(EQ|NU|HK|KS|HA|HL|JM|HH|HO)/.test(p.key); return (own ? Math.PI - .85 - (ride ? .5 : 0) : .28 + (ride ? .75 : 0)) + (this.flip ? Math.PI : 0) + (BLOCKS[this.style] ? ((p.q * 37) % 10 - 5) * .012 : this.own(p, 4) * .1); };
     const kinds = {}; for (const p of L) (kinds[p.army + p.key] ||= []).push(p);
     const built = (this.lots ||= {})[this.fine] ||= {}; this.built ||= {};
     for (const k of new Set([...Object.keys(kinds), ...Object.keys(this.built)])) { this.built[k] = kinds[k] || !this.built[k] ? built[k] ||= this.lot(k, this.fine) : this.built[k]; const list = kinds[k] || [], one = list.length && BLOCKS[this.style] ? this.block(k.slice(0, 3), k.slice(3)) : false; for (const p of list) p.whole = one !== false; if (one) this.put(k + 'block', one, this.surface('block', list[0].side), list, face, 0, this.figures, true, this.grow(k.slice(3), true)); else if (this.inst[k + 'block']) this.inst[k + 'block'].visible = false;
@@ -248,6 +258,7 @@ export class Table {
       const hurt = two ? [] : L.filter((p) => p.w); this.put('woundpale', T.band, flat('#fff6df'), hurt, null, .028, this.tokens, false); this.put('woundred', T.cut, flat('#d3160a'), hurt, null, .031, this.tokens, false); // a wound looks the same on every army: red dashes on ivory
       ['own', 'foe'].forEach((k, i) => { this.put('team' + k, T.edge, flat(two ? two[i] : EDGE[i]), L.filter((p) => (p.side === this.mine) === !i), null, .029, this.tokens, false); this.inst['team' + k].geometry = two ? T.geo : T.edge; }); }
     for (const sd of [0, 1]) for (const n of ['gold', 'hurt']) { const l = L.filter((p) => p.side === sd && !!p.w === (n === 'hurt') && (disc(p) || n === 'hurt')); this.put('rim' + n + sd, this.geo.rim, this.surface(n, sd), l.filter(disc), null, BASE * .84, this.tokens); this.put('low' + n + sd, this.geo.low, this.surface(n, sd), l, null, .018, this.tokens); }
+    { const f = this.contact ||= [flatPlane(), contactMat()]; this.put('contact', f[0], f[1], L, null, .008, this.tokens, false); }
     this.put('vet', this.geo.vet, this.vetMat ||= new THREE.MeshBasicMaterial({ color: '#ffcf4a', toneMapped: false }), L.filter((p) => p.vet), null, .05, this.tokens); // a veteran's gold ring: it comes off whole
     const pips = { full: [], empty: [] }, s = this.flip ? -1 : 1; for (const p of L) for (let i = 0; i < (p.max || 0); i++) { const an = (i - (p.max - 1) / 2) * .24; const R = disc(p) ? .36 : .41; pips[i < p.ammo ? 'full' : 'empty'].push(Object.assign({}, p, { ox: Math.sin(an) * R * s, oz: Math.cos(an) * R * s, y: p.y + (disc(p) ? 0 : -.035) })); }
     for (const k of ['full', 'empty']) this.put('pip' + k, this.geo.pip, this.surface(k), pips[k], null, BASE + .015, this.tokens, false);

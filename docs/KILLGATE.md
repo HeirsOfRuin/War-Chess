@@ -2970,3 +2970,5 @@ The author: "Yes, but maybe all levy types move the same way". All eight kinds s
 - The armies run from 41 to 61%, for 33 to 67 before. The first half of round 137 (samurai +29, Mongols -20) was under 50 battles an army, and about twice too large.
 - **Nobody else needs to pay.** Against set 23, 84 battles each: a retainer become a follower -5 ±13, a mounted warrior become one -4 ±12, a Mongol levy become a horse archer -5 ±14, two more Mongol levies +3 ±13.
 - Hills, sieges and the campaign battles: running. Not on the page until they are read.
+- **Hills, sieges and campaigns, set 22 against 23.** The hill's holder 45% to 40% (-5 ±8, 201 set-ups); the town's 60% to 64% (+4 ±11, 112). The player over 23 campaign battles with these men 62% to 53% (-9 ±8, 276 set-ups).
+- **Babylon breaks:** 62% to 31% (-31 ±23, 39 set-ups). Lachish 71% to 45% (-26 ±20, 38). Vladimir, Uji, Tigris, Kish, Stamford and Hatra looked at again on 28 to 38 set-ups each: 64, 51, 50, 64, 50 and 29%, none moved further than its error but Vladimir (86 to 64, -21 ±21). Lighter enemies for the first two are being measured.

@@ -29,6 +29,7 @@ export function landMaterial() {
 { vec2 cell = floor(vAt); float odd = mod(cell.x + cell.y, 2.); vec2 at = odd > .5 ? vAt : vec2(vAt.y, -vAt.x);
   vec3 d = texture2D(uDetail, at * .47).rgb; float wide = texture2D(uDetail, vAt * .093 + .31).b, bare = max(vSoil, smoothstep(.54, .72, wide + (d.g - .5) * .3) * .62);
   vec3 grass = diffuseColor.rgb * mix(.5, 1.42, d.r) * mix(.86, 1.12, wide), earth = mix(diffuseColor.rgb, vec3(.34, .235, .115), .62 * (1. - vSoil)) * mix(.62, 1.36, d.g);
+  vec3 e = texture2D(uDetail, vec2(at.y, -at.x) * 1.31 + .17).rgb; float near = 1. - smoothstep(.006, .02, length(fwidth(vAt))); grass *= mix(1., mix(.62, 1.4, e.r), near); grass = mix(grass, vec3(.62, .55, .28), smoothstep(.62, .9, d.r * e.b * 1.5) * .3 * near); earth *= mix(1., mix(.7, 1.3, e.g), near);
   diffuseColor.rgb = mix(grass, earth, bare); }`); };
   mat.customProgramCacheKey = () => 'land'; return mat;
 }

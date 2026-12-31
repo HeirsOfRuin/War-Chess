@@ -1,6 +1,6 @@
 // What every figure is made from: men, riders, horses, armour and arms. One large figure to a token, wide in the shoulder and big in the shield so the shape reads at the
 // size of a phone square. Feet stand at y = 0 (the top of the base); a man is about 0.8 tall.
-import { THREE } from './kit.js';
+import { THREE, MAIL } from './kit.js';
 export const STEEL = '#b9c0c4', IRON = '#7f878c', BRONZE = '#c08a45', GOLD = '#dba93c', WOOD = '#7a5230', SKIN = '#d39b72', SKIN2 = '#8a5a3c', HAIR = '#3a2718';
 export const RED = '#a8291d', LINEN = '#ece0c4', TEAL = '#1f7a75', LEATHER = '#6b4326', OCHRE = '#c4702f';
 
@@ -26,7 +26,7 @@ function armShapes(m, S, H, out, k, o, skin) {
   m.limb(S, E, .043 * k, skin, .036 * k).limb(E, H, .036 * k, skin, .026 * k).ball(H, [.03 * k, .036 * k, .034 * k], skin);
   if (c === skin) { m.ball(S, [.054 * k, .052 * k, .052 * k], skin); return; }
   m.ball(S, [.057 * k, .053 * k, .055 * k], c).rod(S, at(.72), .051 * k, c, .057 * k).wrap(S, E, .72, .054 * k, .0065 * k, o.trim || shade(c, .72));
-  if (o.long) m.limb(E, H, .041 * k, c, .034 * k).rod(at(.6), E, .046 * k, c, .041 * k).wrap(E, H, .86, .035 * k, .006 * k, o.trim || shade(c, .72));
+  if (o.long) m.ball(E, .041 * k, c).rod(E, E.map((v, i) => v + (H[i] - v) * .86), .041 * k, c, .035 * k).rod(at(.6), E, .046 * k, c, .041 * k).wrap(E, H, .86, .035 * k, .006 * k, o.trim || shade(c, .72));
   if (o.bracer) m.rod(E.map((v, i) => v + (H[i] - v) * .3), E.map((v, i) => v + (H[i] - v) * .85), .039 * k, o.bracer, .033 * k);
 }
 // the straps that hang from a cuirass, each with a tip
@@ -62,7 +62,7 @@ export const strap = (m) => m.at([.004, .496, 0], [0, 0, -.8], [1, 1, .72], () =
 export function mail(m, prof, z, belt) { m.as('body', null, () => mailShapes(m, prof, z, belt)); }
 function mailShapes(m, prof, z, belt) {
   const pts = new THREE.SplineCurve(prof.map(([x, y]) => new THREE.Vector2(x, y))).getSpacedPoints(44).map((p, i) => new THREE.Vector2(p.x + (i % 2 ? .005 : -.003), p.y));
-  m.add(new THREE.LatheGeometry(pts, 20), IRON, [0, 0, 0], [0, 0, 0], [1, 1, z], true).band(prof[0][1], prof[0][0], .006, shade(IRON, .75), z, true); if (belt) m.band(belt[0], belt[1] + .008, .012, LEATHER, z).ball([0, belt[0], (belt[1] + .014) * z], [.02, .018, .008], BRONZE, true);
+  m.add(new THREE.LatheGeometry(pts, 20), MAIL, [0, 0, 0], [0, 0, 0], [1, 1, z], true).band(prof[0][1], prof[0][0], .006, shade(IRON, .75), z, true); if (belt) m.band(belt[0], belt[1] + .008, .012, LEATHER, z).ball([0, belt[0], (belt[1] + .014) * z], [.02, .018, .008], BRONZE, true);
 }
 export function spear(m, x, z, h, color = STEEL) { m.rod([x, .02, z], [x, h, z], .013, WOOD); m.cone([x, h + .055, z], .028, .12, color, [0, 0, 0], true, 6); }
 export function oval(m, w, h, color, edge, p, rot, boss = STEEL) {

@@ -26,7 +26,7 @@ export const BLOCKS = {
   maple: { name: 'Maple', wood: true, sides: [['#dcb27c', '#a8743f', '#f3d9ae'], ['#65401f', '#331d0f', '#a87446']], land: ['#dcb988', '#a5764a'], dark: '.5, .4, .32', frame: ['#7a4b2a', '#4c2b16'], rough: .5, fade: .62 },
   marble: { name: 'Marble', wood: false, sides: [['#ece6da', '#8f8b84', '#ffffff'], ['#474c51', '#b4b8ba', '#8d9397']], land: ['#e6e0d4', '#a39e93'], dark: '.44, .5, .47', frame: ['#5c5f63', '#2c2e31'], rough: .27, fade: .55 },
 };
-const NOISE = `
+export const NOISE = `
 float ch(vec3 p){ p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float cn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f);
   return mix(mix(mix(ch(i), ch(i + vec3(1,0,0)), f.x), mix(ch(i + vec3(0,1,0)), ch(i + vec3(1,1,0)), f.x), f.y), mix(mix(ch(i + vec3(0,0,1)), ch(i + vec3(1,0,1)), f.x), mix(ch(i + vec3(0,1,1)), ch(i + vec3(1,1,1)), f.x), f.y), f.z); }
