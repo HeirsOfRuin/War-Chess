@@ -2936,3 +2936,18 @@ The author: "I noticed both Assyrian and vikinking bondi/levy can only move forw
 | Others | | | within 3 points | 71 to 73 each |
 
 340 set-ups. About 88 turns a battle either way. The Vikings are already the strongest army (69%, 448 games) and this does not bring them down. **Nothing is changed: it waits for the author.**
+
+**What the Vikings could pay** (the author: "Yes to both"). Bondi and Assyrian levy step sideways in every row but the first; the same 125 set-ups each time, all with the Vikings in them.
+
+| The Vikings | Share won | Against today | Turns |
+|---|---|---|---|
+| Today | 64% ±8 | | 87 |
+| The step, nothing paid | 72% ±8 | +8 ±11 | 87 |
+| The step, and one bondi fewer | 73% ±8 | +8 ±11 | 87 |
+| **The step, and a hirdman becomes a bondi** (3 and 11) | 64% ±8 | -1 ±12 | 86 |
+| The step, and the shield wall needs a shield on both sides (`shieldWall: 2`) | 65% ±8 | +0 ±11 | 91 |
+
+- Two of the three bring them back to where they are. The numbers cannot choose between those two.
+- Neither brings the Vikings down from being the strongest army.
+- By enemy it is about 18 battles each (±23), too few to read. Hills, towns and Harald's campaign are not measured.
+- **Recommended: the hirdman.** One piece swapped, no rule added. Waits for the author.
