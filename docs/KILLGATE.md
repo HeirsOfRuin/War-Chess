@@ -2913,3 +2913,26 @@ Replayed 131 of 131, rule set 22. Lost by rout, 14 of 42 left against 19 of 47. 
   | Close from turn 37 | 72 | 28% ±10 | 21.0 | 8.8 | 2.8 |
 
   Neither change made them win more, so neither was made.
+
+### Round 137 (2026-12-31): the levies that can only go forward
+
+The author: "I noticed both Assyrian and vikinking bondi/levy can only move forward". He is right. Eight kinds of one-point foot strike alike, but the billmen, auxilia, Gauls and flailmen step one square along a row or column, and the Mongol levy, the followers, the bondi and the Assyrian levy step only forward. Giving the last four the same step (`levyLine`, off) was played on the same seeds, computer against computer at two turns deep, on open ground, the ford and the village.
+
+| Share won | As it is | All four kinds step sideways | Change | Battles |
+|---|---|---|---|---|
+| Samurai | 44% | 72% | **+29 ±14** | 47 |
+| Mongols | 68% | 48% | **-20 ±17** | 48 |
+| England | 55% | 42% | -12 ±12 | 52 |
+| Vikings, Assyria, Rome, Carthage, Hussites | | | within the error (+4, +9, -7, -4, +4) | 46 to 49 each |
+
+193 set-ups, stopped there because the samurai's change was already twice its error.
+
+| Share won | As it is | Bondi and Assyrian levy only | Change | Battles |
+|---|---|---|---|---|
+| **Vikings** | 64% | 72% | +8 ±11 | 126 |
+| **Assyria** | 57% | 60% | +3 ±11 | 126 |
+| Samurai | 44% | 33% | -11 ±11 | 69 |
+| Carthage | 47% | 38% | -9 ±10 | 72 |
+| Others | | | within 3 points | 71 to 73 each |
+
+340 set-ups. About 88 turns a battle either way. The Vikings are already the strongest army (69%, 448 games) and this does not bring them down. **Nothing is changed: it waits for the author.**
