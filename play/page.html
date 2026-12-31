@@ -119,7 +119,14 @@ svg.line { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: 
 .cap3.hot { background: #a02818; color: #fff; }
 #top { grid-area: top; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: 4px 20px; align-items: center; padding: 8px 14px; border-bottom: 2px solid var(--brass); }
 #top .status { text-align: center; }
-#top .status small { display: block; min-height: 2.5em; font: 14px/1.25 var(--font-body); color: var(--ink-soft); } /* two lines kept for the hill clock: when the bar changes height the board jumps */
+#top .mid { min-width: 0; }
+/* The clock of the hill and the siege: a row of marks that is always one line, so the board never moves. The whole row opens the same thing in words. */
+#stage #top button.marks { display: flex; justify-content: center; align-items: center; gap: 6px; width: 100%; min-height: 44px; padding: 2px 0; border: 0; background: none; box-shadow: none; color: var(--ink); font: 700 16px/1 var(--font-body); font-variant-numeric: lining-nums tabular-nums; }
+.marks > span { position: relative; flex: none; display: flex; align-items: center; gap: 4px; height: 32px; padding: 0 7px; border: 1px solid #7d5a26; border-radius: 6px; background: rgba(29, 17, 10, .62); white-space: nowrap; overflow: hidden; } .marks > span.now { border-color: var(--gold); color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.marks svg { flex: none; width: 19px; height: 19px; } .marks svg.line { width: 17px; height: 17px; color: var(--gold); } .marks i { font-style: normal; color: var(--brass); } .marks u { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--brass); text-decoration: none; }
+.told { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px 12px; align-items: center; } .told svg { width: 40px; height: 40px; }
+@media (max-width: 389px) { #stage #top button.marks { gap: 3px; font-size: 14.5px; } .marks > span { padding: 0 4px; gap: 2px; } .marks svg { width: 16px; height: 16px; } .marks svg.line { width: 15px; height: 15px; } }
+@media (max-height: 520px) and (orientation: landscape) { #stage #top button.marks { flex-wrap: wrap; gap: 3px 4px; padding: 0; } .marks > span { height: 24px; } } /* beside the board there is height to spare, and no width */
 .dock { grid-area: dock; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 16px; align-items: center; padding: 8px 14px; border-top: 2px solid var(--brass); }
 .unit { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center; height: 62px; width: 100%; padding: 0 6px; border: 0; text-align: left; font-size: 15px; line-height: 1.25; }
 .unit.plain { grid-template-columns: minmax(0, 1fr); }
@@ -157,14 +164,14 @@ select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .go { display: flex; flex-wrap: wrap; gap: 8px; } .go button { flex: 1 1 200px; min-height: 52px; }
 @media (max-width: 1080px) { .dock { grid-template-columns: minmax(0, 1fr) auto; } .dock .unit { grid-column: 1 / -1; } }
 @media (max-width: 700px) {
-  #top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 14px; padding: 6px 12px; } #top .status { grid-column: 1 / -1; grid-row: 2; font-size: 17px; }
+  #top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 14px; padding: 6px 12px; } #top .mid { grid-column: 1 / -1; grid-row: 2; } #top .status { font-size: 17px; }
   .dock { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 6px 10px; } .acts { overflow-x: auto; } .acts button { flex: 1 0 auto; padding-inline: 10px; } .acts:has(button:nth-of-type(3)) { gap: 5px; } .acts:has(button:nth-of-type(3)) button { padding-inline: 7px; font-size: 14px; } .acts .choices { width: 100%; gap: 5px; } .acts .choice { flex: 1 1 auto; } .acts .choice span { width: 100%; justify-content: center; padding-inline: 5px; font-size: 15px; }
   #drawer .views .label { display: none; }
   .tools button { flex: 1 1 0; padding: 8px 2px; font-size: 15px; } #drawer { left: 10px; right: 10px; width: auto; max-height: min(66%, calc(100% - var(--dock, 80px) - 20px)); }
 }
 @media (max-height: 520px) and (orientation: landscape) { /* a phone on its side: the bars stand beside the board */
   #stage { grid-template: "board top" auto "board dock" minmax(0, 1fr) / minmax(0, 1fr) 270px; }
-  #top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px 12px; padding: 6px 10px; border: 0; } #top .status { grid-column: 1 / -1; grid-row: 2; font-size: 16px; }
+  #top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px 12px; padding: 6px 10px; border: 0; } #top .mid { grid-column: 1 / -1; grid-row: 2; } #top .status { font-size: 16px; }
   .dock { grid-template-columns: minmax(0, 1fr); align-content: end; border: 0; padding: 4px 10px 8px; overflow-y: auto; } .acts, .tools { flex-wrap: wrap; } .acts button { flex: 1 1 auto; padding-inline: 8px; font-size: 15px; } .tools button { flex: 1 1 30%; padding: 6px 2px; font-size: 14px; }
   #stage #top p.status.long { font-size: 15.5px; }
   #top .army { grid-template-columns: minmax(0, 1fr); } #top .army > svg { display: none; }
@@ -977,16 +984,20 @@ onmessage = (ev) => {
   // Who has men on the way, on the hill or at the town, said before the battle is chosen.
   const comers = () => { const rs = rules().reserves, sd = rs[0].length ? 0 : 1, n = rs[sd].length; return n ? `${nm(sd, 1)} ${nm(sd, 3) === 'is' ? 'has' : 'have'} ${n === 1 ? '1 more man' : n + ' more men'} on the way: they come once the army is ${rules().waveAt} points down.` : 'Nobody has more men on the way: these two are even here.'; };
   const word = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-  // The hill's clock and the attacker's double moves: said under the status, since they decide the battle.
+  // What decides the hill and the siege besides the men: marks under the status, and the same in words when they are tapped (the drawer 'clock').
+  // Each is [its drawing, the mark, the words, worth a look this turn].
+  const GLYPH = { hill: 'M2 20h20M3 20c4 0 5-11 9-11s5 11 9 11M12 9V3l5 1.5-5 2', siege: 'M3 21V8h3v2h3V8h6v2h3V8h3v13zM10 21v-5a2 2 0 0 1 4 0v5M12 8V3l4 1.5-4 1.5', turns: 'M6 3h12M6 21h12M7 3c0 5 3.500 6.500 5 9 1.500-2.500 5-4 5-9M7 21c0-5 3.500-6.500 5-9 1.500 2.500 5 4 5 9M9.500 18.500h5', twice: 'M4 5l7 7-7 7M12 5l7 7-7 7', men: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-4 2.500-6 6-6s6 2 6 6M19 6v6M16 9h6', hidden: 'M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7S5 17 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM4 21L20 3' };
   function clock() {
-    let t = ''; const rl = rules();
-    if (rl.map === 'hill') { const left = Math.max(0, rl.holdPlies - s.ply), hv = R.hillValue(s); t = g.hw === 'value' ? `On the hill: ${nm(0, 1)} ${hv[0]}, ${nm(1, 1)} ${hv[1]}. ${word(Math.ceil(left / 2), 'turn')} each left.` : `${nm(0, 1)} must hold for ${word(Math.ceil(left / 2), 'more turn')}.`; }
-    if (rl.map === 'siege') { const v = R.insideValue(s); t = `Inside the walls: ${nm(0, 1)} ${v[0]}, ${nm(1, 1)} ${v[1]}. ${word(Math.ceil(Math.max(0, rl.holdPlies - s.ply) / 2), 'turn')} each left.`; }
-    if (s.tempo > 0) { const n = s.tempo - (s.side === 1 ? 1 : 0); t += ` ${nm(1, 1)} ${nm(1, 3) === 'is' ? 'moves' : 'move'} twice ${s.bonus >= 0 && s.any || !n ? 'this turn' : n === 1 && s.side === 0 ? 'next turn' : `in ${word(n, 'turn')}`}.`; }
-    for (const sd of [1, 0]) { const v = R.waiting(s, sd); if (v) { const d = rl.waveAt - (s.start[sd] - R.strength(s, sd, rl)); t += ` ${sd === g.player ? 'Your' : 'Enemy'} reinforcements (${v}): ${d > 0 ? `after ${d} more lost` : 'next turn'}.`; } }
-    if (s.hid && rl.ambush.side === g.player) t += ` Hidden in ${rl.ambush.where}: ${count(s.hid.map((x) => x[1]), g.player)}.`;
-    return t.trim();
+    const out = [], rl = rules(), flag = (sd) => armyBadge(AR()[sd]), own = g.player, held = rl.map === 'hill' ? 'On the hill' : 'Inside the walls'; if (rl.map !== 'hill' && rl.map !== 'siege') return hides(out, rl);
+    const left = Math.ceil(Math.max(0, rl.holdPlies - s.ply) / 2), v = rl.map === 'siege' ? R.insideValue(s) : g.hw === 'value' ? R.hillValue(s) : null;
+    if (v) out.push([rl.map, `${LINE(GLYPH[rl.map])}${flag(own)}${v[own]}<i>:</i>${v[1 - own]}${flag(1 - own)}`, `<b>${held}:</b> ${nm(own, 1)} ${v[own]}, ${nm(1 - own, 0)} ${v[1 - own]}. When the turns run out, the greater value has it; if level, ${nm(0, 0)}.`]);
+    out.push(['turns', LINE(GLYPH.turns) + left, `<b>${word(left, 'turn')} each left.</b>${v ? '' : ` ${nm(0, 1)} must hold until then.`}`, left <= 5]);
+    if (s.tempo > 0) { const n = s.tempo - (s.side === 1 ? 1 : 0), now = s.bonus >= 0 && s.any || !n; out.push(['twice', `${flag(1)}&times;2&nbsp;${now ? 'now' : `<i>in</i>&nbsp;${n}`}`, `<b>${nm(1, 1)} ${nm(1, 3) === 'is' ? 'moves' : 'move'} twice</b> ${now ? 'this turn' : n === 1 && s.side === 0 ? 'next turn' : `in ${word(n, 'turn')}`}, with two different pieces.`, now]); }
+    for (const sd of [own, 1 - own]) { const w = R.waiting(s, sd); if (w) { const lost = s.start[sd] - R.strength(s, sd, rl), d = rl.waveAt - lost; out.push(['men', `${flag(sd)}+${w}<u style="width:${Math.max(0, Math.min(100, lost / rl.waveAt * 100))}%"></u>`, `<b>${sd === own ? 'Your' : 'Enemy'} reinforcements, ${w} points,</b> come ${d > 0 ? `once ${d} more points are lost` : 'next turn'}.`, d <= 0]); } }
+    return hides(out, rl);
   }
+  function hides(out, rl) { if (s.hid && rl.ambush.side === g.player) out.push(['hidden', LINE(GLYPH.hidden) + s.hid.length, `<b>Hidden in ${rl.ambush.where}:</b> ${count(s.hid.map((x) => x[1]), g.player)}.`]); return out; }
+  const marksHtml = (c) => { const say = c.map((x) => x[2].replace(/<[^>]*>/g, '')).join(' '); return `<button class="marks" data-open="clock" aria-expanded="${drawer === 'clock'}" aria-label="${esc(say)}">${c.map((x) => `<span${x[3] ? ' class="now"' : ''}>${x[1]}</span>`).join('')}</button>`; };
   function statusHtml() {
     const me = AR()[g.player]; let t, cls = me, dots = false;
     if (g.phase === 'ground') t = 'The ground'; else if (g.phase === 'array') t = 'Form up';
@@ -1002,8 +1013,8 @@ onmessage = (ev) => {
     else if (R.doubleTurn(s)) t = 'Your move: two, with different pieces';
     else if (s.bonus >= 0) t = 'Tumen: move a second cavalry piece';
     else t = 'Your move';
-    const c = g.phase === 'play' ? clock() : '';
-    return `<p class="status ${cls}${t.length > 21 ? ' long' : ''}" aria-live="polite"><span${dots ? ' class="thinking"' : ''}>${esc(t)}</span>${c ? `<small>${esc(c)}</small>` : ''}</p>`;
+    const c = g.phase === 'play' ? clock() : [];
+    return `<div class="mid"><p class="status ${cls}${t.length > 21 ? ' long' : ''}" aria-live="polite"><span${dots ? ' class="thinking"' : ''}>${esc(t)}</span></p>${c.length ? marksHtml(c) : ''}</div>`;
   }
   const result = () => s.winner === 2 ? 'Drawn' : s.winner === g.player ? 'Victory' : 'Defeat';
   // The armoury in the top bar. Its two rails are kept from one drawing of the bar to the next, so a bead on its way is never cut off.
@@ -1097,7 +1108,7 @@ onmessage = (ev) => {
 
   // ---------- the drawers: one at a time, over the board ----------
   let drawer = '';
-  const TITLES = { armies: 'The armies', moves: 'Moves', view: 'View', menu: 'Menu', rules: 'Rules', unit: '', over: '' };
+  const TITLES = { armies: 'The armies', moves: 'Moves', view: 'View', menu: 'Menu', rules: 'Rules', unit: '', over: '', clock: 'How it stands' };
   const COPY = '<button id="copy">Copy game record</button>', COPIED = '<div class="sub" id="copied" aria-live="polite"></div>';
   const DOCTRINE = (sd) => { const n = s.digs[sd], c = s.tumenCd[sd]; return { ASY: 'The pair: an archer beside or behind a shield-bearer can\'t be shot and shoots on with an enemy beside him. A chariot rides on past a man who isn\'t in formation.', HUS: 'War wagons: cavalry can\'t take a wagon with another beside it, and flailmen next to one strike in any direction.', CAR: 'Envelopment: an enemy between two Carthaginian pieces loses its formation. A shot elephant runs back toward its own edge.', ENG: `Prepared ground: ${word(n, 'pit')} left.`, VIK: 'Shield wall: hirdmen and bondi side by side can\'t be shot.', ROM: 'Line relief: a legionary may change places with a legionary or auxiliary beside it.' + (rules().testudo ? ' Testudo: four legionaries in a square can\'t be shot, but cavalry can take them.' : ''), JPN: `Stone wall: ${word(n, 'wall')} left.`, MON: `Tumen: ${c <= 0 ? 'ready' : `ready in ${word(c, 'Mongol turn')}`}. A cavalry move is followed by a second, different cavalry move.` }[AR()[sd]]; };
   // The siege's tools a side still has.
@@ -1110,6 +1121,7 @@ onmessage = (ev) => {
       return `<div class="group">${strip(sd)}<div class="men">${Object.keys(n0).filter((ty) => +ty !== T.RM).map((ty) => `<span class="${n[ty] ? '' : 'gone'}">${badgeSvg(+ty + R.SIDE * sd)}${manName(+ty, sd)} ${n[ty] || 0}/${n0[ty]}</span>`).join('')}</div>${wait.length ? `<p class="doctrine"><b>Still to come:</b> ${count(wait)}. They come when the army is ${rules().waveAt} points down, and make it up to its starting strength.</p>` : ''}${gear(sd)}<p class="doctrine">${DOCTRINE(sd)}</p></div>`; }).join('') + '<p class="note">The line on each bar marks the rout: lose 60% of the army\'s value and it breaks.</p>',
     moves: () => { const lines = logLines(); return `<div class="log" id="log">${lines.map(([n, sd, t], i) => `<div><span>${i && lines[i - 1][0] === n ? '' : n + '.'}</span><span class="${AR()[sd]}">${esc(t)}</span></div>`).join('') || '<p class="sub">No moves yet.</p>'}</div>`; },
     view: viewHtml,
+    clock: () => `<div class="told">${clock().map(([k, , t]) => `${COIN(GLYPH[k])}<p>${t}</p>`).join('')}</div>${s.res && s.res.some((x) => x.length) ? '<p class="doctrine">The line under a reinforcement mark fills as that army loses men.</p>' : ''}${gear(0)}${gear(1)}`,
     menu: () => `<div class="row"><button data-open="rules">Rules</button>${COPY}<button id="new">New battle</button></div><div class="group"><label class="label" for="notes">Playtest notes, copied with the record</label><textarea id="notes" placeholder="What felt wrong, too strong, too weak or dull?">${esc(g.notes)}</textarea></div>${COPIED}`,
     unit: () => { const p = s.b[ui.sel]; return `<p>Moves: ${moveText(p)}.</p><p>Attacks: ${attackText(p)}.</p>${arrows(p) ? `<p>${arrows(p)}.</p>` : ''}${extra(p) ? `<p>${extra(p)}</p>` : ''}`; },
     over: () => { const w = s.winner, l = 1 - w, why = w === 2 ? (s.reason === 'quiet' ? '50 turns each without a capture' : s.reason === 'stalemate' ? 'No legal move' : 'The turn limit') : { commander: `${nm(l, 1)} lost their Commander`, rout: `${nm(l, 1)} broke`, held: g.map === 'siege' ? 'The town held out' : 'The hill was held', taken: g.map === 'siege' ? 'The town was taken' : 'The hill was taken' }[s.reason] || '';
@@ -1134,7 +1146,7 @@ onmessage = (ev) => {
     if (setup) { myActs = ''; renderMuster(); if (!was) scrollTo(0, 0); return; }
     if (g.phase === 'ground' || g.phase === 'array') s = null;
     put($('top'), strip(g.player, 1) + statusHtml() + strip(1 - g.player, 1)); if (s && stock()) mountRails(); put($('unit'), unitHtml()); put($('acts'), actsHtml()); put($('tools'), toolsHtml());
-    if (drawer === 'unit' && !(s && ui.sel >= 0 && s.b[ui.sel])) shut(); else if (['armies', 'moves', 'unit'].includes(drawer)) fill(drawer);
+    if (drawer === 'unit' && !(s && ui.sel >= 0 && s.b[ui.sel])) shut(); else if (['armies', 'moves', 'unit', 'clock'].includes(drawer)) fill(drawer);
   }
   // The drawer stands on the dock, whatever its height.
   new ResizeObserver(() => { $('stage').style.setProperty('--dock', $('dock').offsetHeight + 'px'); $('stage').style.setProperty('--top', $('top').offsetHeight + 'px'); }).observe($('dock'));
