@@ -1,6 +1,6 @@
 # Art review (2026-12-31)
 
-The author: "Go over art to see what can be improved even more? I want it highly polished and detailed". Looked at on a phone-sized screen, from the player's usual view and close in, for all eight armies' boards.
+The author: "Go over art to see what can be improved even more? I want it highly polished and detailed". Looked at on a phone-sized screen, from the player's usual view and close in, on four boards: Rome, England, the Vikings and Assyria, each with its opponent.
 
 ## What held it back
 The shapes were good and the surfaces were not: every one was a smooth single colour. Mail, cloth, wood and skin had one finish, nothing was darker in a corner than on an edge, and every man in a line was the same man.
