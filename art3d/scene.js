@@ -1,6 +1,7 @@
 // The setting: the grass, the table under the board, the light each battlefield has, and the rings that say whose man is whose.
 // Every picture here is drawn once by the machine from fixed numbers, so there is nothing to download and it never changes between visits.
 import { THREE } from './kit.js';
+import { NOISE } from './carve.js';
 const dice = (seed) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
 const canvas = (w, h = w) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d', { willReadFrequently: true })]; };
 const picture = (c, repeat = true) => { const t = new THREE.CanvasTexture(c); if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
@@ -40,8 +41,23 @@ export function landMaterial() {
 }
 // Grass and flowers: a blade is lit as the ground it stands on, whichever side of it is seen, or half of them would be black.
 export function grassMaterial() { const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .9, side: THREE.DoubleSide }); mat.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize(vNormal);'); }; mat.customProgramCacheKey = () => 'grass'; return mat; }
-// River water: long ripples, darker in the middle of a stroke.
-export function waterMap() { const N = 256, r = dice(5), [c, g] = canvas(N); g.fillStyle = '#b9c6c6'; g.fillRect(0, 0, N, N); for (let i = 0; i < 260; i++) { const x = r() * N, y = r() * N, l = 14 + r() * 46, v = r() > .5; g.strokeStyle = v ? 'rgba(255,255,255,.34)' : 'rgba(60,96,104,.3)'; g.lineWidth = .8 + r() * 1.8; for (const a of [0, -N]) { g.beginPath(); g.moveTo(x + a, y); g.quadraticCurveTo(x + a + l / 2, y + (r() - .5) * 7, x + a + l, y); g.stroke(); } } const t = picture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+// Water, river or bog. `depth` on each point is how far down the ground lies there: thin and clear at the bank, dark in the middle, with a broken
+// line of foam where it meets the land or a stone. It lies still: the board is only drawn when something on it has changed.
+export function waterMaterial(p, foam) {
+  const mat = new THREE.MeshStandardMaterial({ roughness: .1, metalness: .05, transparent: true, depthWrite: false, ...p });
+  mat.onBeforeCompile = (s) => {
+    s.vertexShader = 'attribute float depth; varying float vDepth; varying vec2 vAt;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvDepth = depth; vAt = position.xz;');
+    s.fragmentShader = `varying float vDepth; varying vec2 vAt; float gW = 0., gF = 0.;\n${NOISE}\n` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+{ float px = length(fwidth(vAt)), see = 1. - smoothstep(.008, .03, px), bend = cn(vec3(vAt * 1.7, 3.)) * 1.6, a = cn(vec3(vAt.x * 4. + bend, vAt.y * 17. + bend * 2., 1.)), b = cn(vec3(vAt.x * 11. + bend, vAt.y * 43., 7.)), wide = cn(vec3(vAt.x * .9, vAt.y * 2.6, 5.));
+  float d = smoothstep(-.01, .12, vDepth + (wide - .5) * .05); vec3 base = diffuseColor.rgb;
+  diffuseColor.rgb = mix(base * vec3(.95, .98, .8), base * vec3(.3, .42, .5), d) * (.82 + a * .36); diffuseColor.rgb += base * smoothstep(.62, .8, a * .7 + b * .3) * .55 * (1. - d * .4);
+  float edge = vDepth + (cn(vec3(vAt * 24., 2.)) - .5) * .014; gF = 1. - smoothstep(.0, .015, edge); gF = clamp(gF, 0., 1.) * ${foam.toFixed(2)};
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86, .9, .86), gF * .75); diffuseColor.a *= smoothstep(-.002, .012, vDepth) * mix(.5, 1.12, d) + gF * .3; diffuseColor.a = min(diffuseColor.a, 1.); gW = (a * .02 + b * .006) * see; }`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, .8, gF);')
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+{ vec3 a = dFdx(-vViewPosition), b = dFdy(-vViewPosition), c1 = cross(b, normal), c2 = cross(normal, a); float dt = dot(a, c1); vec3 g = sign(dt) * (dFdx(gW) * c1 + dFdy(gW) * c2); normal = normalize(abs(dt) * normal - g); }`); };
+  mat.customProgramCacheKey = () => 'water' + foam; return mat;
+}
 
 // The table: walnut planks with long grain, a campaign map spread under the board, and lamplight that falls away toward the corners.
 function planks() {

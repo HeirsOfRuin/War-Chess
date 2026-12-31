@@ -46,7 +46,7 @@ export function makeGround(t) {
     const wob = (noise(u * 2.3 + 9, v * 2.3) - .5) * .05;
     const hill = inside(u, v, [TER.HILL]); if (hill) h += .17 * smooth(0, .09, hill) + .13 * smooth(.09, .17, hill);
     const river = inside(u, v, [TER.RIVER, TER.FORD]); if (river) h -= .24 * smooth(.02, .24, river + wob);
-    const ford = inside(u, v, [TER.FORD]); if (ford) h += .185 * smooth(0, .2, ford);
+    const ford = inside(u, v, [TER.FORD]); if (ford) h += .11 * smooth(0, .2, ford);
     const ditch = inside(u, v, [TER.DITCH]); if (ditch) h -= .24 * smooth(.01, .13, ditch + wob * .3);
     const marsh = inside(u, v, [TER.MARSH]); if (marsh) h -= (.05 + .05 * noise(u * 5, v * 5)) * smooth(0, .2, marsh);
     const mud = inside(u, v, [TER.MUD]); if (mud) h -= (.045 + .05 * (noise(u * 6, v * 9) - .3)) * smooth(0, .12, mud);
@@ -91,20 +91,29 @@ export function makeGround(t) {
   const rnd = (r, c, i) => hash(r * 13.7 + i * 3.1, c * 9.3 + i * 7.7);
   const stone = (x, y, z, s, k, on = m) => on.at([x, y, z], [k, k * 5, k * 2], 1, () => on.ball([0, 0, 0], [s, s * .65, s * .85], ['#a79f8d', '#8f887a', '#bab19b'][Math.floor(k * 3)], false, 0));
   const town = works(m, rnd), loose = new Model(true), field = meadow(rnd, worn, has, (...a) => stone(...a, loose));
+  // Three kinds: a pine in ragged tiers, an oak, and a pale birch. Each crown is a dark heart with leaves set all over it.
+  const PINE = [['#2f4a2c', '#3d5a35'], ['#476a3b', '#5a7d45']], CROWN = [['#3f5a28', ['#5e7d38', '#4f6d31', '#6b8b3f', '#7c9b48']], ['#4d6430', ['#6f8a3e', '#86a04a', '#7a9444', '#9aad55']], ['#45582b', ['#66793a', '#587033', '#7d8c45', '#8f9a4c']]];
+  const tier = (y, r, h, k, n = 11) => { const g = new THREE.BufferGeometry(), p = [], q = (i) => { const a = i / (n * 2) * Math.PI * 2, R = r * (i % 2 ? .7 : 1 + (hash(i % (n * 2), k * 9 + y) - .5) * .22); return [Math.cos(a) * R, y - (i % 2 ? 0 : h * .22), Math.sin(a) * R]; }; for (let i = 0; i < n * 2; i++) p.push(0, y + h, 0, ...q(i + 1), ...q(i), ...q(i), ...q(i + 1), 0, y + h * .3, 0); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.computeVertexNormals(); return g; };
   const tree = (x, y, z, s, k) => m.at([x, y, z], [0, k * 6, 0], s, () => {
-    if (k < .35) { m.rod([0, 0, 0], [0, .2, 0], .03, '#5b3d24'); for (let i = 0; i < 4; i++) m.cone([0, .25 + i * .135, 0], .2 - i * .042, .2, i % 2 ? '#3d5a35' : '#476a3b', [0, i, 0], false, 8); return; }
-    m.rod([0, 0, 0], [.015, .27, 0], .042, '#6b4a2c', .026).rod([.01, .2, 0], [.1, .33, .03], .018, '#6b4a2c');
-    for (const [a, b, c, q, e] of [[0, .43, 0, .17, 0], [.12, .37, .05, .12, 1], [-.12, .38, .03, .125, 2], [.02, .37, -.12, .12, 1], [-.02, .55, .01, .115, 3]]) m.ball([a, b, c], [q, q * .85, q], ['#5e7d38', '#4f6d31', '#6b8b3f', '#7c9b48'][e]); });
+    if (k < .35) { m.rod([0, -.02, 0], [0, .62, 0], .03, '#5b3d24', .008); for (let i = 0; i < 6; i++) m.add(tier(.15 + i * .1, .21 - i * .029, .15, k + i), PINE[i % 2][k * 20 & 1], [0, 0, 0], [(hash(i, k) - .5) * .12, i * 1.3, 0]); return; }
+    const birch = k > .84, [heart, L] = CROWN[birch ? 1 : k > .6 ? 2 : 0], bark = birch ? '#cfc8b4' : '#6b4a2c'; m.rod([0, -.02, 0], [.015, .3, 0], birch ? .028 : .044, bark, birch ? .02 : .026); for (let i = 0; i < 3 && !birch; i++) { const a = i * 2.1 + k * 7; m.rod([Math.cos(a) * .062, -.015, Math.sin(a) * .062], [0, .075, 0], .016, bark, .02, false, 5); }
+    m.rod([.01, .2, 0], [.1, .34, .03], .018, bark, .01).rod([.01, .22, 0], [-.09, .35, .02], .015, bark, .008);
+    for (const [a, b, c, q] of birch ? [[0, .42, 0, .125], [.05, .55, .02, .105], [-.03, .66, -.01, .08], [-.07, .46, .05, .08]] : [[0, .43, 0, .16], [.12, .38, .05, .115], [-.12, .39, .03, .12], [.02, .38, -.12, .115], [-.02, .54, .01, .115]]) m.ball([a, b, c], [q * .93, q * .8, q * .93], heart, false, 1).leaves([a, b, c], q, Math.round(q * 300), .037, L); });
   const stake = (x, y, z, lean, turn, h = .2) => m.at([x, y, z], [lean, turn, 0], 1, () => m.rod([0, 0, 0], [0, h, 0], .017, '#8d6a42').cone([0, h + .03, 0], .017, .06, '#d8bd8a', [0, 0, 0], false, 6));
+  // Water lies level, a sheet to a square, and knows at each point how deep it is. A pool in a bog or in mud fades out at R from its middle.
+  const wet = []; // stones that stand in the river
+  function sheetOf(cells, h, n, y, less) { const p = [], d = [], ix = []; for (const [x, z] of cells) { const o = p.length / 3; for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const a = x - h + i / n * h * 2, b = z - h + j / n * h * 2; p.push(a, y, b); d.push(less(a, b, y - height(Math.min(9.9999, Math.max(0, a + 5)), Math.min(9.9999, Math.max(0, 5 - b))))); } for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const q = o + j * (n + 1) + i; ix.push(q, q + n + 1, q + 1, q + 1, q + n + 1, q + n + 2); } }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(p.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setAttribute('depth', new THREE.Float32BufferAttribute(d, 1)); g.setIndex(ix); return g; }
+  const pool = (x, z, h, R, y) => [sheetOf([[x, z]], h, 10, y, (a, b, d) => Math.min(Math.max(d, .004) + .02, (R * (.86 + noise(a * 7, b * 7) * .28) - Math.hypot(a - x, b - z)) * .5)), true];
   for (let r = 0; r < W; r++) for (let c = 0; c < W; c++) {
     const k = at(r, c), x = X(c), z = Z(r), H = (dx, dz) => height(c + .5 + dx, r + .5 - dz), put = (i, R) => { const a = i * 2.4 + rnd(r, c, 1) * 6; return [Math.cos(a) * R, Math.sin(a) * R]; };
     if (k === TER.WOODS) for (let i = 0; i < 5; i++) { const [a, b] = i < 4 ? [[-.28, -.27], [.28, -.24], [-.27, .27], [.29, .28]][i] : [0, -.03]; const dx = a + (rnd(r, c, i) - .5) * .1, dz = b + (rnd(r, c, i + 9) - .5) * .1; tree(x + dx, H(dx, dz) - .01, z + dz, .78 + rnd(r, c, i + 3) * .35, rnd(r, c, i + 5)); }
     if (k === TER.HILL) { for (let i = 0; i < 3; i++) { const [a, b] = [[-.44, .36], [.43, -.4], [.4, .43]][i]; stone(x + a, H(a, b), z + b, .035 + rnd(r, c, i) * .035, rnd(r, c, i + 2)); }
       // a stony lip wherever the hill ends: the slope is a rule (whoever comes up stops there), so its edge is to be seen from above as well as from below
       for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (at(r + dr, c + dc) !== TER.HILL && at(r + dr, c + dc) !== -1) for (let i = 0; i < 7; i++) { const e = -.43 + i * .143 + (rnd(r + dr, c + dc, i) - .5) * .05, o = .4 + (rnd(c, r, i) - .5) * .035, a = dc ? dc * o : e, b = dr ? -dr * o : e; stone(x + a, H(a, b) + .012, z + b, .042 + rnd(r + dc, c + dr, i + 5) * .045, rnd(r, c, i + dr * 3 + dc * 5 + 11)); } }
-    if (k === TER.MARSH) { water.push([x, z, .44, -.035, 1]); for (let i = 0; i < 9; i++) { const [a, b] = put(i, .2 + rnd(r, c, i) * .23); for (let j = 0; j < 5; j++) { const s = .14 + rnd(r, c, i + j) * .17, l = (rnd(r, c, i * 5 + j) - .5) * .1; m.rod([x + a + l * .3, -.09, z + b], [x + a + l + j * .008, s, z + b + l], .009, j % 2 ? '#6f8240' : '#93984e', .003, false, 4); if (j === 2 && i % 2) m.cyl([x + a + l, s, z + b + l], .015, .015, .07, '#6b4326', [0, 0, 0], false, 6); } }
+    if (k === TER.MARSH) { water.push(pool(x, z, .5, .44, -.035)); for (let i = 0; i < 9; i++) { const [a, b] = put(i, .2 + rnd(r, c, i) * .23); for (let j = 0; j < 5; j++) { const s = .14 + rnd(r, c, i + j) * .17, l = (rnd(r, c, i * 5 + j) - .5) * .1; m.rod([x + a + l * .3, -.09, z + b], [x + a + l + j * .008, s, z + b + l], .009, j % 2 ? '#6f8240' : '#93984e', .003, false, 4); if (j === 2 && i % 2) m.cyl([x + a + l, s, z + b + l], .015, .015, .07, '#6b4326', [0, 0, 0], false, 6); } }
       for (let i = 0; i < 4; i++) { const [a, b] = put(i + 11, .14 + i * .06); m.cyl([x + a, -.024, z + b], .045, .045, .008, '#5f8a4a', [0, 0, 0], false, 8); } }
-    if (k === TER.MUD) { for (const [a, b, s] of [[-.2, -.17, .13], [.22, .12, .15], [-.17, .27, .09]]) water.push([x + a, z + b, s, H(a, b) + .012, 1]);
+    if (k === TER.MUD) { for (const [a, b, s] of [[-.2, -.17, .13], [.22, .12, .15], [-.17, .27, .09]]) water.push(pool(x + a, z + b, s * 1.25, s, H(a, b) + .012));
       for (let i = 0; i < 5; i++) { const [a, b] = put(i, .3 + rnd(r, c, i) * .12); m.ball([x + a, H(a, b), z + b], [.05, .022, .035], '#7d5c3a', false, 0); } }
     if (k === TER.ROCK) { const crag = (a, b, w, h, k2, col) => m.at([x + a, H(a, b) - .03, z + b], [0, k2 * 6, 0], 1, () => { m.ball([0, h * .42, 0], [w, h * .6, w * .85], col, false, 0).ball([w * .32, h * .22, w * .3], [w * .62, h * .36, w * .6], '#8f887a', false, 0); });
       const q = rnd(r, c, 1); crag(-.05, -.14, .3, .62, q, '#a29a88'); crag(.24, .17, .2, .36, q + .3, '#968e7d'); crag(-.27, .2, .18, .3, q + .6, '#aba392');
@@ -115,14 +124,14 @@ export function makeGround(t) {
     if (k === TER.RAMPART || k === TER.LADDER) town.rampart(x, z, (r + c) % 2); if (k === TER.LADDER) town.ladder(x, z); if (k === TER.TOWER) town.tower(x, z, (r + c) % 2);
     if (k === TER.GATE || (k >= TER.GATE1 && k <= TER.BREACH)) town.gate(x, z, k === TER.GATE ? 0 : k - TER.LADDER);
     if (k === TER.GAP) town.gap(x, z);
-    if (k === TER.RIVER) { for (let i = 0; i < 2; i++) if (rnd(r, c, i) > .45) { const [a, b] = put(i, .38); stone(x + a, H(a, b), z + b, .035 + rnd(r, c, i + 4) * .04, rnd(r, c, i + 7)); } }
+    if (k === TER.RIVER) { for (let i = 0; i < 2; i++) if (rnd(r, c, i) > .45) { const [a, b] = put(i, .38); stone(x + a, H(a, b), z + b, .035 + rnd(r, c, i + 4) * .04, rnd(r, c, i + 7)); if (H(a, b) > -.1) wet.push([x + a, z + b, .035 + rnd(r, c, i + 4) * .04]); } }
     if (k === TER.VILLAGE) cottage(m, x, z, rnd); if (k === TER.CART) supplyCart(m, x, z);
     if (k === TER.BRIDGE) m.at([x, 0, z], [0, 0, 0], 1, () => towerModel(m, '#b03022', true)); // a siege tower at the wall
-    if (k === TER.FORD) for (let i = 0; i < 12; i++) { const [a, b] = put(i, .12 + (i % 4) * .1); stone(x + a, H(a, b) + .016, z + b, .04 + rnd(r, c, i) * .04, rnd(r, c, i + 6)); }
+    if (k === TER.FORD) for (let i = 0; i < 12; i++) { const [a, b] = put(i, .12 + (i % 4) * .1); stone(x + a, H(a, b) + .016, z + b, .04 + rnd(r, c, i) * .04, rnd(r, c, i + 6)); wet.push([x + a, z + b, .04 + rnd(r, c, i) * .04]); }
     if (k === TER.DITCH) for (let i = 0; i < 5; i++) stake(x - .4 + i * .2, H(-.4 + i * .2, -.42) - .04, z - .4, .7, 0, .2);
     if (k === TER.NONE) field.square(r, c, H);
   }
-  if (t.some((k) => k === TER.RIVER)) for (let r = 0; r < W; r++) for (let c = 0; c < W; c++) if ([TER.RIVER, TER.FORD].includes(at(r, c))) water.push([X(c), Z(r), .5, -.085]);
+  if (has(TER.RIVER)) { const cells = []; for (let r = 0; r < W; r++) for (let c = 0; c < W; c++) if ([TER.RIVER, TER.FORD].includes(at(r, c))) cells.push([X(c), Z(r)]); water.push([sheetOf(cells, .5, 14, -.085, (x, z, d) => { for (const [a, b, s] of wet) if (Math.abs(x - a) < .12 && Math.abs(z - b) < .12) d = Math.min(d, Math.max(-.01, Math.hypot(x - a, z - b) - s) * .9 + .006); return d; }), false]); }
   return { geometry: g, props: m, water, grass: field.done(), loose, height: (r, c) => ({ [TER.VILLAGE]: .024, [TER.HILL]: .3, [TER.FORD]: -.07, [TER.MARSH]: -.02, [TER.DITCH]: -.225, [TER.MUD]: -.035, [TER.PIT]: .05, [TER.RAMPART]: WALK + .006, [TER.LADDER]: WALK + .006, [TER.TOWER]: TOWER_WALK + .006, [TER.BRIDGE]: WALK + .006, [TER.GATE]: .022, [TER.GATE1]: .022, [TER.GATE2]: .022, [TER.BREACH]: .022, [TER.GAP]: .022 }[at(r, c)] ?? .006), };
 }
 

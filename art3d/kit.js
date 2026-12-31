@@ -11,6 +11,8 @@ export function dyer(paint) { const L = Object.entries(paint).map(([a, b]) => [n
   return (c) => done[c] ??= (() => { const x = new THREE.Color(c); for (const [a, b] of L) { const k = (x.r + x.g + x.b) / (a.r + a.g + a.b || 1); if (k > .3 && k < 1.7 && Math.abs(x.r - a.r * k) + Math.abs(x.g - a.g * k) + Math.abs(x.b - a.b * k) < .012) return '#' + b.clone().multiplyScalar(k).getHexString(); } return c; })(); }
 // The skins, so that a man may be fairer or more burnt than the next (looks.js), with the shades of them a face is drawn in.
 export const SKINS = new Set(); export const skinned = (...c) => { for (const x of c) for (const k of [1, .86, .62]) SKINS.add('#' + new THREE.Color(x).multiplyScalar(k).getHexString()); };
+// Which way a shape is longest once it stands in place: the way its grain runs.
+const longest = (geo, m) => { geo.computeBoundingBox(); const s = geo.boundingBox.getSize(new THREE.Vector3()), v = ['x', 'y', 'z'].map((k, i) => { const w = new THREE.Vector3(); w[k] = s[k]; return w.applyMatrix4(new THREE.Matrix4().extractRotation(m)).multiplyScalar(Math.hypot(...m.elements.slice(i * 4, i * 4 + 3))); }).sort((a, b) => b.length() - a.length())[0]; return v.normalize().toArray(); };
 export class Model {
   // flat: facets, for trees and stones. Otherwise each shape keeps its own smooth normals, so joints blend.
   constructor(flat = false) { this.flat = flat; this.parts = { paint: [], metal: [] }; this.stack = [new THREE.Matrix4()]; this.bone = null; this.joints = {}; this.hands = {}; }
@@ -26,10 +28,19 @@ export class Model {
   add(geo, color, pos = [0, 0, 0], rot = [0, 0, 0], scale = 1, metal = false) {
     const plate = METALS.has(color), skin = this.tan && SKINS.has(color); if (this.dye) color = this.dye(color); if (skin) { const c = new THREE.Color(color), [r, g, b] = this.tan; color = c.setRGB(Math.min(1, c.r * r), c.g * g, c.b * b); }
     this.at(pos, rot, scale, () => {
-      const g = (geo.index ? geo.toNonIndexed() : geo.clone()).applyMatrix4(this.stack.at(-1));
-      this.parts[metal || plate ? 'metal' : 'paint'].push([g.attributes.position.array, new THREE.Color(color), g.attributes.normal.array, this.bone]);
+      const run = this.flat ? longest(geo, this.stack.at(-1)) : null, g = (geo.index ? geo.toNonIndexed() : geo.clone()).applyMatrix4(this.stack.at(-1));
+      this.parts[metal || plate ? 'metal' : 'paint'].push([g.attributes.position.array, new THREE.Color(color), g.attributes.normal.array, this.bone, run]);
     });
     return this;
+  }
+  // Leaves: n of them set all over a ball, each a small folded blade lit as the ball is, so a crown reads as one soft mass with a ragged edge.
+  leaves([x, y, z], r, n, size, colors, flat = .85) {
+    const p = [], q = [], c = [], u = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), K = colors.map((v) => new THREE.Color(v)), h = (i) => { const s = Math.sin(i * 91.7 + x * 57 + z * 113 + y * 31) * 43758.5; return s - Math.floor(s); };
+    for (let i = 0; i < n; i++) { const e = 1 - 2 * (i + .5) / n, t = i * 2.39996 + h(i) * .8, R = Math.sqrt(1 - e * e); u.set(Math.cos(t) * R, e, Math.sin(t) * R); a.set(h(i + 50) - .5, h(i + 90) - .8, h(i + 130) - .5).cross(u).normalize(); b.crossVectors(u, a);
+      const k = r * (.93 + h(i + 7) * .16), s = size * (.7 + h(i + 3) * .6), O = [x + u.x * k, y + u.y * k * flat, z + u.z * k], at = (f, w, up) => [0, 1, 2].map((j) => O[j] + a.getComponent(j) * f * s + b.getComponent(j) * w * s + u.getComponent(j) * up * s), P = [at(-1, 0, -.2), at(0, .55, .25), at(1, 0, .1), at(0, -.55, .25)], ink = K[Math.floor(h(i + 11) * K.length)], lit = .82 + (e + 1) * .16;
+      for (const j of [0, 2, 1, 0, 3, 2]) { p.push(...P[j]); q.push(u.x, u.y, u.z); c.push(ink.r * lit, ink.g * lit, ink.b * lit); } }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(q, 3));
+    this.add(g, colors[0]); const it = this.parts.paint.at(-1); it[1] = new Float32Array(c); it[6] = true; return this; // keeps its own normals
   }
   // Everything drawn inside fn is small on the board: rounder shapes get about half the faces. For many men or horses on one base.
   small(fn) { const was = this.coarse; this.coarse = true; fn(); this.coarse = was; return this; }
@@ -70,7 +81,7 @@ export class Model {
     const n = list.reduce((a, [p]) => a + p.length, 0), pos = new Float32Array(n), col = new Float32Array(n), nor = new Float32Array(n);
     let o = 0; for (const [p, c, q] of list) { pos.set(p, o); nor.set(q, o); if (c.length) col.set(c, o); else for (let i = 0; i < p.length; i += 3) { col[o + i] = c.r; col[o + i + 1] = c.g; col[o + i + 2] = c.b; } o += p.length; }
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); if (this.flat) g.computeVertexNormals(); else g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); if (this.flat) { g.computeVertexNormals(); const run = new Float32Array(n), out = g.attributes.normal.array; let i = 0; for (const it of list) { if (it[6]) out.set(it[2], i); for (const end = i + it[0].length; i < end; i += 3) run.set(it[4], i); } g.setAttribute('run', new THREE.BufferAttribute(run, 3)); } else g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
     return g;
   }
 }

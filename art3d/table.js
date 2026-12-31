@@ -4,9 +4,9 @@ import { makeRig, pose, stand } from './rig.js';
 import { THREE, dyer, weld } from './kit.js';
 import { buildTroop, TROOPS, RAM_CLOTH } from './troops.js';
 import { makeGround, makeFrame, X, Z } from './ground.js';
-import { grassMaterial, landMaterial, waterMap, tableTop, smoke, LIGHT, LIVERY, EDGE } from './scene.js';
+import { grassMaterial, landMaterial, waterMaterial, tableTop, smoke, LIGHT, LIVERY, EDGE } from './scene.js';
 import { BLOCKS, carved, carveAttribute, unpackBlock } from './carve.js';
-import { painted, shadeModel } from './paint.js';
+import { painted, shadeModel, groundStuff } from './paint.js';
 import { dress, looksOf } from './looks.js';
 const ENGINE = /^(RM|TW|GG)$/; // the siege's machines
 export const ARMIES = Object.keys(TROOPS); // the armies that have figures
@@ -47,7 +47,8 @@ export class Table {
       sc.environment = new THREE.PMREMGenerator(r).fromScene(room, .04).texture; sc.environmentIntensity = .95; }
     const std = (p) => new THREE.MeshStandardMaterial(p), glow = (color, opacity) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false });
     this.mat = { coat: painted(std({ vertexColors: true, roughness: .78, side: THREE.DoubleSide })), iron: painted(std({ vertexColors: true, roughness: .36, metalness: .72, side: THREE.DoubleSide })), paint: std({ vertexColors: true, roughness: .74, side: THREE.DoubleSide }), metal: std({ vertexColors: true, roughness: .34, metalness: .55, side: THREE.DoubleSide }), land: landMaterial(),
-      water: std({ color: '#5f97a3', map: waterMap(), roughness: .12, metalness: .1, transparent: true, opacity: .84 }), bog: std({ color: '#4d5a3c', roughness: .15, transparent: true, opacity: .78 }),
+      water: waterMaterial({ color: '#5f97a3', opacity: .84 }, 1), bog: waterMaterial({ color: '#5d6440', opacity: .84, roughness: .2 }, .12),
+      stone: painted(std({ vertexColors: true, roughness: .86, side: THREE.DoubleSide })),
       gold: std({ color: '#dba93c', roughness: .3, metalness: .9 }), hurt: std({ color: '#c2281c', roughness: .4, emissive: '#7a120a', emissiveIntensity: .5 }), full: std({ color: '#e0402c', roughness: .4 }), empty: std({ color: '#d9cba8', roughness: .8 }) };
     const flat = (g) => g.rotateX(-Math.PI / 2), frame = new THREE.Shape([[-.44, -.44], [.44, -.44], [.44, .44], [-.44, .44]].map((p) => new THREE.Vector2(...p))); frame.holes.push(new THREE.Path([[-.36, -.36], [-.36, .36], [.36, .36], [.36, -.36]].map((p) => new THREE.Vector2(...p))));
     const disc = flat(new THREE.CircleGeometry(.16, 28)), dot = flat(new THREE.CircleGeometry(.09, 20)), big = flat(new THREE.CircleGeometry(.49, 40)), ring = flat(new THREE.RingGeometry(.415, .485, 44)), square = flat(new THREE.PlaneGeometry(.96, .96)), sqr = flat(new THREE.ShapeGeometry(frame));
@@ -70,7 +71,7 @@ export class Table {
   // hurt, full, empty (rims and pips), base (the enamel, given its army).
   surface(kind, side = 0, army = '') {
     const st = this.style, B = BLOCKS[st], id = [st, kind, side, army].join(), c = this.cut ||= {};
-    if (!B) { if (kind === 'paint' || kind === 'metal') return this.mat[kind === 'paint' ? 'coat' : 'iron']; if (kind === 'base') return c[id] ||= new THREE.MeshStandardMaterial({ color: ENAMEL[army], roughness: .28, metalness: .15 }); return this.mat[{ prop: 'paint', propmetal: 'metal', rail: 'paint', railmetal: 'metal' }[kind] || kind]; }
+    if (!B) { if (kind === 'paint' || kind === 'metal') return this.mat[kind === 'paint' ? 'coat' : 'iron']; if (kind === 'base') return c[id] ||= new THREE.MeshStandardMaterial({ color: ENAMEL[army], roughness: .28, metalness: .15 }); return this.mat[{ prop: 'stone', propmetal: 'iron', rail: 'paint', railmetal: 'metal' }[kind] || kind]; }
     if (c[id]) return c[id]; const pair = B.sides[side];
     if (kind === 'hurt' || kind === 'full') return this.mat[kind];
     if (kind === 'land') return c[id] = carved(st, B.land, { land: true });
@@ -100,9 +101,9 @@ export class Table {
   ground(t) {
     const key = Array.from(t).join(''); if (key === this.t) return; this.t = key; for (const o of [...this.field.children]) { o.geometry?.dispose(); this.field.remove(o); }
     const G = makeGround(t); this.H = (q) => G.height(row(q), col(q)); const add = (g, m, k) => { const o = new THREE.Mesh(g, k ? this.surface(k) : m); o.userData.k = k; o.receiveShadow = true; this.field.add(o); return o; };
-    add(carveAttribute(G.geometry), null, 'land').castShadow = true; for (const [k, g] of this.parts(G.props)) add(g, null, k === 'metal' ? 'propmetal' : 'prop').castShadow = true;
+    add(carveAttribute(G.geometry), null, 'land').castShadow = true; for (const [k, g] of shadeModel(this.parts(G.props), groundStuff, .034)) add(g, null, k === 'metal' ? 'propmetal' : 'prop').castShadow = true;
     this.wild = [add(G.grass, this.mat.grass ||= grassMaterial()), ...this.parts(G.loose).map(([, g]) => add(g, this.mat.paint))]; for (const o of this.wild) o.visible = !BLOCKS[this.style]; // a board carved from one block has nothing loose on it
-    for (const [x, z, h, y, marsh] of G.water) add((marsh ? new THREE.CircleGeometry(h, 11) : new THREE.PlaneGeometry(h * 2, h * 2)).rotateX(-Math.PI / 2), marsh ? this.mat.bog : this.mat.water).position.set(x, y, z);
+    for (const [g, bog] of G.water) add(g, bog ? this.mat.bog : this.mat.water);
     for (let q = 0; q < 100; q++) if (t[q] === 11) { const o = smoke(X(col(q)) + .12, .62, Z(row(q)), q); o.userData.smoke = true; this.field.add(o); }
   }
   // The light of the battlefield being fought on.

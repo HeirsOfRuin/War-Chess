@@ -16,6 +16,7 @@ The shapes were good and the surfaces were not: every one was a smooth single co
 | The ground: earth worn bare in patches and round houses and the gate, small stones, clumps of curved grass, flowers by water and on the open field, short dry grass on the hill; a duller bed at the ford | `meadow` and `worn` in `art3d/ground.js`, `landMaterial` in `art3d/scene.js`. Everything keeps to the corners and edges of a square, clear of a base, because none of it is a rule. The maple and marble boards have none of it |
 | Faces and heads: four men of every foot kind and two of every rider. Each has his own face, skin, hair, beard and helmet or cap. Commanders, elephants, engines and wagons stay one of a kind | `art3d/looks.js`. A look follows its man, and never touches the weapon, the colour of the coat or the colours of the shield, which say what he is. Off the carved boards |
 | Shields: a painted face for each, with boards, brush marks, chips and a worn rim. The Gauls and the bondi have four designs in the same two colours; every other kind has one | `art3d/shields.js`, one picture drawn in code when first needed. What each rests on: `docs/HISTORY-shields.md` |
+| Woods, water, walls and houses: pines in ragged tiers, oaks and birches with leaves and bark; chiselled stone with moss and lichen; planks and beams whose grain runs the long way; cracked daub. The river is one sheet that knows how deep it is: clear at the bank, dark in the middle, foam where it meets land or a stone. The ford is now wet, with stones standing out of it | `groundStuff` in `art3d/paint.js`, `leaves` in `art3d/kit.js`, `tree` and `sheetOf` in `art3d/ground.js`, `waterMaterial` in `art3d/scene.js`. The maple and marble boards keep plain carved trees and walls |
 
 Cost, on this machine's software renderer: 272 ms a picture for 270 before at the usual distance, 235 for 226 close in. A phone's own chip is not measured. If it can't keep up the board draws less sharply, as before.
 
@@ -27,7 +28,8 @@ The helmets, caps and beards are from memory of each period. They wait for the d
 
 The painted shields cost nothing that could be measured (262 ms for 266 at the usual distance, 205 for 209 close in, two runs each), and have fewer faces than the raised bars they replace.
 
+The scenery was timed on one board crammed with every kind of ground at once: 291 ms for 256 with the whole board in view, 308 for 269 at the usual distance, 242 for 213 close in (11 to 16% more; one run against the average of two). It takes about 0.44 s to build for 0.22, once a battle. Water lies still between moves, because the board is only drawn when something on it changes, which is what keeps a phone cool.
+
 ## Next, in the order recommended
-1. **Woods, water, walls and houses** in the same finish as the men.
-2. **Blows.** Dust from hooves and falls, a flash on steel, a flag that moves.
-3. **The menu.** The lower third of the front page is empty, and the thin icons are plainer than the board above them: carved brass ones, and a scene for each campaign.
+1. **Blows.** Dust from hooves and falls, a flash on steel, a flag that moves.
+2. **The menu.** The lower third of the front page is empty, and the thin icons are plainer than the board above them: carved brass ones, and a scene for each campaign.
