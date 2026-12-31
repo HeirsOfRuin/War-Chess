@@ -7,12 +7,13 @@ import { makeGround, makeFrame, X, Z } from './ground.js';
 import { grassMaterial, landMaterial, waterMap, tableTop, smoke, LIGHT, LIVERY, EDGE } from './scene.js';
 import { BLOCKS, carved, carveAttribute, unpackBlock } from './carve.js';
 import { painted, shadeModel } from './paint.js';
+import { dress, looksOf } from './looks.js';
 const ENGINE = /^(RM|TW|GG)$/; // the siege's machines
 export const ARMIES = Object.keys(TROOPS); // the armies that have figures
 const LENT = {}; // a campaign army's figures: army + key -> the army each is borrowed from
 // A campaign army (src/mixes.js): men of the armies above in other colours. from: key -> the army he is drawn as.
 export function enlist(code, mix, from) { if (TROOPS[code]) return; TROOPS[code] = {}; ARMIES.push(code); LIVERY[code] = mix.livery; ENAMEL[code] = mix.base; RAM_CLOTH[code] = mix.base;
-  for (const [key, army] of Object.entries(from)) for (const k of key === 'LG' ? ['LG', 'LGx'] : [key]) { LENT[code + k] = army; TROOPS[code][k] = (m) => { const was = m.dye; m.dye = dyer(mix.paint); TROOPS[army][k](m); m.dye = was; }; } }
+  for (const [key, army] of Object.entries(from)) for (const k of key === 'LG' ? ['LG', 'LGx'] : [key]) { LENT[code + k] = army; TROOPS[code][k] = (m) => { const was = m.dye; if (!m.carving) dress(m, army, k, m.look || 0); m.dye = dyer(mix.paint); TROOPS[army][k](m); m.dye = was; }; } }
 const ENAMEL = { ENG: '#962a1f', MON: '#24508c', JPN: '#2a231e', VIK: '#2f4d3c', ROM: '#5a2a55', CAR: '#1b6763', HUS: '#a06a18', ASY: '#c2aa7c' }, BG = '#24150c', BASE = .1, MAX = 72, ease = (t) => t * t * (3 - 2 * t);
 const MOUNTED = /^(EQ|NU|HK|KS|HA|HL|JM|HH|EL|HO|CH)/;
 // Drawing sharpness, from the best down: [canvas pixels to a screen pixel at most, shadow map's side]. A phone that can't keep up steps down (pace).
@@ -161,16 +162,21 @@ export class Table {
   actors(list, face) {
     const pool = this.acting ||= {}; for (const k in pool) for (const g of pool[k]) g.visible = false;
     const n = {}, up = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion(), l = new THREE.Quaternion(), ax = new THREE.Vector3();
-    for (const p of list) { const k = p.army + p.key, id = k + (this.fine ? '' : '~'), rig = (this.rigs ||= {})[id] ||= this.rigOf(k), i = n[k] = (n[k] || 0) + 1; let g = (pool[id] ||= [])[i - 1];
+    for (const p of list) { const k = p.fig, id = k + (this.fine ? '' : '~'), rig = (this.rigs ||= {})[id] ||= this.rigOf(k), i = n[k] = (n[k] || 0) + 1; let g = (pool[id] ||= [])[i - 1];
       if (!g) { g = new THREE.Group(); for (const x of rig.meshes) { const o = new THREE.Mesh(x.geometry); o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; o.userData = { bone: x.bone, kind: x.kind }; g.add(o); } this.figures.add(g); pool[id].push(g); }
       g.visible = true; for (const o of g.children) o.material = this.surface(o.userData.kind, p.side);
       q.setFromAxisAngle(up, face(p)); const an = Math.hypot(p.tx || 0, p.tz || 0); if (an > .0005) q.premultiply(l.setFromAxisAngle(ax.set(p.tz / an, 0, -p.tx / an), an));
       stand(g, rig, new THREE.Matrix4().compose(new THREE.Vector3(p.x, p.y + BASE, p.z), q, new THREE.Vector3(1, 1 + this.own(p, 1) * .028, 1).multiplyScalar(this.grow(p.key) * (p.sc === undefined ? 1 : p.sc))), pose(rig, p.pose)); }
   }
-  lot(k, fine) { return shadeModel(this.parts(buildTroop(k.slice(0, 3), k.slice(3), false, !fine))); }
+  // A figure is named army, kind and look: ROMLG is a legionary as first drawn, ROMLG#2 another man of the kind (looks.js).
+  lookOf(p) { const n = this.v === 'plan' || BLOCKS[this.style] ? 1 : looksOf(p.key.replace(/x$/, '')); return n < 2 ? '' : ((l) => l ? '#' + l : '')(Math.min(n - 1, Math.floor((this.own(p, 5) + 1) / 2 * n))); }
+  figure(k, light) { const [id, look] = k.split('#'); return buildTroop(id.slice(0, 3), id.slice(3), false, light, +look || 0); }
+  lot(k, fine) { return shadeModel(this.parts(this.figure(k, !fine))); }
+  // The other looks are built one a frame once the board is up, so that it doesn't open late; till then each man stands as the first of his kind.
+  others() { const k = this.want.values().next().value; this.want.delete(k); this.lots[this.fine][k] ||= this.lot(k, this.fine); if (!this.want.size) { this.place(); this.dirty = true; } }
   // Coming close, the men with all their faces are built one kind a frame, so the zoom doesn't catch; the plainer ones stand in until the last is done.
-  finer() { const all = (this.lots ||= {}).true ||= {}, p = this.pieces.find((p) => !all[p.army + p.key]); if (p) { all[p.army + p.key] = this.lot(p.army + p.key, true); return; } this.fine = this.dirty = true; if (this.pieces.length) this.place(); }
-  rigOf(k) { const r = makeRig(buildTroop(k.slice(0, 3), k.slice(3), false, !this.fine), k.slice(3).replace(/x$/, '')); for (const x of r.meshes) x.geometry = carveAttribute(weld(x.geometry)); shadeModel(r.meshes.map((x) => [x.kind, x.geometry])); return r; }
+  finer() { const all = (this.lots ||= {}).true ||= {}, of = (p) => [p.army + p.key, p.army + p.key + this.lookOf(p)], k = this.pieces.flatMap(of).find((k) => !all[k]); if (k) { all[k] = this.lot(k, true); return; } this.fine = this.dirty = true; if (this.pieces.length) this.place(); }
+  rigOf(k) { const r = makeRig(this.figure(k, !this.fine), k.split('#')[0].slice(3).replace(/x$/, '')); for (const x of r.meshes) x.geometry = carveAttribute(weld(x.geometry)); shadeModel(r.meshes.map((x) => [x.kind, x.geometry])); return r; }
   // ---------- a move, played out ----------
   // The camera goes first if it has to; then the man walks up, strikes, the loser goes down and the winner steps in. All times in ms.
   start(m, before) {
@@ -244,10 +250,11 @@ export class Table {
     // Your own men stand three-quarters on, so their shields can be seen from behind; riders a little more, to show the horse.
     const face = (p) => { if (ENGINE.test(p.key)) return 0; /* the ram points at the gate */ const y0 = stance(p); if (!p.turned || p.key === 'WW') return y0; let d = (p.yaw - y0) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return y0 + d * ease(p.turned); };
     const stance = (p) => { if (p.key === 'WW') return ((this.flip ? p.side === 1 : p.side === 0) ? Math.PI : 0) + (this.flip ? Math.PI : 0) + ((p.q * 37) % 10 - 5) * .006; /* broadside on, so two side by side make a wall */ const own = this.flip ? p.side === 1 : p.side === 0, ride = /^(EQ|NU|HK|KS|HA|HL|JM|HH|HO)/.test(p.key); return (own ? Math.PI - .85 - (ride ? .5 : 0) : .28 + (ride ? .75 : 0)) + (this.flip ? Math.PI : 0) + (BLOCKS[this.style] ? ((p.q * 37) % 10 - 5) * .012 : this.own(p, 4) * .1); };
-    const kinds = {}; for (const p of L) (kinds[p.army + p.key] ||= []).push(p);
-    const built = (this.lots ||= {})[this.fine] ||= {}; this.built ||= {};
-    for (const k of new Set([...Object.keys(kinds), ...Object.keys(this.built)])) { this.built[k] = kinds[k] || !this.built[k] ? built[k] ||= this.lot(k, this.fine) : this.built[k]; const list = kinds[k] || [], one = list.length && BLOCKS[this.style] ? this.block(k.slice(0, 3), k.slice(3)) : false; for (const p of list) p.whole = one !== false; if (one) this.put(k + 'block', one, this.surface('block', list[0].side), list, face, 0, this.figures, true, this.grow(k.slice(3), true)); else if (this.inst[k + 'block']) this.inst[k + 'block'].visible = false;
-      const all = one === false ? list : [], plain = this.v === 'plan' ? all : all.filter((p) => !p.pose); for (const [m, g] of this.built[k]) this.put(k + m, g, this.surface(m, list[0]?.side), plain, face, BASE, this.figures, true, this.grow(k.slice(3))); this.put(k + 'badge', this.geo.top, this.badgeMat(k.replace(/x$/, ''), list[0]?.side), this.v === 'plan' ? list : all, this.flip ? () => Math.PI : null, BASE * .905, this.tokens, false); }
+    const built = (this.lots ||= {})[this.fine] ||= {}, kinds = {}, badged = {}; this.built ||= {}; this.want = new Set();
+    for (const p of L) { const k = p.army + p.key, l = this.lookOf(p); p.fig = k + l; if (l && !built[k + l]) { this.want.add(k + l); p.fig = k; } (kinds[p.fig] ||= []).push(p); }
+    for (const k of new Set([...Object.keys(kinds), ...Object.keys(this.built)])) { const [id] = k.split('#'), key = id.slice(3); this.built[k] = kinds[k] || !this.built[k] ? built[k] ||= this.lot(k, this.fine) : this.built[k]; const list = kinds[k] || [], one = list.length && BLOCKS[this.style] ? this.block(k.slice(0, 3), key) : false; for (const p of list) p.whole = one !== false; if (one) this.put(k + 'block', one, this.surface('block', list[0].side), list, face, 0, this.figures, true, this.grow(key, true)); else if (this.inst[k + 'block']) this.inst[k + 'block'].visible = false;
+      const all = one === false ? list : [], plain = this.v === 'plan' ? all : all.filter((p) => !p.pose); for (const [m, g] of this.built[k]) this.put(k + m, g, this.surface(m, list[0]?.side), plain, face, BASE, this.figures, true, this.grow(key)); (badged[id] ||= []).push(...(this.v === 'plan' ? list : all)); }
+    for (const k in badged) this.put(k + 'badge', this.geo.top, this.badgeMat(k.replace(/x$/, ''), badged[k][0]?.side), badged[k], this.flip ? () => Math.PI : null, BASE * .905, this.tokens, false);
     this.actors(this.v === 'plan' || carved ? [] : L.filter((p) => p.pose && p.whole === false), face);
     const disc = (p) => !p.whole || this.v === 'plan'; // a block has its own base; seen from straight above, every piece shows its badge
     for (const ar of ARMIES) { const list = L.filter((p) => p.army === ar && disc(p)); this.put('base' + ar, this.geo.base, this.surface('base', list[0]?.side, ar), list, null, BASE * .45, this.tokens); }
@@ -285,7 +292,7 @@ export class Table {
   stand() { const c = this.c0, D = this.unit() * c.d, s = Math.sin(c.t); this.cam.position.set(c.x + D * s * Math.sin(c.a), c.y + D * Math.cos(c.t), c.z + D * s * Math.cos(c.a)); this.cam.lookAt(c.x, c.y, c.z); if (c.k !== this.tall) { this.tall = c.k; this.cam.updateProjectionMatrix(); this.cam.projectionMatrix.elements[5] *= c.k; this.cam.projectionMatrixInverse.copy(this.cam.projectionMatrix).invert(); } return D; }
   fit() { const w = this.el.clientWidth, h = this.el.clientHeight; if (!w || !h) return; this.gl.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); this.tall = 0; this.dirty = true; const big = !!this.o.full && this.cam.aspect < .85; if (big !== !!this.big) { this.big = big; this.cam.fov = big ? 15 : 32; this.cam.updateProjectionMatrix(); /* seen from further off, the far ranks are nearly as large as the near ones */ if (this.pieces.length) this.place(); } if (this.o.embed && this.v === 'table' && !this.moved) this.view('table', true); this.grip(); if (this.up) this.frame(); /* resizing empties the canvas: draw now, or it blinks */ }
   frame() {
-    if (!this.el.clientWidth) return; let mv = false; if (this.close && !this.fine) this.finer(); const tick = performance.now(), pull = 1 - Math.exp(-7 * Math.min(.05, (tick - (this.tick || 0)) / 1000)); this.tick = tick; if (this.anim) { this.place(); this.dirty = true; }
+    if (!this.el.clientWidth) return; let mv = false; if (this.close && !this.fine) this.finer(); else if (!this.anim && this.want?.size) this.others(); const tick = performance.now(), pull = 1 - Math.exp(-7 * Math.min(.05, (tick - (this.tick || 0)) / 1000)); this.tick = tick; if (this.anim) { this.place(); this.dirty = true; }
     for (const k in this.c0) { const d = this.c1[k] - this.c0[k]; if (Math.abs(d) > .0004) { this.c0[k] += this.still ? d : d * pull; mv = true; } }
     if (this.bead && this.beadAt && this.slide(tick)) mv = this.shade = true;
     if (!mv && !this.dirty) { this.drawn = 0; return; } this.dirty = false; const D = this.stand(); this.pace(tick);

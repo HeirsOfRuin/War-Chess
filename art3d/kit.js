@@ -9,6 +9,8 @@ const UP = new THREE.Vector3(0, 1, 0);
 // Repainting: old colour -> new. A lighter or darker shade of an old colour becomes the same shade of the new one.
 export function dyer(paint) { const L = Object.entries(paint).map(([a, b]) => [new THREE.Color(a), new THREE.Color(b)]), done = {};
   return (c) => done[c] ??= (() => { const x = new THREE.Color(c); for (const [a, b] of L) { const k = (x.r + x.g + x.b) / (a.r + a.g + a.b || 1); if (k > .3 && k < 1.7 && Math.abs(x.r - a.r * k) + Math.abs(x.g - a.g * k) + Math.abs(x.b - a.b * k) < .012) return '#' + b.clone().multiplyScalar(k).getHexString(); } return c; })(); }
+// The skins, so that a man may be fairer or more burnt than the next (looks.js), with the shades of them a face is drawn in.
+export const SKINS = new Set(); export const skinned = (...c) => { for (const x of c) for (const k of [1, .86, .62]) SKINS.add('#' + new THREE.Color(x).multiplyScalar(k).getHexString()); };
 export class Model {
   // flat: facets, for trees and stones. Otherwise each shape keeps its own smooth normals, so joints blend.
   constructor(flat = false) { this.flat = flat; this.parts = { paint: [], metal: [] }; this.stack = [new THREE.Matrix4()]; this.bone = null; this.joints = {}; this.hands = {}; }
@@ -22,7 +24,7 @@ export class Model {
     this.stack.push(this.stack.at(-1).clone().multiply(m)); fn(); this.stack.pop(); return this;
   }
   add(geo, color, pos = [0, 0, 0], rot = [0, 0, 0], scale = 1, metal = false) {
-    const plate = METALS.has(color); if (this.dye) color = this.dye(color);
+    const plate = METALS.has(color), skin = this.tan && SKINS.has(color); if (this.dye) color = this.dye(color); if (skin) { const c = new THREE.Color(color), [r, g, b] = this.tan; color = c.setRGB(Math.min(1, c.r * r), c.g * g, c.b * b); }
     this.at(pos, rot, scale, () => {
       const g = (geo.index ? geo.toNonIndexed() : geo.clone()).applyMatrix4(this.stack.at(-1));
       this.parts[metal || plate ? 'metal' : 'paint'].push([g.attributes.position.array, new THREE.Color(color), g.attributes.normal.array, this.bone]);

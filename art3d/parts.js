@@ -1,10 +1,11 @@
 // What every figure is made from: men, riders, horses, armour and arms. One large figure to a token, wide in the shoulder and big in the shield so the shape reads at the
 // size of a phone square. Feet stand at y = 0 (the top of the base); a man is about 0.8 tall.
-import { THREE, MAIL } from './kit.js';
+import { THREE, MAIL, skinned } from './kit.js'; import { FACE } from './looks.js';
 export const STEEL = '#b9c0c4', IRON = '#7f878c', BRONZE = '#c08a45', GOLD = '#dba93c', WOOD = '#7a5230', SKIN = '#d39b72', SKIN2 = '#8a5a3c', HAIR = '#3a2718';
 export const RED = '#a8291d', LINEN = '#ece0c4', TEAL = '#1f7a75', LEATHER = '#6b4326', OCHRE = '#c4702f';
 
 export const shade = (c, k) => '#' + new THREE.Color(c).multiplyScalar(k).getHexString();
+skinned(SKIN, SKIN2, '#c48f62', '#b97f56', '#b97a50'); // these, and the Mongols', the Assyrians' and the slingers'
 // A head at p. The eyes are narrow and sit in the shadow of the brow, as on a carved figure.
 // For the carved boards the face is cut bolder: without paint, only depth can draw it. m.faces says where the faces are.
 export function head(m, p, k, skin) {
@@ -12,13 +13,27 @@ export function head(m, p, k, skin) {
     m.ball([0, 0, 0], [.077, .088, .08], skin).ball([0, -.042, .018], [.056, .05, .058], skin).ball([0, -.071, .056], [.024, .02, .022], skin);
     for (const q of [-1, 1]) m.limb([q * .008, .026, .084], [q * .05, .024, .066], .0125, skin, .01).ball([q * .029, .001, .073], [.0145, .0085, .0115], skin).ball([q * .041, -.026, .062], [.02, .016, .017], skin).ball([q * .078, -.006, -.002], [.012, .022, .016], skin);
     m.limb([0, .012, .084], [0, -.018, .104], .0095, skin, .0145).ball([0, -.0225, .097], [.021, .0085, .012], skin).limb([-.018, -.0435, .076], [.018, -.0435, .076], .0068, skin).limb([-.013, -.0565, .075], [.013, -.0565, .075], .0072, skin); }); return; }
-  const D = shade(skin, .62), S = shade(skin, .86);
-  m.at(p, [0, 0, 0], k, () => {
+  const D = shade(skin, .62), S = shade(skin, .86), F = FACE[m.look || 0], n = F.nose;
+  m.at(p, [0, 0, 0], F.s.map((v) => v * k), () => {
     m.ball([0, 0, 0], [.076, .088, .08], skin).ball([0, -.042, .016], [.054, .048, .056], skin).ball([0, .02, .062], [.05, .011, .02], S);
-    m.limb([0, .008, .076], [0, -.018, .09], .0085, S, .0125).ball([0, -.044, .0695], [.018, .0035, .005], D);
+    m.limb([0, .008, .076], [0, -.018, .086 + .004 * n], .0085, S, .0125 * (.6 + .4 * n)).ball([0, -.044, .0695], [.018, .0035, .005], D);
+    if (m.look !== undefined) for (const q of [-1, 1]) m.limb([q * .012, .0195, .0815], [q * .046, .0215 - (F.old ? .003 : 0), .067], .0044, m.hair, .0032); // brows
+    if (F.old) for (const q of [-1, 1]) m.limb([q * .024, -.02, .072], [q * .034, -.045, .06], .0042, D, .003); // the lines beside his mouth
+    if (m.look === 2) for (const q of [-1, 1]) m.ball([q * .046, -.014, .052], [.017, .01, .014], S); // cheekbones
     for (const q of [-1, 1]) m.ball([q * .028, .003, .0715], [.014, .0052, .006], '#4a3022').ball([q * .076, -.006, -.002], [.011, .021, .015], S);
   });
 }
+// What grows on a chin, for a man whose kind is drawn without: close-cropped, full, a moustache, or a moustache and a tuft.
+export function whiskers(m, how, c) {
+  if (how === 'short' || how === 'full') { const f = how === 'full' ? 1 : 0; m.ball([0, .664 - f * .008, .042 + f * .004], [.058 + f * .006, .038 + f * .012, .046 + f * .007], c); for (const k of [-1, 1]) m.limb([k * .071, .715, .018], [k * .054, .668, .045], .014 + f * .006, c, .017 + f * .006); }
+  if (how) for (const k of [-1, 1]) m.limb([0, .6885, .087], [k * .031, how === 'tash' ? .671 : .68, .078], .0085, c, .0045);
+  if (how === 'goat') m.limb([0, .662, .072], [0, .628, .078], .015, c, .006);
+}
+// A head of hair, cut to the ears. long: to the collar.
+export function hair(m, c, long = 0) { m.ball([0, .748, -.014], [.086, .076, .086], c).ball([0, .7, -.05], [.08, .05 + long * .4, .05], c); for (const k of [-1, 1]) m.limb([k * .076, .735, .012], [k * .078, .69 - long, 0], .019, c, .014); for (let i = -2; i <= 2; i++) m.limb([i * .021, .805 - Math.abs(i) * .006, .035], [i * .026, .762, .076], .017, c, .008); }
+// Two bars crossed over a helmet, against a blow from above.
+export const bars = (m, c, r = .1, y = .745) => { for (const a of [0, Math.PI / 2]) m.at([0, y, 0], [0, a, 0], [1, .93, 1], () => m.ring([0, 0, 0], r, .0065, c, [0, 0, 0], true, Math.PI, 16)); };
+
 // An arm: bare to the shoulder under a loose short sleeve with a border, or sleeved to the wrist.
 export function arm(m, S, H, out, k, o, skin) { const id = S[0] < 0 ? 'la' : 'ra'; m.hand(id, H); m.as(id, S, () => armShapes(m, S, H, out, k, o, skin)); }
 function armShapes(m, S, H, out, k, o, skin) {
@@ -48,7 +63,7 @@ function manShapes(m, o) {
   if (o.trousers) m.ball([0, .325, 0], [.115, .075, .095], o.legs); else m.skirt((o.skirt || [])[0] || .39, (o.skirt || [])[1] || .215, .108, (o.skirt || [])[2] || .17, t, o.trim || shade(t, .72));
   m.turn([[.106, .345], [.112, .40], [.132, .47], [.15, .53], [.142, .575], [.1, .608], [.045, .622]], top, .74);
   arm(m, [-.138, .555, 0], L, -.045, 1, o, skin); arm(m, [.138, .555, 0], R, .045, 1, o, skin);
-  m.limb([0, .6, 0], [0, .66, .004], .042, skin, .038); head(m, [0, .71, .01], 1, skin);
+  m.limb([0, .6, 0], [0, .66, .004], .042, skin, .038); head(m, [0, .71, .01], 1, skin); if (m.grown) whiskers(m, m.grown, m.hair);
 }
 // a cloak hung from the shoulders, falling in folds, pinned with a brooch
 export function cape(m, color, border, k = 1, y = .605) { m.as('body', null, () => capeShapes(m, color, border, k, y)); }
@@ -73,6 +88,9 @@ export const discGeo = () => new THREE.CylinderGeometry(1, 1, 1, 20);
 // the Roman helmet: bowl, brow guard, ribbed neck guard, shaped cheek plates, a bristle crest in its holder
 export function galea(m, crest, metal = IRON) { m.as('body', null, () => galeaShapes(m, crest, metal)); }
 function galeaShapes(m, crest, metal) {
+  if (m.look === 1 && metal === IRON) metal = '#b98a4a'; // a bronze one: both were worn side by side
+  if (m.look === 2) for (const k of [-1, 1]) for (const y of [0, .014]) m.limb([k * .016, .772 + y, .092], [k * .062, .784 + y, .072], .005, BRONZE, .003); // brows beaten into the bowl
+  if (m.look === 3) bars(m, metal, .098);
   const D = shade(metal, .8);
   m.ball([0, .745, 0], [.095, .087, .1], metal, true).band(.738, .097, .006, BRONZE, 1.03, true).ring([0, .752, .012], .094, .011, BRONZE, [Math.PI / 2 - .12, 0, 0], true, Math.PI);
   m.sheet((u, v) => { const a = Math.PI + (u - .5) * 2.5, r = .092 + .05 * v; return [Math.sin(a) * r, .722 - .028 * v - .006 * Math.sin(v * 9), Math.cos(a) * r * 1.02]; }, 16, 4, D, BRONZE, .14);

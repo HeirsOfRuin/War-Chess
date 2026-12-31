@@ -11,16 +11,18 @@ const cord = (m, p, c, h, r) => { for (let i = 0; i < 5; i++) { const a = i / 5 
 const ANGLE = [[0, 0], [-.02, .13], [-.075, .27], [-.105, .35]];
 
 // the long squared beard in rows of curls, and the hair bunched on the neck
-function curls(m, long = .1) {
+function curls(m, long = .1) { long *= [1, .72, 1.18, .9][m.look || 0]; // cut to his own length
+
   for (const k of [-1, 1]) m.limb([k * .07, .72, .015], [k * .052, .668, .05], .02, BEARD, .022);
   m.box([0, .655 - long / 2, .068 + long * .2], [.088, long, .05], BEARD, [-.38, 0, 0]);
   const n = Math.max(2, Math.round(long / .026)); for (let i = 0; i < n; i++) for (let j = -2; j <= 2; j++) bead(m, [j * .0195, .645 - i * long / n, .092 + i * long / n * .4], [.0115, .0125, .0095], i % 2 ? BEARD : '#33261f');
   m.ball([0, .688, .083], [.033, .01, .013], BEARD).ball([0, .665, -.085], [.078, .052, .042], BEARD); for (let j = -2; j <= 2; j++) for (let i = 0; i < 2; i++) bead(m, [j * .029, .672 - i * .024, -.118 + Math.abs(j) * .012], .0145, i ? BEARD : '#33261f');
 }
 // the pointed helmet
-function point(m, metal = IRON, band = BRONZE) { m.turn([[.096, .715], [.096, .75], [.08, .8], [.05, .855], [.02, .91], [.003, .955]], metal, 1.05, [0, 0, 0], true).band(.722, .097, .009, band, 1.05, true).band(.752, .0955, .004, band, 1.05, true); for (const k of [-1, 1]) m.limb([k * .092, .735, .005], [k * .083, .672, .022], .015, metal, .01); }
+function point(m, metal = IRON, band = BRONZE) { if (m.look === 1) [metal, band] = ['#b98a4a', '#8a6230']; if (m.look === 2) metal = '#6f777c'; if (m.look === 3) m.ring([0, .735, 0], .0975, .006, band, [PI / 2, 0, 0]).cone([0, .965, 0], .012, .05, CLAY, [0, 0, 0], false, 6); // bronze, dark iron, or a tuft on the point
+ m.turn([[.096, .715], [.096, .75], [.08, .8], [.05, .855], [.02, .91], [.003, .955]], metal, 1.05, [0, 0, 0], true).band(.722, .097, .009, band, 1.05, true).band(.752, .0955, .004, band, 1.05, true); for (const k of [-1, 1]) m.limb([k * .092, .735, .005], [k * .083, .672, .022], .015, metal, .01); }
 // the crested helmet of the men from the west: a crest that curls forward
-function crested(m, c) { m.ball([0, .748, 0], [.094, .085, .098], BRONZE, true).band(.722, .096, .008, shade(BRONZE, .75), 1.04, true); let p = [0, .82, -.045]; for (let i = 0; i < 15; i++) { const a = -1.05 + i * .155, q = [0, .748 + Math.cos(a) * .125 + i * .0018, Math.sin(a) * .125]; m.box(q, [.024, .055, .021], i % 2 ? c : CREAM, [a, 0, 0]); } for (const k of [-1, 1]) m.limb([k * .09, .735, .005], [k * .082, .675, .022], .014, BRONZE, .01); }
+function crested(m, c) { if (m.look) c = [c, NILE, '#d29a3a', NIGHT][m.look]; m.ball([0, .748, 0], [.094, .085, .098], BRONZE, true).band(.722, .096, .008, shade(BRONZE, .75), 1.04, true); let p = [0, .82, -.045]; for (let i = 0; i < 15; i++) { const a = -1.05 + i * .155, q = [0, .748 + Math.cos(a) * .125 + i * .0018, Math.sin(a) * .125]; m.box(q, [.024, .055, .021], i % 2 ? c : CREAM, [a, 0, 0]); } for (const k of [-1, 1]) m.limb([k * .09, .735, .005], [k * .082, .675, .022], .014, BRONZE, .01); }
 // a tunic's fringe, and the high laced boots
 function fringe(m, y, r, c, z = .86, n = 30, h = .034) { for (let i = 0; i < n; i++) { const a = i / n * PI * 2; thread(m, [Math.sin(a) * r, y, Math.cos(a) * r * z], [Math.sin(a) * (r + .006), y - h, Math.cos(a) * (r + .006) * z], .0075, i % 2 ? c : shade(c, .82), .005); } }
 const scale = (m, metal = '#8d969c', lace = BRONZE) => { lamellar(m, .372, .585, .126, .15, .81, 7, metal, lace, true); m.band(.372, .13, .013, CLAY, .84).band(.392, .13, .006, GOLD, .83, true); };

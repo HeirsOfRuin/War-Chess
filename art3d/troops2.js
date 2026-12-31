@@ -1,6 +1,6 @@
 // The troops of England, the Mongols, the samurai, the Vikings and the Hussites. From memory of the period, like the badges.
 import { THREE, PLATE, MAIL } from './kit.js';
-import { STEEL, IRON, BRONZE, GOLD, WOOD, SKIN, HAIR, LINEN, LEATHER, shade, man, cape, strap, mail, spear, discGeo, horse, rider } from './parts.js';
+import { STEEL, IRON, BRONZE, GOLD, WOOD, SKIN, HAIR, LINEN, LEATHER, shade, hair, bars, man, cape, strap, mail, spear, discGeo, horse, rider } from './parts.js';
 const PI = Math.PI, RED = '#b03022', BLUE = '#2b4f94', LAPIS = '#2f5fa0', LAC = '#29231f', VERM = '#c5402a', GREEN = '#3f6a50', FUR = '#6d5138', SKIN3 = '#c48f62';
 const along = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 // A man's armour put on a rider: the same shapes, smaller, at the height of the saddle.
@@ -34,25 +34,44 @@ function skirts(m, y, h, a, b, n = 4) { for (let i = 0; i < n; i++) { const t = 
 function yoroi(m, a, b, lite) { lamellar(m, .36, .56, .127, .146, .82, 5, a, b); m.band(.585, .125, .02, LAC, .8).band(.365, .13, .01, GOLD, .84, true); skirts(m, .362, lite ? .115 : .15, a, b, lite ? 6 : 4);
   for (const k of [-1, 1]) { m.limb([k * .09, .6, -.06], [k * .09, .57, .1], .017, LAC, .014); board(m, [k * (lite ? .178 : .196), .6, -.005], [0, k * PI / 2, 0], lite ? .11 : .16, lite ? .12 : .2, lite ? 3 : 5, a, b); }
   if (!lite) m.box([0, .5, .127], [.13, .12, .01], '#c9a25a').box([0, .5, .13], [.1, .09, .01], VERM); }
-function kabuto(m, a, b, horns) {
+function kabuto(m, a, b, horns) { if (m.look) b = ['', '#d9c9a2', '#4f6f9a', '#c9973a'][m.look]; // the lacing on the neck guard is his own
+  if (m.look === 2) for (const k of [-1, 1]) m.limb([k * .068, .735, .045], [k * .052, .668, .058], .021, a, .017); // iron over the cheeks
+ 
   m.ball([0, .748, 0], [.098, .092, .102], LAC, true); for (let i = 0; i < 5; i++) m.at([0, .748, 0], [0, i * PI / 5, 0], [1, .93, 1], () => m.ring([0, 0, 0], .1, .0032, GOLD, [0, 0, 0], true, PI, 16)); m.ring([0, .84, 0], .014, .006, GOLD, [PI / 2, 0, 0]);
   m.sheet((u, v) => { const t = (u - .5) * 2.3, r = .098 + .036 * v; return [Math.sin(t) * r, .742 - .016 * v, Math.cos(t) * r * 1.03]; }, 14, 2, LAC, GOLD, .3);
   const n = horns ? 4 : 3; for (let i = 0; i < n; i++) m.sheet((u, v) => { const t = PI + (u - .5) * 4.1, r = .1 + .017 * i + .024 * v; return [Math.sin(t) * r, .734 - .023 * i - .027 * v, Math.cos(t) * r * 1.02]; }, 24, 2, a, b, .3);
   for (const k of [-1, 1]) m.box([k * .115, .72, .048], [.012, .05, .04], a, [0, k * .75, k * -.35]).box([k * .121, .72, .052], [.008, .034, .026], GOLD, [0, k * .75, k * -.35], true);
-  if (horns) for (const k of [-1, 1]) m.slab([[.004, 0], [.03, .006], [.062, .06], [.084, .165], [.052, .1], [.022, .04], [.004, .03]].map(([x, y]) => [k * x, y]), .009, GOLD, [0, .765, .1], [-.12, 0, 0], 1, true); else m.ball([0, .77, .102], [.02, .02, .008], GOLD, true);
+  if (horns) for (const k of [-1, 1]) m.slab([[.004, 0], [.03, .006], [.062, .06], [.084, .165], [.052, .1], [.022, .04], [.004, .03]].map(([x, y]) => [k * x, y]), .009, GOLD, [0, .765, .1], [-.12, 0, 0], 1, true); else if (m.look !== 2) m.ball([0, .77, .102], [m.look === 1 ? .03 : .02, m.look === 1 ? .03 : .02, .008], GOLD, true);
 }
-function eboshi(m) { m.ball([0, .755, -.01], [.086, .06, .09], LAC).limb([0, .77, -.015], [0, .85, -.05], .07, LAC, .036).band(.735, .089, .008, LINEN, 1.03).limb([.03, .74, -.09], [.05, .68, -.12], .009, LINEN).limb([-.02, .74, -.09], [-.05, .69, -.12], .009, LINEN); }
-function bascinet(m, visor) { m.turn([[.093, .71], [.096, .745], [.085, .795], [.05, .845], [.004, .878]], PLATE, 1.06).band(.728, .096, .006, GOLD, 1.06, true); mailcollar(m);
+function eboshi(m) {
+  if (m.look === 2) { m.ball([0, .75, -.012], [.086, .074, .087], m.hair).limb([0, .815, -.035], [0, .83, -.075], .018, m.hair, .012).band(.738, .087, .011, LINEN, 1.03).limb([.02, .738, -.09], [.05, .67, -.12], .009, LINEN).limb([-.01, .738, -.09], [-.04, .68, -.12], .009, LINEN); return; } // his hair tied up, a cloth round his brow
+  if (m.look === 1 || m.look === 3) { m.ball([0, .752, -.01], [.086, .058, .09], LAC); if (m.look === 1) m.limb([-.02, .78, -.02], [.05, .815, -.03], .058, LAC, .034); else m.limb([0, .77, -.01], [0, .9, -.03], .068, LAC, .028); m.band(.735, .089, .008, m.look === 1 ? VERM : LINEN, 1.03).limb([.03, .74, -.09], [.05, .68, -.12], .009, LINEN); return; } // folded over to one side, or standing tall
+  m.ball([0, .755, -.01], [.086, .06, .09], LAC).limb([0, .77, -.015], [0, .85, -.05], .07, LAC, .036).band(.735, .089, .008, LINEN, 1.03).limb([.03, .74, -.09], [.05, .68, -.12], .009, LINEN).limb([-.02, .74, -.09], [-.05, .69, -.12], .009, LINEN); }
+function bascinet(m, visor) { const up = visor && m.look === 1; if (visor && (m.look === 1 || m.look === 3)) visor = false; // 1: the visor pushed up; 3: none
+  m.turn([[.093, .71], [.096, .745], [.085, .795], [.05, .845], [.004, .878]], PLATE, 1.06).band(.728, .096, .006, GOLD, 1.06, true); mailcollar(m, m.look === 1 || m.look === 3); if (up) lifted(m);
   if (visor) { m.at([0, .705, .055], [.12, 0, 0], 1, () => m.cone([0, 0, .055], .07, .15, PLATE, [PI / 2, 0, 0], true, 14).ball([0, 0, -.015], [.082, .06, .05], PLATE).box([0, .035, .036], [.105, .007, .03], '#17110d').rod([0, .055, .0], [0, -.012, .118], .005, GOLD, .003, true)); for (const k of [-1, 1]) { for (let i = 0; i < 3; i++) m.ball([k * (.03 + i * .009), .685, .13 - i * .02], .0045, '#17110d'); m.ball([k * .092, .73, .02], [.01, .016, .016], GOLD, true); } } }
-function mailcollar(m) { const p = new THREE.SplineCurve([[.158, .562], [.15, .59], [.122, .628], [.1, .672], [.095, .725]].map((q) => new THREE.Vector2(...q))).getSpacedPoints(26).map((q, i) => new THREE.Vector2(q.x + (i % 2 ? .0035 : -.002), q.y)); m.add(new THREE.LatheGeometry(p, 24), MAIL, [0, 0, .004], [0, 0, 0], [1, 1, .9], true).band(.562, .158, .0055, GOLD, .9, true); }
-function kettle(m) { m.ball([0, .755, 0], [.09, .082, .093], IRON, true).cyl([0, .74, 0], .09, .15, .022, IRON, [0, 0, 0], true, 22).band(.732, .148, .006, shade(IRON, .8), 1, true).band(.752, .093, .006, BRONZE, 1, true); }
+const lifted = (m) => { m.at([0, .805, .055], [-.8, 0, 0], 1, () => m.cone([0, 0, .07], .066, .14, PLATE, [PI / 2, 0, 0], true, 14).ball([0, 0, .006], [.082, .056, .05], PLATE).box([0, -.036, .036], [.1, .007, .03], '#17110d')); for (const k of [-1, 1]) m.ball([k * .094, .755, .01], [.01, .018, .018], GOLD, true); };
+function mailcollar(m, open) { // open: his face shows, and the mail comes up round it to the helmet
+  if (open) m.sheet((u, v) => { const a = PI * 2 - .62 - u * (PI * 2 - 1.24), r = .099 + (1 - v) * .004; return [Math.sin(a) * r, .645 + v * .085, .004 + Math.cos(a) * r * .98]; }, 30, 5, MAIL);
+  const p = new THREE.SplineCurve([[.158, .562], [.15, .59], [.122, .628], ...(open ? [[.1, .648]] : [[.1, .672], [.095, .725]])].map((q) => new THREE.Vector2(...q))).getSpacedPoints(26).map((q, i) => new THREE.Vector2(q.x + (i % 2 ? .0035 : -.002), q.y)); m.add(new THREE.LatheGeometry(p, 24), MAIL, [0, 0, .004], [0, 0, 0], [1, 1, .9], true).band(.562, .158, .0055, GOLD, .9, true); }
+function kettle(m, plain) {
+  if (m.look === 1 && !plain) { m.ball([0, .752, -.002], [.092, .086, .095], IRON, true).band(.722, .094, .008, shade(IRON, .75), 1.03, true); for (const k of [-1, 1]) m.limb([k * .084, .725, .015], [k * .066, .65, .04], .016, '#d9ceb2', .012); return; } // a plain skullcap over a linen coif
+  if (m.look === 2 || m.look === 3) { const C = m.look === 2 ? '#6b7176' : '#8d9498', w = m.look === 2 ? .165 : .14; m.ball([0, .752, 0], [.09, m.look === 2 ? .078 : .098, .093], C, true).cyl([0, .736, 0], .09, w, m.look === 2 ? .03 : .022, C, [0, 0, 0], true, 22).band(.726, w - .003, .006, shade(C, .75), 1, true); if (m.look === 2) for (let i = 0; i < 8; i++) { const a = i * PI / 4; m.ball([Math.sin(a) * .104, .751, Math.cos(a) * .106], .0065, STEEL, true); } else m.at([0, .752, 0], [0, 0, 0], [1, 1.06, 1], () => m.ring([0, 0, 0], .093, .007, C, [0, PI / 2, 0], true, PI, 16)); return; } // a wide riveted one; a tall one with a ridge
+  m.ball([0, .755, 0], [.09, .082, .093], IRON, true).cyl([0, .74, 0], .09, .15, .022, IRON, [0, 0, 0], true, 22).band(.732, .148, .006, shade(IRON, .8), 1, true).band(.752, .093, .006, BRONZE, 1, true); }
 // a quilted jack: upright rolls of padding
 function quilt(m, color, r = 1) { for (let i = 0; i < 18; i++) { const a = i / 18 * PI * 2, s = Math.sin(a), c = Math.cos(a) * .76; const P = [[.114, .36], [.118, .42], [.14, .49], [.15, .545], [.12, .598]].map(([q, y]) => [s * q * r, y, c * q * r]); P.slice(1).forEach((q, k) => m.rod(P[k], q, .021, color, .021)); } }
 // a coat painted in quarters, front and back
 function quarters(m, A, B, z = .8) { const P = new THREE.SplineCurve([[.128, .33], [.126, .39], [.137, .46], [.155, .53], [.146, .583], [.1, .614]].map((p) => new THREE.Vector2(...p))); for (let h = 0; h < 2; h++) for (let q = 0; q < 4; q++) m.sheet((u, v) => { const p = P.getPoint((h + v) / 2), a = (q + u) * PI / 2; return [Math.sin(a) * p.x, p.y, Math.cos(a) * p.x * z]; }, 7, 6, (q + h) % 2 ? A : B); }
 const lily = (m, x, y, z, s = 1) => m.ball([x, y + .008 * s, z], [.006 * s, .015 * s, .004], GOLD, true).ball([x - .009 * s, y, z], [.004 * s, .009 * s, .004], GOLD, true).ball([x + .009 * s, y, z], [.004 * s, .009 * s, .004], GOLD, true).box([x, y - .006 * s, z], [.024 * s, .004 * s, .006], GOLD, [0, 0, 0], true);
-function helm(m, metal = IRON, nasal = true) { m.turn([[.098, .718], [.097, .75], [.08, .8], [.04, .85], [.003, .87]], metal, 1.05, [0, 0, 0], true).band(.727, .098, .009, BRONZE, 1.05, true); for (const a of [0, PI / 2]) m.at([0, .727, 0], [0, a, 0], [1, 1.36, 1], () => m.ring([0, 0, 0], .099, .0055, BRONZE, [0, 0, 0], true, PI, 16)); if (nasal) m.box([0, .703, .1], [.018, .06, .012], BRONZE, [-.05, 0, 0], true); }
-function beard(m, color, long = 0) { m.ball([0, .662, .045], [.062, .045 + long * .3, .052], color).ball([0, .688, .083], [.034, .011, .014], color); if (long) m.limb([0, .64, .075], [0, .6 - long, .1], .034, color, .014); for (const k of [-1, 1]) m.limb([k * .07, .725, .02], [k * .055, .66, .045], .02, color, .024); }
+function helm(m, metal = IRON, nasal = true, farmer = false) {
+  if (farmer && m.look === 1) { m.ball([0, .757, -.006], [.09, .07, .093], '#5c4a34').cone([0, .83, -.012], .05, .06, '#5c4a34', [-.25, 0, 0], false, 14).band(.736, .092, .012, '#8a7350', 1.03); hairBack(m); return; } // most farmers had no helmet: a wool cap, or his own hair
+  if (farmer && m.look === 3) { hair(m, m.hair, .05); return; }
+  if (m.look === 1) metal = '#666d72'; if (m.look === 2) { m.turn([[.098, .718], [.097, .75], [.08, .8], [.04, .85], [.003, .87]], '#a3abb0', 1.05, [0, 0, 0], true).band(.727, .098, .009, shade(IRON, .7), 1.05, true).box([0, .703, .1], [.02, .064, .012], '#a3abb0', [-.05, 0, 0], true); return; } // beaten from one piece, nothing on it
+  if (m.look === 3) for (const k of [-1, 1]) m.ring([k * .037, .708, .088], .024, .006, IRON, [0, k * .35, 0]); // guards round the eyes
+  m.turn([[.098, .718], [.097, .75], [.08, .8], [.04, .85], [.003, .87]], metal, 1.05, [0, 0, 0], true).band(.727, .098, .009, BRONZE, 1.05, true); for (const a of [0, PI / 2]) m.at([0, .727, 0], [0, a, 0], [1, 1.36, 1], () => m.ring([0, 0, 0], .099, .0055, BRONZE, [0, 0, 0], true, PI, 16)); if (nasal) m.box([0, .703, .1], [.018, .06, .012], BRONZE, [-.05, 0, 0], true); }
+const hairBack = (m) => m.ball([0, .695, -.055], [.076, .05, .045], m.hair);
+function beard(m, color, long = 0) { if (m.look) { color = m.hair; if (m.look === 2 && long) { for (const k of [-1, 1]) m.limb([k * .02, .645, .07], [k * .036, .6 - long * .5, .108], .023, color, .009); long = 0; } else if (m.look === 3) long *= .35; } // forked, or cut short
+  m.ball([0, .662, .045], [.062, .045 + long * .3, .052], color).ball([0, .688, .083], [.034, .011, .014], color); if (long) m.limb([0, .64, .075], [0, .6 - long, .1], .034, color, .014); for (const k of [-1, 1]) m.limb([k * .07, .725, .02], [k * .055, .66, .045], .02, color, .024); }
 
 function steppe(m, metal, plume, fur, rows = 3) { // the Mongol helmet: a pointed bowl, a laced or furred neck guard
   m.turn([[.098, .725], [.097, .755], [.076, .805], [.036, .845], [.012, .87]], metal, 1.04, [0, 0, 0], true).band(.735, .099, .01, GOLD, 1.04, true).rod([0, .86, 0], [0, .93, 0], .008, GOLD, .004, true);
@@ -74,7 +93,8 @@ function tassel(m, p, c, n = 8, h = .1, r = .03) { for (let i = 0; i < n; i++) {
 const OCH = '#b27a2c';
 // the chalice, their sign: h is its height, centred
 function chalice(m, h, c) { m.slab([[-.3, .5], [.3, .5], [.27, .2], [.12, .02], [.05, -.05], [.05, -.3], [.24, -.42], [.24, -.5], [-.24, -.5], [-.24, -.42], [-.05, -.3], [-.05, -.05], [-.12, .02], [-.27, .2]].map(([x, y]) => [x * h, y * h]), .007, c); }
-function hood(m, c) { m.ball([0, .742, -.018], [.089, .092, .093], c).limb([0, .76, -.07], [0, .7, -.15], .048, c, .014).turn([[.18, .555], [.17, .588], [.122, .632], [.078, .665]], c, .86); }
+function hood(m, c) { if (m.look === 1 || m.look === 2) { m.turn([[.18, .555], [.17, .588], [.125, .632], [.092, .655]], c, .86).limb([0, .625, -.1], [0, .57, -.15], .05, c, .02); if (m.look === 1) hair(m, m.hair); else kettle(m, true); return; } // thrown back: his hair, or an iron hat
+  m.ball([0, .742, -.018], [.089, .092, .093], c).limb([0, .76, -.07], [0, .7, -.15], .048, c, .014).turn([[.18, .555], [.17, .588], [.122, .632], [.078, .665]], c, .86); }
 // a crossbow, level, aimed at +z from the hand under the stock
 function crossbow(m, p, rot, k) { m.at(p, rot, k, () => { m.box([0, 0, -.02], [.03, .034, .4], WOOD).box([0, .019, .02], [.012, .008, .3], '#4b2f1a'); for (const s of [-1, 1]) m.limb([0, .004, .17], [s * .1, .004, .155], .015, STEEL, .012).limb([s * .1, .004, .155], [s * .19, .004, .1], .012, STEEL, .007).rod([s * .19, .004, .1], [0, .022, -.03], .004, LINEN);
   m.ring([0, -.002, .21], .028, .006, IRON, [0, 0, 0], true).rod([0, .028, -.03], [0, .028, .2], .007, '#d8c39a').cone([0, .028, .22], .013, .05, STEEL, [PI / 2, 0, 0], true, 5); }); }
@@ -91,7 +111,8 @@ export const MORE = {
     },
     LB(m) { // a hooded archer in a quilted jack, the bow as tall as he is
       const G = [-.13, .575, .29], D = [.1, .625, .04]; man(m, { tunic: LINEN, trim: RED, legs: '#7c3328', sleeve: LINEN, long: true, bracer: LEATHER, l: G, r: D, skirt: [.38, .25, .15] }); quilt(m, LINEN); m.band(.375, .122, .012, LEATHER, .84);
-      m.ball([0, .742, -.018], [.089, .092, .093], RED).limb([0, .76, -.07], [0, .68, -.17], .05, RED, .013).turn([[.19, .55], [.178, .585], [.125, .632], [.078, .665]], RED, .86).band(.551, .19, .007, shade(RED, .7), .86);
+      if (m.look === 1 || m.look === 2) { m.limb([0, .625, -.1], [0, .57, -.155], .05, RED, .02); if (m.look === 1) hair(m, m.hair); else { m.ball([0, .752, -.002], [.092, .084, .095], IRON, true).band(.724, .094, .008, shade(IRON, .75), 1.03, true); hairBack(m); } } else m.ball([0, .742, -.018], [.089, .092, .093], RED).limb([0, .76, -.07], m.look === 3 ? [.05, .6, -.14] : [0, .68, -.17], .05, RED, .013); // his hood up, or thrown back off his hair or an iron cap
+      m.turn([[.19, .55], [.178, .585], [.125, .632], [.078, .665]], RED, .86).band(.551, .19, .007, shade(RED, .7), .86);
       bow(m, G, D, LONG, 1, '#a8733a', .0145); arrows(m, [.13, .31, -.05], [.25, 0, -.25], 7, LEATHER); m.box([.0, .462, .126], [.024, .1, .014], RED, [.16, 0, 0]).box([0, .475, .128], [.078, .024, .014], RED, [.16, 0, 0]);
     },
     MA(m) { // plate and mail, a pointed visor, the cross of St George on his shield
@@ -134,7 +155,7 @@ export const MORE = {
         m.at([.21, .24, .08], [.42, 0, 0], 1, () => { m.rod([0, -.34, 0], [0, .54, 0], .013, WOOD).cone([0, .6, 0], .024, .13, STEEL, [0, 0, 0], true, 6).limb([0, .51, 0], [.045, .5, 0], .008, STEEL, .006).limb([.045, .5, 0], [.05, .45, 0], .006, STEEL, .002); tassel(m, [0, .51, 0], RED, 9, .13, .035); }); });
     },
     LI(m) { // a levied man: plain coat, felt cap, a woven shield
-      man(m, { tunic: '#6f86a8', trim: LAPIS, skin: SKIN3, legs: '#5a4632', long: true, l: [-.13, .4, .18], r: [.24, .43, .08], skirt: [.39, .17, .175] }); lapel(m, LAPIS); m.band(.385, .115, .015, RED, .84).ball([0, .76, -.004], [.09, .068, .092], '#cdbd98').cone([0, .84, 0], .048, .08, '#cdbd98', [0, 0, 0], false, 14).band(.733, .092, .016, FUR, 1.03).limb([0, .688, .085], [.032, .668, .08], .006, HAIR, .003).limb([0, .688, .085], [-.032, .668, .08], .006, HAIR, .003);
+      man(m, { tunic: '#6f86a8', trim: LAPIS, skin: SKIN3, legs: '#5a4632', long: true, l: [-.13, .4, .18], r: [.24, .43, .08], skirt: [.39, .17, .175] }); lapel(m, LAPIS); m.band(.385, .115, .015, RED, .84); const W = ['#cdbd98', '#8f7a58', '#d9ceb0', '#6b5a48'][m.look || 0]; if (m.look === 1) furhat(m, W); else { m.ball([0, .76, -.004], [.09, .068, .092], W); if (m.look !== 2) m.cone([0, .84, 0], .048, .08, W, [0, 0, 0], false, 14); else m.cyl([0, .752, 0], .098, .122, .03, LAPIS, [PI, 0, 0], false, 20).ball([0, .83, 0], .014, RED); m.band(.733, .092, .016, m.look === 3 ? shade(FUR, 1.4) : FUR, 1.03); if (m.look === 3) for (const k of [-1, 1]) m.limb([k * .09, .73, 0], [k * .084, .655, .01], .022, W, .014); } if (!m.look) m.limb([0, .688, .085], [.032, .668, .08], .006, HAIR, .003).limb([0, .688, .085], [-.032, .668, .08], .006, HAIR, .003); // felt or fur, a turned-up brim, flaps over the ears
       m.at([-.1, .4, .225], [0, -.15, 0], 1, () => { m.add(discGeo(), LEATHER, [0, 0, -.008], [PI / 2, 0, 0], [.195, .02, .195]); for (let i = 0; i < 8; i++) m.ring([0, 0, .004 + (8 - i) * .0016], .036 + i * .0225, .0125, i === 7 ? LAPIS : i % 2 ? '#c79f58' : '#a98143', [0, 0, 0], false, PI * 2, 26); for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2; m.limb([Math.cos(a) * .05, Math.sin(a) * .05, .027], [Math.cos(a) * .17, Math.sin(a) * .17, .016], .004, RED); } m.ball([0, 0, .02], [.038, .038, .026], BRONZE, true); }); spear(m, .24, .08, 1.02); tassel(m, [.24, 1.0, .08], '#7a2a1c', 7, .07, .025);
     },
   },
@@ -181,11 +202,11 @@ export const MORE = {
       sword(m, [.23, .64, .06], [.15, 0, -.3], .45, { lobes: true, w: .025 }); sword(m, [-.24, .44, .14], [.9, 0, .25], .25, { guard: .035, w: .018 }); m.wrap([.138, .555, 0], [.23, .6, .03], .55, .05, .009, GOLD, true);
     },
     VA(m) { // a bowman in a wool tunic and cap
-      const G = [-.13, .575, .29], D = [.1, .625, .04]; man(m, { tunic: '#6f8f6a', trim: '#d9b45a', legs: '#6a5a44', wraps: '#c4b186', long: true, bracer: LEATHER, l: G, r: D, skirt: [.38, .22, .17] }); m.band(.385, .115, .014, LEATHER, .84).turn([[.165, .56], [.145, .592], [.1, .632], [.075, .652]], '#8a4a30', .8); beard(m, '#c79a4a'); m.ball([0, .757, -.008], [.091, .072, .094], '#8a4a30').cone([0, .835, -.02], .05, .07, '#8a4a30', [-.35, 0, 0], false, 14).band(.735, .092, .012, FUR, 1.03);
+      const G = [-.13, .575, .29], D = [.1, .625, .04]; man(m, { tunic: '#6f8f6a', trim: '#d9b45a', legs: '#6a5a44', wraps: '#c4b186', long: true, bracer: LEATHER, l: G, r: D, skirt: [.38, .22, .17] }); m.band(.385, .115, .014, LEATHER, .84).turn([[.165, .56], [.145, .592], [.1, .632], [.075, .652]], '#8a4a30', .8); beard(m, '#c79a4a'); if (m.look === 3) hair(m, m.hair, .04); else { const K = ['#8a4a30', '#55603f', '#7d6a4c'][m.look || 0]; m.ball([0, .757, -.008], [.091, .072, .094], K).cone([0, .835, -.02], .05, .07, K, [-.35, 0, 0], false, 14).band(.735, .092, .012, FUR, 1.03); }
       bow(m, G, D, LONG.map(([z, y]) => [z * .85, y * .84]), 1, '#6b4326', .0145); arrows(m, [.1, .47, -.13], [.1, 0, -.45], 7, LEATHER, '#e8dcc0'); strap(m);
     },
     VB(m) { // a free farmer: the painted round shield, a spear
-      man(m, { tunic: '#9a7a4a', trim: '#8f3a2a', legs: '#4d5544', wraps: '#c4b186', long: true, l: [-.13, .4, .18], r: [.24, .43, .08], skirt: [.38, .21, .17] }); m.band(.385, .115, .014, LEATHER, .84).turn([[.16, .565], [.135, .6], [.09, .64]], GREEN, .8); beard(m, '#c79a4a', .02); helm(m, IRON);
+      man(m, { tunic: '#9a7a4a', trim: '#8f3a2a', legs: '#4d5544', wraps: '#c4b186', long: true, l: [-.13, .4, .18], r: [.24, .43, .08], skirt: [.38, .21, .17] }); m.band(.385, .115, .014, LEATHER, .84).turn([[.16, .565], [.135, .6], [.09, .64]], GREEN, .8); beard(m, '#c79a4a', .02); helm(m, IRON, true, true);
       round(m, [-.1, .4, .225], [0, -.15, PI / 4], .205, [RED, '#d9a93f', RED, '#d9a93f'], LEATHER); for (let i = 0; i < 12; i++) { const a = i / 12 * PI * 2; m.ball([-.1 + Math.cos(a) * .185 * .99, .4 + Math.sin(a) * .185, .238 + Math.cos(a) * .028], .007, BRONZE, true); } spear(m, .24, .08, 1.04);
     },
   },
@@ -211,7 +232,7 @@ export const MORE = {
       m.at([.17, .13, -.01], [0, -.1, 0], .72, () => { man(m, { tunic: '#6f5a44', trim: LINEN, long: true, l: [-.05, .55, .24], r: [.09, .55, .06] }); hood(m, '#8c3324'); crossbow(m, [.02, .585, .16], [0, -.12, 0], .8); });
     },
     FL(m) { // a farmer in a quilted jack, the threshing flail swung up, its head studded with nails
-      const A = [-.14, .5, .19], B = [.2, .62, .1]; man(m, { tunic: '#b98d4a', trim: '#5a3a18', legs: '#5f4a36', wraps: '#cbb88e', long: true, l: A, r: B, skirt: [.38, .22, .155] }); quilt(m, '#b98d4a'); m.band(.378, .124, .012, LEATHER, .84); kettle(m); beard(m, '#6a4a2c');
+      const A = [-.14, .5, .19], B = [.2, .62, .1]; man(m, { tunic: '#b98d4a', trim: '#5a3a18', legs: '#5f4a36', wraps: '#cbb88e', long: true, l: A, r: B, skirt: [.38, .22, .155] }); quilt(m, '#b98d4a'); m.band(.378, .124, .012, LEATHER, .84); if (m.look === 1) { m.ball([0, .762, 0], [.082, .066, .084], '#cfae62').cyl([0, .742, 0], .085, .17, .026, '#cfae62', [0, 0, 0], false, 22).band(.758, .085, .009, '#8a3a24', 1.02); hairBack(m); } else if (m.look === 2) hood2(m, '#5f6b45'); else kettle(m); beard(m, '#6a4a2c'); // a straw hat, a hood, or iron
       const top = along(A, B, 1.95); m.rod(along(A, B, -.35), top, .016, WOOD); for (let i = 0; i < 3; i++) m.at([top[0] + .012 * i, top[1] - .008 + i * .004, top[2] + .025 * (i + .6)], [i % 2 ? PI / 2 : 0, .4, 0], 1, () => m.ring([0, 0, 0], .015, .0055, IRON, [0, 0, 0], true, PI * 2, 10));
       const h0 = [top[0] + .03, top[1] - .01, top[2] + .08], h1 = [top[0] + .07, top[1] - .17, top[2] + .27]; m.limb(h0, h1, .03, '#6b4326', .037); for (const t of [.12, .9]) m.wrap(h0, h1, t, .034, .008, IRON, true);
       for (let i = 0; i < 12; i++) { const a = i * 2.4, c = along(h0, h1, .22 + (i % 4) * .19); m.ball([c[0] + Math.cos(a) * .038, c[1] + Math.sin(a) * .03, c[2] + Math.sin(a) * .018], .0105, STEEL, true); }
@@ -229,6 +250,7 @@ export const MORE = {
     },
   },
 };
+const hood2 = (m, c) => m.ball([0, .742, -.018], [.089, .092, .093], c).limb([0, .76, -.07], [0, .7, -.15], .048, c, .014).turn([[.18, .555], [.17, .588], [.122, .632], [.078, .665]], c, .86);
 // hair below the rim of a helmet
-function locks(m, c) { m.limb([0, .7, -.06], [0, .61, -.11], .068, c, .04); for (const k of [-1, 1]) m.limb([k * .075, .7, -.02], [k * .08, .6, .03], .02, c, .01); }
+function locks(m, c) { if (m.look) c = m.hair; m.limb([0, .7, -.06], [0, .61, -.11], .068, c, .04); for (const k of [-1, 1]) m.limb([k * .075, .7, -.02], [k * .08, .6, .03], .02, c, .01); }
 export { along, seat, saddle, bow, arrows, lamellar, tassel };
