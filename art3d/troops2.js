@@ -1,7 +1,7 @@
 // The troops of England, the Mongols, the samurai, the Vikings and the Hussites. From memory of the period, like the badges.
 import { THREE, PLATE, MAIL } from './kit.js';
 import { face, onDisc, HEATER, PAVISE } from './shields.js';
-import { STEEL, IRON, BRONZE, GOLD, WOOD, SKIN, HAIR, LINEN, LEATHER, shade, hair, bars, man, cape, strap, mail, spear, discGeo, horse, rider } from './parts.js';
+import { STEEL, IRON, BRONZE, GOLD, WOOD, SKIN, HAIR, LINEN, LEATHER, shade, hair, bars, bowl, man, cape, strap, mail, spear, discGeo, horse, rider } from './parts.js';
 const PI = Math.PI, RED = '#b03022', BLUE = '#2b4f94', LAPIS = '#2f5fa0', LAC = '#29231f', VERM = '#c5402a', GREEN = '#3f6a50', FUR = '#6d5138', SKIN3 = '#c48f62';
 const along = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 // A man's armour put on a rider: the same shapes, smaller, at the height of the saddle.
@@ -40,7 +40,7 @@ function yoroi(m, a, b, lite) { lamellar(m, .36, .56, .127, .146, .82, 5, a, b);
 function kabuto(m, a, b, horns) { if (m.look) b = ['', '#d9c9a2', '#4f6f9a', '#c9973a'][m.look]; // the lacing on the neck guard is his own
   if (m.look === 2) for (const k of [-1, 1]) m.limb([k * .068, .735, .045], [k * .052, .668, .058], .021, a, .017); // iron over the cheeks
  
-  m.ball([0, .748, 0], [.098, .092, .102], LAC, true); for (let i = 0; i < 5; i++) m.at([0, .748, 0], [0, i * PI / 5, 0], [1, .93, 1], () => m.ring([0, 0, 0], .1, .0032, GOLD, [0, 0, 0], true, PI, 16)); m.ring([0, .84, 0], .014, .006, GOLD, [PI / 2, 0, 0]);
+  bowl(m, .748, [.098, .092, .102], LAC); for (let i = 0; i < 5; i++) m.at([0, .748, 0], [0, i * PI / 5, 0], [1, .93, 1], () => m.ring([0, 0, 0], .1, .0032, GOLD, [0, 0, 0], true, PI, 16)); m.ring([0, .84, 0], .014, .006, GOLD, [PI / 2, 0, 0]);
   m.sheet((u, v) => { const t = (u - .5) * 2.3, r = .098 + .036 * v; return [Math.sin(t) * r, .742 - .016 * v, Math.cos(t) * r * 1.03]; }, 14, 2, LAC, GOLD, .3);
   const n = horns ? 4 : 3; for (let i = 0; i < n; i++) m.sheet((u, v) => { const t = PI + (u - .5) * 4.1, r = .1 + .017 * i + .024 * v; return [Math.sin(t) * r, .734 - .023 * i - .027 * v, Math.cos(t) * r * 1.02]; }, 24, 2, a, b, .3);
   for (const k of [-1, 1]) m.box([k * .115, .72, .048], [.012, .05, .04], a, [0, k * .75, k * -.35]).box([k * .121, .72, .052], [.008, .034, .026], GOLD, [0, k * .75, k * -.35], true);
@@ -51,7 +51,8 @@ function eboshi(m) {
   if (m.look === 1 || m.look === 3) { m.ball([0, .752, -.01], [.086, .058, .09], LAC); if (m.look === 1) m.limb([-.02, .78, -.02], [.05, .815, -.03], .058, LAC, .034); else m.limb([0, .77, -.01], [0, .9, -.03], .068, LAC, .028); m.band(.735, .089, .008, m.look === 1 ? VERM : LINEN, 1.03).limb([.03, .74, -.09], [.05, .68, -.12], .009, LINEN); return; } // folded over to one side, or standing tall
   m.ball([0, .755, -.01], [.086, .06, .09], LAC).limb([0, .77, -.015], [0, .85, -.05], .07, LAC, .036).band(.735, .089, .008, LINEN, 1.03).limb([.03, .74, -.09], [.05, .68, -.12], .009, LINEN).limb([-.02, .74, -.09], [-.05, .69, -.12], .009, LINEN); }
 function bascinet(m, visor) { const up = visor && m.look === 1; if (visor && (m.look === 1 || m.look === 3)) visor = false; // 1: the visor pushed up; 3: none
-  m.turn([[.093, .71], [.096, .745], [.085, .795], [.05, .845], [.004, .878]], PLATE, 1.06).band(.728, .096, .006, GOLD, 1.06, true); mailcollar(m, m.look === 1 || m.look === 3); if (up) lifted(m);
+  const open = visor || m.carving ? .71 : .73; // with no visor down, the rim stands clear of the eyes
+  m.turn([[.093, open], [.096, .75], [.085, .795], [.05, .845], [.004, .878]], PLATE, 1.06).band(open + .018, .096, .006, GOLD, 1.06, true); mailcollar(m, !visor); if (up) lifted(m);
   if (visor) { m.at([0, .705, .055], [.12, 0, 0], 1, () => m.cone([0, 0, .055], .07, .15, PLATE, [PI / 2, 0, 0], true, 14).ball([0, 0, -.015], [.082, .06, .05], PLATE).box([0, .035, .036], [.105, .007, .03], '#17110d').rod([0, .055, .0], [0, -.012, .118], .005, GOLD, .003, true)); for (const k of [-1, 1]) { for (let i = 0; i < 3; i++) m.ball([k * (.03 + i * .009), .685, .13 - i * .02], .0045, '#17110d'); m.ball([k * .092, .73, .02], [.01, .016, .016], GOLD, true); } } }
 const lifted = (m) => { m.at([0, .805, .055], [-.8, 0, 0], 1, () => m.cone([0, 0, .07], .066, .14, PLATE, [PI / 2, 0, 0], true, 14).ball([0, 0, .006], [.082, .056, .05], PLATE).box([0, -.036, .036], [.1, .007, .03], '#17110d')); for (const k of [-1, 1]) m.ball([k * .094, .755, .01], [.01, .018, .018], GOLD, true); };
 function mailcollar(m, open) { // open: his face shows, and the mail comes up round it to the helmet

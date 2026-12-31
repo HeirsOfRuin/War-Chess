@@ -50,7 +50,7 @@ export const TROOPS = {
     EQ(m) { // auxiliary horse, spear raised, red plume
       horse(m, '#8a5a36', '#2d1e14', { cloth: RED, bridle: LEATHER });
       m.at([0, .51, -.04], [0, 0, 0], 1, () => { rider(m, { tunic: RED, trim: GOLD, legs: '#8d6b45', r: [.21, .33, .02] }); mail(m, [[.128, .005], [.105, .075], [.124, .15], [.138, .21], [.124, .258], [.084, .288]], .8, [.072, .107]);
-        m.at([0, -.335, 0], [0, 0, 0], 1, () => galea(m, RED)); oval(m, .1, .17, '#c79a3a', LINEN, [-.215, .1, .08], [0, -1.1, 0], STEEL, 'wreath', RED);
+        m.at([0, -.236, 0], [0, 0, 0], .87, () => galea(m, RED)); /* a rider's head is .87 of a standing man's: at full size the brim sat over his eyes */ oval(m, .1, .17, '#c79a3a', LINEN, [-.215, .1, .08], [0, -1.1, 0], STEEL, 'wreath', RED);
         m.at([.21, .33, .02], [1.05, 0, 0], 1, () => { m.rod([0, -.36, 0], [0, .42, 0], .012, WOOD); m.cone([0, .47, 0], .026, .11, STEEL, [0, 0, 0], true, 6); }); });
     },
     SC(m) { // the scorpion on its stand, one man bent to the winch

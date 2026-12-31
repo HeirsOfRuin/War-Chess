@@ -86,13 +86,15 @@ export function oval(m, w, h, color, edge, p, rot, boss = STEEL, design = 'wreat
 }
 export const discGeo = () => new THREE.CylinderGeometry(1, 1, 1, 30);
 // the Roman helmet: bowl, brow guard, ribbed neck guard, shaped cheek plates, a bristle crest in its holder
+// A helmet's bowl, open below its rim, and the cropped hair under it. A whole ball reaches down past the brim and hides the eyes: Rome's and the samurai's did.
+export const bowl = (m, y, r, metal) => m.add(new THREE.SphereGeometry(1, m.light || m.coarse ? 10 : 20, m.light || m.coarse ? 4 : 8, 0, Math.PI * 2, 0, 1.68), metal, [0, y, 0], [0, 0, 0], r, true).ball([0, .714, -.016], [.0795, .068, .0765], m.hair || HAIR);
 export function galea(m, crest, metal = IRON) { m.as('body', null, () => galeaShapes(m, crest, metal)); }
 function galeaShapes(m, crest, metal) {
   if (m.look === 1 && metal === IRON) metal = '#b98a4a'; // a bronze one: both were worn side by side
   if (m.look === 2) for (const k of [-1, 1]) for (const y of [0, .014]) m.limb([k * .016, .772 + y, .092], [k * .062, .784 + y, .072], .005, BRONZE, .003); // brows beaten into the bowl
   if (m.look === 3) bars(m, metal, .098);
   const D = shade(metal, .8);
-  m.ball([0, .745, 0], [.095, .087, .1], metal, true).band(.738, .097, .006, BRONZE, 1.03, true).ring([0, .752, .012], .094, .011, BRONZE, [Math.PI / 2 - .12, 0, 0], true, Math.PI);
+  bowl(m, .745, [.095, .087, .1], metal).band(.738, .097, .006, BRONZE, 1.03, true).ring([0, .752, .012], .094, .011, BRONZE, [Math.PI / 2 - .12, 0, 0], true, Math.PI);
   m.sheet((u, v) => { const a = Math.PI + (u - .5) * 2.5, r = .092 + .05 * v; return [Math.sin(a) * r, .722 - .028 * v - .006 * Math.sin(v * 9), Math.cos(a) * r * 1.02]; }, 16, 4, D, BRONZE, .14);
   for (const k of [-1, 1]) m.at([k * .078, .69, .03], [0, k * 1.22, 0], 1, () => m.slab([[-.03, .035], [.03, .035], [.036, 0], [.018, -.012], [.024, -.045], [.004, -.058], [-.022, -.03]], .008, metal, [0, 0, 0], [0, 0, 0], 1, true).ball([0, -.004, .01], [.007, .007, .004], BRONZE, true));
   if (crest) { m.at([0, .748, 0], [0, 0, 0], 1, () => { for (let i = 0; i < 26; i++) { const a = -1.25 + i * .108; m.box([0, Math.cos(a) * .128, -Math.sin(a) * .128], [.026, .07 + (i % 2) * .006, .0135], i % 2 ? crest : shade(crest, .82), [-a, 0, 0]); } }).at([0, .748, 0], [0, Math.PI / 2, 0], 1, () => m.ring([0, 0, 0], .096, .009, BRONZE, [0, 0, .25], true, 2.7)); }
