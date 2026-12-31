@@ -5,9 +5,14 @@ export const RAM_CLOTH = { ENG: '#b03022', MON: '#2b5da8', JPN: '#c5402a', VIK: 
 import { THREE, Model } from './kit.js';
 import { dress } from './looks.js';
 import { face, onDisc } from './shields.js';
-import { STEEL, IRON, BRONZE, GOLD, WOOD, SKIN, SKIN2, HAIR, RED, LINEN, TEAL, LEATHER, OCHRE, shade, straps, man, cape, strap, mail, spear, oval, discGeo, galea, hair, bars, corselet, horse, rider } from './parts.js';
+import { STEEL, IRON, BRONZE, GOLD, WOOD, SKIN, SKIN2, whiskers, HAIR, RED, LINEN, TEAL, LEATHER, OCHRE, shade, straps, man, cape, strap, mail, spear, oval, discGeo, galea, hair, bars, corselet, horse, rider } from './parts.js';
 import { MORE } from './troops2.js';
 import { ASSYRIA } from './troops3.js';
+const broad = (m, [x, y, z]) => m.slab([[-.006, 0], [-.026, .03], [-.02, .06], [0, .105], [.02, .06], [.026, .03], [.006, 0]], .008, STEEL, [x, y, z - .004], [0, 0, 0], 1, true); // a short, wide spearhead
+function braids(m, c) { m.ball([0, .752, -.012], [.084, .068, .086], c); for (let i = 0; i < 15; i++) { const a = .95 + i / 14 * (Math.PI * 2 - 1.9), s = Math.sin(a), k = Math.cos(a), y = .665 - (i % 2) * .018; m.limb([s * .078, .765, k * .08 - .01], [s * .091, .72, k * .092 - .008], .015, c, .013).limb([s * .091, .72, k * .092 - .008], [s * .09, y, k * .094 - .006], .013, i % 2 ? c : shade(c, 1.5), .008); if (i % 5 === 2) m.ball([s * .09, y, k * .094 - .006], .0105, GOLD, true); }
+  for (let i = -2; i <= 2; i++) m.limb([i * .026, .812 - Math.abs(i) * .008, .02], [i * .031, .765, .073], .015, i % 2 ? shade(c, 1.5) : c, .01); }
+// a goatskin round the arm he aims with, his only shield (Strabo 3.5.1)
+function goatskin(m) { m.as('la', null, () => { const A = [-.165, .53, .07], B = [-.222, .518, .195], W = '#8a6844', D = '#4a3524'; m.limb(A, B, .05, W, .043); for (let i = 0; i < 7; i++) { const t = i / 6, x = A[0] + (B[0] - A[0]) * t, y = A[1] + (B[1] - A[1]) * t, z = A[2] + (B[2] - A[2]) * t, h = .1 + Math.sin(t * Math.PI) * .05; for (const k of [-1, 1]) m.limb([x + k * .022, y - .025, z - k * .008], [x + k * .03, y - h + (i % 2) * .016, z - k * .01], .017, (i + (k > 0 ? 1 : 0)) % 3 ? W : D, .006); } m.ball([-.2, .565, .12], [.03, .012, .035], D); }); }
 export const TROOPS = {
   ROM: {
     C(m) { // the general, crested, in a bronze cuirass and red cloak, beside the eagle
@@ -84,12 +89,12 @@ export const TROOPS = {
       m.slab([[-.085, .1], [.085, .1], [.05, -.04], [0, -.1], [-.05, -.04]], .014, RED, [0, .74, .352], [-.3, 0, 0]).ball([0, .755, .375], .022, GOLD, true);
       m.at([0, .8, .08], [0, 0, 0], .82, () => { rider(m, { tunic: LINEN, trim: TEAL, belt: TEAL, skin: SKIN2, r: [.2, .3, .1] }); m.ball([0, .42, 0], [.075, .05, .078], TEAL); m.rod([.2, .22, .1], [.2, .56, .14], .012, WOOD).ring([.2, .57, .175], .035, .009, IRON, [0, Math.PI / 2, 0], true, 4); });
     },
-    NU(m) { // a light rider: no saddle, no bridle, a javelin drawn back
+    NU(m) { // a light rider: no saddle, no bridle, a javelin drawn back; hair in braids, a beard, a loose tunic with broad borders, a hide shield (Strabo 17.3.7)
       horse(m, '#c09a6a', '#4a2f1c', { rope: TEAL });
-      m.at([0, .5, -.04], [0, 0, 0], 1, () => { rider(m, { tunic: LINEN, trim: OCHRE, skin: SKIN2, r: [.2, .4, -.1], l: [-.16, .15, .15] }); m.ball([0, .425, -.005], [.077, .06, .08], '#1d130c');
-        m.add(discGeo(), LEATHER, [-.2, .16, .16], [Math.PI / 2, 0, .9], [.105, .02, .105]).ball([-.215, .16, .175], .024, BRONZE, true);
-        m.at([.2, .4, -.1], [1.32, 0, 0], 1, () => { m.rod([0, -.26, 0], [0, .34, 0], .01, WOOD); m.cone([0, .38, 0], .019, .08, STEEL, [0, 0, 0], true, 5); });
-        m.rod([-.13, -.1, .2], [-.2, .44, .1], .008, WOOD).cone([-.206, .47, .094], .016, .07, STEEL, [-.18, 0, .1], true, 5); });
+      m.at([0, .5, -.04], [0, 0, 0], 1, () => { rider(m, { tunic: LINEN, trim: OCHRE, skin: SKIN2, belt: null, r: [.2, .4, -.1], l: [-.16, .15, .15] }); m.at([0, -.236, 0], [0, 0, 0], .87, () => { braids(m, '#1d130c'); whiskers(m, 'full', '#1d130c'); }); m.band(.012, .128, .019, OCHRE, .86).band(.272, .102, .012, OCHRE, .78);
+        m.at([-.205, .16, .165], [0, -.9, 0], 1, () => { m.add(discGeo(), '#c4a271', [0, 0, 0], [Math.PI / 2, 0, 0], [.105, .02, .105]).ring([0, 0, .006], .103, .008, '#6b4a2c', [0, 0, 0], false); for (const [x, y, a, b] of [[-.04, .04, .036, .026], [.045, .01, .03, .042], [-.02, -.05, .04, .022]]) m.ball([x, y, .009], [a, b, .006], '#6f4a2b'); }); // raw hide, the hair left on
+        m.at([.2, .4, -.1], [1.32, 0, 0], 1, () => { m.rod([0, -.26, 0], [0, .34, 0], .01, WOOD); broad(m, [0, .33, 0]); });
+        m.rod([-.13, -.1, .2], [-.2, .44, .1], .008, WOOD); m.at([-.2, .44, .1], [-.18, 0, .12], 1, () => broad(m, [0, -.01, 0])); });
     },
     AF(m) { // linen corselet, round shield with the palm, a long spear
       man(m, { tunic: TEAL, trim: OCHRE, torso: LINEN, skin: SKIN2, greaves: BRONZE, skirt: [.36, .2, .142], l: [-.13, .41, .18], r: [.24, .43, .08] }); corselet(m, '#5e2350', BRONZE);
@@ -99,26 +104,31 @@ export const TROOPS = {
         face(m, discGeo(), 'palm', [LINEN, '#2f6b3a', WOOD, RED, TEAL], 1, onDisc, [0, 0, .008], [Math.PI / 2, 0, 0], [.196, .03, .196]); });
       spear(m, .24, .08, 1.06);
     },
-    SL(m) { // the slinger: left hand out to aim, the loaded sling drawn back over his head
+    SL(m) { // the slinger, a sling in hand, a second round his head and a third round his waist, a goatskin on his arm (docs/HISTORY-dress.md): left hand out to aim, the loaded sling drawn back over his head
       const H = [.2, .83, -.05], P = [-.1, .97, -.2], C = '#9b7443';
-      man(m, { tunic: LINEN, trim: TEAL, skin: '#b97a50', r: H, l: [-.24, .52, .24] }); m.band(.388, .11, .012, LEATHER, .82); strap(m).ball([.135, .32, .06], [.055, .065, .042], LEATHER).ball([.135, .355, .064], [.058, .03, .045], '#54331b');
-      if (m.look === 2) m.ball([0, .75, -.006], [.09, .072, .092], LINEN).band(.735, .09, .012, shade(LINEN, .8), 1.03).limb([.02, .735, -.09], [.05, .66, -.115], .013, LINEN, .008); else m.ball([0, m.look === 3 ? .725 : .745, m.look === 3 ? -.03 : -.012], [.086, .072, .088], m.look ? m.hair : HAIR).ring([0, .73, 0], .086, .012, m.look === 1 ? OCHRE : TEAL, [Math.PI / 2, 0, 0], false); // a headcloth, a high forehead, or a band
+      man(m, { tunic: LINEN, trim: TEAL, skin: '#b97a50', r: H, l: [-.24, .52, .24] }); m.band(.388, .11, .012, LEATHER, .82); goatskin(m); const RUSH = '#2b2018', twist = (y, r, z) => { for (const [d, e] of [[-.006, 0], [.006, .5]]) m.sheet((u, v) => { const a = u * Math.PI * 2, w = Math.sin(a * 11 + e * Math.PI * 2) * .004; return [Math.sin(a) * (r + .005 + w), y + d * .7 + (v - .5) * .01, Math.cos(a) * (r + .005 + w) * z]; }, 40, 1, RUSH); };
+      twist(.352, .124, .84); m.ball([-.05, .345, .118], [.03, .022, .012], LEATHER).limb([-.075, .35, .11], [-.085, .265, .13], .008, RUSH, .006).limb([-.03, .35, .12], [-.022, .28, .138], .008, RUSH, .006); twist(.752, m.look === 2 ? .09 : .086, 1.02); strap(m).ball([.135, .32, .06], [.055, .065, .042], LEATHER).ball([.135, .355, .064], [.058, .03, .045], '#54331b');
+      if (m.look === 2) m.ball([0, .75, -.006], [.09, .072, .092], LINEN).band(.735, .09, .012, shade(LINEN, .8), 1.03).limb([.02, .735, -.09], [.05, .66, -.115], .013, LINEN, .008); else m.ball([0, m.look === 3 ? .725 : .745, m.look === 3 ? -.03 : -.012], [.086, .072, .088], m.look ? m.hair : HAIR); // a headcloth, or a high forehead
       const mid = [(H[0] + P[0]) / 2, (H[1] + P[1]) / 2, (H[2] + P[2]) / 2]; // two cords, a little apart in the middle, meeting at the pouch
       for (const k of [-1, 1]) { const q = [mid[0], mid[1] + k * .02, mid[2]], e = [P[0] + .035, P[1] + k * .018, P[2] + .018]; m.limb(H, q, .0095, C).limb(q, e, .0095, C); }
       m.limb(H, [H[0] + .02, H[1] - .1, H[2] - .015], .009, C, .007); // the free end hangs from his fist
       m.ball(P, [.056, .036, .042], LEATHER).ball([P[0] - .004, P[1] + .018, P[2] + .008], [.036, .03, .032], '#c9ced1', true);
       for (const p of [[-.24, .022, .14], [-.19, .022, .2], [-.27, .022, .2]]) m.ball(p, [.03, .02, .02], IRON, true);
     },
-    GA(m) { // bare-chested, checked trousers, the long shield, a sword over the shoulder
+    GA(m) { // bare-chested, checked trousers, the long shield, a sword over the shoulder, made to cut: it has no point (Polybius 2.33)
       man(m, { tunic: SKIN, torso: SKIN, legs: '#5b7a4a', trousers: true, l: [-.13, .42, .17], r: [.23, .62, .02] }); m.band(.368, .114, .015, LEATHER, .82).box([0, .368, .102], [.036, .032, .012], GOLD, [0, 0, 0], true).ring([0, .622, .004], .056, .011, GOLD, [Math.PI / 2 + .15, 0, 0]);
       for (const [k, z, f] of [[-1, .02, .055], [1, -.01, -.05]]) { const hip = [k * .06, .31, 0], knee = [k * .083, .178, z + .022], ank = [k * .098, .075, f]; for (const q of [.35, .62, .9]) m.wrap(hip, knee, q, .058 - q * .015, .005, q === .62 ? OCHRE : '#2f4a2b'); for (const q of [.3, .65]) m.wrap(knee, ank, q, .044 - q * .008, .005, q > .5 ? OCHRE : '#2f4a2b'); // the check
         for (const a of [-1, 1]) m.rod([hip[0] + a * .034, hip[1], hip[2] + .046], [knee[0] + a * .025, knee[1], knee[2] + .035], .004, '#2f4a2b').rod([hip[0] + a * .034, hip[1], hip[2] - .046], [knee[0] + a * .025, knee[1], knee[2] - .035], .004, '#2f4a2b'); }
       const Y = ['#c98b3a', '#8f4a28', '#7a5230', '#cdb078'][m.look || 0]; m.ball([0, .75, -.02], [.092, .078, .092], Y); for (let i = 0; i < 6; i++) { const a = 2.1 + i * .42; m.cone([Math.sin(a) * .085, .69, Math.cos(a) * .085], .033, .15, Y, [Math.PI + Math.cos(a) * .2, 0, 0], false, 5); } for (const k of [-1, 1]) m.rod([0, .685, .09], [k * .045, .65, .085], .014, Y, .006); if (m.look === 2) m.ball([0, .757, 0], [.096, .08, .099], BRONZE, true).band(.735, .098, .009, shade(BRONZE, .75), 1.03, true).ball([0, .845, 0], [.02, .026, .02], BRONZE, true); if (m.look === 3) for (const k of [-1, 1]) m.limb([k * .075, .68, .03], [k * .082, .57, .075], .019, Y, .01); // a helmet with a knob; two plaits
       m.at([-.1, .38, .23], [0, -.15, 0], 1, () => { m.add(discGeo(), LEATHER, [0, 0, -.008], [Math.PI / 2, 0, 0], [.152, .02, .32]).add(discGeo(), LINEN, [0, 0, 0], [Math.PI / 2, 0, 0], [.16, .02, .33]); face(m, discGeo(), 'gaul' + (m.look || 0), [OCHRE, LINEN], .152 / .32, onDisc, [0, 0, .008], [Math.PI / 2, 0, 0], [.152, .02, .32]); m.ball([0, 0, .02], [.017, .27, .02], WOOD).ball([0, 0, .035], [.075, .045, .03], STEEL, true); });
-      m.at([.23, .62, .02], [-.35, 0, -.3], 1, () => { m.slab([[-.024, .04], [.024, .04], [.022, .4], [0, .45], [-.022, .4]], .012, STEEL, [0, 0, -.006], [0, 0, 0], 1, true).box([0, .035, 0], [.1, .022, .03], GOLD, [0, 0, 0], true).ball([0, -.05, 0], .024, GOLD, true); });
+      m.at([.23, .62, .02], [-.35, 0, -.3], 1, () => { m.slab([[-.024, .04], [.024, .04], [.023, .4], [.017, .425], [.007, .435], [-.007, .435], [-.017, .425], [-.023, .4]], .012, STEEL, [0, 0, -.006], [0, 0, 0], 1, true).box([0, .035, 0], [.1, .022, .03], GOLD, [0, 0, 0], true).ball([0, -.05, 0], .024, GOLD, true); });
     },
   },
   ...MORE, ASY: ASSYRIA,
 };
 export function buildTroop(army, key, carving = false, light = false, look = 0, plain = false) { const m = new Model(); m.plain = plain; m.carving = carving; m.light = light; if (!carving) dress(m, army, key, look); if (key === 'TW') { towerModel(m, RAM_CLOTH[army]); return m; } if (key === 'GG') { gunModel(m, RAM_CLOTH[army]); return m; } if (key === 'RM') { ramModel(m, RAM_CLOTH[army]); return m; } // every army's ram is the same machine under its own pennon
-  m.at([0, 0, 0], [0, 0, 0], key === 'EL' ? 1.12 : key === 'CH' ? 1.2 : .97, () => TROOPS[army][key](m)); return m; }
+  // Men face +z, so +x is a man's left. The troops are written with the weapon at +x and the shield at -x, and are built through a mirror: weapon in the
+  // right hand, shield on the left arm. What must not be mirrored turns itself back (face in shields.js, lapel in troops2.js). A Commander is written the
+  // right way round, sword at -x and standard at +x, so he is not mirrored.
+  m.flip = key !== 'C'; const k = key === 'EL' ? 1.12 : key === 'CH' ? 1.2 : .97;
+  m.at([0, 0, 0], [0, 0, 0], [m.flip ? -k : k, k, k], () => TROOPS[army][key](m)); return m; }

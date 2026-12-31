@@ -28,6 +28,6 @@ All forty battle pages in `src/story.js` were read against their own tables in `
 - Harald was killed by an arrow in the throat: the saga, chapter 96.
 
 ## Not done
-- What to redraw from the dress check (`docs/HISTORY-dress.md`): the author's to choose.
+- What is painted on the samurai's standing boards (`docs/HISTORY-dress.md`, "Not known").
 - The armies' rosters, and the history notes in the SPEC under the samurai, Vikings, Rome and Carthage: from memory still.
 - Originals for the four campaigns above without one.

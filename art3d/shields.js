@@ -1,7 +1,7 @@
 // What is painted on the shields. Each design is drawn once, in code, on a cell of one picture (the sheet), and the shield's face takes its
 // colours from there. A design is drawn in the colours it is given, so a repainted campaign army gets its own cell.
 // What each design rests on, and what is a guess, is in docs/HISTORY-shields.md.
-import { THREE } from './kit.js';
+import { THREE, turned } from './kit.js';
 const CELL = 256, PAD = 8, ACROSS = 8, PI = Math.PI;
 export const SHEET = { value: null }, ROWS = { value: 1 }; // given to the painted finish (paint.js)
 const cells = {}; let canvas = null, count = 0;
@@ -17,8 +17,8 @@ function cellOf(name, cols, aspect) {
 export function face(m, geo, name, cols, aspect, at, pos = [0, 0, 0], rot = [0, 0, 0], scale = 1) {
   if (m.plain) return m.add(geo, cols[0], pos, rot, scale); // the carved boards take the one colour
   const n = cellOf(name, m.dye ? cols.map((c) => m.dye(c)) : cols, aspect), g = geo.index ? geo.toNonIndexed() : geo, p = g.attributes.position.array, c = new Float32Array(p.length), k = .5 - PAD / CELL, lim = (v) => Math.min(1.02, Math.max(-1.02, v));
-  for (let i = 0; i < p.length; i += 3) { const [x, y] = at(p[i], p[i + 1], p[i + 2]); c[i] = 100 + n % ACROSS + .5 + lim(x) * k; c[i + 1] = Math.floor(n / ACROSS) + .5 - lim(y) * k; c[i + 2] = m.look || 0; } // read back in shadeModel
-  m.add(g, cols[0], pos, rot, scale); m.parts.paint.at(-1)[1] = c; return m;
+  for (let i = 0; i < p.length; i += 3) { const [x, y] = at(p[i], p[i + 1], p[i + 2]); c[i] = 100 + n % ACROSS + .5 + lim(m.flip ? -x : x) * k; c[i + 1] = Math.floor(n / ACROSS) + .5 - lim(y) * k; c[i + 2] = m.look || 0; } // read back in shadeModel
+  m.add(g, cols[0], pos, rot, scale); m.parts.paint.at(-1)[1] = m.flip ? turned(c) : c; return m;
 }
 export const onDisc = (x, y, z) => [x, -z]; // a flat round face, turned to look forward
 

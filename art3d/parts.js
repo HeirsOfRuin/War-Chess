@@ -127,7 +127,7 @@ function riderShapes(m, o) { // seated at the origin of the saddle
   const t = o.tunic, skin = o.skin || SKIN, L = o.l || [-.17, .13, .13], R = o.r || [.22, .2, .06], c = o.legs || skin;
   for (const k of [-1, 1]) { const knee = [k * .142, -.075, .1], ankle = [k * .138, -.235, .035]; m.limb([k * .055, .03, 0], knee, .055, c, .041).limb(knee, ankle, .04, c, .026).limb([ankle[0], -.262, .025], [ankle[0], -.262, .085], .026, LEATHER, .021); for (const q of [.55, .8, .98]) m.wrap(knee, ankle, q, .041 - q * .013, .005, LEATHER);
     m.rod([k * .06, .035, .005], [k * .122, -.045, .078], .066, t, .064).wrap([k * .055, .03, 0], knee, .78, .062, .0065, o.trim || shade(t, .72)); }
-  m.turn([[.13, -.01], [.122, .04], [.098, .09]], t, .85); m.turn([[.092, .06], [.1, .11], [.122, .18], [.13, .22], [.118, .258], [.08, .284], [.038, .294]], o.torso || t, .74); if (!o.torso) m.band(.075, .1, .01, o.belt || LEATHER, .82);
+  m.turn([[.13, -.01], [.122, .04], [.098, .09]], t, .85); m.turn([[.092, .06], [.1, .11], [.122, .18], [.13, .22], [.118, .258], [.08, .284], [.038, .294]], o.torso || t, .74); if (!o.torso && o.belt !== null) m.band(.075, .1, .01, o.belt || LEATHER, .82);
   arm(m, [-.12, .238, 0], L, -.04, .88, o, skin); arm(m, [.12, .238, 0], R, .04, .88, o, skin);
   m.limb([0, .28, 0], [0, .335, .004], .037, skin, .033); head(m, [0, .385, .01], .88, skin);
 }

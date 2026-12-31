@@ -1,15 +1,21 @@
 # What the armies wear, and what it rests on (2026-12-31)
 
-The figures were drawn from memory. This checks them. Nothing here has been redrawn yet: the author picks from the list first.
+The figures were drawn from memory. This checks them. The author chose what to redraw ("Yes, turn them all right-handed and fix the other four"), and the first table is done.
 
-## Wrong, and worth fixing
-| What | Drawn now | Source |
+## Was wrong, now mended
+| What | As it was | Source |
 |---|---|---|
-| **Every figure, all eight armies** | Weapon in the left hand, shield on the right arm; bows held in the right. (Seen from the front, a man's right hand is on your left) | Not a matter of one source: shields go on the left arm and weapons in the right hand. The figures were built mirrored |
+| **Every man but the Commanders, all eight armies** | Weapon in the left hand, shield on the right arm; bows held in the right. (Seen from the front, a man's right hand is on your left.) The Commanders were right: sword in the right hand, standard in the left | Not a matter of one source: shields go on the left arm and weapons in the right hand. The figures were built mirrored |
 | Mongols, all with a face showing | Hats and beards, no hair | They shave the crown, leave a tuft to the eyebrows and plait the sides to the ears: William of Rubruck, who was there in 1253 to 1255 ([his journey](https://depts.washington.edu/silkroad/texts/rubruck.html)) |
 | Balearic slingers | One sling, no shield | Three slings, spares about the head and belly (Diodorus 5.18, quoted in the notes to Strabo); a goatskin round the arm; slings of black rush, hair or sinew ([Strabo 3.5.1](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/3E*.html)) |
 | Gauls' sword | A sharp point | "Their swords have no points" ([Polybius 2.33](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/2*.html)) |
 | Numidians | Cropped hair, no beard, a plain tunic | Braided hair, beards, ungirded tunics with wide borders, small shields of raw hide. Said of the peoples of that coast, not of the riders alone ([Strabo 17.3.7](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/17C*.html)) |
+
+How they were mended, where a source leaves room:
+- The Mongol tuft shows only below the hat's brim, and the shaved crown not at all. The red beads on the plaits are a guess.
+- The slinger's three slings are placed as Diodorus has them: one in hand, one round the head, one round the waist. The goatskin's colour is a guess.
+- The Numidian's shield and broad spearhead are Strabo's; the patches of hair left on the hide and the gold in the braids' ends are guesses (he does say they wore gold).
+- The king of England's coat had its lilies on red. They are on blue now, as on his banner.
 
 ## A choice, not a mistake
 | What | The question |
@@ -28,10 +34,10 @@ The figures were drawn from memory. This checks them. Nothing here has been redr
 | Rome: plate for legionaries, mail and oval shields for auxiliaries | How Trajan's Column shows them. A monument at [Adamclisi](https://en.wikipedia.org/wiki/Lorica_segmentata) shows both in mail or scale |
 | Vikings: mail, helmets with a nosepiece, spears, axes; one spectacled helmet | Heimskringla; the [Gjermundbu helmet](https://www.khm.uio.no/english/visit-us/viking-ship-museum/viking-age/weapons-and-golden-treasures/weapons/gjermundbu.html), about 950 to 975. Few helmets survive, so most farmers going without is fair |
 | Hussites: flails, crossbows, handguns, pavises, iron hats | [A summary](https://warfarehistorynetwork.com/article/uniform-hussite-peasant-of-the-15th-century/). One [scholar](https://journals.iaepan.pl/fah/article/download/2086/2550) warns that no hat can be called typically Hussite |
-| Mongol coats closing on the right | Rubruck. Keep it so if the figures are turned over |
+| Mongol coats closing on the right | Rubruck. Kept so when the figures were turned over |
 
 ## Not known
-- **The samurai's standing boards: what was painted on them.** Five searches found nothing in words. The Mongol invasion scrolls of about 1293 show them, but the pictures could not be fetched: their host refuses programs that don't leave a contact. A person can look: [the scrolls](https://en.wikipedia.org/wiki/M%C5%8Dko_Sh%C5%ABrai_Ekotoba).
+- **The samurai's standing boards: what was painted on them.** Five searches found nothing in words. The Mongol invasion scrolls of about 1293 show them, but the pictures could not be fetched: their host refuses programs that don't leave a contact. A person can look: [the scrolls](https://en.wikipedia.org/wiki/M%C5%8Dko_Sh%C5%ABrai_Ekotoba). The author looked at part of the page: riders with drawn bows, dark laced armour, red cords on the horses, which is how ours are; no standing board in that part.
 - Samurai caps, beards and footwear beyond one line: soldiers of the time wore straw sandals and shaved the crown ([Brinkley](https://www.gutenberg.org/ebooks/27604)).
 - Which eye Žižka lost, and his banner of a red chalice on black.
 - Carthage's helmets and linen armour: modern reconstruction. The mahouts too.

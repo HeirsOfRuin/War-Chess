@@ -21,6 +21,7 @@ The shapes were good and the surfaces were not: every one was a smooth single co
 | The menu: brass coins for icons, a picture for each campaign, the board filling the front page, army names no longer cut short in the battle bar | `play/page.html`, `play/scenes.mjs`; `docs/STYLE.md`, "The menu". The eight pictures add about 0.4 MB to the page |
 | The hill and the siege: three lines of small print under "Your move" are now a row of marks (value held, turns left, the double move, reinforcements), always one line high on a phone held upright. A tap says them in words | `clock` and `marksHtml` in `play/page.html` |
 | Eyes hidden by helmets: Rome's general, legionaries and horse, the samurai, the king of England | `bowl` in `art3d/parts.js` is open below the rim; use it, never a whole ball, for a helmet. Look at every new face from in front, close to |
+| Men were left-handed | Troops are written weapon at +x and built through a mirror (`buildTroop` in `art3d/troops.js`, `carve` in `art3d/block.mjs`); a Commander is written the right way round. Anything that must read one way, as a coat of arms or a coat's lapel, turns itself back when `m.flip` is set |
 
 Cost, on this machine's software renderer: 272 ms a picture for 270 before at the usual distance, 235 for 226 close in. A phone's own chip is not measured. If it can't keep up the board draws less sharply, as before.
 

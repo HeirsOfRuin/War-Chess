@@ -20,7 +20,8 @@ function meet(a, b, gap) {
 }
 const box = (v) => { const lo = [9, 9, 9], hi = [-9, -9, -9]; for (let i = 0; i < v.length; i++) { const k = i % 3; if (v[i] < lo[k]) lo[k] = v[i]; if (v[i] > hi[k]) hi[k] = v[i]; } return { lo, hi }; };
 
-// What a man's work is: some hold still to a machine, bowmen shove with the bow, a slinger whirls, a Commander strikes with his left and keeps the standard up.
+// What a man's work is: some hold still to a machine, bowmen shove with the bow, a slinger whirls, a Commander keeps the standard up and strikes with the other hand.
+// 'ra' is the arm written at +x: the right arm of a man built through the mirror (buildTroop), a Commander's left.
 const WORK = { SC: 'still', XB: 'still', LB: 'bow', AB: 'bow', VA: 'bow', FA: 'bow', JM: 'bow', HA: 'bow', SL: 'sling', C: 'lead' };
 export function makeRig(model, key) {
   const work = WORK[key] || '';
@@ -35,7 +36,7 @@ export function makeRig(model, key) {
     for (let i = 0; i < list.length; i++) for (const s of free) if (!s.held.includes(h) && meet(list[i], s, .012)) { s.held += h; list.push(s); }
   }
   // a flag or a sling's stone hangs clear of the pole or the cord it belongs to
-  if (work === 'lead' || work === 'sling') for (const s of loose) if (!s.held && s.lo[1] > (s.lo[0] > .12 ? .62 : .83) && (s.lo[0] > .12 || Math.abs(s.lo[2] + s.hi[2]) > .08)) s.held = 'ra';
+  if (work === 'lead' || work === 'sling') for (const s of loose) { const x = model.flip ? -s.hi[0] : s.lo[0]; if (!s.held && s.lo[1] > (x > .12 ? .62 : .83) && (x > .12 || Math.abs(s.lo[2] + s.hi[2]) > .08)) s.held = 'ra'; }
   const both = free.some((s) => s.held === 'rala'), W = free.filter((s) => s.held.startsWith('ra'));
   for (const s of loose) s.p[3] = s.held === 'la' && !both ? 'la' : s.held ? (both ? 'ra' : 'rw') : 'body';
   // The weapon's point is its farthest corner from the hand; which way it points says how far it has to come down to be level.

@@ -13,11 +13,13 @@ export function dyer(paint) { const L = Object.entries(paint).map(([a, b]) => [n
 export const SKINS = new Set(); export const skinned = (...c) => { for (const x of c) for (const k of [1, .86, .62]) SKINS.add('#' + new THREE.Color(x).multiplyScalar(k).getHexString()); };
 // Which way a shape is longest once it stands in place: the way its grain runs.
 const longest = (geo, m) => { geo.computeBoundingBox(); const s = geo.boundingBox.getSize(new THREE.Vector3()), v = ['x', 'y', 'z'].map((k, i) => { const w = new THREE.Vector3(); w[k] = s[k]; return w.applyMatrix4(new THREE.Matrix4().extractRotation(m)).multiplyScalar(Math.hypot(...m.elements.slice(i * 4, i * 4 + 3))); }).sort((a, b) => b.length() - a.length())[0]; return v.normalize().toArray(); };
+// The second and third corner of every face change places.
+export const turned = (a) => { for (let i = 0; i < a.length; i += 9) for (let c = 3; c < 6; c++) { const v = a[i + c]; a[i + c] = a[i + c + 3]; a[i + c + 3] = v; } return a; };
 export class Model {
   // flat: facets, for trees and stones. Otherwise each shape keeps its own smooth normals, so joints blend.
   constructor(flat = false) { this.flat = flat; this.parts = { paint: [], metal: [] }; this.stack = [new THREE.Matrix4()]; this.bone = null; this.joints = {}; this.hands = {}; }
   // Everything added inside fn belongs to one bone, which turns about p on its own left-right axis. up: the bone it hangs from.
-  as(bone, p, fn, up) { const was = this.bone; if (p) { const m = this.stack.at(-1); this.joints[bone] = { p: V(p).applyMatrix4(m).toArray(), x: new THREE.Vector3(1, 0, 0).transformDirection(m).toArray(), up }; } this.bone = bone; fn(); this.bone = was; return this; }
+  as(bone, p, fn, up) { const was = this.bone; if (p) { const m = this.stack.at(-1); this.joints[bone] = { p: V(p).applyMatrix4(m).toArray(), x: new THREE.Vector3(Math.sign(m.determinant()), 0, 0).transformDirection(m).toArray(), up }; } this.bone = bone; fn(); this.bone = was; return this; }
   hand(bone, p) { this.hands[bone] = V(p).applyMatrix4(this.stack.at(-1)).toArray(); }
   // Everything added inside fn is moved, turned (radians, xyz) and scaled together.
   at(pos, rot, scale, fn) {
@@ -25,10 +27,12 @@ export class Model {
     const m = new THREE.Matrix4().compose(V(pos), new THREE.Quaternion().setFromEuler(new THREE.Euler(...rot)), V(s));
     this.stack.push(this.stack.at(-1).clone().multiply(m)); fn(); this.stack.pop(); return this;
   }
+  // Drawn inside a mirror (flip, below), a shape's faces come out inside out: turn them back.
   add(geo, color, pos = [0, 0, 0], rot = [0, 0, 0], scale = 1, metal = false) {
     const plate = METALS.has(color), skin = this.tan && SKINS.has(color); if (this.dye) color = this.dye(color); if (skin) { const c = new THREE.Color(color), [r, g, b] = this.tan; color = c.setRGB(Math.min(1, c.r * r), c.g * g, c.b * b); }
     this.at(pos, rot, scale, () => {
       const run = this.flat ? longest(geo, this.stack.at(-1)) : null, g = (geo.index ? geo.toNonIndexed() : geo.clone()).applyMatrix4(this.stack.at(-1));
+      if (this.stack.at(-1).determinant() < 0) for (const k of ['position', 'normal']) turned(g.attributes[k].array);
       this.parts[metal || plate ? 'metal' : 'paint'].push([g.attributes.position.array, new THREE.Color(color), g.attributes.normal.array, this.bone, run]);
     });
     return this;

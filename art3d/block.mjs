@@ -25,7 +25,8 @@ function edt(mark, nx, ny, nz) { const INF = 1e12, D = new Float64Array(mark.len
 function blur(F, nx, ny, nz) { const G = new Float32Array(F.length); for (const st of [1, nx, nx * ny]) { G.set(F); for (let i = st; i < F.length - st; i++) F[i] = (G[i - st] + 2 * G[i] + G[i + st]) / 4; } return F; }
 export function carve(army, key) {
   const ride = RIDE.has(key), B = base(ride), SC = ride ? 1.05 : 1.13, lift = B.top - .006, list = [], pal = ['base', DYE[army]];
-  SCULPTS[army][key](new Sculptor((s, soft, sub, tint) => list.push({ f: s.f, c: [s.c[0] * SC, s.c[1] * SC + lift, s.c[2] * SC], R: s.R * SC, soft, sub, tint })));
+  const M = key === 'C' ? 1 : -1; // the troops are sculpted weapon at +x, a man's left, and carved through a mirror; a Commander is not (buildTroop in troops.js)
+  SCULPTS[army][key](new Sculptor((s, soft, sub, tint) => list.push({ f: (x, y, z) => s.f(x * M, y, z), c: [s.c[0] * SC * M, s.c[1] * SC + lift, s.c[2] * SC], R: s.R * SC, soft, sub, tint })));
   const lo = [-.46, -.03, -.46], hi = [.46, .3, .46], grid = (n, a) => Math.ceil((hi[a] - lo[a]) / H) + 1; hi[1] = 1.6; { const top = Math.max(...list.map((s) => s.c[1] + s.R)); hi[1] = Math.min(hi[1], top + .06); }
   const [nx, ny, nz] = [0, 1, 2].map((a) => grid(0, a)), N = nx * ny * nz, at = (i, j, k) => (k * ny + j) * nx + i, P = (i, a) => lo[a] + i * H, st = [0];
   const F = new Float32Array(N).fill(REACH), tint = new Uint8Array(N);
