@@ -1,7 +1,7 @@
 // The troops of Assyria, about 700 to 650 BC (docs/FRAME-assyria.md). From memory of the palace carvings, to be checked. art3d/sheet.html shows them close to.
 import { THREE } from './kit.js';
 import { STEEL, IRON, BRONZE, GOLD, WOOD, LINEN, LEATHER, shade, man, spear, discGeo, horse, rider } from './parts.js';
-import { along, seat, saddle, bow, arrows, lamellar, tassel } from './troops2.js';
+import { sidearm, slack, WALK, LOW, along, seat, saddle, bow, arrows, lamellar, tassel } from './troops2.js';
 const PI = Math.PI, CLAY = '#b5532e', NILE = '#2e8f86', CREAM = '#efe2c0', NIGHT = '#20304f', SKIN = '#b97f56', BEARD = '#1d1512', WICKER = '#c39a56', BAY = '#6a4027', MANE = '#1c130e';
 // Small things there are many of (threads, curls, reeds) are cut from few faces: a figure must stay near the 10,000 to 26,000 triangles of the other armies.
 const thread = (m, a, b, r1, c, r2 = r1) => m.rod(a, b, r1, c, r2, false, 4);
@@ -60,9 +60,9 @@ export const ASSYRIA = {
   SB(m) { // the shield-bearer: scale armour, a spear, and the great reed shield that covers two
     man(m, { tunic: CLAY, trim: CREAM, skin: SKIN, ...boots, l: [-.13, .42, .16], r: [.25, .45, .06] }); cloth(m, CREAM); scale(m); curls(m); point(m); m.at([.15, .37, -.03], [.35, 0, -.12], 1, () => m.box([0, -.1, 0], [.03, .2, .016], NIGHT).box([0, -.2, 0], [.042, .022, .022], GOLD, [0, 0, 0], true).rod([0, 0, 0], [0, .06, 0], .012, CREAM).ball([0, .065, 0], .017, GOLD, true)); spear(m, .25, .06, 1.08); pavise(m, [-.105, 0, .235], [0, -.18, 0]);
   },
-  AB(m) { // the archer: scale armour, an angular bow drawn to the ear, the quiver on his back
-    const G = [-.13, .575, .29], D = [.1, .63, .04]; man(m, { tunic: NILE, trim: CREAM, skin: SKIN, ...boots, bracer: LEATHER, l: G, r: D }); cloth(m, CREAM); scale(m); curls(m); point(m);
-    bow(m, G, D, ANGLE, 1, '#8a4a26', .0155, GOLD); arrows(m, [.08, .53, -.15], [.12, 0, -.42], 8, CLAY); m.at([.004, .5, 0], [0, 0, -.8], [1, 1, .78], () => m.ring([0, 0, 0], .165, .0095, CLAY, [PI / 2, 0, 0], false));
+  AB(m, drawn) { // the archer: scale armour, an angular bow drawn to the ear, the quiver on his back
+    const G = drawn ? LOW : [-.13, .575, .29], D = drawn ? WALK.hand : [.1, .63, .04]; man(m, { tunic: NILE, trim: CREAM, skin: SKIN, ...boots, bracer: LEATHER, l: G, r: D }); cloth(m, CREAM); scale(m); curls(m); point(m);
+    drawn ? slack(m, G, 1.1, ANGLE, 1, '#8a4a26', .0155, GOLD) : bow(m, G, D, ANGLE, 1, '#8a4a26', .0155, GOLD); sidearm(m, drawn, { ...WALK, L: .31, guard: .06 }); arrows(m, [.08, .53, -.15], [.12, 0, -.42], 8, CLAY); m.at([.004, .5, 0], [0, 0, -.8], [1, 1, .78], () => m.ring([0, 0, 0], .165, .0095, CLAY, [PI / 2, 0, 0], false));
   },
   CH(m) { // the heavy chariot: four horses abreast, eight-spoked wheels, a driver, an archer and a shield
     m.at([0, 0, .01], [0, 0, 0], .6, () => m.small(() => {

@@ -14,7 +14,7 @@ export const ARMIES = Object.keys(TROOPS); // the armies that have figures
 const LENT = {}; // a campaign army's figures: army + key -> the army each is borrowed from
 // A campaign army (src/mixes.js): men of the armies above in other colours. from: key -> the army he is drawn as.
 export function enlist(code, mix, from) { if (TROOPS[code]) return; TROOPS[code] = {}; ARMIES.push(code); LIVERY[code] = mix.livery; ENAMEL[code] = mix.base; RAM_CLOTH[code] = mix.base;
-  for (const [key, army] of Object.entries(from)) for (const k of key === 'LG' ? ['LG', 'LGx'] : [key]) { LENT[code + k] = army; TROOPS[code][k] = (m) => { const was = m.dye; if (!m.carving) dress(m, army, k, m.look || 0); m.dye = dyer(mix.paint); TROOPS[army][k](m); m.dye = was; }; } }
+  for (const [key, army] of Object.entries(from)) for (const k of key === 'LG' ? ['LG', 'LGx'] : [key]) { LENT[code + k] = army; TROOPS[code][k] = (m, drawn) => { const was = m.dye; if (!m.carving) dress(m, army, k, m.look || 0); m.dye = dyer(mix.paint); TROOPS[army][k](m, drawn); m.dye = was; }; } }
 const ENAMEL = { ENG: '#962a1f', MON: '#24508c', JPN: '#2a231e', VIK: '#2f4d3c', ROM: '#5a2a55', CAR: '#1b6763', HUS: '#a06a18', ASY: '#c2aa7c' }, BG = '#24150c', BASE = .1, MAX = 72, ease = (t) => t * t * (3 - 2 * t);
 const MOUNTED = /^(EQ|NU|HK|KS|HA|HL|JM|HH|EL|HO|CH)/;
 // Drawing sharpness, from the best down: [canvas pixels to a screen pixel at most, shadow map's side]. A phone that can't keep up steps down (pace).
@@ -165,7 +165,7 @@ export class Table {
   actors(list, face) {
     const pool = this.acting ||= {}; for (const k in pool) for (const g of pool[k]) g.visible = false;
     const n = {}, up = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion(), l = new THREE.Quaternion(), ax = new THREE.Vector3();
-    for (const p of list) { const k = p.fig, id = k + (this.fine ? '' : '~') + (BLOCKS[this.style] ? '|' : ''), rig = (this.rigs ||= {})[id] ||= this.rigOf(k), i = n[k] = (n[k] || 0) + 1; let g = (pool[id] ||= [])[i - 1];
+    for (const p of list) { const k = p.drawn ? p.fig.replace(/#|$/, 'x$&') : p.fig, id = k + (this.fine ? '' : '~') + (BLOCKS[this.style] ? '|' : ''), rig = (this.rigs ||= {})[id] ||= this.rigOf(k), i = n[k] = (n[k] || 0) + 1; let g = (pool[id] ||= [])[i - 1];
       if (!g) { g = new THREE.Group(); for (const x of rig.meshes) { const o = new THREE.Mesh(x.geometry); o.matrixAutoUpdate = false; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; o.userData = { bone: x.bone, kind: x.kind }; g.add(o); } this.figures.add(g); pool[id].push(g); }
       g.visible = true; for (const o of g.children) o.material = this.surface(o.userData.kind, p.side);
       q.setFromAxisAngle(up, face(p)); const an = Math.hypot(p.tx || 0, p.tz || 0); if (an > .0005) q.premultiply(l.setFromAxisAngle(ax.set(p.tz / an, 0, -p.tx / an), an));
@@ -179,7 +179,7 @@ export class Table {
   others() { const k = this.want.values().next().value; this.want.delete(k); this.lots[this.fine][k] ||= this.lot(k, this.fine); if (!this.want.size) { this.place(); this.dirty = true; } }
   // Coming close, the men with all their faces are built one kind a frame, so the zoom doesn't catch; the plainer ones stand in until the last is done.
   finer() { const all = (this.lots ||= {}).true ||= {}, of = (p) => [p.army + p.key, p.army + p.key + this.lookOf(p)], k = this.pieces.flatMap(of).find((k) => !all[k]); if (k) { all[k] = this.lot(k, true); return; } this.fine = this.dirty = true; if (this.pieces.length) this.place(); }
-  rigOf(k) { const r = makeRig(this.figure(k, !this.fine), k.split('#')[0].slice(3).replace(/x$/, '')); for (const x of r.meshes) x.geometry = carveAttribute(weld(x.geometry)); shadeModel(r.meshes.map((x) => [x.kind, x.geometry]), undefined, undefined, flyOf(k.split('#')[0].replace(/x$/, ''))); return r; }
+  rigOf(k) { const r = makeRig(this.figure(k, !this.fine), k.split('#')[0].slice(3)); for (const x of r.meshes) x.geometry = carveAttribute(weld(x.geometry)); shadeModel(r.meshes.map((x) => [x.kind, x.geometry]), undefined, undefined, flyOf(k.split('#')[0].replace(/x$/, ''))); return r; }
   // ---------- a move, played out ----------
   // The camera goes first if it has to; then the man walks up, strikes, the loser goes down and the winner steps in. All times in ms.
   start(m, before) {
@@ -229,7 +229,7 @@ export class Table {
       if (!carved && /^(WW|SC|CH)/.test(o.key)) { const k = (o.key === 'CH' ? .24 : .13) * on - .05 * back; o.x += dx * k; o.z += dz * k; if (o.key === 'CH') { const go = part(t0, t0 + 400); o.pose ||= {}; o.pose.go = (o.pose.go || 0) + go * .8; o.pose.amt = Math.max(o.pose.amt || 0, Math.sin(Math.PI * go)); } return; }
       if (!carved && MOUNTED.test(o.key)) { const big = o.key === 'EL', k = .2 * on; lean(o, dx, dz, big ? .1 * on - .04 * back : .05 * on - .2 * back); o.x += dx * k; o.z += dz * k; return; }
       lean(o, dx, dz, -.2 * back + .42 * on); const k = .16 * on; o.x += dx * k; o.z += dz * k; };
-    const strike = (o, [up, down] = o.key === 'FL' ? [520, 220] : [380, 120]) => { if (!carved) (o.pose ||= {}).hit = t < a.struck ? (t < a.struck - down ? part(a.struck - up, a.struck - down) : 1 + part(a.struck - down, a.struck)) : 2 + part(a.struck + 90, a.struck + 400); };
+    const strike = (o, [up, down] = o.key === 'FL' ? [520, 220] : [380, 120]) => { if (!carved && /^(LB|VA|FA|JM|HA|AB)$/.test(o.key)) o.drawn = true; /* a bowman goes in with his sidearm, not his bow */ if (!carved) (o.pose ||= {}).hit = t < a.struck ? (t < a.struck - down ? part(a.struck - up, a.struck - down) : 1 + part(a.struck - down, a.struck)) : 2 + part(a.struck + 90, a.struck + 400); };
     if (a && a.broke && t > a.broke - 150) this.settle();
     const stood = (p) => ENGINE.test(p.key); // engines are left behind
     const L = this.pieces.filter((p) => a || p.side !== this.fled || stood(p)).map((p) => { const [x, y, z] = spot(p.q), f = this.focus, o = Object.assign({}, p, { x, y: y + (f && f.sel === p.q ? .13 : 0), z, dim: !!f && f.sel !== p.q && !f.near.has(p.q) }); if (!a) return o;

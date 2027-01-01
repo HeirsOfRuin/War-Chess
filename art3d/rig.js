@@ -24,7 +24,7 @@ const box = (v) => { const lo = [9, 9, 9], hi = [-9, -9, -9]; for (let i = 0; i 
 // 'ra' is the arm written at +x: the right arm of a man built through the mirror (buildTroop), a Commander's left.
 const WORK = { SC: 'still', XB: 'still', LB: 'bow', AB: 'bow', VA: 'bow', FA: 'bow', JM: 'bow', HA: 'bow', SL: 'sling', FL: 'flail', MA: 'cut', C: 'lead' };
 export function makeRig(model, key) {
-  const work = WORK[key] || '';
+  const work = WORK[key] || (/x$/.test(key) ? 'cut' : ''); // x: his sword, axe or sabre is out
   const wagon = !!model.joints.w0, loose = [], hands = wagon ? {} : model.hands || {}; // a wagon's or a chariot's crew ride: only the wheels turn, and the team's legs
   if (wagon) for (const kind of ['paint', 'metal']) for (const p of model.parts[kind]) if (!/^[whk]\d$/.test(p[3] || '')) p[3] = 'body'; // four horses share one set of joints: they turn about the same height, so it serves for all
   for (const kind of ['paint', 'metal']) for (const p of model.parts[kind]) if (p[3] === null) loose.push(Object.assign({ p, v: p[0], held: '' }, box(p[0])));

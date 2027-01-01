@@ -36,6 +36,16 @@ How they were mended, where a source leaves room:
 | Hussites: flails, crossbows, handguns, pavises, iron hats | [A summary](https://warfarehistorynetwork.com/article/uniform-hussite-peasant-of-the-15th-century/). One [scholar](https://journals.iaepan.pl/fah/article/download/2086/2550) warns that no hat can be called typically Hussite |
 | Mongol coats closing on the right | Rubruck. Kept so when the figures were turned over |
 
+## What a bowman fights with hand to hand
+| Who | Weapon | Source |
+|---|---|---|
+| Assyrian archer | Short sword at the left side | "Almost every warrior carried" one; archers named more than once ([Rawlinson](https://www.gutenberg.org/ebooks/16162)) |
+| Mongol horse archer | Axe | Carpini: every man must have bows, three quivers and an axe; the rich have swords with one edge, a little curved ([summary](https://deremilitari.org/?p=2864)). So the khan's guard has the sabre |
+| Viking bowman | Axe | The Gulating law, 11th or 12th century: every man an axe or a sword ([Leidang](https://en.wikipedia.org/wiki/Leidang)) |
+| Samurai rider | Long curved sword, the tachi | Its use from horseback grew from the 1180s; one historian finds no sign of it before the 1200s ([Tachi](https://en.wikipedia.org/wiki/Tachi)) |
+| Samurai foot archer | A shorter sword | A guess: that every man carried a sword is [Brinkley](https://www.gutenberg.org/ebooks/27604), the length is not |
+| English longbowman | A plain sword | Thin: a modern summary gives every archer a knife, and many a sword or falchion. Nothing found from the time |
+
 ## Not known
 - **The samurai's standing boards: what was painted on them.** Five searches found nothing in words. The Mongol invasion scrolls of about 1293 show them, but the pictures could not be fetched: their host refuses programs that don't leave a contact. A person can look: [the scrolls](https://en.wikipedia.org/wiki/M%C5%8Dko_Sh%C5%ABrai_Ekotoba). The author looked at part of the page: riders with drawn bows, dark laced armour, red cords on the horses, which is how ours are; no standing board in that part.
 - Samurai caps, beards and footwear beyond one line: soldiers of the time wore straw sandals and shaved the crown ([Brinkley](https://www.gutenberg.org/ebooks/27604)).

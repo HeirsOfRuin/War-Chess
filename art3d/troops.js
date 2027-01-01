@@ -133,4 +133,4 @@ export function buildTroop(army, key, carving = false, light = false, look = 0, 
   // right hand, shield on the left arm. What must not be mirrored turns itself back (face in shields.js, lapel in troops2.js). A Commander is written the
   // right way round, sword at -x and standard at +x, so he is not mirrored.
   m.flip = key !== 'C'; const k = key === 'EL' ? 1.12 : key === 'CH' ? 1.2 : .97;
-  m.at([0, 0, 0], [0, 0, 0], [m.flip ? -k : k, k, k], () => TROOPS[army][key](m)); return m; }
+  m.at([0, 0, 0], [0, 0, 0], [m.flip ? -k : k, k, k], () => TROOPS[army][key] ? TROOPS[army][key](m) : TROOPS[army][key.slice(0, -1)](m, true)); return m; } // 'LBx': a bowman with his sidearm drawn
