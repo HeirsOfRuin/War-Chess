@@ -22,6 +22,7 @@ The shapes were good and the surfaces were not: every one was a smooth single co
 | The hill and the siege: three lines of small print under "Your move" are now a row of marks (value held, turns left, the double move, reinforcements), always one line high on a phone held upright. A tap says them in words | `clock` and `marksHtml` in `play/page.html` |
 | Eyes hidden by helmets: Rome's general, legionaries and horse, the samurai, the king of England | `bowl` in `art3d/parts.js` is open below the rim; use it, never a whole ball, for a helmet. Look at every new face from in front, close to |
 | Men were left-handed | Troops are written weapon at +x and built through a mirror (`buildTroop` in `art3d/troops.js`, `carve` in `art3d/block.mjs`); a Commander is written the right way round. Anything that must read one way, as a coat of arms or a coat's lapel, turns itself back when `m.flip` is set |
+| A flail that pushed | The head is a joint of its own (`fl` in `art3d/rig.js`), hung from the staff. Look at a new weapon's blow from the side, a frame at a time: a shaft that lies across the body hardly moves when the shoulders turn |
 
 Cost, on this machine's software renderer: 272 ms a picture for 270 before at the usual distance, 235 for 226 close in. A phone's own chip is not measured. If it can't keep up the board draws less sharply, as before.
 

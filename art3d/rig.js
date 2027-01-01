@@ -20,9 +20,9 @@ function meet(a, b, gap) {
 }
 const box = (v) => { const lo = [9, 9, 9], hi = [-9, -9, -9]; for (let i = 0; i < v.length; i++) { const k = i % 3; if (v[i] < lo[k]) lo[k] = v[i]; if (v[i] > hi[k]) hi[k] = v[i]; } return { lo, hi }; };
 
-// What a man's work is: some hold still to a machine, bowmen shove with the bow, a slinger whirls, a Commander keeps the standard up and strikes with the other hand.
+// What a man's work is: some hold still to a machine, bowmen shove with the bow, a slinger whirls, a flail's head whips over on its chain, a Commander keeps the standard up and strikes with the other hand.
 // 'ra' is the arm written at +x: the right arm of a man built through the mirror (buildTroop), a Commander's left.
-const WORK = { SC: 'still', XB: 'still', LB: 'bow', AB: 'bow', VA: 'bow', FA: 'bow', JM: 'bow', HA: 'bow', SL: 'sling', C: 'lead' };
+const WORK = { SC: 'still', XB: 'still', LB: 'bow', AB: 'bow', VA: 'bow', FA: 'bow', JM: 'bow', HA: 'bow', SL: 'sling', FL: 'flail', C: 'lead' };
 export function makeRig(model, key) {
   const work = WORK[key] || '';
   const wagon = !!model.joints.w0, loose = [], hands = wagon ? {} : model.hands || {}; // a wagon's or a chariot's crew ride: only the wheels turn, and the team's legs
@@ -50,7 +50,7 @@ export function makeRig(model, key) {
 // a blow (0 to 1 drawing back, 1 to 2 striking, 2 to 3 recovering); aim: 0 to 1, a bow brought down and up again.
 export function pose(rig, o) {
   const r = {}, amt = o.amt || 0, bob = { y: 0 };
-  if (rig.legs && amt) { const f = o.go * 8.2; for (const [u, l, ph] of [['lu', 'll', 0], ['ru', 'rl', Math.PI]]) { r[u] = .62 * S(f + ph) * amt; r[l] = .95 * Math.max(0, -C(f + ph)) * amt; } r.la = .1 * S(f + Math.PI) * amt; r.ra = .16 * S(f) * amt; bob.y = -.045 * Math.abs(S(f)) * amt; if (rig.work === 'still') r.la = r.ra = 0; else if (rig.work === 'lead') r.ra *= .3; else if (rig.both) r.la = r.ra = .07 * S(f) * amt; }
+  if (rig.legs && amt) { const f = o.go * 8.2; for (const [u, l, ph] of [['lu', 'll', 0], ['ru', 'rl', Math.PI]]) { r[u] = .62 * S(f + ph) * amt; r[l] = .95 * Math.max(0, -C(f + ph)) * amt; } r.la = .1 * S(f + Math.PI) * amt; r.ra = .16 * S(f) * amt; bob.y = -.045 * Math.abs(S(f)) * amt; if (rig.work === 'still') r.la = r.ra = 0; else if (rig.work === 'lead') r.ra *= .3; else if (rig.both) { r.la = r.ra = .07 * S(f) * amt; if (rig.work === 'flail') r.fl = .22 * S(f - .8) * amt; } }
   if (rig.horse && amt) { const f = o.go * 6.6; [[0, 0], [1, .7], [2, 3.3], [3, 4]].forEach(([i, ph]) => { r['h' + i] = .72 * S(f + ph) * amt; r['k' + i] = 1.05 * Math.max(0, -C(f + ph)) * amt; }); bob.y = .05 * (.5 + .5 * S(f + 1)) * amt; bob.x = .07 * S(f) * amt; }
   if (rig.beast && amt) { const f = o.go * 5.5; [[0, 0], [1, 3.14], [2, 4.4], [3, 1.3]].forEach(([i, ph]) => { r['e' + i] = .32 * S(f + ph) * amt; }); bob.y = .02 * Math.abs(S(f)) * amt; r.trunk = .12 * S(f * .5) * amt; }
   if (rig.joints.w0 && amt) for (const w of ['w0', 'w1']) r[w] = -o.go * 8 * (o.back ? -1 : 1);
@@ -60,6 +60,7 @@ export function pose(rig, o) {
     else if (rig.work === 'bow') r.ra = r.la = run(-.45, .4);
     else if (rig.work === 'sling') r.ra = -2 * Math.PI * soft(clamp(h / 2, 0, 1)) * (h < 2 ? 1 : 0); // once round, and let go
     else if (rig.work === 'lead') { r.la = run(-1.9, -.4); r.ra = run(-.08, .1); }
+    else if (rig.work === 'flail') { const a = r.ra = r.la = run(-.8, .8); r.fl = mix(mix(1.3 * up, 4.9, Math.pow(dn, 1.5)), 2 * Math.PI, off) - a; } // the staff goes back and comes down; the head trails behind, passes over the top, lands out in front and falls to hang again
     else if (rig.both) r.ra = r.la = rig.long ? run(-.75, .95) : run(-1.1, .35); // both hands on it: over the shoulder and down
     else if (rig.long && rig.armed) { const level = clamp(1.42 - rig.tilt, -.4, 1.5), arm = run(.45, -.75); r.ra = arm; r.rw = mix(level * up, level, on) * (1 - off) - arm; } // a spear or lance: levelled, then driven home
     else { r.ra = run(-2.1, -.35); r.rw = run(-.35, .95); r.la = run(-.15, .2); } // a sword or mace: up and over

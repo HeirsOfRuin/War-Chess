@@ -226,7 +226,7 @@ export class Table {
     const lean = (o, x, z, an) => { o.tx = (o.tx || 0) + x * an; o.tz = (o.tz || 0) + z * an; }, turnTo = (o, x, z, w) => { o.yaw = Math.atan2(x, z); o.turned = w; };
     // a blow: draw back, throw the weight forward, recover
     const blow = (o, dx, dz, t0) => { lean(o, dx, dz, -.2 * hump(t0, t0 + 200) + .42 * hump(t0 + 150, t0 + 400)); const k = .16 * hump(t0 + 150, t0 + 400); o.x += dx * k; o.z += dz * k; };
-    const strike = (o) => { if (!carved) (o.pose ||= {}).hit = t < a.struck ? (t < a.struck - 120 ? part(a.struck - 380, a.struck - 120) : 1 + part(a.struck - 120, a.struck)) : 2 + part(a.struck + 90, a.struck + 400); };
+    const strike = (o, [up, down] = o.key === 'FL' ? [520, 220] : [380, 120]) => { if (!carved) (o.pose ||= {}).hit = t < a.struck ? (t < a.struck - down ? part(a.struck - up, a.struck - down) : 1 + part(a.struck - down, a.struck)) : 2 + part(a.struck + 90, a.struck + 400); };
     if (a && a.broke && t > a.broke - 150) this.settle();
     const stood = (p) => ENGINE.test(p.key); // engines are left behind
     const L = this.pieces.filter((p) => a || p.side !== this.fled || stood(p)).map((p) => { const [x, y, z] = spot(p.q), f = this.focus, o = Object.assign({}, p, { x, y: y + (f && f.sel === p.q ? .13 : 0), z, dim: !!f && f.sel !== p.q && !f.near.has(p.q) }); if (!a) return o;
