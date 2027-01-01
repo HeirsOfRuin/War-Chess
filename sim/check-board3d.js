@@ -1,4 +1,5 @@
 // The 3D board's weight, and how it saves work: node sim/check-board3d.js (after node play/build.mjs). Needs Playwright.
+const fs = require('fs');
 // It counts what is drawn. How fast a phone draws it only the phone can say: the page shows it under View once the board has moved.
 const { chromium } = require('playwright'), path = require('path');
 const FILE = 'file://' + path.join(__dirname, '../dist/campus-martius-offline.html');
@@ -22,5 +23,7 @@ let ok = 0, bad = 0; const is = (x, what) => { if (x) ok++; else { bad++; consol
     const play = (style, still) => { T.style = style; T.still = still; T.air = []; T.anim = null; T.blows?.set([], T.around); T.pieces = kept[0].map((x) => x === at ? { ...x, q: free } : x); T.start({ slides: [[at.q, free]] }, kept[0]); const a = T.air.at(-1); let most = 0; now += 1; for (let i = 0; i < 24; i++) { now += 50; f(); most = Math.max(most, T.blows?.n || 0); } for (let i = 0; i < 60; i++) { now += 80; f(); } for (let i = 0; i < 60; i++) { now += 50; f(); } n = 0; f(); return [most, T.blows?.mesh.visible || false, T.air.length, n]; };
     const st = kept[1]; o.still = play(st, true); o.on = play(st, false); o.maple = play('maple', false); T.pieces = kept[0]; T.style = st; T.still = false; T.anim = null; T.air = []; delete performance.now; T.frame = f; G.render = draw; T.place(); return o; });
   console.log(JSON.stringify(fx)); is(fx.on[0] > 3, 'a man on the move raises dust: ' + fx.on[0]); is(!fx.on[1] && !fx.on[2] && !fx.on[3], 'it settles, and the board is at rest again: ' + fx.on); is(fx.maple[0] === 0, 'none on a carved board: ' + fx.maple); is(fx.still[0] === 0, 'none with movement turned off: ' + fx.still);
+  { const { SCULPTS } = await import('../art3d/carved.js'), { LETTERS } = require('../src/setup.js'), { T } = require('../src/war.js'), miss = []; // a missing one stands painted among carved men
+    for (const a of ['ENG', 'MON', 'JPN', 'VIK', 'ROM', 'CAR', 'HUS', 'ASY']) { const cut = fs.readFileSync(require('path').join(__dirname, '../dist/art3d/blocks', a + '.js'), 'utf8'); for (const t of Object.values(LETTERS[a])) { const k = Object.keys(T).find((x) => T[x] === t); if (!SCULPTS[a]?.[k] || !cut.includes(`"${k}":`)) miss.push(a + k); } } is(!miss.length, 'every man of the eight armies has a carved piece: ' + miss); }
   is(!errs.length, 'no errors: ' + errs[0]); await b.close(); console.log('board3d', ok, 'passed', bad, 'failed'); process.exit(bad ? 1 : 0);
 })().catch((e) => { console.log('board check broke:', e.message.split('\n').slice(0, 6).join(' | ')); process.exit(1); });

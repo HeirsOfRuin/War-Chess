@@ -52,11 +52,11 @@ Checked by search on 2026-12-27, not yet read in full:
 ## Order of work
 1. The tactics plan first (`docs/FRAME-tactics.md`): an army added now would be measured with a mind about to change.
 2. Rules as switches, one roster, two formations, the tests above. Stop if the first fails. **Done 2026-12-27.**
-3. Badges, figures (the chariot is the big one), horn, colours, the rules text, the page. **On the page 2026-12-27.** Left: carved pieces.
+3. Badges, figures (the chariot is the big one), horn, colours, the rules text, the page. **On the page 2026-12-27.** Carved pieces 2027-01-01.
 
 ## The figures (2026-12-27)
 The author: "While that runs, start drawing the Assyrian figures". All six are drawn in `art3d/troops3.js`; `art3d/sheet.html` shows them. They walk, strike and ride: the
-chariot's wheels turn, its team gallops, and it goes straight over the man it takes. **No carved wood or marble pieces yet** (nor have the Hussites): on those boards they show as painted.
+chariot's wheels turn, its team gallops, and it goes straight over the man it takes. Carved wood and marble pieces since 2027-01-01.
 - **Known by outline:** the general's parasol and tall hat; the reed shield as high as the bearer's chin; the pointed helmet and squared beard; four horses abreast; the levy's curled crest.
 - **Dress is from memory of the palace carvings** and is checked before it is final. The real shield stood taller than the man; this one is cut down so his face shows.
 - **The chariot carries three men, not four:** a driver, an archer, and one who guards the open back. A fourth can't be told apart at this size.

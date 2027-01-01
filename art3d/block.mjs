@@ -11,7 +11,7 @@ import { cpus } from 'node:os';
 const self = fileURLToPath(import.meta.url), here = dirname(self), out = join(here, '../dist/art3d/blocks');
 const { SCULPTS, Sculptor, RIDE, smin, outline } = await import('./carved.js');
 
-const H = .0066, STEP = 1.7, REACH = .05, FACES = { foot: 9000, ride: 13000, EL: 13000 }, DYE = { ROM: '#93362b', CAR: '#2d6d67', ENG: '#33547f', MON: '#2f6b82', JPN: '#9c342a', VIK: '#8b3b2a' }; // grid, skin step (in grid cells), how far from a surface distances are kept, triangles, each army's one colour
+const H = .0066, STEP = 1.7, REACH = .05, FACES = { foot: 9000, ride: 13000, EL: 13000, WW: 15000, CH: 18000 }, DYE = { HUS: '#6a5526', ASY: '#a8622c', ROM: '#93362b', CAR: '#2d6d67', ENG: '#33547f', MON: '#2f6b82', JPN: '#9c342a', VIK: '#8b3b2a' }; // grid, skin step (in grid cells), how far from a surface distances are kept, triangles, each army's one colour
 
 // The turned base: a deep plain dome, one bead, and a low mound for the feet.
 const arc = (r0, r1, y0, y1, n = 9) => Array.from({ length: n + 1 }, (_, i) => { const a = i / n * Math.PI / 2; return [r1 + (r0 - r1) * Math.cos(a), y0 + (y1 - y0) * Math.sin(a)]; });

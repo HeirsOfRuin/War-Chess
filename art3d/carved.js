@@ -84,6 +84,9 @@ const HATS = {
   fur(s, y, plume) { s.add(dome(y + .05, .072, .075, .03), .006); s.add({ c: [0, y + .045, 0], R: .16, f(x, yy, z) { return hypot(hypot(x, z / 1.05) - .085, (yy - y - .045) * .9) - .031 + .006 * line(wrap(atan2(x, z), PI / 11), .1); } }, .006); if (plume) s.dye(cap([0, y + .14, 0], [0, y + .23, -.02], .014, .026)); },
   felt(s, y) { s.add(dome(y + .03, .089, .07, .04), .005).add(ring(y + .04, .091, .02), .006); },
   band(s, y) { s.add(ring(y + .045, .083, .011), .004); },
+  straw(s, y) { s.add(dome(y + .035, .086, .07), .004).add(turn([[.158, y + .03], [.16, y + .042], [.09, y + .056], [.07, y + .046]], 1.02), .006).add(ring(y + .058, .086, .011), .003); },
+  point(s, y) { s.add(turn([[.093, y + .022], [.095, y + .045], [.082, y + .1], [.05, y + .165], [.02, y + .215], [.007, y + .245]], 1.04), .004).add(ring(y + .034, .093, .012), .003); for (const k of SIDES) s.add(ell([k * .076, y - .012, .008], [.017, .036, .026]), .004); },
+  crest(s, y) { s.add(dome(y + .025, .092, .09), .004).add(ring(y + .034, .092, .012), .003); s.dye({ c: [0, y + .13, .0], R: .16, f(x, yy, z) { const a = hypot(yy - (y + .1), z + .0); return max(abs(a - .075) - .026 - .005 * line(wrap(atan2(z, yy - y - .1) * .075, .022), .008), abs(x) - .021, y + .075 - yy); } }, .005); },
   wolf(s, y) { s.add(only(mark(ell([0, y + .02, -.012], [.1, .105, .104]), folds(16, .008)), (x, yy, z) => (z > .03 && yy < y + .04 ? z - .03 : -1)), .008); s.add(cap([0, y + .085, .05], [0, y + .062, .13], .05, .026), .016).add(ell([0, y + .066, .155], [.016, .012, .012]), .004); for (const k of SIDES) s.add(cap([k * .055, y + .1, .0], [k * .068, y + .165, -.008], .027, .008), .006).cut(ell([k * .03, y + .098, .095], [.012, .009, .012])); s.add(turn([[.168, .52], [.172, .535], [.14, .592], [.09, y - .06]], .86), .008); },
 };
 
@@ -122,6 +125,19 @@ function rider(s, { y = .45, body, hat, face, L = 'rest', R = 'staff', leg = tru
   s.shift([0, y - .325, -.03], .88, () => { s.add(turn([[.13, .345], [.135, .365], [.12, .41]], .95), .014); chest(s, body); belt(s, .398); if (back) back(s); arm(s, -1, L, sleeves); arm(s, 1, R, sleeves); head(s, .715, face); if (hat) hat(s, .715); if (more) more(s); });
 }
 const RG = [.15, .095];
+
+// ---------- Hussites and Assyrians ----------
+// the chalice: left bare wood, standing proud of the stained shield or banner. k: its size; at, rot: as the shield's own
+const CUP = [[-.046, .075], [.046, .075], [.04, .035], [.0135, .008], [.0135, -.042], [.034, -.052], [.034, -.068], [-.034, -.068], [-.034, -.052], [-.0135, -.042], [-.0135, .008], [-.04, .035]];
+const cup = (s, k, at, rot = [0, 0, 0], th = .024) => s.add(spin(slab(poly(CUP.map(([x, y]) => [x * k, y * k])), .09 * k, th), at, rot), .002);
+const quilted = (x, y, z) => .008 * line(wrap(atan2(x, z) * .15, .05), .01);
+const scales = (x, y, z) => .0085 * max(line(wrap(y, .036), .009), line(wrap(atan2(x, z) * .14 + (Math.round(y / .036) % 2 ? .018 : 0), .036), .007) * .7);
+const robe = (s, hem = .2, r = .165) => { s.add(mark(turn([[r * .94, hem - .006], [r, hem + .01], [r * .84, hem + .1], [.124, .39], [.116, .42]], .86), (x, y, z) => (y < hem + .045 ? .009 * line(wrap(atan2(x, z) * r, .026), .009) : .007 * line(y - hem - .05, .01))), .008); }; // a plain tunic with a deep fringe
+// an Assyrian's hair and beard: long, square at the foot, in rows of curls
+function curls(s, y = .715, len = .1) { const g = (x, yy, z) => .008 * max(line(wrap(yy - y, .028), .009), line(wrap(x, .024), .007)); s.add(mark(box([0, y - .05 - len / 2, .062], [.048, len / 2 + .018, .032], .02), g), .01); s.add(cap([-.034, y - .04, .086], [.034, y - .04, .086], .0125), .006); s.add(only(mark(ell([0, y - .035, -.03], [.104, .085, .086]), g), (x, yy, z) => z - .035), .008); }
+// a wagon's or a chariot's wheel: a disc left standing, its spokes cut in
+const wheel = (r, n) => slab(oval(r, r), r, .022, { draw: (x, y) => { const q = hypot(x, y); return q < r * .2 ? .012 : q > r * .8 ? .006 : line(wrap(atan2(y, x), 2 * PI / n) * q, .011) ? .004 : -.008; } });
+function wagonMan(s, x, turnTo, more) { s.shift([x, .135, -.005], .74, () => { chest(s, quilted); arm(s, -1, [.02, .55, .15]); arm(s, 1, [.07, .55, .11]); more(s); }); }
 
 // ---------- the armies ----------
 export const SCULPTS = {
@@ -177,8 +193,38 @@ export const SCULPTS = {
     VA(s) { legs(s, { boots: .11 }); skirt(s, { n: 12, hem: .2 }); chest(s, folds(8, .006)); belt(s); arm(s, -1, [.165, .44, .08]); arm(s, 1, 'rest'); head(s, .715, { beard: .02 }); HATS.cap(s, .715); bow(s, { x: -.175, z: .05, top: .9 }); quiver(s); },
     VB(s) { legs(s, { boots: .11 }); skirt(s, { n: 12, hem: .2 }); chest(s); arm(s, -1, 'rest'); arm(s, 1, 'staff'); head(s, .715, { beard: .035 }); HATS.nasal(s, .715); shield(s, [-.05, .36, .158], [0, -.2, 0], oval(.158, .158), .17, { bow: .5, rim: .018, draw: (x, y) => max(boss(.04)(x, y), -.007 * line(wrap(x + .025, .05), .008)) }); spear(s, .97); },
   },
+  HUS: {
+    C(s) { legs(s); skirt(s, { n: 12, hem: .2 }); chest(s, quilted, { wide: 1.02, belly: .006 }); belt(s, .392, .136); cloak(s, { front: .015 }); s.add({ c: [0, .605, 0], R: .17, f(x, y, z) { return hypot(hypot(x, z * 1.12) - .1, y - .606) - .03 + .006 * line(wrap(atan2(x, z), PI / 10), .09); } }, .006); arm(s, -1, 'staff'); arm(s, 1, 'staff'); head(s, .715, { beard: .02 });
+      s.add(spin(ring(0, .083, .0125), [0, .724, 0], [.1, 0, -.3]), .003).add(ell([.03, .722, .086], [.024, .02, .012]), .004); HATS.fur(s, .725); // the band goes over his blind eye
+      s.add(cap([-.145, .36, .105], [-.15, .7, .085], .0165), .005); for (let i = 0; i < 3; i++) s.add(spin(box([0, 0, 0], [.044, .04, .0125], .005), [-.15, .735, .084], [0, i * PI / 3, 0]), .004); s.add(ell([-.15, .782, .084], [.014, .02, .014]), .004); // a flanged mace
+      shaft(s, 1.16); const [x, z] = tip(); s.dye(spin(slab(poly([[.008, .135], [-.27, .135], [-.205, .0], [-.27, -.13], [.008, -.13]]), .32, .0165), [x, 1.01, z], [0, 0, 0]), .006); cup(s, 1.25, [x - .105, 1.008, z]); s.add(turn([[.02, 1.16], [.004, 1.22]], 1, [x, z]), .003); },
+    WW(s) { // broadside on, one block from the ground up: planks, a wheel at each corner, two men over the boards
+      const plank = (x, y) => .009 * max(line(wrap(y - .2, .062), .01), abs(wrap(x + .11, .22)) < .016 ? -.8 : 0); s.add(box([0, .1, 0], [.285, .12, .1], .02), .02); s.add(mark({ c: [0, .3, 0], R: .42, f(x, y, z) { const w = .135 + (y - .3) * .16; return max(abs(x) - .335, abs(y - .31) - .125, (abs(z) - w) * .98); } }, plank), .006);
+      for (const k of SIDES) { for (const x of [-.2, .2]) s.add(spin(wheel(.115, 8), [x, .125, k * .142], [0, k < 0 ? PI : 0, 0]), .004); for (const x of [-.22, 0, .22]) s.cut(box([x, .345, k * .15], [.03, .026, .03], .006), .004); s.add(cap([k * .33, .25, 0], [k * .36, .14, .02], .017), .006); }
+      s.dye(spin(slab(rect(.062, .078, .012), .1, .014), [.0, .225, .137], [-.08, 0, 0]), .004); cup(s, .9, [0, .225, .137], [-.08, 0, 0]);
+      wagonMan(s, -.165, 0, (a) => { head(a, .715, { tache: true }); HATS.kettle(a, .715); a.add(cap([.07, .56, .02], [-.0, .575, .3], .024, .03), .005); }); wagonMan(s, .165, 0, (a) => { head(a, .715, { beard: .01 }); HATS.hood(a, .715); a.add(cap([.05, .565, .03], [.01, .575, .27], .019), .005).add(cap([-.11, .575, .2], [.01, .58, .262], .0165), .004).add(cap([.13, .575, .2], [.01, .58, .262], .0165), .004); }); },
+    FL(s) { legs(s); skirt(s, { n: 12, hem: .21 }); chest(s, quilted); belt(s); arm(s, -1, [-.1, .35, .115]); arm(s, 1, 'staff'); head(s, .715, { beard: .02 }); HATS.straw(s, .715); shaft(s, 1.03); const [x, z] = tip(), a = [x + .034, 1.0, z], b = [x + .092, .735, z + .01]; s.add(ell([x, 1.03, z], [.024, .024, .024]), .005).add(cap([x, 1.03, z], a, .016), .006).add(cap(a, b, .03, .037), .006); for (let i = 0; i < 9; i++) { const t = .22 + (i % 3) * .3, q = i * 2.1; s.add(ell([a[0] + (b[0] - a[0]) * t + cos(q) * .036, a[1] + (b[1] - a[1]) * t, z + sin(q) * .036], [.012, .012, .012]), .003); } }, // the head hangs down the staff and is part of it: a chain would snap
+    XB(s) { legs(s); skirt(s, { n: 12, hem: .21 }); chest(s, quilted); belt(s); arm(s, -1, [.0, .535, .15]); arm(s, 1, [.07, .53, .12]); head(s, .715, { tache: true }); HATS.hood(s, .715); s.add(cap([.06, .55, .02], [.0, .56, .25], .0215), .006); for (const k of SIDES) s.add(cap([0, .562, .245], [k * .15, .556, .175], .0185, .0135), .004);
+      shield(s, [-.01, .262, .172], [-.06, 0, 0], rect(.14, .255, .03), .3, { bow: 1, rim: .015, draw: (x, y) => (abs(x) < .018 && abs(y) > .16 ? .01 : 0) }); cup(s, 1.9, [-.01, .262, .172], [-.06, 0, 0]); },
+    HH(s) { horse(s, { coat: 'saddle' }); rider(s, { body: quilted, face: { tache: true }, hat: (a, y) => HATS.kettle(a, y) }, (a) => { shield(a, [-.19, .42, .075], [0, -1.1, 0], rect(.088, .125, .025), .16, { bow: 1, rim: .012 }); cup(a, 1.1, [-.19, .42, .075], [0, -1.1, 0]); spear(a, 1.08, RG); const [x, z] = tip(RG); a.dye(spin(slab(poly([[0, .05], [-.15, .0], [0, -.05]]), .16, .0125), [x, .965, z], [0, 0, 0]), .005); }); },
+  },
+  ASY: {
+    C(s) { s.add(mark(turn([[.17, .0], [.176, .02], [.155, .2], [.128, .37], [.122, .42]], .88), (x, y, z) => max(y < .05 ? .009 * line(wrap(atan2(x, z) * .17, .026), .009) : .007 * line(y - .056, .01), .009 * line(wrap(y + atan2(x, z) * .05, .085), .012) * (y > .09 ? 1 : 0))), .012); chest(s, (x, y, z) => .009 * line(wrap(y + x * .7, .07), .012)); belt(s, .392, .138); arm(s, -1, 'staff', { bare: true }); arm(s, 1, 'staff', { bare: true }); head(s); curls(s, .715, .13);
+      s.add(turn([[.09, .745], [.086, .8], [.074, .865], [.03, .885], [.016, .9], [.005, .945]], 1.04), .004).add(ring(.752, .09, .013), .003).add(ring(.815, .083, .008), .003); // the tall hat with its point
+      s.add(cap([-.145, .36, .105], [-.15, .69, .085], .0165), .005).add(ell([-.15, .715, .084], [.036, .042, .036]), .005);
+      shaft(s, 1.08); const [x, z] = tip(); s.dye(mark(turn([[.02, 1.0], [.215, 1.015], [.222, 1.03], [.16, 1.085], [.07, 1.12], [.012, 1.128]], 1, [x * .55, z * .4]), (a, b, c) => .009 * line(wrap(atan2(a - x * .55, c - z * .4), PI / 5), .14)), .006).add(ell([x * .55, 1.135, z * .4], [.02, .028, .02]), .005); }, // his parasol, one thick dome on the pole
+    SB(s) { legs(s, { boots: .13 }); robe(s); chest(s, scales); belt(s); arm(s, -1, 'rest', { bare: true, cuff: false }); arm(s, 1, 'staff', { bare: true, cuff: false }); head(s); curls(s); HATS.point(s, .715); spear(s, 1.04);
+      shield(s, [-.06, .32, .17], [-.05, -.1, 0], rect(.135, .315, .03), .36, { bow: 1.5, rim: .014, draw: (x, y) => (abs(wrap(y, .15)) < .012 ? .008 : -.006 * line(wrap(x, .03), .009)) }); }, // the great reed shield, as high as his beard
+    AB(s) { legs(s, { boots: .13 }); robe(s); chest(s, scales); belt(s); arm(s, -1, [.165, .44, .08], { bare: true, cuff: false }); arm(s, 1, 'rest', { bare: true, cuff: false }); head(s); curls(s); HATS.point(s, .715); bow(s, { x: -.175, z: .05 }); quiver(s); },
+    CH(s) { // four horses in one block, the car and its two men behind them
+      for (const x of [-.168, -.056, .056, .168]) s.shift([x, 0, .135 - abs(x) * .12], .6, () => { horse(s, { coat: 'bare' }); s.dye(cap([0, .77, .2], [0, .85, .2], .02, .034), .004); });
+      s.shift([0, 0, -.235], 1, () => { s.add(box([0, .12, .0], [.13, .13, .1], .02), .02); s.add(mark({ c: [0, .32, 0], R: .26, f(x, y, z) { return max(abs(x) - .15, abs(y - .315) - .095, abs(z) - .115); } }, (x, y, z) => .008 * max(line(abs(y - .315) - .07, .01), line(abs(abs(x) < .149 ? x : z) - .1, .01))), .006); for (const k of SIDES) s.dye(spin(wheel(.14, 8), [k * .172, .15, .0], [0, k * PI / 2, 0]), .004); s.add(box([0, .3, .17], [.03, .025, .1], .008), .01);
+        for (const k of SIDES) s.shift([k * .074, .14, k < 0 ? .02 : -.01], .6, () => { chest(s, scales); arm(s, -1, k < 0 ? [.05, .48, .14] : [.13, .52, .12]); arm(s, 1, k < 0 ? [.05, .48, .14] : 'chest'); head(s); curls(s); HATS.point(s, .715); if (k > 0) bow(s, { x: -.17, top: .9, foot: .36, grip: .56, z: .09, r: .02 }); }); }); },
+    HO(s) { horse(s, { coat: 'saddle' }); s.dye(cap([0, .75, .2], [0, .81, .205], .016, .028), .004); rider(s, { body: scales, sleeves: { bare: true, cuff: false }, hat: (a, y) => { curls(a, y); HATS.point(a, y); } }, (a) => { spear(a, 1.06, RG); quiver(a, -1); }); },
+    AL(s) { legs(s, { boots: 0 }); robe(s); chest(s, (x, y, z) => (abs(abs(x) * .9 - abs(y - .5)) < .014 ? -.008 : 0)); belt(s); arm(s, -1, 'rest', { bare: true, cuff: false }); arm(s, 1, 'staff', { bare: true, cuff: false }); head(s, .715, { beard: .02 }); HATS.crest(s, .715); shield(s, [-.05, .36, .158], [0, -.2, 0], oval(.145, .145), .16, { bow: .7, rim: .015, draw: (x, y) => max(boss(.036)(x, y), -.007 * line(wrap(hypot(x, y), .03), .009)) }); spear(s, .98); },
+  },
 };
 function plates(s, hem) { chest(s, bands(.05, .01)); s.add(mark(turn([[.172, hem], [.178, hem + .014], [.15, .33], [.126, .385], [.12, .41]], .88), cut((x, y) => .011 * line(wrap(y - hem, .048), .012), (x, y, z) => .014 * line(wrap(atan2(x, z) + PI / 6, PI / 3), .09))), .008); belt(s, .392, .134); }
 function sode(s) { for (const k of SIDES) s.dye(spin(slab(rect(.062, .09, .012), .12, .0165, { draw: (x, y) => -.009 * line(wrap(y, .044), .011) }), [k * .192, .515, .0], [0, k * PI / 2, 0]), .006); }
 function naginata(s) { shaft(s, .8); const [x, z] = tip(), P = []; for (let i = 0; i <= 8; i++) { const t = i / 8; P.push([.017 + .055 * t * t, t * .26]); } for (let i = 7; i >= 0; i--) { const t = i / 8; P.push([-.02 + .035 * t * t, t * .24]); } s.add(turn([[.024, .79], [.024, .815]], 1, [x, z]), .004).add(spin(slab(poly(P), .28, .0125), [x, .81, z], [0, -.35, 0]), .005); }
-export const RIDE = new Set(['EQ', 'NU', 'HK', 'KS', 'HA', 'HL', 'JM', 'EL']);
+export const RIDE = new Set(['EQ', 'NU', 'HK', 'KS', 'HA', 'HL', 'JM', 'EL', 'HH', 'WW', 'HO', 'CH']);
