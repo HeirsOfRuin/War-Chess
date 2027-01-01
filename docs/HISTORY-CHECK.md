@@ -29,5 +29,5 @@ All forty battle pages in `src/story.js` were read against their own tables in `
 
 ## Not done
 - What is painted on the samurai's standing boards (`docs/HISTORY-dress.md`, "Not known").
-- The armies' rosters, and the history notes in the SPEC under the samurai, Vikings, Rome and Carthage: from memory still.
+- The armies' line-ups are checked in `HISTORY-rosters.md` (2027-01-01). The other history notes in the SPEC under the samurai, Vikings, Rome and Carthage are from memory still.
 - Originals for the four campaigns above without one.
