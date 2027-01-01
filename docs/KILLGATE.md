@@ -2973,3 +2973,21 @@ The author: "Yes, but maybe all levy types move the same way". All eight kinds s
 - **Babylon breaks:** 62% to 31% (-31 ±23, 39 set-ups). Lachish 71% to 45% (-26 ±20, 38). Vladimir, Uji, Tigris, Kish, Stamford and Hatra looked at again on 28 to 38 set-ups each: 64, 51, 50, 64, 50 and 29%, none moved further than its error but Vladimir (86 to 64, -21 ±21).
 - **Lighter enemies there, under set 23** (40 fresh set-ups each). Babylon as it is 28% ±14; with 11 townsmen for 13, 40% ±15 (+12 ±21 on the same set-ups); with 9, 45% ±15 (+18 ±19). Lachish as it is 57% ±15; with 8 townsmen for 10, 72% ±14 (+15 ±18). Both runs together, set 23 as it is: Babylon 29% of 79, Lachish 51% of 78. Recommended: Babylon to 9 townsmen, Lachish left alone. An enemy army is the author's to change, so set 23 waits on that.
 - **Adopted (2026-12-31).** The author: "Yes, make them standard, make it lighter". Babylon has 9 townsmen for 13, stood evenly on both sides, and reads **50% ±9 over 120 fresh set-ups**. Lachish and Vladimir are left alone. On the page and in the app.
+
+### Round 139 (2027-01-01): heavy horse for Carthage
+
+Hannibal had about 6,000 Gallic and Spanish heavy horse at Cannae and our army has none (`HISTORY-rosters.md`). The author: "test the heavy horse, but didn't get rid of slingers. Or at least only 1". Rome's horseman (2 along a row or column, value 3) put in Carthage's army, every swap of equal value, on the same 252 set-ups: two turns deep, open ground, ford and village, 36 against each of the seven others, half of them moving from either side.
+
+| Carthage | Slingers | Share won | Change | Men the horse took, a battle |
+|---|---|---|---|---|
+| **As it is** | 4 | 44% ±6 | | |
+| A slinger becomes a horseman | 3 | 41% ±6 | -3 ±8 | 0.2 |
+| A slinger and a Numidian become two | 3 | 37% ±6 | -7 ±8 | 0.6 |
+| A Numidian becomes one | 4 | 39% ±6 | -5 ±7 | 0.3 |
+| An African spearman becomes one | 4 | 35% ±6 | **-9 ±8** | 0.3 |
+| Three Gauls become one (47 set-ups, stopped) | 4 | 17% ±11 | **-28 ±13** | 0.3 |
+
+- None helps. Two are worse by more than their error; the other three lean down and can't be told from no change.
+- Carthage reads 44% here and read 52% ±11 of 84 battles in round 138: the two agree within their errors.
+- The computer has no plan of its own for these horsemen in Carthage's army, and they took few men. A player might do better with them than it does.
+- **Recommended: leave Carthage as it is.** Nothing changed.
