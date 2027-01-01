@@ -13,6 +13,8 @@ function braids(m, c) { m.ball([0, .752, -.012], [.084, .068, .086], c); for (le
   for (let i = -2; i <= 2; i++) m.limb([i * .026, .812 - Math.abs(i) * .008, .02], [i * .031, .765, .073], .015, i % 2 ? shade(c, 1.5) : c, .01); }
 // a goatskin round the arm he aims with, his only shield (Strabo 3.5.1)
 function goatskin(m) { m.as('la', null, () => { const A = [-.165, .53, .07], B = [-.222, .518, .195], W = '#8a6844', D = '#4a3524'; m.limb(A, B, .05, W, .043); for (let i = 0; i < 7; i++) { const t = i / 6, x = A[0] + (B[0] - A[0]) * t, y = A[1] + (B[1] - A[1]) * t, z = A[2] + (B[2] - A[2]) * t, h = .1 + Math.sin(t * Math.PI) * .05; for (const k of [-1, 1]) m.limb([x + k * .022, y - .025, z - k * .008], [x + k * .03, y - h + (i % 2) * .016, z - k * .01], .017, (i + (k > 0 ? 1 : 0)) % 3 ? W : D, .006); } m.ball([-.2, .565, .12], [.03, .012, .035], D); }); }
+// A sword in its scabbard, his hand on the hilt. The blade is there inside it, in his hand: the scabbard stays at his side when he draws (rig.js moves the hand and what it holds).
+const sheathed = (m, p, q, color) => { const k = (t) => p.map((v, i) => v + (q[i] - v) * t); m.as('scabbard', p, () => m.rod(k(.06), q, .019, color)); m.ball(k(-.07), .025, GOLD, true).rod(k(-.05), k(.9), .0125, STEEL, .006, true); };
 export const TROOPS = {
   ROM: {
     C(m) { // the general, crested, in a bronze cuirass and red cloak, beside the eagle
@@ -22,7 +24,7 @@ export const TROOPS = {
       m.band(.452, .137, .013, RED, .8).band(.436, .134, .009, shade(RED, .8), .8).ball([0, .447, .112], [.024, .02, .014], RED).slab([[-.012, 0], [.004, 0], [-.012, -.09], [-.034, -.085]], .008, RED, [0, .445, .112]).slab([[.012, 0], [-.004, 0], [.02, -.075], [.038, -.066]], .008, RED, [0, .445, .112]); // the sash and its knot
       m.cyl([0, .53, .119], .026, .028, .012, GOLD, [Math.PI / 2 - .1, 0, 0], true, 16).ball([0, .53, .126], [.013, .013, .006], BRONZE, true);
       straps(m, .348, .126, 14, .085, [LINEN], GOLD, .84, .046); straps(m, .34, .122, 14, .125, [RED, shade(RED, .85)], GOLD, .84, .046);
-      galea(m, RED, GOLD); m.rod([-.23, .36, .1], [-.3, .08, -.02], .018, WOOD).ball([-.23, .38, .1], .025, GOLD, true);
+      galea(m, RED, GOLD); sheathed(m, [-.23, .36, .1], [-.3, .08, -.02], WOOD);
       m.rod([.27, 0, .06], [.27, 1.06, .06], .016, WOOD).box([.27, 1.07, .06], [.13, .03, .045], GOLD, [0, 0, 0], true).cyl([.27, .93, .06], .05, .05, .02, GOLD, [Math.PI / 2, 0, 0], true).cyl([.27, .82, .06], .042, .042, .02, GOLD, [Math.PI / 2, 0, 0], true);
       m.ball([.27, 1.15, .06], [.038, .065, .036], GOLD, true).ball([.27, 1.235, .08], .029, GOLD, true).cone([.27, 1.23, .12], .012, .04, GOLD, [Math.PI / 2, 0, 0], true);
       for (const k of [-1, 1]) m.slab([[0, 0], [.06, .1], [.17, .17], [.16, .1], [.145, .06], [.12, .03], [.09, -.01], [.05, -.03]].map(([x, y]) => [k * x, y]), .018, GOLD, [.27 + k * .02, 1.14, .05], [0, 0, 0], 1, true);
@@ -73,7 +75,7 @@ export const TROOPS = {
       const P = '#5e2350'; cape(m, P, GOLD); man(m, { tunic: TEAL, trim: GOLD, torso: LINEN, skin: '#b97a50', bracer: GOLD, greaves: BRONZE, skirt: [.36, .19, .142], l: [-.21, .33, .08], r: [.27, .5, .06] });
       corselet(m, P, GOLD); m.cyl([0, .53, .122], .03, .032, .012, GOLD, [Math.PI / 2 - .1, 0, 0], true, 16).ball([0, .53, .13], [.014, .014, .006], TEAL);
       m.ball([0, .65, .055], [.06, .06, .05], HAIR); m.ball([0, .75, 0], [.093, .085, .097], GOLD, true, 2).cone([0, .855, -.01], .05, .12, GOLD, [-.25, 0, 0], true).ring([0, .735, 0], .094, .012, BRONZE, [Math.PI / 2, 0, 0]);
-      m.rod([-.21, .34, .1], [-.27, .1, -.12], .019, '#5e2350').ball([-.205, .37, .11], .024, GOLD, true);
+      sheathed(m, [-.21, .34, .1], [-.27, .1, -.12], '#5e2350');
       m.rod([.27, 0, .06], [.27, 1.02, .06], .016, WOOD).cyl([.27, 1.06, .06], .085, .085, .024, GOLD, [Math.PI / 2, 0, 0], true, 20).ball([.27, 1.06, .078], .026, LINEN).ring([.27, 1.2, .06], .11, .02, '#f4ead0', [0, 0, Math.PI], false, Math.PI, 14);
       for (const k of [-1, 1]) m.slab([[0, 0], [.13, .02], [.11, -.17], [.07, -.13], [.03, -.19]].map(([x, y]) => [k * x, y]), .012, TEAL, [.27 + k * .01, .94, .055], [0, k * .3, 0]);
     },

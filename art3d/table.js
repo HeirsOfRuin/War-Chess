@@ -224,8 +224,11 @@ export class Table {
     const a = this.anim, t = a ? (performance.now() - a.at) / a.slow : 0, part = (from, to) => Math.min(1, Math.max(0, (t - from) / (to - from || 1))), hump = (from, to) => Math.sin(Math.PI * part(from, to)), carved = !!BLOCKS[this.style];
     const spot = (q) => [X(col(q)), this.H(q), Z(row(q))], dir = (q0, q1) => { const x = X(col(q1)) - X(col(q0)), z = Z(row(q1)) - Z(row(q0)), l = Math.hypot(x, z) || 1; return [x / l, z / l, l]; };
     const lean = (o, x, z, an) => { o.tx = (o.tx || 0) + x * an; o.tz = (o.tz || 0) + z * an; }, turnTo = (o, x, z, w) => { o.yaw = Math.atan2(x, z); o.turned = w; };
-    // a blow: draw back, throw the weight forward, recover
-    const blow = (o, dx, dz, t0) => { lean(o, dx, dz, -.2 * hump(t0, t0 + 200) + .42 * hump(t0 + 150, t0 + 400)); const k = .16 * hump(t0 + 150, t0 + 400); o.x += dx * k; o.z += dz * k; };
+    // a blow: draw back, throw the weight forward, recover. Only a man on foot bends with it: a horse rears and comes down, an elephant leans its weight in, and what stands on wheels or a frame lurches and stays level
+    const blow = (o, dx, dz, t0) => { const back = hump(t0, t0 + 200), on = hump(t0 + 150, t0 + 400);
+      if (!carved && /^(WW|SC|CH)/.test(o.key)) { const k = (o.key === 'CH' ? .24 : .13) * on - .05 * back; o.x += dx * k; o.z += dz * k; if (o.key === 'CH') { const go = part(t0, t0 + 400); o.pose ||= {}; o.pose.go = (o.pose.go || 0) + go * .8; o.pose.amt = Math.max(o.pose.amt || 0, Math.sin(Math.PI * go)); } return; }
+      if (!carved && MOUNTED.test(o.key)) { const big = o.key === 'EL', k = .2 * on; lean(o, dx, dz, big ? .1 * on - .04 * back : .05 * on - .2 * back); o.x += dx * k; o.z += dz * k; return; }
+      lean(o, dx, dz, -.2 * back + .42 * on); const k = .16 * on; o.x += dx * k; o.z += dz * k; };
     const strike = (o, [up, down] = o.key === 'FL' ? [520, 220] : [380, 120]) => { if (!carved) (o.pose ||= {}).hit = t < a.struck ? (t < a.struck - down ? part(a.struck - up, a.struck - down) : 1 + part(a.struck - down, a.struck)) : 2 + part(a.struck + 90, a.struck + 400); };
     if (a && a.broke && t > a.broke - 150) this.settle();
     const stood = (p) => ENGINE.test(p.key); // engines are left behind
@@ -248,9 +251,10 @@ export class Table {
         if (a.back) { const out = part(a.go, a.arrive), home = part(a.struck + 380, a.end), e = (ease(out) - ease(home)) * (len - .78), k = out < 1 ? out : home; o.x += dx * e; o.z += dz * e; if (carved) o.y += Math.sin(Math.PI * k) * .24; else o.pose = { go: e, amt: k > 0 && k < 1 ? Math.min(1, 5 * k, 5 * (1 - k)) : 0 }; } /* he rides in, strikes, and goes back */ blow(o, dx, dz, a.struck - 230); strike(o); if (ENGINE.test(p.key)) { o.tx = o.tz = 0; const k = hump(a.struck - 330, a.struck + 160); o.x += dx * .16 * k; o.z += dz * .16 * k; } turnTo(o, dx, dz, Math.min(part(a.go, a.go + 120), 1 - part(a.end - 180, a.end))); }
       const bow = a.shot && (a.slides.length ? sl && sl[0] === a.shot[0] : p.q === a.shot[0]);
       if (bow && !carved && t < a.go) { o.pose ||= {}; o.pose.aim = part(a.lead, a.lead + 230); o.pose.kick = part(a.loose, a.loose + 260);
-        if (a.drop || /^(LG|NU|SL)/.test(p.key)) o.pose.hit = t < a.loose ? (t < a.loose - 90 ? part(a.lead, a.loose - 90) : 1 + part(a.loose - 90, a.loose)) : 2 + part(a.loose + 40, a.loose + 300); } // thrown, not loosed
+        if (a.drop || /^(LG|NU|SL)/.test(p.key)) o.pose.hit = t < a.loose ? (t < a.loose - 90 ? part(a.lead, a.loose - 90) : 1 + part(a.loose - 90, a.loose)) : 2 + part(a.loose + 40, a.loose + 300);
+        if (/^LGx?$/.test(p.key)) { o.key = t < a.loose ? 'LG' : 'LGx'; o.pose.cast = t < a.loose; if (!o.pose.cast) o.pose.hit = 0; } } // thrown, not loosed: the pilum is in his hand until it flies, and then it is not
       if (bow && ENGINE.test(p.key)) { const [dx, dz] = dir(...a.shot), k = hump(a.loose, a.loose + 420); o.x -= dx * .1 * k; o.z -= dz * .1 * k; } // the gun kicks
-      else if (bow && t < a.go) { const [dx, dz] = dir(...a.shot); turnTo(o, dx, dz, part(a.lead, a.lead + 160)); lean(o, dx, dz, -.13 * hump(a.lead + 60, a.loose + 60)); } else if (bow && !a.slides.length) turnTo(o, ...dir(...a.shot).slice(0, 2), 1 - part(a.end - 180, a.end));
+      else if (bow && t < a.go) { const [dx, dz] = dir(...a.shot); turnTo(o, dx, dz, part(a.lead, a.lead + 160)); if (carved || !/^(WW|SC|CH)/.test(p.key)) lean(o, dx, dz, -.13 * hump(a.lead + 60, a.loose + 60)); } else if (bow && !a.slides.length) turnTo(o, ...dir(...a.shot).slice(0, 2), 1 - part(a.end - 180, a.end));
       if (a.shot && p.q === a.shot[1]) { const [dx, dz] = dir(...a.shot); lean(o, dx, dz, .24 * hump(a.struck, a.struck + 260)); }
       return o; });
     if (a) for (const p of a.ghosts) { const k = part(p.falls, p.falls + 640); if (k >= 1) continue; const [x, y, z] = spot(p.q), o = Object.assign({}, p, { x, y, z }), v = a.take || a.shot, w = v && v[1] === p.q ? v : a.late.length ? [a.late[0][0], p.q] : v || a.slides[0]; const [dx, dz] = w && w[0] !== p.q ? dir(w[0], p.q) : [0, 1], fall = Math.min(1, k / .6); if (ENGINE.test(p.key)) o.y -= .25 * fall; else lean(o, dx, dz, 1.42 * fall * fall); o.x += dx * .12 * fall; o.z += dz * .12 * fall; o.sc = 1 - ease(Math.max(0, (k - .6) / .4)); L.push(o); }
