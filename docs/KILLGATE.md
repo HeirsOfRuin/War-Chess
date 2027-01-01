@@ -2991,3 +2991,25 @@ Hannibal had about 6,000 Gallic and Spanish heavy horse at Cannae and our army h
 - Carthage reads 44% here and read 52% ±11 of 84 battles in round 138: the two agree within their errors.
 - The computer has no plan of its own for these horsemen in Carthage's army, and they took few men. A player might do better with them than it does.
 - **Recommended: leave Carthage as it is.** Nothing changed.
+
+### Round 140 (2027-01-01): the hill as it plays today
+
+Asked for because round 118 had England storming the hill 12% of the time. That was the hill with a ditch, before round 135 taught the computer's bowmen to stop and shoot. Today's hill, rule set 23, the page's own formations, Captain both sides, seed 920000, 280 battles.
+
+| | Holds the hill (36 battles; England 28) | Storms it (28 battles; England 84) |
+|---|---|---|
+| **England** | 43% ±18 | **73% ±10** |
+| Mongols | 39 ±16 | **82 ±14** |
+| Samurai | 42 ±16 | 39 ±18 |
+| Vikings | 42 ±16 | 57 ±18 |
+| Rome | 36 ±16 | **29 ±17** |
+| Carthage | 36 ±16 | 46 ±18 |
+| Hussites | 47 ±16 | **25 ±16** |
+| Assyria | 56 ±16 | **79 ±15** |
+
+- **England needs nothing.** Against each of the seven it storms at 50% or better, 12 battles each.
+- Every army storming counted alike, the holder wins 46%.
+- **The hill is not level between armies when they storm.** Mongols, Assyria and England do well, Rome and the Hussites badly, all five by more than their error.
+- **The Mongols win it by the Commander:** 16 of their 23 wins, and 7 of Assyria's 22 and 7 of the samurai's 11. The computer holding a hill leaves its Commander open to riders.
+- Rome and the Hussites mostly lose by rout (13 of 20, 15 of 21), then the clock (6 and 5).
+- No rule, army or order changed.
