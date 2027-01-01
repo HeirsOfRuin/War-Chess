@@ -7,7 +7,7 @@
 const W = 10, SQ = 100;
 const T = { C: 1, LB: 2, MA: 3, HK: 4, BM: 5, KS: 6, HA: 7, HL: 8, LI: 9, JM: 10, RT: 11, FA: 12, GN: 13, VH: 14, VC: 15, VA: 16, VB: 17, LG: 18, AX: 19, EQ: 20, SC: 21, EL: 22, NU: 23, AF: 24, SL: 25, GA: 26, WW: 27, FL: 28, XB: 29, HH: 30, RM: 31,
   SB: 65, AB: 66, CH: 67, HO: 68, AL: 69 }; // Assyria. 32 to 63 can't be used: that bit is the side's
-const NAME = ['', 'Commander', 'Longbowmen', 'Men-at-arms', 'Household knights', 'Billmen', 'Keshig', 'Horse archers', 'Heavy lancers', 'Levied infantry', 'Mounted warriors', 'Retainers', 'Foot archers', 'Followers', 'Hirdmen', 'Champions', 'Bowmen', 'Bondi', 'Legionaries', 'Auxilia', 'Cavalry', 'Scorpions', 'Elephants', 'Numidians', 'African spearmen', 'Slingers', 'Gauls', 'War wagons', 'Flailmen', 'Crossbowmen', 'Hussite horse', 'Ram'];
+const NAME = ['', 'Commander', 'Longbowmen', 'Men-at-arms', 'Household knights', 'Welsh spearmen', 'Keshig', 'Horse archers', 'Heavy lancers', 'Levied infantry', 'Mounted warriors', 'Retainers', 'Foot archers', 'Followers', 'Hirdmen', 'Champions', 'Bowmen', 'Bondi', 'Legionaries', 'Auxilia', 'Cavalry', 'Scorpions', 'Elephants', 'Numidians', 'African spearmen', 'Slingers', 'Gauls', 'War wagons', 'Flailmen', 'Crossbowmen', 'Hussite horse', 'Ram'];
 const VALUE = [0, 0, 3, 3, 3, 1, 7, 3.5, 4.5, 1, 4, 2.5, 3, 1, 3, 4, 3, 1, 2.5, 1, 3, 5, 5, 3, 3, 3, 1, 3, 1, 3, 3, 0]; // the ram is worth nothing to the rout: it is a machine
 const CAVALRY = new Set([T.HK, T.KS, T.HA, T.HL, T.JM, T.EQ, T.NU, T.HH, T.CH, T.HO]); // elephants are not cavalry: formed foot does not stop them
 [[T.SB, 'Shield-bearers', 2], [T.AB, 'Assyrian archers', 3], [T.CH, 'Heavy chariots', 5], [T.HO, 'Assyrian horse', 3], [T.AL, 'Assyrian levy', 1]].forEach(([ty, name, value]) => { NAME[ty] = name; VALUE[ty] = value; });
@@ -46,9 +46,9 @@ const DEFAULT_RULES = {
   quiverFor: 'HA',  // who carries a quiver: 'HA' horse archers only; 'bows' every archer; 'all' every archer and the scorpions; 'SC' scorpions only (never pila)
   refillBy: 'rows', // 'rows': the back rows or beside the Commander; 'cmd': only beside the Commander
   // Set bills (under test): enemy cavalry that ends a move beside these English foot is struck down.
-  counter: '',          // '' off; 'BM' billmen; 'BMMA' billmen and men-at-arms
+  counter: '',          // '' off; 'BM' the one-point foot (billmen until 2027-01-01, hence BM and "set bills"); 'BMMA' they and the men-at-arms
   counterOn: 'capture', // 'capture': only a move that took a piece; 'any': any move, and a horse archer's step
-  bmMove: 'pawn',       // billmen move: 'pawn' (1 forward); 'line' (1 square along a row or column)
+  bmMove: 'pawn',       // English one-point foot move: 'pawn' (1 forward); 'line' (1 square along a row or column)
   ownTiles: 0,          // terrain tiles each side also places in its own half (setup.js)
   armies: ['ENG', 'MON'], // side 0, side 1: 'ENG' England, 'MON' the Mongols, 'JPN' the Kamakura samurai
   jmRange: 3, faRange: 2, // samurai mounted warriors' and foot archers' shooting range
@@ -63,7 +63,7 @@ const DEFAULT_RULES = {
   envelop: true,        // Carthage: an enemy between two Carthaginian pieces on opposite sides of it has no formation and no shield wall
   map: 'open',          // 'open'; 'river' (a river across the middle, two fords two squares wide), 'ford' (the same river, one wide ford in the middle); 'hill' (hold the hill)
   attackBonus: 0,       // 'hill': the attacker gets this much more army value (0.4 = 40%), set up by setup.reinforce
-  levyFront: false,     // the one-point foot (billmen, levies, followers, bondi, auxilia, Gauls, flailmen) also take the enemy straight in front, not only on the two forward diagonals
+  levyFront: false,     // the one-point foot (Welsh spearmen, levies, followers, bondi, auxilia, Gauls, flailmen) also take the enemy straight in front, not only on the two forward diagonals
   ambush: null,         // men who start hidden: { side, men: [[square, type], ...] } (setup.ambushOf); as a whole turn they all step out where they stand
   reserves: null,       // 'hill' and 'siege': men waiting off the board, [side 0's, side 1's], lists of piece types in the order they come (setup.reserves)
   waveAt: 10,           // a side this many points below its starting army is made up to it again from its reserves
@@ -97,7 +97,7 @@ const DEFAULT_RULES = {
   cavCross: false,      // those two ride along rows and columns only, not diagonals (round 46)
   rideWounded: false,   // Mongol lancers and Keshig may take a wounded man in formation: the bow opens the line for the lance (round 47); 'HL' the lancers alone, 'NU' the Numidians (round 76)
   lancerNear: false,    // Mongol lancers may also take a man right beside them (standard since round 74)
-  flLine: false,        // Hussite flailmen move 1 along a row or column, as billmen do (standard since round 74)
+  flLine: false,        // Hussite flailmen move 1 along a row or column, as the Welsh spearmen do (standard since round 74)
   gaLine: false,        // the same for Carthage's Gauls (standard since round 74)
   levyLine: false,      // the same for the last four: the Mongol and Assyrian levies, the samurai's followers and the Vikings' bondi, so that every levy moves alike (rule set 23, KILLGATE round 138)
   nuRide: 3,            // how far the Numidians ride; 4 since round 74

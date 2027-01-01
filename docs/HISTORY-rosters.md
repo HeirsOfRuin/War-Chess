@@ -1,12 +1,14 @@
 # The armies' line-ups, and what they rest on (2027-01-01)
 
 The line-ups were chosen from memory. This checks who was in each army. It does not check the numbers of each: those are set by play, and no
-source could give them. **Nothing has been changed.** A change to an army is the author's to make.
+source could give them. A change to an army is the author's to make.
+**England's billmen became Welsh spearmen the same day.** His coat's red is ours: one Welsh heritage site says the Black Prince dressed men half green, half white,
+with no source given, and nothing better was found.
 
 ## Wrong
 | Army | What | Source |
 |---|---|---|
-| England, 1346 | **Billmen.** The foot at Crécy, apart from archers and men-at-arms, were spearmen, many of them Welsh: about 2,300 to 3,500 of 14,000 to 15,000. The bill became the usual English weapon in the last quarter of the 1400s, more than a century later | [Battle of Crécy](https://en.wikipedia.org/wiki/Battle_of_Cr%C3%A9cy), giving Ayton's and Rogers's counts; [a Cambridge article](https://www.cambridge.org/core/product/A38EDD1F97BFBDFF2D3CBEE5E5450CB6/core-reader) on the bill, by search summary |
+| England, 1346 | **Billmen** (mended 2027-01-01). The foot at Crécy, apart from archers and men-at-arms, were spearmen, many of them Welsh: about 2,300 to 3,500 of 14,000 to 15,000. The bill became the usual English weapon in the last quarter of the 1400s, more than a century later | [Battle of Crécy](https://en.wikipedia.org/wiki/Battle_of_Cr%C3%A9cy), giving Ayton's and Rogers's counts; [a Cambridge article](https://www.cambridge.org/core/product/A38EDD1F97BFBDFF2D3CBEE5E5450CB6/core-reader) on the bill, by search summary |
 | Carthage, 216 BC | **The heavy horse is missing.** At Cannae 6,000 of Hannibal's 10,000 riders were Gauls and Spaniards, not Numidians. The Spanish foot is missing too | [Battle of Cannae](https://en.wikipedia.org/wiki/Battle_of_Cannae) |
 
 ## Stretched, and can stand

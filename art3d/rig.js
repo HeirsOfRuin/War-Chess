@@ -22,7 +22,7 @@ const box = (v) => { const lo = [9, 9, 9], hi = [-9, -9, -9]; for (let i = 0; i 
 
 // What a man's work is: some hold still to a machine, bowmen shove with the bow, a slinger whirls, a flail's head whips over on its chain, a man-at-arms cuts with a sword as long as some spears, a Commander keeps the standard up and strikes with the other hand.
 // 'ra' is the arm written at +x: the right arm of a man built through the mirror (buildTroop), a Commander's left.
-const WORK = { SC: 'still', XB: 'still', LB: 'bow', AB: 'bow', VA: 'bow', FA: 'bow', JM: 'bow', HA: 'bow', SL: 'sling', FL: 'flail', MA: 'cut', C: 'lead' };
+const WORK = { SC: 'still', XB: 'still', LB: 'bow', AB: 'bow', VA: 'bow', FA: 'bow', JM: 'bow', HA: 'bow', SL: 'sling', FL: 'flail', MA: 'cut', BM: 'thrust', C: 'lead' };
 export function makeRig(model, key) {
   const work = WORK[key] || (/x$/.test(key) ? 'cut' : ''); // x: his sword, axe or sabre is out
   const wagon = !!model.joints.w0, loose = [], hands = wagon ? {} : model.hands || {}; // a wagon's or a chariot's crew ride: only the wheels turn, and the team's legs
@@ -63,6 +63,7 @@ export function pose(rig, o) {
     else if (rig.work === 'sling') r.ra = -2 * Math.PI * soft(clamp(h / 2, 0, 1)) * (h < 2 ? 1 : 0); // once round, and let go
     else if (rig.work === 'lead') { r.la = run(-1.9, -.8); r.lw = run(1.4 - rig.tiltL, 2.35 - rig.tiltL); r.ra = run(-.08, .1); } // up past his ear, and down level with the other man's chest
     else if (rig.work === 'flail') { const a = r.ra = r.la = run(-.8, .8); r.fl = mix(mix(1.3 * up, 4.9, Math.pow(dn, 1.5)), 2 * Math.PI, off) - a; } // the staff goes back and comes down; the head trails behind, passes over the top, lands out in front and falls to hang again
+    else if (rig.work === 'thrust') { r.ra = r.la = run(.85, .1); } // a spear in both hands: levelled at the hip, and kept level as the whole man goes in behind it
     else if (rig.both) r.ra = r.la = rig.long ? run(-.75, .95) : run(-1.1, .35); // both hands on it: over the shoulder and down
     else if (o.cast && rig.armed) { r.ra = run(-2.6, -1.2); r.rw = run(3.85 - rig.tilt, 2.75 - rig.tilt); } // a pilum: carried up over the shoulder, level, and flung
     else if (rig.long && rig.armed && rig.tilt > .95) { const arm = run(-.45, 1.05); r.ra = arm; r.rw = run(.05, .6) - arm; } // a spear already level over the shoulder: drawn back and stabbed down

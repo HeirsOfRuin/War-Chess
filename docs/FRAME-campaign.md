@@ -152,7 +152,7 @@ The pages found are encyclopedias and summaries. Polybius and Livy themselves ar
 7. **The enemy grows on a fixed line written into each battle**, not by what you bought. If it kept pace with you, buying would mean nothing.
 
 ## The shop: an army by value
-- **Prices are the values the game already uses** (a longbowman 3, billmen 1, an elephant 5). They came from measurement, not from history.
+- **Prices are the values the game already uses** (a longbowman 3, spearmen 1, an elephant 5). They came from measurement, not from history.
 - **Setup setting: standard army, or your own up to 30, 42 or 54 points.** Both sides get the same purse. The computer buys from three lists measured for each army.
 - **Limits, so nobody brings eight elephants:** one Commander and 9 to 23 men; no more than two of a kind above the usual number for anything worth 3 or more, eight for the rest (at 54 points the
   usual number is stretched to the purse first); and at least half the share of points the standard army spends on foot. A third for everybody was the first idea, and it shut out the Mongols' own army.

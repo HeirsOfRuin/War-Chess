@@ -24,7 +24,7 @@ the move. A plan never forbids a good capture.
 
 | Army | How it fought | In the game | The blow |
 |---|---|---|---|
-| England | Stood on chosen ground behind stakes, let the enemy come through arrows, dismounted knights held | Bows up, billmen a square ahead, pits on the cavalry's road; make them come | When they are 8 points down, or their horse is gone: knights and men-at-arms go in |
+| England | Stood on chosen ground behind stakes, let the enemy come through arrows, dismounted knights held | Bows up, spearmen a square ahead, pits on the cavalry's road; make them come | When they are 8 points down, or their horse is gone: knights and men-at-arms go in |
 | The Mongols | Shot and drew off, feigned flight, then heavy horse at a broken line | Horse archers stay at their range and never stand next to foot; lancers behind | Lancers and Keshig together, on wounded or lone men, with the tumen |
 | The samurai | Mounted archers opened; foot held behind walls against the Mongols | Shoot from walls; warriors hunt single men on the flanks | Spearmen and warriors together once a flank is open |
 | The Vikings | Shield wall, closed as one, champions broke the join | The wall walks forward unbroken; no bondi leaves it alone | Champions at the end of the enemy's line, two at once |

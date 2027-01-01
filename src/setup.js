@@ -8,8 +8,8 @@ const { GROUND, SECOND } = require('./ground.js');
 // Formations by army, written from the army's own back row (row 0 = rear) to its front row (2).
 const FORMATIONS = {
   ENG: [
-    { name: 'Archers on the flanks', note: 'Longbowmen on both wings, billmen across the front, as at Crécy.', rows: ['__K_C__K__', 'LMM____MML', 'LLBBBBBBLL'] },
-    { name: 'Archers in the second line', note: 'Longbowmen behind a front of bills and men-at-arms.', rows: ['_K__C___K_', 'MLLL__LLLM', 'BB_BMMB_BB'] },
+    { name: 'Archers on the flanks', note: 'Longbowmen on both wings, as at Crécy, and the Welsh spearmen across the front.', rows: ['__K_C__K__', 'LMM____MML', 'LLBBBBBBLL'] },
+    { name: 'Archers in the second line', note: 'Longbowmen behind a front of spearmen and men-at-arms.', rows: ['_K__C___K_', 'MLLL__LLLM', 'BB_BMMB_BB'] },
   ],
   MON: [
     { name: 'Riders behind the levy', note: 'The Keshig and horse archers behind a thin line of foot, lancers on the wings.', rows: ['____C_____', 'HAAS__SAAH', 'II__I___II'] },

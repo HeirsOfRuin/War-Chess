@@ -23,7 +23,7 @@ The shapes were good and the surfaces were not: every one was a smooth single co
 | Eyes hidden by helmets: Rome's general, legionaries and horse, the samurai, the king of England | `bowl` in `art3d/parts.js` is open below the rim; use it, never a whole ball, for a helmet. Look at every new face from in front, close to |
 | Men were left-handed | Troops are written weapon at +x and built through a mirror (`buildTroop` in `art3d/troops.js`, `carve` in `art3d/block.mjs`); a Commander is written the right way round. Anything that must read one way, as a coat of arms or a coat's lapel, turns itself back when `m.flip` is set |
 | A flail that pushed | The head is a joint of its own (`fl` in `art3d/rig.js`), hung from the staff. Look at a new weapon's blow from the side, a frame at a time: a shaft that lies across the body hardly moves when the shoulders turn |
-| A bill used as a spear | Both hands on the shaft: `rig.js` gives a weapon held in two hands the blow over the shoulder, and a long one held in one hand the thrust |
+| A bill used as a spear | Both hands on the shaft: `rig.js` gives a weapon held in two hands the blow over the shoulder, and a long one held in one hand the thrust. He is a spearman since 2027-01-01, with a two-handed thrust of his own (`BM: 'thrust'`) |
 | One blow for everything | `blow` in `art3d/table.js` bent every piece forward like a man on foot, so wagons tipped and horses dived. It now has a way of moving for men, riders, elephants and wheels. A new kind of troop has to be given one of the four |
 
 Cost, on this machine's software renderer: 272 ms a picture for 270 before at the usual distance, 235 for 226 close in. A phone's own chip is not measured. If it can't keep up the board draws less sharply, as before.
