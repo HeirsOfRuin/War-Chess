@@ -3013,3 +3013,36 @@ Asked for because round 118 had England storming the hill 12% of the time. That 
 - **The Mongols win it by the Commander:** 16 of their 23 wins, and 7 of Assyria's 22 and 7 of the samurai's 11. The computer holding a hill leaves its Commander open to riders.
 - Rome and the Hussites mostly lose by rout (13 of 20, 15 of 21), then the clock (6 and 5).
 - No rule, army or order changed.
+
+### Round 141 (2027-01-02): the Commander guarded on the hill, and Rome and the Hussites going up it
+
+The author: "Yes, guard the Commander, then the Hussites and Rome. Rome should be utilizing it's testudo, and I feel like the wagons are too weak to arrows if they just take 2 shots to kill".
+Rule set 23, the page's formations and clock, Captain both sides. Changes are judged on the same games.
+
+**Two faults in the computer's play.** It dawdled: a win now and a win three turns later scored the same, so it saw your Commander was lost and made other moves. Now the sooner win scores more. And it looked one enemy
+turn ahead, too short to see its own Commander being shut in. Now, having chosen a move, it looks two enemy turns deep at his life alone, and takes another move if that one lets him be forced (`dooms` in `sim/bot.js`).
+
+| Every pairing three times, seed 940000, 168 games each | Holder wins | Change | Holders who lost their Commander |
+|---|---|---|---|
+| As it was | 45% ±8 | | 39 |
+| No dawdling | 45 ±8 | 0 ±0 | 40 |
+| And the guard, for the holder | 48 ±8 | **+4 ±3** | **27** |
+
+Open field, one side guarded, 168 games: +1 ±1, and its Commander lost 11 times for 14. So it is on for both sides in the open and for whoever holds a hill; not for those climbing it, nor in a siege, which were not measured.
+Longest think seen on the hill is 1.6 s, the median under 0.1 s.
+
+**How they climb.** None of these won more, and none was kept:
+
+| Change, for the climber | Games each | Holder's wins, as it is | With it | Change |
+|---|---|---|---|---|
+| Wagons stop at 2, 3 or 4 squares | 42 | 48% | 45, 50, 45 | -2 ±19, +2 ±18, -2 ±22 |
+| Rome: a testudo worth 2 or 3.3 times as much to it | 17 | 71% | 82, 76 | +12 ±23, +6 ±20 |
+| Rome: pila first | 17 | 71% | 76 | +6 ±31 |
+| Rome: legions in front | 17 | 71% | 88 | +18 ±25 |
+| Rome: **a testudo steps forward as one move** (a rule, only tried) | 70 | 56% | 61 | +6 ±16 |
+| Rome: gather out of bowshot, then go in together | 56 | 70% | 71 | +2 ±12 |
+| The other seven: the same | 98 | 51% | 54 | +3 ±10 |
+
+- **Rome does use the testudo:** one stands in 85% of its first 20 turns on the way up and 42% of the next 20 (28 games). It loses its legionaries hand to hand at the top, 3.9 of 7 on the hill or a square from it.
+- **Round 140 made both look worse than they are.** Over every game this round and last under the game's own play, Hussites storm 49% ±8 (133 games); **Rome 36% ±6 (220), which is still the weakest.** Open.
+- **Arrows never could hurt a wagon.** Every shooter was set against one: only a scorpion can aim at it. Its card didn't say so, and now does.

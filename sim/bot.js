@@ -19,6 +19,8 @@ function moves(s, rules) {
   return ms;
 }
 
+// Who looks twice at his Commander's life (round 141): whoever holds a hill, and both sides in the open. Not measured for the men climbing a hill, nor in a siege.
+const GUARD = (s, rules) => rules.map === 'hill' ? s.side === 0 : rules.map !== 'siege';
 const WIN = 100000, UPHILL = 60;
 // Evaluation from England's side, in hundredths of a point of army value.
 function evaluate(s, rules) {
@@ -251,12 +253,13 @@ function makeSearch(rules, opts) {
   // Taken off a line advance for each man past the first. The evaluation pays every man for his step forward,
   // so a line of 3 was paid three times and walked off good ground: England won 21% v the Mongols, 38% with this.
   const lineCost = rules.lineCost === undefined ? 7 : rules.lineCost;
+  let root = 0; const SOONER = opts.sooner === false ? 0 : 1000; // a win now beats the same win later, and a loss put off beats one now
   const ways = opts.ward === false ? null : SIEGE_WAYS;
   const plan = opts.plan || null; // { w: how much each of mind.js's notes counts, lead: how far ahead before it strikes, patience: plies without a blow before it goes in anyway, by: the ply after which it goes in whatever the score }; null fights without one
   const cav = rules.hillCav === undefined ? 20 : rules.hillCav; // null: riders must commit too, kept only to compare against
   function score(s) { // from side-to-move view
     if (s.winner === 2) return 0;
-    if (s.winner >= 0) return s.winner === s.side ? WIN : -WIN;
+    if (s.winner >= 0) { const v = WIN - SOONER * (s.ply - root); return s.winner === s.side ? v : -v; }
     const e = evaluate(s, rules);
     return s.side === 0 ? e : -e;
   }
@@ -299,10 +302,25 @@ function makeSearch(rules, opts) {
     return best;
   }
   function choose(s0) { const s = R.seenBy(s0, s0.side, rules); lurking = !!(s0.hid && s0.hid.length); const p = think(s); if (p) past.push(p.move); if (past.length > 10) past.shift(); return p; }
+  // The guard on the Commander: having chosen, look again at that one move, two enemy turns deep, only at his life. If it lets them force him, choose among the rest.
   function think(s) {
-    nodes = 0;
-    let ms = moves(s, rules);
-    if (!ms.length) return null;
+    nodes = 0; root = s.ply;
+    const ms = moves(s, rules); if (!ms.length) return null;
+    const p = settle(s, ms); if (!p || !(opts.guard === undefined ? GUARD(s, rules) : opts.guard) || p.score < -WIN / 2 || p.score > WIN / 2) return p;
+    let left = ms, at = p; for (let k = 0; k < 6; k++) { const c = child(s, at.move); if (c.side === s.side || !dooms(c, 2)) return at; left = left.filter((m) => !same(m, at.move)); if (!left.length) break; at = settle(s, left); if (!at || at.score < -WIN / 2) break; }
+    return p;
+  }
+  const same = (a, b) => a.k === b.k && a.f === b.f && a.to === b.to && a.st === b.st && a.on === b.on && a.n === b.n && a.act === b.act;
+  // Can the side to move take the other's Commander within n of its turns, whatever he does? Gives up, and says no, when it has looked at enough.
+  function dooms(s, n) { let left = 2500; const me = s.side;
+    const takes = (x) => { left--; const ms = moves(x, rules); for (const m of ms) if (m.k !== 'd' && m.k !== 'w' && x.b[m.to] && typeOf(x.b[m.to]) === T.C && sideOf(x.b[m.to]) !== me) return true; if (R.doubleTurn(x)) for (const m of ms) { if (left <= 0) return false; const c = child(x, m); if (c.winner === me || (c.side === me && c.winner < 0 && takes(c))) return true; } return false; };
+    const escapes = (x, k) => { for (const m of moves(x, rules)) { if (left <= 0) return true; const c = child(x, m); if (c.winner >= 0 && c.winner !== me) return true; if (c.side !== me) { if (escapes(c, k)) return true; } else if (!force(c, k)) return true; } return false; };
+    const force = (x, k) => { if (takes(x)) return true; if (k <= 1) return false;
+      for (const m of moves(x, rules)) { if (left <= 0) return false; let c = child(x, m); if (c.winner >= 0) { if (c.winner === me) return true; continue; }
+        if (c.side === me) { for (const m2 of moves(c, rules)) { if (left <= 0) return false; const d = child(c, m2); if (d.winner < 0 && d.side !== me && takes(pass(d)) && !escapes(d, k - 1)) return true; } continue; }
+        if (takes(pass(c)) && !escapes(c, k - 1)) return true; } return false; };
+    return force(s, n); }
+  function settle(s, ms) {
     ms = order(s, ms);
     const rate = rules.hillCommit === undefined ? 60 : rules.hillCommit;
     const siege = rules.map === 'siege', attack = (siege || rules.map === 'hill') && s.side === 1 && rate > 0;
